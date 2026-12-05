@@ -54,8 +54,44 @@ struct GlanceURL: ViewModifier {
     }
 }
 
-/// The first mate as Home draws it at rest, a tesseract in its settled pose, still: a widget plays no motion. Each
-/// working task stands beside it as one ember dot, at most six, as the crew stands around the first mate on Home.
+/// The captain's tiger as the widget draws it: the face in one color with its eyes cut out, from the outline the
+/// generator writes (`GlanceTigerData`), since the widget cannot read the app's scene data.
+enum GlanceTiger {
+    private static func path(_ numbers: [Double]) -> Path {
+        var path = Path(), at = 0
+        func point(_ offset: Int) -> CGPoint { CGPoint(x: numbers[at + offset], y: numbers[at + offset + 1]) }
+        while at < numbers.count {
+            let code = Int(numbers[at])
+            at += 1
+            switch code {
+            case 0: path.move(to: point(0)); at += 2
+            case 1: path.addLine(to: point(0)); at += 2
+            case 2: path.addCurve(to: point(4), control1: point(0), control2: point(2)); at += 6
+            default: path.closeSubpath()
+            }
+        }
+        return path
+    }
+
+    private static let face = path(GlanceTigerData.face)
+    private static let eyes = [path(GlanceTigerData.rightEye), path(GlanceTigerData.leftEye)]
+
+    /// The face as wide as `width`, centered on `center`.
+    static func draw(in context: GraphicsContext, at center: CGPoint, width: Double, color: Color) {
+        let bounds = GlanceTigerData.bounds
+        let scale = width / bounds[2]
+        let place = CGAffineTransform(translationX: center.x, y: center.y).scaledBy(x: scale, y: scale)
+            .translatedBy(x: -(bounds[0] + bounds[2] / 2), y: -(bounds[1] + bounds[3] / 2))
+        context.drawLayer { layer in
+            layer.fill(face.applying(place), with: .color(color))
+            layer.blendMode = .destinationOut
+            for eye in eyes { layer.fill(eye.applying(place), with: .color(.black)) }
+        }
+    }
+}
+
+/// The first mate as Home draws it at rest, the captain's tiger, still: a widget plays no motion. Each working task
+/// stands beside it as one small cub, at most six, as the crew stands around the first mate on Home.
 struct GlanceFirstMate: View {
     let working: Int
     @Environment(\.glanceColors) private var colors
@@ -64,34 +100,14 @@ struct GlanceFirstMate: View {
         Canvas { context, size in
             let side = min(size.width, size.height)
             let center = CGPoint(x: size.width / 2, y: size.height / 2)
-            let points = Self.vertices.map { Self.project($0, center: center, radius: side * 0.27) }
-            var near = Path(), far = Path()
-            for i in 0..<16 { for j in (i + 1)..<16 where (i ^ j).nonzeroBitCount == 1 {
-                // Edges along the fourth axis join the inner cube to the outer one and draw dim, as on Home.
-                var edge = Path(); edge.move(to: points[i]); edge.addLine(to: points[j])
-                if (i ^ j) == 8 { far.addPath(edge) } else { near.addPath(edge) }
-            } }
-            context.stroke(far, with: .color(colors.wireDim), lineWidth: 0.8)
-            context.stroke(near, with: .color(colors.wire), lineWidth: 1)
+            GlanceTiger.draw(in: context, at: center, width: side * 0.5, color: colors.accent)
             let crew = min(working, 6)
             for n in 0..<crew {
                 let angle = -Double.pi / 2 + Double(n) * 2 * .pi / 6 + .pi / 6
-                let dot = CGPoint(x: center.x + cos(angle) * side * 0.46, y: center.y + sin(angle) * side * 0.42)
-                context.fill(Path(ellipseIn: CGRect(x: dot.x - 2.5, y: dot.y - 2.5, width: 5, height: 5)), with: .color(colors.hot))
+                let cub = CGPoint(x: center.x + cos(angle) * side * 0.44, y: center.y + sin(angle) * side * 0.4)
+                GlanceTiger.draw(in: context, at: cub, width: max(12, side * 0.12), color: colors.hot)
             }
         }
         .accessibilityLabel(PhoneMessages.phoneCharacterFirstMate())
-    }
-
-    /// The sixteen corners of the unit tesseract, each coordinate ±1; bit k of the index sets axis k (x, y, z, w).
-    static let vertices: [[Double]] = (0..<16).map { i in (0..<4).map { (i >> $0) & 1 == 1 ? 1 : -1 } }
-
-    /// Home's settled pose (a 0.4 turn in x–w, 0.9 in y–z), seen in perspective from w and then from z.
-    static func project(_ p: [Double], center: CGPoint, radius: Double) -> CGPoint {
-        let a = 0.4, b = 0.9
-        let x1 = p[0] * cos(a) - p[3] * sin(a), w1 = p[0] * sin(a) + p[3] * cos(a)
-        let y1 = p[1] * cos(b) - p[2] * sin(b), z1 = p[1] * sin(b) + p[2] * cos(b)
-        let k4 = 2.6 / (2.6 - w1 * 0.55), k3 = 3.4 / (3.4 - z1 * k4 * 0.5)
-        return CGPoint(x: center.x + x1 * k4 * k3 * radius, y: center.y + y1 * k4 * k3 * radius)
     }
 }
