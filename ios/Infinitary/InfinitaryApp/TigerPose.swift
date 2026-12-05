@@ -24,6 +24,9 @@ struct TigerMoves: Decodable, Sendable {
     let scanS, scan: Double
     let ponderRad, confusedRad: Double
     let enterShare, exitShare, listeningScale, retargetMs: Double
+    /// How much of the tiger is left once its points have gone, the fireball's turn of its head at most (radians), and the
+    /// cinch's ring as a share of the canvas.
+    let ghost, fireballTurn, cinchRingShare: Double
     let roll: Roll
     let easeOut, easeInOut: [Double]
     let look: Look

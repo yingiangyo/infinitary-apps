@@ -132,6 +132,20 @@ enum CharacterSupernova {
         return v
     }
 
+    /// Lays the supernova over the tiger's points and says which of them trail a tail of light this frame.
+    static func place(nova et: Double, points: inout TigerPoints, c: Double, r: Double, time: Double) -> [(point: CGPoint, angle: Double, k: Double)] {
+        var trails: [(point: CGPoint, angle: Double, k: Double)] = []
+        for i in 0..<16 {
+            let v = vertex(i, rank: Double(i), base: points.at[i], et: et, c: c, r: r, time: time)
+            points.at[i] = v.point
+            points.gone[i] = max(points.gone[i], v.progress)
+            points.scale[i] *= v.scale
+            points.white[i] = max(points.white[i], v.white)
+            if let trail = v.trail { trails.append((v.point, trail.angle, trail.k)) }
+        }
+        return trails
+    }
+
     // MARK: the first mate's own light
 
     /// A light run toward white-hot; on a light background white would vanish, so it keeps its own ink.

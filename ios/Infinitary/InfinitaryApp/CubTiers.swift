@@ -14,20 +14,8 @@ struct CubTiers: Decodable, Sendable {
     let pip: Pip
     /// The ring round the face, in points, per `ringPer` points of glyph.
     let ring: Double
-    /// The face's width as a share of the glyph's size (`CUB.width`) and the glyph size the ring is measured against
-    /// (the 30 in `drawCrewmate`): `cubTiers` does not carry either yet, so each reads as the desktop's until it does.
-    let width, ringPer: Double
-
-    private enum CodingKeys: String, CodingKey { case low, medium, high, premium, pip, ring, width, ringPer }
-
-    init(from decoder: Decoder) throws {
-        let table = try decoder.container(keyedBy: CodingKeys.self)
-        low = try table.decode(Tier.self, forKey: .low); medium = try table.decode(Tier.self, forKey: .medium)
-        high = try table.decode(Tier.self, forKey: .high); premium = try table.decode(Tier.self, forKey: .premium)
-        pip = try table.decode(Pip.self, forKey: .pip); ring = try table.decode(Double.self, forKey: .ring)
-        width = try table.decodeIfPresent(Double.self, forKey: .width) ?? 1.15
-        ringPer = try table.decodeIfPresent(Double.self, forKey: .ringPer) ?? 30
-    }
+    /// The glyph size the ring is measured against, and the face's width as a share of the glyph's size.
+    let ringPer, width: Double
 
     /// The four steps, weakest first.
     var steps: [Step] { ["low", "medium", "high", "premium"].map { step($0) } }

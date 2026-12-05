@@ -191,6 +191,12 @@ const EXIT_SHARE = 0.14;
 export const LISTENING_SCALE = 1.04;
 /** A change of move takes the tiger from the pose it is in, over this long (ms), ease-out. */
 export const RETARGET_MS = 140;
+/** How much of the tiger is left once every one of its points has gone. */
+export const GHOST = 0.18;
+/** The fireball's turn of the tiger's head to follow it, at most, in radians. */
+export const FIREBALL_TURN = 0.2;
+/** The cinch's ring is sized by this share of the canvas. */
+export const CINCH_RING_SHARE = 0.3;
 /** With reduced motion the eyes still say the state, over this long (ms), and nothing else moves. */
 export const STILL_FADE_MS = 160;
 
@@ -294,6 +300,9 @@ export const TIGER_MOVES = {
   exitShare: EXIT_SHARE,
   listeningScale: LISTENING_SCALE,
   retargetMs: RETARGET_MS,
+  ghost: GHOST,
+  fireballTurn: FIREBALL_TURN,
+  cinchRingShare: CINCH_RING_SHARE,
   roll: ROLL,
   easeOut: EASE_OUT,
   easeInOut: EASE_IN_OUT,

@@ -9,8 +9,6 @@ enum TigerStage {
     private static let canvasPerSquare = TigerPainter.faceBounds.width / (TigerPainter.faceShare * CharacterCatalog.shared.tiger.box.size)
     /// The first mate's radius, as a share of its canvas, which the warps and the wish are sized by.
     static let radiusShare = 0.27
-    /// The fireball's turn of the tiger's head to follow it, at most, in radians.
-    private static let fireballTurn = 0.2
     /// The face is this share of its square tall, half of it: how far its middle stands above its base.
     private static let faceHalfHeight = 0.5 * TigerPainter.faceBounds.height / CharacterCatalog.shared.tiger.box.size
 
@@ -43,7 +41,7 @@ enum TigerStage {
             body.sx *= reply.sx
             body.sy *= reply.sy * (1 + 0.12 * reply.pitch)
         }
-        if variant == .fireball, let follow = CharacterMeteors.body(of: p)?.follow { body.rot += follow * fireballTurn }
+        body.rot += CharacterMeteors.turn(of: p)
         return body
     }
 

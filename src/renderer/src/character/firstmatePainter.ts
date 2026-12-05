@@ -82,6 +82,9 @@ import { TIGER } from "./tiger/tiger";
 import { drawTiger, eyeSpots, movePoint, squareFor } from "./tiger/tigerPath";
 import {
   blendBody,
+  CINCH_RING_SHARE,
+  FIREBALL_TURN,
+  GHOST,
   LISTENING_SCALE,
   REST_BODY,
   RETARGET_MS,
@@ -213,10 +216,6 @@ const WHITE_HOT: Rgb = [255, 244, 224];
 export const TIGER_FACE_SHARE = 0.62;
 /** The radius the character's own garnish, figures and warps are sized by, as a share of the canvas. */
 const BODY_RADIUS_SHARE = 0.27;
-/** How much of the tiger is left once every one of its points has gone. */
-const GHOST = 0.18;
-/** The cinch's ring is sized by this share of the canvas. */
-const CINCH_RING_SHARE = 0.3;
 /** How fast the state's eyes and size ease in, per second: 95% of the way in 300 ms. */
 const STATE_EASE_PER_SECOND = 10;
 /** What a crystal asks of the working targets, blended in by the crystal amount: the eyes open a little. */
@@ -225,8 +224,6 @@ const CRYSTAL_TARGETS: Partial<StateTargets> = { lidBase: 0.12, eyeScale: 1.05 }
 const CALM_RING_RADIUS = [0.4, 0.248] as const;
 /** The tiger's face is this share of its square tall: how far its middle stands above its base. */
 const FACE_HALF_HEIGHT = (0.5 * TIGER.bounds.height) / TIGER.box.size;
-/** The fireball's turn of the tiger's head to follow it, at most, in radians. */
-const FIREBALL_TURN = 0.2;
 
 /** The tiger's sixteen points, by how near the middle of its face each lands: the nose first, the cheeks last. */
 const POINT_RANK: number[] = Array.from({ length: 16 }, (_, i) => i);

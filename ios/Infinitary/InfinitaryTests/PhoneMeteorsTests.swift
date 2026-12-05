@@ -79,21 +79,22 @@ import XCTest
         }
     }
 
-    /// The desktop turns the tiger's head toward the fireball as it crosses, by at most `FIREBALL_TURN`, and back.
+    /// The desktop turns the tiger's head toward the fireball as it crosses, by at most `FIREBALL_TURN` (the tiger's moves carry it), and back.
     func testTheFireballTurnsTheTigersHeadToFollowIt() {
         var widest = 0.0
+        let most = TigerPose.moves.fireballTurn
         for step in 0...100 {
             let et = Double(step) / 100
             for variant in [CharacterMachine.Fidget.shower, .storm, .fireball] {
                 let turn = CharacterMeteors.turn(of: CharacterPose(mode: .fidget, progress: et, variant: variant))
                 if variant == .fireball {
-                    XCTAssertEqual(turn, CharacterMeteors.body(.fireball, et).follow * 0.2, accuracy: 0.000001, "at \(et)")
+                    XCTAssertEqual(turn, CharacterMeteors.body(.fireball, et).follow * most, accuracy: 0.000001, "at \(et)")
                     widest = max(widest, abs(turn))
                 } else { XCTAssertEqual(turn, 0, "\(variant) at \(et)") }
             }
         }
-        XCTAssertLessThanOrEqual(widest, 0.2)
-        XCTAssertGreaterThan(widest, 0.1)
+        XCTAssertLessThanOrEqual(widest, most)
+        XCTAssertGreaterThan(widest, most / 2)
         XCTAssertEqual(CharacterMeteors.turn(of: CharacterPose(mode: .idle, progress: 0.5)), 0)
     }
 

@@ -116,6 +116,8 @@ export const CUB_TIERS: Readonly<
   Record<Slot, { size: number; pips: number }> & {
     pip: { radius: number; gap: number; below: number };
     ring: number;
+    ringPer: number;
+    width: number;
   }
 > = {
   low: { size: 0.86, pips: 1 },
@@ -124,8 +126,11 @@ export const CUB_TIERS: Readonly<
   premium: { size: 1.3, pips: 4 },
   /** A pip's radius and the gap between pips, as shares of the cub's face width, and how far under the face they stand. */
   pip: { radius: 0.06, gap: 0.2, below: 0.16 },
-  /** The ring round the cub, in px, per 30 px of glyph. */
+  /** The ring round the cub, in px, per `ringPer` px of glyph. */
   ring: 1.4,
+  ringPer: 30,
+  /** The cub's face is this many times the glyph's size across. */
+  width: CUB.width,
 };
 
 /** A crewmate whose slot is unknown draws as a low one. */
@@ -437,7 +442,7 @@ export function drawCrewmate(
   ctx.globalAlpha = Math.min(1, light.strength * f.alpha * colors.boost);
   const narrowed = Math.max(0, work * (1 - (f.wait ?? 0)));
   const tier = cubTierOf(f.tier);
-  const width = s * CUB.width * tier.size * f.unfold;
+  const width = s * CUB_TIERS.width * tier.size * f.unfold;
   const mark: CubMark = { pips: tier.pips, ...CUB_TIERS.pip };
   drawCub(
     ctx,
@@ -447,7 +452,7 @@ export function drawCrewmate(
     narrowed,
     rgba(col, 1),
     rgba(colors.bg ?? CUB.bg, 1),
-    { alpha: Math.min(1, f.alpha * f.unfold), width: (CUB_TIERS.ring * s) / 30 },
+    { alpha: Math.min(1, f.alpha * f.unfold), width: (CUB_TIERS.ring * s) / CUB_TIERS.ringPer },
     mark,
   );
   ctx.globalAlpha = 1;

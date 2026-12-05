@@ -159,12 +159,10 @@ enum CharacterMeteors {
         guard pose.mode == .fidget, let v = pose.variant, isMeteor(v) else { return nil }
         return body(v, pose.progress)
     }
-    /// The most the fireball's crossing turns the tiger's head to follow it, in radians (FIREBALL_TURN in firstmatePainter.ts).
-    static let fireballTurn = 0.2
     /// How far the pose's fireball has turned the tiger's head, in radians, to add to its body's turn: 0 for any other fidget.
     static func turn(of pose: CharacterPose) -> Double {
         guard pose.variant == .fireball, let body = body(of: pose) else { return 0 }
-        return body.follow * fireballTurn
+        return body.follow * TigerPose.moves.fireballTurn
     }
 
     /// The eyes: up at the sky, then on the brightest meteor, on each storm point as it lands, after the fireball as
@@ -224,6 +222,20 @@ enum CharacterMeteors {
             if q < 1 { v.glint = q }
         }
         return v
+    }
+
+    /// The storm rains the tiger's points off it and home again, and says which of them are landing in a glint.
+    static func place(storm et: Double, points: inout TigerPoints) -> [(point: CGPoint, q: Double)] {
+        var glints: [(point: CGPoint, q: Double)] = []
+        for i in 0..<16 {
+            let v = stormVertex(rank: stormRank[i], et: et)
+            points.storm[i] = v.progress
+            points.scale[i] *= v.scale
+            points.fade[i] *= v.fade
+            points.white[i] = max(points.white[i], v.white)
+            if let q = v.glint { glints.append((points.at[i], q)) }
+        }
+        return glints
     }
 
     /// How much of the tiger is shown while the storm rains: a ghost while the points rain, knitting again as each lands.

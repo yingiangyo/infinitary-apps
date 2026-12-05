@@ -115,6 +115,15 @@ enum CharacterWarp {
         return (CGPoint(x: sx + (c + cos(angle) * rs * 1.02 - sx) * blend, y: sy + (c + sin(angle) * rs * 1.02 - sy) * blend), blend)
     }
 
+    /// The sphere's rim takes the tiger's points, the ones nearest the middle of its face first.
+    static func place(sphere et: Double, points: inout TigerPoints, c: Double, r: Double, time: Double) {
+        for i in 0..<16 {
+            guard let rim = sphereVertex(rank: Double(i), base: points.at[i], et: et, c: c, r: r, time: time) else { continue }
+            points.at[i] = rim.point
+            points.gone[i] = max(points.gone[i], rim.progress)
+        }
+    }
+
     // MARK: drawing
 
     private static func shade(_ color: RGB, _ alpha: Double) -> ScenePen.Shading { .color(color.color(max(0, min(1, alpha)))) }
