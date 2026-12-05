@@ -79,13 +79,14 @@ export const RADIUS_TOKENS: readonly ScaleToken[] = [
   { name: "--radius-m", px: 10 },
   { name: "--radius-l", px: 16 },
   { name: "--radius-pill", px: 999 },
+  { name: "--radius-bar", px: 2 },
 ];
 
 /** The shadow scale, by the blur radius that separates its rungs. */
 export const SHADOW_TOKENS: readonly ScaleToken[] = [
-  { name: "--shadow-1", px: 2 },
-  { name: "--shadow-2", px: 30 },
-  { name: "--shadow-card", px: 40 },
+  { name: "--shadow-rest", px: 3 },
+  { name: "--shadow-lifted", px: 10 },
+  { name: "--shadow-overlay", px: 32 },
 ];
 
 /**

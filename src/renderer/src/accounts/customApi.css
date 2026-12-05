@@ -461,7 +461,7 @@
 }
 .fm-custom-dialog > .fm-custom-api {
   background: var(--bg-2);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
 }
 
 .fm-custom-capabilities {

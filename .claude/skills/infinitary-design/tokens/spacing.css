@@ -17,4 +17,20 @@
   /* layout - a card's reply field: one line of --text-sm is the pill (2px is its hairline), and the radius stays half of it at every height */
   --reply-height: calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);
   --reply-radius: calc(var(--reply-height) / 2);
+  /* layout - the height of a control in a row of controls: sm for a pill, a chip or a segmented control, md for a button or an input */
+  --control-h-sm: 24px;
+  --control-h-md: 32px;
+  /* layout - the padding of a settings row and every row built like one */
+  --row-pad-block: 14px;
+  --row-pad-inline: 18px;
+  /* stacking - one rung for each kind of thing that sits over another, lowest first; a surface never takes a number of its own */
+  --z-below: -1; /* @kind other — a peek drawn behind the surface it belongs to */
+  --z-raised: 1; /* @kind other — a part lifted over its siblings inside one surface */
+  --z-menu: 10; /* @kind other — a menu or popover that opens from a control */
+  --z-bar: 20; /* @kind other — a bar or an indicator laid over the stage */
+  --z-overlay: 40; /* @kind other — a viewer, the command search, a panel's status mark */
+  --z-top-bar: 50; /* @kind other */
+  --z-dialog: 100; /* @kind other — a dialog that asks before something is shared or charged */
+  --z-popover: 1000; /* @kind other — a menu that must clear every surface and dialog */
+  --z-label: 2000; /* @kind other — an icon button's label, the topmost thing the app draws */
 }

@@ -173,7 +173,7 @@ export function UpdatePanel({
         background: "var(--bg-2)",
         border: "1px solid var(--line-1)",
         borderRadius: "var(--radius-m)",
-        boxShadow: "var(--shadow-2)",
+        boxShadow: "var(--shadow-overlay)",
         padding: "14px 16px",
         display: "flex",
         flexDirection: "column",

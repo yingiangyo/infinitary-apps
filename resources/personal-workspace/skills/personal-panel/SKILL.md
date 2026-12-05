@@ -336,7 +336,7 @@ panel; never fetch from it.
 
 Every color, type size, space, radius, shadow and duration is a CSS variable
 the app already defines: `var(--fg-2)`, `var(--text-sm)`, `var(--space-2)`,
-`var(--radius-s)`, `var(--shadow-1)`, `var(--dur-fast)`. The whole scale is in
+`var(--radius-s)`, `var(--shadow-rest)`, `var(--dur-fast)`. The whole scale is in
 the design skill's `tokens/`.
 
 The reason is not tidiness. The app ships a dark and a light theme and the

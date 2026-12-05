@@ -4,7 +4,7 @@ Every consent takes this dialog, whatever asks for it: turning on a decision mod
 
 **The surface.**
 The modal-level surface command search and the picture viewer use: `--bg-0` at 80% under `--blur-overlay`, over the whole window.
-On it one panel, centred: `--bg-2`, a `--line-2` hairline, `--radius-l`, `--shadow-2`, `--space-5` of padding, as wide as five `--space-9` or the window less `--space-4` at each side, and never taller than the window less `--space-4` at top and bottom (its body scrolls).
+On it one panel, centred: `--bg-2`, a `--line-2` hairline, `--radius-l`, `--shadow-overlay`, `--space-5` of padding, as wide as five `--space-9` or the window less `--space-4` at each side, and never taller than the window less `--space-4` at top and bottom (its body scrolls).
 `role="dialog"`, `aria-modal`, named by its title and described by its rows.
 It grows in like a popover, from `--scale-pop` over `--dur-quick`; reduced motion makes it a cut.
 

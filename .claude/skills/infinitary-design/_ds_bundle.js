@@ -1280,7 +1280,7 @@ function SubscriptionCard({
       background: "var(--surface-card)",
       border: "1px solid var(--line-1)",
       borderRadius: "var(--radius-l)",
-      boxShadow: "var(--shadow-2)",
+      boxShadow: "var(--shadow-overlay)",
       padding: "18px 20px",
       display: "flex",
       flexDirection: "column",
@@ -1468,7 +1468,7 @@ function VoiceInput({
     borderRadius: "var(--radius-pill)",
     background: "var(--surface-input)",
     border: "1px solid " + (mode === "recording" ? "var(--line-2)" : focus ? "var(--line-2)" : "var(--line-1)"),
-    boxShadow: mode === "recording" ? "var(--glow-accent)" : focus ? "var(--focus-ring)" : "var(--shadow-1)",
+    boxShadow: mode === "recording" ? "var(--glow-accent)" : focus ? "var(--focus-ring)" : "var(--shadow-rest)",
     transition: "border-color var(--dur-med) var(--ease-out),box-shadow var(--dur-med) var(--ease-out)",
     ...style
   };

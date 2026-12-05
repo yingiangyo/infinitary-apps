@@ -7,7 +7,7 @@ Beside the program the window started itself (`byWindow`), the person never ran 
 
 **The surface.**
 The modal-level surface command search, the picture viewer and the consent dialog use: `--bg-0` at 80% under `--blur-overlay`, over the whole window, the top bar included.
-On it one panel, centred: `--bg-2`, a `--line-2` hairline, `--radius-l`, `--shadow-2`, `--space-5` of padding, as wide as five `--space-9` or the window less `--space-4` at each side.
+On it one panel, centred: `--bg-2`, a `--line-2` hairline, `--radius-l`, `--shadow-overlay`, `--space-5` of padding, as wide as five `--space-9` or the window less `--space-4` at each side.
 `role="alertdialog"`, `aria-modal`, named by its title and described by its line.
 It grows in like a popover, from `--scale-pop` over `--dur-quick`; reduced motion makes it a cut.
 

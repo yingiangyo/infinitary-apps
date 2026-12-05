@@ -84,7 +84,7 @@ html[data-card-overlay] [data-card-pager] > div {
   border: 1px solid var(--line-1);
   border-radius: var(--radius-pill);
   background: var(--bg-1);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
 }
 html[data-card-overlay] [data-card-pager] [data-unread-dot] {
   /* biome-ignore lint/complexity/noImportantStyles: the dot's ring is inline (CardStack), drawn in the window's ground */
@@ -93,7 +93,7 @@ html[data-card-overlay] [data-card-pager] [data-unread-dot] {
 /* The new badge stays beside the pill, on an opaque ground of its own. */
 html[data-card-overlay] [data-card-pager] [role="status"] > * {
   border-radius: var(--radius-s);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
 }
 html[data-card-overlay] [data-card-pager] [role="status"] > span,
 html[data-card-overlay] [data-card-pager] [role="status"] > button > span {
@@ -162,7 +162,7 @@ html[data-card-overlay] [data-stage] {
   border-radius: var(--radius-pill);
   background: var(--bg-1);
   color: var(--fg-2);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
   cursor: pointer;
 }
 html:not([data-card-maximized]) [data-card-overlay-hide] {
@@ -190,7 +190,7 @@ html:not([data-card-maximized]) [data-card-overlay-hide] {
   color: var(--fg-1);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
 }
 
 /* The first mate's message box (docs/card-overlay.md, "The message box"):
@@ -233,7 +233,7 @@ html[data-card-maximized] [data-overlay-message] {
   border: 1px solid var(--line-1);
   border-radius: var(--radius-m);
   background: var(--bg-1);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
 }
 [data-overlay-message] [data-overlay-round]::before {
   display: none;

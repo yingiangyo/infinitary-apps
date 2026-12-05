@@ -85,7 +85,7 @@ export function ExpandedPart({ title, body, index, state, theme, onClose }: Expa
           margin: "0 var(--space-4) var(--space-4)",
           background: "var(--bg-2)",
           borderRadius: "var(--radius-m)",
-          boxShadow: "var(--shadow-2)",
+          boxShadow: "var(--shadow-overlay)",
           overflow: "hidden",
         }}
       >

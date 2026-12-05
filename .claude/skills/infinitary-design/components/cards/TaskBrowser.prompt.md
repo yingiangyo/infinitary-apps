@@ -158,7 +158,7 @@ With none, the box holds one `--text-sm --fg-3` line: "None yet.
 A site is added when you sign in to it in a task's browser and return control."
 It never lists the person's own Safari or Chrome sign-ins, the first mate's subscription sign-ins, or anything typed.
 
-**More** opens a popover under its button, right-aligned to it, drawn like a `RowMenu`'s (`--bg-2`, `--line-2`, `--radius-m`, `--shadow-2`), growing from the button and fading out like every popover:
+**More** opens a popover under its button, right-aligned to it, drawn like a `RowMenu`'s (`--bg-2`, `--line-2`, `--radius-m`, `--shadow-overlay`), growing from the button and fading out like every popover:
 
 1. `Actual size` while the page is fitted, `Fit` while it is at its own size.
 2. `Stop browser`.

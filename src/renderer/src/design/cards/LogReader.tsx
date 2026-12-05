@@ -156,7 +156,7 @@ export function LogReader({ title, log, onClose, read = readKept }: LogReaderPro
               color: "var(--fg-1)",
               background: "var(--bg-1)",
               borderRadius: "var(--radius-s)",
-              boxShadow: "var(--shadow-2)",
+              boxShadow: "var(--shadow-overlay)",
               whiteSpace: "pre-wrap",
               overflowWrap: "anywhere",
             }}

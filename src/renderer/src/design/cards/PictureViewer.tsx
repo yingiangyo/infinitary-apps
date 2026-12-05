@@ -763,7 +763,7 @@ export function PictureViewer({
               overflow: "hidden",
               background: "var(--bg-1)",
               borderRadius: "var(--radius-s)",
-              boxShadow: "var(--shadow-2)",
+              boxShadow: "var(--shadow-overlay)",
             }}
           >
             <img
@@ -846,7 +846,7 @@ export function PictureViewer({
               objectFit: "contain",
               background: "var(--bg-1)",
               borderRadius: "var(--radius-s)",
-              boxShadow: "var(--shadow-2)",
+              boxShadow: "var(--shadow-overlay)",
             }}
           />
         )}
@@ -902,7 +902,7 @@ export function PictureViewer({
               background: "transparent",
               overflow: "hidden",
               borderRadius: "var(--radius-s)",
-              boxShadow: atOne ? "none" : "var(--shadow-2)",
+              boxShadow: atOne ? "none" : "var(--shadow-overlay)",
               cursor: atOne
                 ? fitsBox
                   ? "zoom-in"

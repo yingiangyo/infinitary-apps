@@ -55,7 +55,7 @@ export function SubscriptionCard({
         background: "var(--surface-card)",
         border: "1px solid var(--line-1)",
         borderRadius: "var(--radius-l)",
-        boxShadow: "var(--shadow-2)",
+        boxShadow: "var(--shadow-overlay)",
         padding: "18px 20px",
         display: "flex",
         flexDirection: "column",

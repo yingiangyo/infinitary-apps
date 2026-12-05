@@ -96,7 +96,7 @@ function labelElement(doc: Document, state: LabelState): HTMLDivElement {
     maxWidth: `min(${LABEL_MAX_WIDTH}px, calc(100vw - ${2 * EDGE}px))`,
     overflowWrap: "anywhere",
     pointerEvents: "none",
-    boxShadow: "var(--shadow-1)",
+    boxShadow: "var(--shadow-rest)",
   } satisfies Partial<CSSStyleDeclaration>);
   el.hidden = true;
   doc.body.appendChild(el);

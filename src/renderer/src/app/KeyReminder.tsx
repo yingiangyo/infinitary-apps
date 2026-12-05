@@ -116,7 +116,7 @@ export function KeyReminder() {
         background: "var(--bg-1)",
         border: "1px solid var(--line-1)",
         borderRadius: "var(--radius-m)",
-        boxShadow: "var(--shadow-2)",
+        boxShadow: "var(--shadow-overlay)",
         pointerEvents: "none",
         fontSize: "var(--text-sm)",
         whiteSpace: "nowrap",

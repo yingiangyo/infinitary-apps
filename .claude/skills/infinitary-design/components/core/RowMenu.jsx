@@ -20,7 +20,7 @@ export function RowMenu({label,items,size=28,style}){
   },[open]);
   return <span ref={wrap} style={{position:"relative",flexShrink:0,display:"inline-flex",...style}}>
     <IconButton label={label} size={size} aria-haspopup="menu" aria-expanded={open} onClick={()=>setOpen((v)=>!v)}>{kebab}</IconButton>
-    {open&&<div role="menu" style={{position:"absolute",right:0,top:size+4,zIndex:4,minWidth:180,background:"var(--bg-2)",border:"1px solid var(--line-2)",borderRadius:"var(--radius-m)",boxShadow:"var(--shadow-2)",padding:6,display:"flex",flexDirection:"column",gap:2}}>
+    {open&&<div role="menu" style={{position:"absolute",right:0,top:size+4,zIndex:4,minWidth:180,background:"var(--bg-2)",border:"1px solid var(--line-2)",borderRadius:"var(--radius-m)",boxShadow:"var(--shadow-overlay)",padding:6,display:"flex",flexDirection:"column",gap:2}}>
       {items.map((item,i)=>item.separator
         ?<div key={"sep"+i} role="separator" style={{height:1,background:"var(--line-1)",margin:"4px 2px"}}></div>
         :<button key={item.id} type="button" role={item.checked===undefined?"menuitem":"menuitemcheckbox"} aria-checked={item.checked} onClick={()=>{if(item.checked===undefined)setOpen(false);item.onSelect&&item.onSelect()}} style={{background:"transparent",border:0,textAlign:"left",padding:"7px 10px",borderRadius:"var(--radius-s)",fontFamily:"var(--font-ui)",fontSize:"var(--text-sm)",color:item.tone==="danger"?"var(--danger)":"var(--fg-1)",cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,whiteSpace:"nowrap"}}

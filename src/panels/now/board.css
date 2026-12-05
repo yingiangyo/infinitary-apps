@@ -615,7 +615,7 @@
   pointer-events: none;
   background: var(--bg-2);
   border-color: var(--accent);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
   cursor: grabbing;
 }
 

@@ -5,7 +5,7 @@ import {Badge} from "../core/Badge.jsx";
 export function SubscriptionCard({provider,plan,account,status="fresh",windows=[],models=[],onToggleModel,width=340,style}){
   const stateTone=status==="fresh"?"ok":status==="stale"?"warn":"danger";
   const stateLabel=status==="fresh"?"live":status==="stale"?"stale":status.replace("_"," ");
-  return <div style={{width,boxSizing:"border-box",background:"var(--surface-card)",border:"1px solid var(--line-1)",borderRadius:"var(--radius-l)",boxShadow:"var(--shadow-2)",padding:"18px 20px",display:"flex",flexDirection:"column",gap:14,...style}}>
+  return <div style={{width,boxSizing:"border-box",background:"var(--surface-card)",border:"1px solid var(--line-1)",borderRadius:"var(--radius-l)",boxShadow:"var(--shadow-overlay)",padding:"18px 20px",display:"flex",flexDirection:"column",gap:14,...style}}>
     <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10}}>
       <div style={{display:"flex",flexDirection:"column",gap:2,minWidth:0}}>
         <span style={{fontSize:"var(--text-md)",fontWeight:600,color:"var(--fg-1)"}}>{provider}</span>

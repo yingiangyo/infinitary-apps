@@ -82,8 +82,9 @@ describe("naming the nearest token", () => {
   });
 
   it("keys a raw shadow on its blur", () => {
-    expect(nearestShadowToken("0 1px 3px rgba(0,0,0,0.4)")).toBe("--shadow-1");
-    expect(nearestShadowToken("0 8px 24px -10px rgba(0,0,0,0.5)")).toBe("--shadow-2");
-    expect(nearestShadowToken("0 14px 44px -16px rgba(0,0,0,0.6)")).toBe("--shadow-card");
+    expect(nearestShadowToken("0 1px 3px rgba(0,0,0,0.4)")).toBe("--shadow-rest");
+    expect(nearestShadowToken("0 2px 8px rgba(0,0,0,0.1)")).toBe("--shadow-lifted");
+    expect(nearestShadowToken("0 8px 24px -10px rgba(0,0,0,0.5)")).toBe("--shadow-overlay");
+    expect(nearestShadowToken("0 14px 44px -16px rgba(0,0,0,0.6)")).toBe("--shadow-overlay");
   });
 });

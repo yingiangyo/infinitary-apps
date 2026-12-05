@@ -73,7 +73,7 @@ What the host knows about one of the captain's panels that its code cannot say -
 Its press area is 20 px, with the header's own gap between the name and the dot.
 Its tone is `warn` for stopped or failing, `captain` for a call waiting on them, and `idle` for paused or declined, from the most urgent: stopped, failing, waiting on you, paused, declined.
 Rest or Tab focus shows the most urgent line in the app's rest label ("Background reads failing since 9:05 AM").
-A press, Enter or Space opens its details as a popover under it, the `UpdatePanel` look: `--bg-2`, a 1 px `--line-1` border, `--radius-m`, `--shadow-2`, 340 px wide, one section per thing to say, most urgent first, each its host sentence at `--text-sm` / `--fg-2` and one `secondary` `sm` Button (Retry, Ask the first mate, Ask again, Update panel).
+A press, Enter or Space opens its details as a popover under it, the `UpdatePanel` look: `--bg-2`, a 1 px `--line-1` border, `--radius-m`, `--shadow-overlay`, 340 px wide, one section per thing to say, most urgent first, each its host sentence at `--text-sm` / `--fg-2` and one `secondary` `sm` Button (Retry, Ask the first mate, Ask again, Update panel).
 A failing read's newest answer sits under its sentence in mono `--text-xs`, after a 2 px `--line-2` rule; Ask the first mate becomes an off Asked with "The first mate is looking into it." beside it.
 Focus lands on the first button; Esc or a press outside closes it, focus back on the mark.
 
@@ -90,7 +90,7 @@ It reserves card room as an expanded panel does, so a card never covers it.
 **Moving a panel.**
 Every panel's header is its handle, and there is no arrange mode to turn on.
 Pressing anywhere on a header and moving 5 px picks the panel up; a press that moves less stays a click, and the click after a drag does nothing.
-While it is held, the cursor reads grabbing, text selection stops, the panel stays in place at 40 % opacity, and a ghost of its header follows the pointer: the header's height and width, `--bg-2`, a 1 px `--accent` border, `--radius-m`, `--shadow-2`, its title at `--text-sm` / `--fg-1`.
+While it is held, the cursor reads grabbing, text selection stops, the panel stays in place at 40 % opacity, and a ghost of its header follows the pointer: the header's height and width, `--bg-2`, a 1 px `--accent` border, `--radius-m`, `--shadow-overlay`, its title at `--text-sm` / `--fg-1`.
 Each place it could land is the gap between two headers, the end of a group, or an empty group, on either rail; only the nearest is drawn, a 2 px `--accent` line at the rail's full width, so one accent shows at a time.
 A rail with no panels shows its top and bottom as two header-high outlines, 1 px dashed `--line-2` at `--radius-l`, only while a panel is held, so a panel can go there; the outline it would land in turns solid `--accent`.
 Letting go on a landing place moves the panel there and saves it in the arrangement (`docs/ui-plugins.md`, "Where a panel sits"); letting go elsewhere, or Escape, puts it back.
@@ -104,7 +104,7 @@ A panel the captain's crew built, or one they added from elsewhere, can be remov
 While such a panel is held on the rails, a remove zone shows above the message box, `--space-3` over its top edge: as wide as the message box and 40 px high, a 1 px dashed `--line-2` outline at `--radius-l` with no fill, and centered in it a 14 px Lucide trash-2 and "Drop here to remove", both `--text-sm` / `--fg-3`.
 It shows only while a panel is held, as an empty rail's outlines do, and draws over what is beneath it for that time; its box is read from the message box, so it follows the window's size, and with no message box drawn there is no zone.
 The zone is a landing of its own kind, chosen whenever the pointer is inside its box: its outline turns solid `--danger` on `--danger-dim`, its icon and words turn `--danger` and read "Remove {title}", the ghost is not drawn, so it never covers those words, and no rail line shows, so one lit color shows at a time.
-Letting go on the zone puts the panel back in its place, and the zone's place shows the question as a quiet bar of the same width: `--bg-2`, a 1 px `--line-1` border, `--radius-l`, `--shadow-2`, its sentence at `--text-sm` / `--fg-1` and, at its end, a `secondary` `sm` Cancel and a `danger` `sm` Remove.
+Letting go on the zone puts the panel back in its place, and the zone's place shows the question as a quiet bar of the same width: `--bg-2`, a 1 px `--line-1` border, `--radius-l`, `--shadow-overlay`, its sentence at `--text-sm` / `--fg-1` and, at its end, a `secondary` `sm` Cancel and a `danger` `sm` Remove.
 The sentence is "Remove {title}?
 Its saved data goes too."; for a panel added from elsewhere, "Remove {title} by {maker}?
 Its saved data goes, and adding it again asks you again."

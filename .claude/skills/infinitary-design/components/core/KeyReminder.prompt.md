@@ -4,7 +4,7 @@ A click on a control inside a panel's own page, such as the task board's Backlog
 
 **The line.**
 Centred on the window's bottom edge, `--space-3` up from the bottom, sized to its words and never closer than `--space-4` to either side.
-`--bg-1` with a `--line-1` hairline, `--radius-m`, `--shadow-2`, and `--space-2` by `--space-3` of padding, the next-keys hint's surface.
+`--bg-1` with a `--line-1` hairline, `--radius-m`, `--shadow-overlay`, and `--space-2` by `--space-3` of padding, the next-keys hint's surface.
 It takes no pointer and no focus: a click passes through it to what is underneath, and nothing on screen moves when it shows or goes.
 Assistive technology skips it (`aria-hidden`): the control already names its key in `aria-keyshortcuts`.
 

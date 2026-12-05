@@ -160,7 +160,7 @@
   border: 1px solid var(--line-1);
   border-radius: var(--radius-m);
   background: var(--bg-2);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
   -webkit-app-region: no-drag;
   transform-origin: top right;
   animation: ambient-list-grow var(--dur-quick) var(--ease-out);

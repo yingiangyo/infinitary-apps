@@ -80,7 +80,7 @@ export function ConsentDialog({
           background: "var(--bg-2)",
           border: "1px solid var(--line-2)",
           borderRadius: "var(--radius-l)",
-          boxShadow: "var(--shadow-2)",
+          boxShadow: "var(--shadow-overlay)",
           padding: "var(--space-5)",
           textAlign: "start",
         }}

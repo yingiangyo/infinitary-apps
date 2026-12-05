@@ -246,7 +246,7 @@ export function RiskChart({ risk }: { risk: RiskAssessment }) {
             background: "var(--bg-2)",
             border: "1px solid var(--line-1)",
             borderRadius: "var(--radius-m)",
-            boxShadow: "var(--shadow-2)",
+            boxShadow: "var(--shadow-overlay)",
             fontSize: "var(--text-sm)",
             lineHeight: 1.35,
             color: "var(--fg-2)",

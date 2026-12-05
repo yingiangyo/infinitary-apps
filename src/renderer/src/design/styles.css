@@ -504,7 +504,7 @@ html[data-panel-dragging] iframe {
   background: var(--bg-2);
   border: 1px solid var(--accent);
   border-radius: var(--radius-m);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   font-weight: 500;

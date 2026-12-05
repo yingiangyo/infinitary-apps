@@ -235,7 +235,7 @@
   pointer-events: none;
   border-color: var(--accent);
   background: var(--bg-2);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
 }
 
 .fm-models-ghost .fm-models-chip-name {

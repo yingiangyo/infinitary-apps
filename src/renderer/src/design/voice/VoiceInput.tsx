@@ -491,7 +491,7 @@ export function VoiceInput({
         ? "var(--glow-accent)"
         : focus
           ? "var(--focus-ring)"
-          : "var(--shadow-1)",
+          : "var(--shadow-rest)",
     transition:
       "border-color var(--dur-med) var(--ease-out),box-shadow var(--dur-med) var(--ease-out)",
     ...style,

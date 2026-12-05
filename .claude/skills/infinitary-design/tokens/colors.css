@@ -88,6 +88,8 @@
 [data-theme="light"] {
   --surface-card: var(--bg-2);
   --surface-input: var(--bg-1);
+  --hover-bg: var(--bg-3); /* a row, an item or a button under the pointer */
+  --selected-bg: var(--accent-dim); /* the row, tab or item that is chosen */
   --focus-ring: 0 0 0 1px var(--line-2), 0 0 24px -6px var(--accent-glow);
   /* The same ring, drawn inside an edge that cuts it. */
   --focus-ring-inset: inset 0 0 0 1px var(--line-2), inset 0 0 24px -6px var(--accent-glow);

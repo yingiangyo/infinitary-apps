@@ -4,7 +4,7 @@ It is host chrome, never inside a card or a panel, and it shows on home and in S
 
 **The strip.**
 Pinned to the window's bottom edge, `--space-4` in from each side and `--space-3` up from the bottom, over the rails, the cards and the main message, under command search.
-`--bg-1` with a `--line-1` hairline, `--radius-m`, `--shadow-2`, and `--space-2` by `--space-3` of padding.
+`--bg-1` with a `--line-1` hairline, `--radius-m`, `--shadow-overlay`, and `--space-2` by `--space-3` of padding.
 It takes no pointer: a click passes through it to what is underneath.
 `role="status"`, named "Next keys", so a screen reader hears it once as it appears.
 

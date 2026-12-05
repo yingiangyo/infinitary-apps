@@ -26,7 +26,7 @@ The design system's modal-level surface, which command search shares (`component
 
 - **Header**, 52 px (the top bar's height, which it covers): the card's title in `--fg-1` at `--text-base`, one line with an ellipsis; then the count in mono `--text-xs` / `--fg-3`, `2 / 6`, as the card pager counts, followed by the picture's place where the card names one - the header cell above its table column, else the nearest heading before it, at most 60 characters - as `2 / 6 · After`; a set of one shows the picture's size instead (`2800 × 520`); then, where the picture takes a mark, Point at ("Pointing at a place" below); then an `IconButton` "Close the viewer".
   The header drags the window like the top bar, and clears the window controls as it does, the Mac's at its left and Linux's at its right; its controls do not drag.
-- **The picture**, the rest of the height: contained in the row minus `--space-8` at each side, never cropped, never upscaled past 1:1 (one picture pixel per CSS pixel, as the browser draws a picture of its own size), `--radius-s`, `--shadow-2`.
+- **The picture**, the rest of the height: contained in the row minus `--space-8` at each side, never cropped, never upscaled past 1:1 (one picture pixel per CSS pixel, as the browser draws a picture of its own size), `--radius-s`, `--shadow-overlay`.
   A set of more than one puts previous and next `IconButton`s (36 px, `--fg-1`, a `--line-2` ring) in the row's side gutters, `--space-3` from its edges and centred on its height, disabled at the ends.
   The picture itself is the zoom control (a button, `aria-pressed`): a click, `Z`, `Enter` or `Space` toggles 1:1.
   At 1:1 the picture fills the row, clipped to it, opening centred; dragging or the wheel moves it, and it stops where an edge meets the row's edge; an axis narrower than the row stays centred.
@@ -85,7 +85,7 @@ A demo is a recording of the app being used, shown in the body as its poster (`R
 Its Play button opens the viewer playing it, one pass from the start; a press on its poster opens the viewer resting on the poster, paused.
 It opens alone, a set of one: no arrows, no thumbnails; the dialog is named "Demo from <card title>".
 The header's count is its length in mono, `0:12`.
-The recording takes the picture's place, fitted the same way - never cropped, never upscaled, `--radius-s`, `--shadow-2` - resting on the poster until it plays; it does not zoom, and a press on it does nothing.
+The recording takes the picture's place, fitted the same way - never cropped, never upscaled, `--radius-s`, `--shadow-overlay` - resting on the poster until it plays; it does not zoom, and a press on it does nothing.
 The foot holds the caption - the demo's `figcaption`, else the poster's `alt` - and under it the player, one row centred and at most 480 px wide: an `IconButton` that reads Play, Pause or Replay (`--fg-1`), a seek slider filling the row in `--accent` (the viewer's only accent), and the time in mono `--text-xs` / `--fg-3`, `0:04 / 0:12`.
 A demo that keeps its sound plays it with its pictures, and its playing stops any card's sound clip, so one sound plays at a time.
 At its end it stops on its last picture and the button reads Replay; nothing loops, and nothing plays on arrival, on hover or on a scroll.
@@ -108,7 +108,7 @@ Focus, Tab, `Space`, `Enter`, `Esc`, reduced motion and a recording that cannot 
 A merge card names each log a live validation run kept by one line in its table: the log's words as a button, its size beside it in mono `--text-xs` / `--fg-3` (`24 KB`); the card never holds the log's text.
 A press on the line, by click, `Enter` or `Space`, opens the log reader, the viewer's twin for text, over the whole window on the same surface; it is named "Log from <card title>".
 Its header is the viewer's: the line's words in `--fg-1` at `--text-base`, one line with an ellipsis, the size in mono `--text-xs` / `--fg-3`, and an `IconButton` "Close the log".
-The rest of the height is the log: mono `--text-xs` at 1.6 line height in `--fg-1`, on `--bg-1` with `--radius-s` and `--shadow-2`, at most 120ch wide and centred, `--space-8` from the window's sides and foot, wrapping long lines and scrolling inside itself.
+The rest of the height is the log: mono `--text-xs` at 1.6 line height in `--fg-1`, on `--bg-1` with `--radius-s` and `--shadow-overlay`, at most 120ch wide and centred, `--space-8` from the window's sides and foot, wrapping long lines and scrolling inside itself.
 It takes focus once its text is there, so the reading keys scroll it at once; it is the one Tab stop besides Close, with the focus ring.
 While it reads it says "Reading the log…" in `--text-sm` / `--fg-2` where the text will be, and a log the computer no longer keeps says "This log could not be read.
 Your computer may no longer keep it."
@@ -117,7 +117,7 @@ On the phone the log opens in a sheet with the line's words as its title, its si
 
 **A part full screen.**
 A part of a card's body that asks to open full screen - the map part's Full screen button or `F` - opens on the same surface: the same header, named "<card title>, full screen", with no count, and Close.
-Under it the body opens again, live, in a frame of its own filling the rest of the window, `--space-4` from its sides and foot, `--radius-m`, `--shadow-2`; the part fills that frame and the rest of the body stays out of sight.
+Under it the body opens again, live, in a frame of its own filling the rest of the window, `--space-4` from its sides and foot, `--radius-m`, `--shadow-overlay`; the part fills that frame and the rest of the body stays out of sight.
 It opens where the part in the card stood - the map's place, comparison and choice - and focus goes into it once it is drawn.
 The part's own keys and gestures work in it; Tab moves between Close and the copy; `Esc`, from the copy or the surface, or Close closes it at once.
 On close the part in the card goes where the copy was left, and focus returns to its Full screen button.

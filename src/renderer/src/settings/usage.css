@@ -607,7 +607,7 @@
   background: var(--settings-solid-bg-2, var(--bg-2));
   border: 1px solid var(--line-2);
   border-radius: var(--radius-m);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-overlay);
 }
 
 /* The choices scroll inside the menu's padding, so a long list ends at an

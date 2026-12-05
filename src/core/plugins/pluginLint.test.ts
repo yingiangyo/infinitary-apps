@@ -129,7 +129,7 @@ describe("warnings name the nearest token", () => {
       lintPanelSources(extension("off-scale-shadow")).find(
         (finding) => finding.rule === "off-scale-shadow",
       )?.message,
-    ).toContain("var(--shadow-2)");
+    ).toContain("var(--shadow-overlay)");
   });
 
   it("warns once when a panel lights two accent families", () => {

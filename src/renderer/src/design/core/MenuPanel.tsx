@@ -88,7 +88,7 @@ export const MenuPanel = forwardRef<
         background: "var(--bg-2)",
         border: "1px solid var(--line-2)",
         borderRadius: "var(--radius-m)",
-        boxShadow: "var(--shadow-2)",
+        boxShadow: "var(--shadow-overlay)",
         padding: 6,
         display: "flex",
         flexDirection: "column",

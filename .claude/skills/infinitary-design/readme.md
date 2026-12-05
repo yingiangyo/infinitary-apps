@@ -214,6 +214,8 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   Emptiness is a feature — the null state is ~90% empty.
   Settings has two gaps, owned by `settingRows.tsx` (`SECTION_GAP` 32 above a section, `ROW_GAP` 12 between rows and from a label or intro line to its first row) plus `LABEL_GAP` 8 from a label to its intro line; a tab never writes its own.
   Settings' tabs stand in one column on the left of the page, the section beside them (`components/core/SettingsTabs.prompt.md`).
+  A control in a row of controls is `--control-h-sm` (24) or `--control-h-md` (32) tall, and a settings row pads `--row-pad-block` 14 by `--row-pad-inline` 18, in `tokens/spacing.css`.
+  Stacking has one rung for each kind of thing that sits over another (`--z-below` to `--z-label`, lowest first); a surface never writes a z-index number of its own.
 - **Direction:** every layout runs both ways, so a right-to-left language (Arabic, Hebrew) mirrors it.
   A side is named by its logical form - `margin-inline-start`, `padding-inline-end`, `border-inline-start`, `inset-inline-end`, `text-align: start` - never `left` or `right`; a box centred with `left: 50%` and `translateX(-50%)` mirrors to itself and stays physical, and a measured coordinate (a pointer's, an orbit's) is never mirrored.
   The rails stay where a person docked them, and the first mate and the crew orbit are drawn the same both ways (the app's `docs/i18n.md`, "Right to left").
@@ -231,9 +233,9 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   Frames stay transparent and the picture viewer is unchanged.
   On the see-through window, Settings' boxes fill with `--bg-1` or `--bg-2` at 55% and each section's rows join into one box parted by hairlines; opaque windows keep solid `--bg-1` boxes, one per row (`components/core/SettingsTabs.prompt.md`).
   No colored left-border accents.
-- **Radii:** 6 / 10 / 16 / pill.
+- **Radii:** 6 / 10 / 16 / pill, and `--radius-bar` (2) for the end of a thin bar.
   The voice input is a pill at one line; taller, it keeps `--prompt-radius` (half its one-line height), never a larger one.
-- **Shadows/glow:** shadows are for depth only (dark, diffuse).
+- **Shadows/glow:** shadows are for depth only (dark, diffuse), in three steps: `--shadow-rest` sits on the page, `--shadow-lifted` rises off it, `--shadow-overlay` floats above everything (menus, popovers, dialogs).
   Glow (`--glow-accent`) is reserved for the first mate and active states.
 - **Motion:** 160 in place (`--dur-fast`), 360 for a surface (`--dur-med`), 700 for a dissolve (`--dur-slow`); the card stack, popovers, hover summaries and icon-button labels have their own moves below (the captain's Build it on FI3-747's livelier-motion prototype, 2026-10-03).
   Entrances and moves use `--ease-out`, the glide (`cubic-bezier(0.32,0.72,0,1)`); state and bars use `--ease-drift`.
@@ -251,7 +253,8 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   Only opacity-only fades of 160 ms or less may opt in with `--dur-fade` (160 ms), which stays nonzero; drift, size and blur transitions stop.
   Frame bodies share the stylesheet; an author’s own scripts are untouched.
   The first mate and crewmate structures keep their intentional motion and their own reduced-motion guards; never bounces, never spins UI chrome.
-- **Hover:** background lifts one step (`--bg-3`) or opacity 0.8→1; text stays put.
+- **Hover:** background lifts to `--hover-bg` (`--bg-3`) or opacity 0.8→1; text stays put.
+  **Selected:** the chosen row, tab or item is `--selected-bg`.
   **Press:** no shrink; background darkens slightly.
   **Focus:** `--focus-ring` (hairline + soft glow), never a browser-default outline: the window and every frame draw it on whatever the keyboard reaches, over a selected row's tint rather than in place of it, and a part of the window F6 lands on (a panel's list, the shown card whole, Settings' tabs) draws it too; whatever an edge would cut draws `--focus-ring-inset`, the same hairline and glow turned inward: a card's body, which the card clips, the Activity list and a Tasks row or group header, which span the frame, and the Models heading, which its disclosure clips.
   Never write `inset var(--focus-ring)`: `inset` turns only the first shadow, the hairline, inward, and the edge still cuts the glow.

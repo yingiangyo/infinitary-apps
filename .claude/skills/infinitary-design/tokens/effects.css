@@ -1,13 +1,15 @@
-/* Infinitary — radii, shadows, glow, blur, motion. */
+/* Infinitary — radii, elevation, glow, blur, motion. */
 :root {
   --radius-xs: 3px; /* small controls: a 14-16px box that must read square, not round */
   --radius-s: 6px; /* badges, keycaps */
   --radius-m: 10px; /* buttons, inputs */
   --radius-l: 16px; /* cards, panels */
   --radius-pill: 999px; /* voice input shell, pills */
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-2: 0 8px 30px -12px rgba(0, 0, 0, 0.6);
-  --shadow-card: 0 12px 40px -16px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(150, 180, 255, 0.06) inset;
+  --radius-bar: 2px; /* the end of a thin bar: a meter, a progress line, a scroll thumb */
+  /* elevation: rest sits on the page, lifted rises off it (a card), overlay floats above everything (a menu, a popover, a dialog) */
+  --shadow-rest: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-lifted: 0 2px 10px rgba(0, 0, 0, 0.5);
+  --shadow-overlay: 0 8px 32px rgba(0, 0, 0, 0.6);
   --glow-accent: 0 0 32px -8px var(--accent-glow);
   /* solid card material: fill, blur, border and shadow of a card, a stack peek and a card/thread pair */
   --card-bg: var(--bg-2);
@@ -40,9 +42,9 @@
   --scale-pop: 0.94; /* @kind other — a popover grows from this size */
 }
 [data-theme="light"] {
-  --shadow-1: 0 1px 2px rgba(20, 30, 60, 0.1);
-  --shadow-2: 0 8px 30px -12px rgba(20, 30, 60, 0.18);
-  --shadow-card: 0 12px 40px -16px rgba(20, 30, 60, 0.22);
+  --shadow-rest: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-lifted: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --shadow-overlay: 0 8px 32px rgba(0, 0, 0, 0.12);
   --card-bg: var(--bg-2);
   --card-blur: none; /* @kind other */
   --card-border: var(--line-1);

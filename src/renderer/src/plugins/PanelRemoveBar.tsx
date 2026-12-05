@@ -134,7 +134,7 @@ export function PanelRemoveBar() {
         background: "var(--bg-2)",
         border: "1px solid var(--line-1)",
         borderRadius: "var(--radius-l)",
-        boxShadow: "var(--shadow-2)",
+        boxShadow: "var(--shadow-overlay)",
       }}
     >
       <RemoveQuestion state={state} flow={mainRemoveFlow} />
