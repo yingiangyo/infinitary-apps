@@ -37,7 +37,7 @@
   justify-content: flex-end;
   gap: 10px;
   /* LastTurn sets the height: each round's own (44 px, a card row 22) and the 10 px between. */
-  margin: 0 14px 10px;
+  margin: 0 0 10px;
   color: var(--fg-1);
   font-size: var(--text-sm);
   line-height: 18px;
@@ -81,15 +81,15 @@
 }
 /* The whole strip lights as one area while it is read, so a press reads as
    the strip's, not one line's (the captain's "highlight the whole area"):
-   one fill 6 px past the strip on every side, inside its 14 px side margin
-   and 10 px above the input, moving nothing. Once the older round has
+   one fill 6 px past the strip above and below, on the input's own edges
+   at its sides and 10 px above the input, moving nothing. Once the older round has
    dissolved, its reserved room stays empty, so the fill covers the newest
    round alone. */
 [data-last-turn]::before,
 [data-last-turn][data-last-turn-fade="hidden"] [data-last-turn-pair]::before {
   content: "";
   position: absolute;
-  inset: -6px;
+  inset: -6px 0;
   z-index: -1;
   border-radius: var(--radius-m);
   background: var(--bg-3);
@@ -102,13 +102,13 @@
   [data-last-turn-pair]:is(:hover, :has(button:focus))::before {
   opacity: 1;
 }
-/* Each round takes presses 5 px into the gap beside it and 6 px past its
-   sides, so a press anywhere inside the lit strip opens a round: the one
+/* Each round takes presses 5 px into the gap beside it and across the
+   strip's width, so a press anywhere inside the lit strip opens a round: the one
    nearest it. The two reaches meet in the 10 px between rounds. */
 [data-last-turn-pair]::after {
   content: "";
   position: absolute;
-  inset: -5px -6px;
+  inset: -5px 0;
   z-index: -1;
 }
 /* The older round, at the strength the captain chose. */
