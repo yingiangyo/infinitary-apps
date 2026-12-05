@@ -101,6 +101,20 @@ enum CharacterWarp {
     static func sphereRadius(_ et: Double, _ r: Double) -> Double {
         r * 1.12 * easeInOut(clamp01(envelope(et) * 1.4)) * (1 + 0.22 * pulse(et, 0.45, 0.13))
     }
+    /// The sphere: the tiger's point of rank `rank` (nearest the middle of the face first) takes its place on the rim,
+    /// swirling in as the black hole's do, from where the tiger's body has it (`base`). `progress` says how far it has
+    /// gone, which the tiger fades by; nil while it has not left.
+    static func sphereVertex(rank: Double, base: CGPoint, et: Double, c: Double, r: Double, time: Double) -> (point: CGPoint, progress: Double)? {
+        let k = envelope(et)
+        guard k > 0.001 else { return nil }
+        let blend = easeInOut(clamp01(k * 1.6 - rank / 15 * 0.6))
+        guard blend > 0 else { return nil }
+        let turn = blend * 1.6, dx = base.x - c, dy = base.y - c
+        let sx = c + dx * cos(turn) - dy * sin(turn), sy = c + dx * sin(turn) + dy * cos(turn)
+        let angle = rank / 16 * 2 * .pi + time * 0.5, rs = sphereRadius(et, r)
+        return (CGPoint(x: sx + (c + cos(angle) * rs * 1.02 - sx) * blend, y: sy + (c + sin(angle) * rs * 1.02 - sy) * blend), blend)
+    }
+
     // MARK: drawing
 
     private static func shade(_ color: RGB, _ alpha: Double) -> ScenePen.Shading { .color(color.color(max(0, min(1, alpha)))) }
