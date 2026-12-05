@@ -53,10 +53,11 @@ export const COLOR_TOKENS: readonly ColorToken[] = [
 
 export const TEXT_SIZE_TOKENS: readonly ScaleToken[] = [
   { name: "--text-xs", px: 11 },
-  { name: "--text-sm", px: 12.5 },
+  { name: "--text-sm", px: 13 },
   { name: "--text-base", px: 14 },
   { name: "--text-md", px: 16 },
   { name: "--text-lg", px: 20 },
+  { name: "--text-num", px: 24 },
   { name: "--text-xl", px: 28 },
   { name: "--text-display", px: 44 },
 ];
@@ -175,10 +176,11 @@ export function nearestColorToken(value: string): string | undefined {
   return best?.name;
 }
 
+/** The rung nearest a raw size; a size halfway between two rungs takes the later one. */
 function nearestOnScale(scale: readonly ScaleToken[], px: number): string {
   let best = scale[0] as ScaleToken;
   for (const token of scale) {
-    if (Math.abs(token.px - px) < Math.abs(best.px - px)) best = token;
+    if (Math.abs(token.px - px) <= Math.abs(best.px - px)) best = token;
   }
   return best.name;
 }

@@ -164326,13 +164326,16 @@ ${FRAME_KEYBOARD_SCRIPT}
   --font-mono:
     var(--font-mono-face), var(--font-script-mono, ui-monospace), ui-monospace, monospace;
   --text-xs: 11px; /* micro labels, uppercase tracked */
-  --text-sm: 12.5px; /* secondary, metadata */
+  --text-sm: 13px; /* secondary, metadata */
   --text-base: 14px; /* body */
   --text-md: 16px; /* card titles, input text */
   --text-lg: 20px; /* section titles */
+  --text-num: 24px; /* a figure shown large: a count, a total, a quota */
   --text-xl: 28px; /* card headlines */
   --text-display: 44px; /* null-state greeting */
+  --leading-none: 1; /* one line that must not add height: a figure, an icon beside a word */
   --leading-tight: 1.15;
+  --leading-snug: 1.35; /* a short run of lines: a title that wraps, a label in a dense row */
   --leading-body: 1.55;
   --tracking-label: 0.09em; /* uppercase micro labels */
   --tracking-display: -0.02em;

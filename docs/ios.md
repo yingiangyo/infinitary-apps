@@ -452,7 +452,7 @@ Its hello lists the `card-drafts` change; a computer whose welcome does not list
 Infinitary's words on the phone follow the device's Text Size, cards and panels included, with no size of its own (the captain's Approve and build on INF-4713).
 Native words do it through Dynamic Type (`PhoneFont`, every style relative to a text style); only the tab strip's icons hold their size.
 A card's or panel's page draws the Mac's stylesheet, whose type sizes are in CSS pixels, one per point here, so the page draws every Mac size times one factor (`PhoneTextSize`): the device's body size over the Mac's card body of 14.
-At iOS's default Text Size a card's body is the phone's own 17 points and its smaller text keeps the Mac's proportion (15.2 for 12.5, 13.4 for 11); at the smallest size it matches the Mac exactly.
+At iOS's default Text Size a card's body is the phone's own 17 points and its smaller text keeps the Mac's proportion (15.8 for 13, 13.4 for 11); at the smallest size it matches the Mac exactly.
 The factor grows to iOS's largest standard size, a body of 23 points, and holds there at the accessibility sizes.
 The page carries it as a phone-only rule after the card or panel stylesheet (`ios/Infinitary/CardRuntime/textSize.ts`), which sets each `--text-*` token to the Mac's value times `--inf-text-scale` and sets them back to the Mac's values inside a drawing (`svg`), so a drawing's labels keep their size and none grows into its neighbour.
 Line heights are unitless, so they follow.

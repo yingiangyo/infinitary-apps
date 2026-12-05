@@ -80,7 +80,7 @@ const sizes: Record<ButtonSize, { padY: number; padX: number; fontSize?: string 
 
 /**
  * Where a key sits inside the button: one mono glyph at `--text-sm` is 0.6em
- * of 12.5px wide in JetBrains Mono, or `--key-glyph` wide in the code font
+ * of 13px wide in JetBrains Mono, or `--key-glyph` wide in the code font
  * the captain chose, which the window measures (docs/fonts.md); the key ends
  * `KEY_INSET` inside the border,
  * and at least `KEY_GAP` separates it from the label. It sits on the label's

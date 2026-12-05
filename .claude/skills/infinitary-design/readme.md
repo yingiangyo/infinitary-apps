@@ -202,13 +202,14 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   A theme sits on Dark or Light, its base, so a view that asks `data-theme` still gets one of the two.
   One accent at a time within each thing being read - a screen's chrome, and inside a card each figure on its own, so a card with several figures may light one element per figure; large areas are the tint over the desktop - `--material-tint`, the void at 40% by default - and read against the blurred desktop rather than as a fixed opaque color.
 - **Type:** Space Grotesk (UI/display, weights 300–600); JetBrains Mono (data).
+  The scale is `--text-xs` 11, `--text-sm` 13, `--text-base` 14, `--text-md` 16, `--text-lg` 20, `--text-num` 24 (a figure shown large), `--text-xl` 28 and `--text-display` 44, with line heights `--leading-none` 1, `--leading-tight` 1.15, `--leading-snug` 1.35 and `--leading-body` 1.55.
   **The font choice:** Settings → Appearance lets a person put any installed font, or the computer's own, in three places - the app (`--font-ui`), reading, what the crew writes on cards (`--font-text`, the app's face unless chosen), and code (`--font-mono`).
   The choice sets only each stack's face (`--font-ui-face`, `--font-text-face`, `--font-mono-face`), with Infinitary's own face after it for any letter it lacks, so every view follows by reading the tokens; a view never names a font outright.
   Previews drawn in a project's own look keep their own fonts.
   A layout never assumes a font's glyph width: a mono key hint reserves `--key-glyph`, which the window measures from the chosen code font.
   Display is light (300–400) and large with tight tracking; labels are 11px uppercase tracked +0.09em.
   **One line beside a dot or an icon centres its letters, never its line box:** in a one-line row (a panel header, a feed line), every run of words is trimmed to its letters with `text-box: trim-both ex alphabetic` - an uppercase title with `cap alphabetic` - so each run's x-height (an uppercase title's cap height) sits on the same centre as the dot and the chevron at every Size and screen density.
-  A line box centred by its box puts the baseline where that font's metrics round at device pixels, so 12.5px words drift below an 11px mono age and the dot on a 2x screen.
+  A line box centred by its box puts the baseline where that font's metrics round at device pixels, so 13px words drift below an 11px mono age and the dot on a 2x screen.
   A trimmed run that cuts with an ellipsis clips only sideways (`overflow-x: clip`), so its descenders stay whole, and a row of trimmed runs keeps its height with a `min-height` of one line.
 - **Spacing:** 4px scale, generous by default (`--space-5..8` between regions).
   Emptiness is a feature — the null state is ~90% empty.

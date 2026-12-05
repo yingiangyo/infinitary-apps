@@ -293,6 +293,8 @@
       "--hover-bg",
       "--idle",
       "--leading-body",
+      "--leading-none",
+      "--leading-snug",
       "--leading-tight",
       "--line-1",
       "--line-2",
@@ -330,6 +332,7 @@
       "--text-display",
       "--text-lg",
       "--text-md",
+      "--text-num",
       "--text-sm",
       "--text-xl",
       "--text-xs",
@@ -451,7 +454,10 @@
       "--z-popover": "other",
       "--z-label": "other",
       "--hover-bg": "color",
-      "--selected-bg": "color"
+      "--selected-bg": "color",
+      "--text-num": "font",
+      "--leading-snug": "font",
+      "--leading-none": "font"
     },
     "fontFamilies": [
       "JetBrains Mono",

@@ -704,7 +704,7 @@ The design skill states the whole rule (`.claude/skills/infinitary-design/compon
   `--ok`, `--warn`, `--danger`, and `--idle` carry real state, never decoration, in `StatusDot`'s language: `ok` filled `--ok`, `running` an `--accent` ring, `warn` filled `--warn`, `failed` filled `--danger`, `idle` a `--idle` ring.
   Let shape carry the state too - a tick in the passing dot, a cross in the failing one.
 - **Type.**
-  Labels use the app's own sizes, never larger than body text unless the number is a deliberate display: unsized labels at 12.5px, 14px for the one that matters, 11px mono for micro labels.
+  Labels use the app's own sizes, never larger than body text unless the number is a deliberate display: unsized labels at 13px, 14px for the one that matters, 11px mono for micro labels.
   In the usual card those sizes draw as declared.
   In a narrower card they shrink with the drawing, under 11px, which is accepted.
   At emit time the card refuses measurable text that would draw under 11px in the usual 750px column (SVG text, `tspan`, and flowing text in `<foreignObject>`).

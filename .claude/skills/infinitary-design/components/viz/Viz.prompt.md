@@ -52,7 +52,7 @@ Shape should carry the state as well as color, wherever a reader might be scanni
 
 ## Type
 
-Labels use the app's own sizes, and never larger than body text unless the number is a deliberate display: unsized labels are 12.5px (`--text-sm`), 14px (`--text-base`) for the one that matters, 11px mono (`--text-xs`, `--font-mono`) for micro labels.
+Labels use the app's own sizes, and never larger than body text unless the number is a deliberate display: unsized labels are 13px (`--text-sm`), 14px (`--text-base`) for the one that matters, 11px mono (`--text-xs`, `--font-mono`) for micro labels.
 In the usual card those sizes draw as declared.
 In a narrow card they shrink with the drawing, under 11px, which is accepted.
 A card refuses measurable type, including flowing text in `<foreignObject>`, that would draw under 11px in the usual card: 11px in a 720-unit drawing is 7.8px there.
