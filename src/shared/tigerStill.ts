@@ -19,7 +19,8 @@ const round = (value: number) => Math.round(value * 100) / 100;
 /**
  * The tiger centered on a point, `size` across: the face in `fill`, which a
  * script may change on the group, the eyes cut out in `hole`, the color of
- * whatever it sits on. `attributes` marks the group.
+ * whatever it sits on. `look` names the group for the presentation script,
+ * which recolors it and shows it with the stage part's pictures.
  */
 export function tigerStill(
   cx: number,
@@ -27,11 +28,13 @@ export function tigerStill(
   size: number,
   fill: string,
   hole: string,
-  attributes = "",
+  look?: string,
 ): string {
   const { x, y, size: box } = TIGER_STILL.viewBox;
   const scale = size / box;
   const place = `translate(${round(cx - size / 2)} ${round(cy - size / 2)}) scale(${round(scale * 1000) / 1000}) translate(${-x} ${-y})`;
   const eyes = TIGER_STILL.eyes.map((d) => `<path d="${d}" style="fill:${hole}"/>`).join("");
-  return `<g ${attributes} transform="${place}" style="fill:${fill}"><path d="${TIGER_STILL.face}"/>${eyes}</g>`;
+  const marks = look ? [`data-look="${look}"`, "data-inf-stage-still"] : [];
+  const attributes = [...marks, `transform="${place}"`, `style="fill:${fill}"`].join(" ");
+  return `<g ${attributes}><path d="${TIGER_STILL.face}"/>${eyes}</g>`;
 }
