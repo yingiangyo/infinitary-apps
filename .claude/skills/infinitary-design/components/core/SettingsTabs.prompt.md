@@ -27,6 +27,11 @@ The keyboard draws the focus ring around the whole tab row, over its fill.
 The Mac's see-through window (`html[data-window-material="translucent"]`, the app's `docs/translucent-window.md`) shows the desktop behind Settings, so Settings is retuned there and only there.
 While Settings shows, the body's one tint rises to at least 65%, fading over `--dur-med` and back on leaving; a Window wash already stronger is kept.
 Every box in the section fills with its `--bg-1` or `--bg-2` at 55%, so it takes the hue behind it instead of standing as an opaque slab.
-Neighboring Settings rows join into one box per section: the rows keep their padding, lose the 12 px gap and their inner corners, and are parted by `--line-1` hairlines.
 Quiet text - tab labels at rest, section labels and row descriptions - is `--fg-2` instead of `--fg-3`.
-Opaque windows, Reduce transparency included, keep solid `--bg-1` boxes one per row, `--fg-3` quiet text and the chosen tab on `--bg-2`.
+Opaque windows, Reduce transparency included, keep solid boxes, `--fg-3` quiet text and the chosen tab on `--bg-2`.
+
+**One card per section, on every window.**
+Neighboring Settings rows join into one `--bg-2` card per section: the rows lose the 12 px gap and their inner corners and are parted by `--line-1` hairlines.
+A row pads `--row-pad-block` by `--row-pad-inline`, and a row or item under the pointer fills `--hover-bg`; the lists inside a section (accounts, forges, devices, private sites) use the same padding and hover.
+Every tab opens with one page heading, the tab's own label at `--text-lg`, drawn by the page and not by the tab; a tab's first section label sits under it.
+A row's trailing control is a text button at `--control-h-md`, aligned at the row's right edge.

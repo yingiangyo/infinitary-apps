@@ -237,8 +237,8 @@ export type VoiceInputProps = {
 
 /** The field stops growing here and scrolls inside (design skill, "Shape"). */
 const LINE_CAP = 8;
-/** The send control's size and its gap: the column the text keeps clear. */
-const SEND_SIZE = 32;
+/** A tool row control is one control height tall (`--control-h-md`). */
+const TOOL_SIZE = 32;
 const ROW_GAP = 10;
 const FIELD_PAD = 8;
 
@@ -280,6 +280,14 @@ function HintLine({ id, hint }: { id: string; hint: ComposerHint }) {
     </span>
   );
 }
+
+const toolRow: React.CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: "var(--space-2)",
+  flex: 1,
+  minWidth: 0,
+};
 
 const chipStyle: React.CSSProperties = {
   display: "flex",
@@ -362,9 +370,9 @@ export function PastedTextChip({ paste, onRemove }: { paste: PastedText; onRemov
 
 /**
  * The composer (design skill `components/voice/VoiceInput.prompt.md`;
- * `docs/composer.md`): a pill at one line that grows upward, one line at a
- * time, into a rounded rectangle. Rows top to bottom: the chips, the text,
- * and the foot row once the draft is multi-line or recording.
+ * `docs/composer.md`): a square Field that grows upward, one line at a
+ * time. Rows top to bottom: the chips, the draft, and the tool row (attach on
+ * the left, send on the right; the live waveform while recording).
  */
 export function VoiceInput({
   mode = "idle",
@@ -424,8 +432,6 @@ export function VoiceInput({
   // A slash command being typed shows the foot row, whose hint names it.
   const slash = typingSlashCommand(text);
   const foot = multiLine || recording || slash || replacing;
-  // Recording from an empty field is the one-row waveform pill.
-  const showText = !(recording && text === "");
   const hint: ComposerHint = over
     ? "too-long"
     : inFence
@@ -457,6 +463,7 @@ export function VoiceInput({
   const send = (
     <IconButton
       label={m.uiVoiceSubmit()}
+      size={TOOL_SIZE}
       tone="accent"
       {...fixedKeys("Enter")}
       aria-disabled={over || undefined}
@@ -480,7 +487,7 @@ export function VoiceInput({
     width,
     boxSizing: "border-box",
     minHeight: "var(--prompt-height)",
-    padding: `0 ${ROW_GAP}px`,
+    padding: "var(--space-3) var(--space-2) var(--space-2)",
     borderRadius: "var(--prompt-radius)",
     // Clear over the window material (docs/translucent-window.md): the
     // hairline is the shell, the tint behind it the surface.
@@ -513,8 +520,8 @@ export function VoiceInput({
         <div
           data-voice-input-replaces=""
           style={{
-            paddingTop: "var(--space-2)",
-            paddingInline: FIELD_PAD,
+            paddingBottom: "var(--space-1)",
+            paddingInline: "var(--space-1)",
             fontSize: "var(--text-xs)",
             lineHeight: "var(--leading-body)",
             color: "var(--fg-3)",
@@ -529,7 +536,7 @@ export function VoiceInput({
           style={{
             display: "flex",
             gap: "var(--space-2)",
-            paddingTop: "var(--space-2)",
+            paddingBottom: "var(--space-2)",
             overflowX: "auto",
           }}
         >
@@ -579,19 +586,12 @@ export function VoiceInput({
       <div
         data-voice-input-text=""
         style={{
-          display: showText ? "flex" : "none",
-          alignItems: "center",
-          gap: ROW_GAP,
+          display: "flex",
+          alignItems: "flex-start",
           flex: "1 0 auto",
-          padding: "var(--space-3) 0",
+          paddingInline: "var(--space-1)",
         }}
       >
-        {files && !recording && !disabled ? (
-          // Held to the line's height, so the one-line pill never grows.
-          <span style={{ display: "flex", margin: "calc(-1 * var(--space-1)) 0" }}>
-            <AddFilesButton intake={files} />
-          </span>
-        ) : null}
         <ComposerField
           fieldRef={setField}
           id={inputId}
@@ -629,72 +629,65 @@ export function VoiceInput({
             setFocus(false);
             onFocusChange?.(false);
           }}
-          placeholder={keybindHint}
+          placeholder={recording && text === "" ? "" : keybindHint}
           data-voice-input-field=""
           style={{
             flex: 1,
             fontSize: "var(--text-md)",
             lineHeight: "var(--leading-body)",
-            // The text keeps the send control's column clear at every
-            // height, so no line re-wraps when the control moves down. Empty
-            // beside Add files (the send control's size), it clears the same
-            // width on the right, so the placeholder centers on the input.
-            padding: `0 ${foot || (files && !disabled && text === "") ? FIELD_PAD + SEND_SIZE + ROW_GAP : FIELD_PAD}px 0 ${FIELD_PAD}px`,
+            padding: 0,
             opacity: recording ? 0.55 : 1,
             transition: "opacity var(--dur-med) var(--ease-out)",
           }}
         />
         {showMark && <TypingMark id={markId} keys={typingMark ?? null} />}
-        {!foot && !disabled && sendable ? (
-          // Held to the line's height, so the one-line pill never grows.
-          <span style={{ display: "flex", margin: "calc(-1 * var(--space-1)) 0" }}>{send}</span>
-        ) : null}
       </div>
-      {foot && (
-        <div
-          data-voice-input-foot=""
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: ROW_GAP,
-            // Alone (recording from an empty field) it fills the pill.
-            ...(showText ? { paddingBottom: "var(--space-2)" } : { flex: "1 0 auto" }),
-          }}
-        >
-          {recording ? (
-            <>
-              <IconButton
-                label={m.uiVoiceAbandon()}
-                tone="danger"
-                {...fixedKeys("Escape")}
-                onClick={onAbandon}
-              >
-                {VIco.x}
-              </IconButton>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <Waveform level={level} />
-              </div>
-              <IconButton label={m.uiVoiceAccept()} tone="ok" onClick={onAccept}>
-                {VIco.check}
-              </IconButton>
-              <IconButton
-                label={m.uiVoiceSubmit()}
-                tone="accent"
-                onClick={onSubmit}
-                style={{ background: "var(--accent-dim)" }}
-              >
-                {VIco.up}
-              </IconButton>
-            </>
-          ) : (
-            <>
-              <HintLine id={hintId} hint={hint} />
-              <ComposerCount length={length} max={CONVERSE_TEXT_MAX_CHARS} />
-              {!disabled && sendable ? send : null}
-            </>
-          )}
-        </div>
-      )}
+      <div
+        data-voice-input-foot=""
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "var(--space-2)",
+          height: "var(--control-h-md)",
+          flexShrink: 0,
+        }}
+      >
+        {recording ? (
+          <div data-voice-input-tools="recording" style={toolRow}>
+            <IconButton
+              label={m.uiVoiceAbandon()}
+              size={TOOL_SIZE}
+              tone="danger"
+              {...fixedKeys("Escape")}
+              onClick={onAbandon}
+            >
+              {VIco.x}
+            </IconButton>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <Waveform level={level} />
+            </div>
+            <IconButton label={m.uiVoiceAccept()} size={TOOL_SIZE} tone="ok" onClick={onAccept}>
+              {VIco.check}
+            </IconButton>
+            <IconButton
+              label={m.uiVoiceSubmit()}
+              size={TOOL_SIZE}
+              tone="accent"
+              onClick={onSubmit}
+              style={{ background: "var(--accent-dim)" }}
+            >
+              {VIco.up}
+            </IconButton>
+          </div>
+        ) : (
+          <div data-voice-input-tools="idle" style={toolRow}>
+            {files && !disabled ? <AddFilesButton intake={files} size={TOOL_SIZE} /> : null}
+            {foot ? <HintLine id={hintId} hint={hint} /> : <span style={{ flex: 1 }} />}
+            <ComposerCount length={length} max={CONVERSE_TEXT_MAX_CHARS} />
+            {!disabled && sendable ? send : null}
+          </div>
+        )}
+      </div>
       <ComposerCountAnnouncer length={length} max={CONVERSE_TEXT_MAX_CHARS} />
       <FilesStatus intake={files} />
     </div>

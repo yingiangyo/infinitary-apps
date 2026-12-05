@@ -19,8 +19,8 @@ The row takes files like the main input (`components/voice/VoiceInput.prompt.md`
 Every card has the field and Chat except the welcome (FI3-1164), whose words send a new person to the message box under it, where a second box on the card was too much.
 A card shown while the first mate is down has both too: a reply there waits until the first mate is back, and the card stays until it answers in the thread.
 
-The reply field is the composer's own field (`components/voice/VoiceInput.prompt.md`) at `--text-sm`: one line is a pill `--reply-height` tall, and it grows upward one line at a time to 5 lines inside the card, then scrolls; its radius stays `--reply-radius` (half the pill) at every height.
-The clip sits inside it at its left end, centred in the pill as the main input's is.
+The reply field is the composer's own field (`components/voice/VoiceInput.prompt.md`) at `--text-sm`: one line is `--reply-height` tall, and it grows upward one line at a time to 5 lines inside the card, then scrolls; it is square at `--reply-radius` (`--radius-m`) at every height.
+The clip sits inside it at its left end, centred on the first line.
 The keys are the composer's: Enter sends, Shift+Enter or Option+Enter adds a line, Cmd+Enter always sends, Enter inside an open ``` code block adds a line, an Enter that confirms an input-method candidate neither sends nor adds a line, and the shell keys (Ctrl+U, Ctrl+K, Ctrl+W, Ctrl+Y) edit as they do in the task prompt.
 Every paste over 20 lines or 2,000 characters becomes the same remove-only file chip as the task prompt, up to four files of 5 MB each.
 Files are written only on send; previews and pointers appear as plain words in the thread.

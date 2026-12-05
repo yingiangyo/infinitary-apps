@@ -7,8 +7,8 @@
 
 /** The input's bottom sits this far above the floor (`--space-9`). */
 export const PROMPT_FLOOR = 96;
-/** One line: the pill (`--prompt-height`). */
-export const PROMPT_HEIGHT = 52;
+/** One line over the tool row: the Field (`--prompt-height`). */
+export const PROMPT_HEIGHT = 80;
 /** The Firstmate and the card are centred this far above the stage's middle. */
 export const STAGE_LIFT = 60;
 /** The Firstmate's frame (HomeMate's `size`). */

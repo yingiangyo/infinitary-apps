@@ -26,11 +26,11 @@ describe("promptShellMax", () => {
     }
   });
 
-  it("leaves room for eight lines at 800 and about six at the 640 minimum", () => {
+  it("leaves room for eight lines at 800 and about five at the 640 minimum", () => {
     const line = 16 * 1.55;
-    // The multi-line shell's chrome: border, the text row's padding, the foot row.
-    const chrome = 2 + 24 + 40;
+    // The Field's chrome: border, the top padding, the tool row and the bottom padding.
+    const chrome = 2 + 12 + 32 + 8;
     expect(Math.floor((promptShellMax(800) - chrome) / line)).toBeGreaterThanOrEqual(8);
-    expect(Math.floor((promptShellMax(640) - chrome) / line)).toBe(6);
+    expect(Math.floor((promptShellMax(640) - chrome) / line)).toBe(5);
   });
 });

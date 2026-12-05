@@ -104,11 +104,11 @@ The Edit menu's Redo item reaches the page only when the platform has something 
   That window at 100% leaves the input 328px, the narrowest it is drawn: where a larger Size would leave it less between docked panels, the panels fold away instead (`docs/renderer.md`, "Docked rails and the input's room").
   The voice hint has a shortest form too, "hold right ⌥ to talk", for a key whose name is longer than a Mac's glyph: at that window Linux's "press/hold right Ctrl to talk" is a few pixels too wide, and "hold right Ctrl to talk" fits.
   The first-run hint has the same form before its frame, "give your first mate a task, or hold right ⌥ to talk": at the default window Linux's full first-run hint is too wide, and that one fits.
-- The room: the shell is at most `promptShellMax(innerHeight)` tall, which puts its top exactly at the first mate's frame bottom once the frame has lifted (8 lines at 800 px, about 6 at the 640 px minimum), less `LAST_TURN_RISE` while the last turn shows, and less what collapsed panel headers lift its foot by.
+- The room: the shell is at most `promptShellMax(innerHeight)` tall, which puts its top exactly at the first mate's frame bottom once the frame has lifted (8 lines at 800 px, about 5 at the 640 px minimum), less `LAST_TURN_RISE` while the last turn shows, and less what collapsed panel headers lift its foot by.
 - Multi-line means a line break, a wrap, or a chip.
-  Then the foot row appears (hint, count, send).
-  A first word that starts with `/` and could still be `/feedback` shows the foot row too, its hint naming the command: "/feedback: tell Infinitary's maker about a problem or an idea" (`typingSlashCommand`; `docs/feedback.md`).
-  The text keeps the send control's column clear at every height, so it wraps at the same width in both layouts and cannot flip between them.
+  Then the tool row shows its hint beside Add files, ahead of the count and send.
+  A first word that starts with `/` and could still be `/feedback` shows the hint too, naming the command: "/feedback: tell Infinitary's maker about a problem or an idea" (`typingSlashCommand`; `docs/feedback.md`).
+  The send control sits in the tool row under the draft at every height, so the draft wraps at the same width in both layouts and cannot flip between them.
 - The input is pinned by its bottom, `--prompt-floor` above the floor: at least `--space-9` in a page 864 px tall or taller.
   A shorter page gives back up to 84 px of it, all of it at 720 px (`docs/renderer.md`, "Short windows").
   With no card up it stands on a collapsed side panel header it shares columns with rather than cover it, and while a card is up that header steps aside instead (`docs/renderer.md`, "Collapsed headers under the input").
@@ -363,7 +363,7 @@ Off discards capture and pending transcription, hides voice notices, and denies 
 The downloaded model stays; an already-running download finishes quietly. macOS retains any permission previously given.
 A computer with no graphics card its speech library can run on has no dictation: the hint reads "message your first mate" and the key does nothing, as on a Mac without WebGPU (`docs/architecture.md` section 8, "Where speech runs").
 
-Microphone access is a line under the input, never a card (design skill `components/voice/VoiceInput.prompt.md`, "Under the pill").
+Microphone access is a line under the input, never a card (design skill `components/voice/VoiceInput.prompt.md`, "Under the Field").
 Each hold reads macOS's answer without asking (`inf:voice:mic-access`, `systemPreferences.getMediaAccessStatus`) before the microphone opens.
 While macOS has yet to ask, the line says it is asking and that what you say becomes text on this Mac and is never stored; it goes away by itself once macOS has its answer.
 With access off the hold opens nothing, and the line says so with Close and Open System Settings (Privacy & Security, Microphone; `inf:voice:open-mic-settings`).
@@ -376,8 +376,8 @@ The macOS prompt carries the app's own sentence (`NSMicrophoneUsageDescription` 
 A "Microphone access" card an earlier version raised comes down at the next launch.
 Development and e2e runs stand in for macOS's answer with `INFINITARY_MIC_ACCESS`; the e2e launcher sets `granted` unless a spec names another.
 
-- Recording keeps the draft on screen, read-only and dimmed; the foot row becomes abandon · waveform · accept · submit.
-  From an empty field the text row folds away, so the pill is the one-row waveform it always was.
+- Recording keeps the draft on screen, read-only and dimmed; the tool row becomes abandon · waveform · accept · submit.
+  From an empty field the draft row stays empty without its hint, so the Field keeps its height.
 - The field reports its caret (`onSelect`, blur) into `inputCaret`.
   `insertVoiceTranscript(draft, caret, transcript)` puts the transcript there, with a space before it only when the character before is not a space, an opening bracket or the start, and a space after it only when the next character is not a space or closing punctuation.
   The caret lands after it through `focusCaret`, a caret position tied to one focus request (a card closing keeps the selection instead).
@@ -392,7 +392,7 @@ The other three offer themselves while they are on the page (`useDictationField`
 The voice store keeps that field as `voiceField`, an opaque handle, and names none of them; null is the main message.
 The words go in at that field's caret with the same `insertVoiceTranscript` spacing, the field keeps focus and the caret goes after them.
 While it records, that field keeps its draft read-only and dimmed, and a mark row under it draws abandon · waveform · accept, with no submit (`DictationMark`, `src/renderer/src/design/voice/VoiceInput.tsx`); "transcribing what you said" takes that row while the words come back.
-Microphone lines and voice errors draw under the field that records (`VoiceNotice`'s `field`), and the main message keeps its own pill and hint.
+Microphone lines and voice errors draw under the field that records (`VoiceNotice`'s `field`), and the main message keeps its own Field and hint.
 Enter in a field that records sends nothing, and Esc there abandons the recording and keeps the draft, before the field's own Escape.
 A field that leaves the page before its words come back hands the recording, its words and its lines to the main message, so nothing said is lost.
 Each field keeps its own limit: dictated words are never cut, and a field past its limit says so and sends nothing until trimmed ("The card reply row"; `docs/card-threads.md`, "Pointing at a card"; `docs/task-card-tabs.md`, "Typing").
@@ -420,12 +420,12 @@ The finished words are an ordinary message.
 
 ## The card reply row
 
-`ReplyRow` is the card's one field (INF-924; `docs/card-authoring.md`, "The card's one field"): the same `ComposerField` at `--text-sm` inside a pill `--reply-height` tall with the constant `--reply-radius` (design skill `components/cards/CardThread.prompt.md`).
+`ReplyRow` is the card's one field (INF-924; `docs/card-authoring.md`, "The card's one field"): the same `ComposerField` at `--text-sm` inside a square box `--reply-height` tall with the constant `--reply-radius` (design skill `components/cards/CardThread.prompt.md`).
 Its send control is Chat (`ChatButton` in the same file): at the right edge of the card's button row, after the default, whether the field sits above the buttons on a card alone or the buttons sit under it at the thread's foot, and alone at the right edge of a row under the field where no buttons come there.
 The field's row holds only the field, with the clip inside it at its left end as the prompt holds it (the captain: "i'd also like to move the attachment button INTO the input, placed towards the left end"); Point at sits in the card's head (`docs/card-threads.md`, "Pointing at a card").
 It differs from the prompt only where a card needs it to:
 
-- it grows to 5 lines, then scrolls; the clip stays centred in the pill;
+- it grows to 5 lines, then scrolls; the clip stays centred on the first line;
 - the limit is `CARD_REPLY_MAX_CHARS` (4,000): the count shows from 80% under the field (`[data-card-reply-limit]`), and past it Chat is off (`aria-disabled`), Enter does nothing, and the too-long words sit beside the count; `sendReply` refuses the same way for any other path, and the draft stays;
 - the text sent is `composeTurnText(draft, [])` plus core-written file previews/pointers, so typed words trim as the prompt does;
 - a long paste becomes the same remove-only file chip (four, 5 MB each); the 4,000-character limit counts only typed words, and there is no hint row and no recall: every key but the dictation key stops at the field (`stopPropagation`), and the dictation key records into the reply ("Voice", "Where the words go"), whose Esc abandons the recording before the reply's own Escape;

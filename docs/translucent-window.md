@@ -46,8 +46,6 @@ On a translucent window, and only there, Settings is retuned (`settings/settings
   Below 65%, moving the Window wash slider shows no change until Settings closes.
 - **Boxes take 55% fills.**
   Inside the shown section, `--bg-1` and `--bg-2` are redefined as the theme's own value at 55% over clear, so every box Settings draws picks up the hue behind it; the chosen tab takes `--bg-1` at 55% and hover `--bg-1` at 35%.
-- **Rows group by section.**
-  A Settings row next to another row gives up its inner corners and the stack's 12 px gap, so each section's rows sit in one box parted by `--line-1` hairlines.
 - **Quiet text lifts.**
   Tab labels at rest, section labels and row descriptions use `--fg-2` instead of `--fg-3`.
 - **Menus stay solid.**

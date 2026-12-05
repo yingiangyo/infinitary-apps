@@ -1,6 +1,6 @@
 The app's default state: one input at the foot of the stage.
-At one line it is a pill; as the draft grows it grows upward into a rounded rectangle and the stage lifts with it.
-Recording keeps the draft on screen and turns the foot row into abandon (left) / waveform / accept / submit (rightmost).
+It is a square Field: the draft on top and a tool row under it, attach on the left and send on the right; as the draft grows it grows upward and the stage lifts with it.
+Recording keeps the draft on screen and turns the tool row into abandon (left) / waveform / accept / submit (rightmost).
 ```jsx
 <VoiceInput mode="idle" value={text} onChange={edit} onSubmit={go}/>
 <VoiceInput mode="recording" value={text} level={lvl} onAbandon={x} onAccept={ok} onSubmit={go}/>
@@ -13,8 +13,8 @@ Off drops capture/pending transcription, leaves keys and microphone to other app
 
 Default hint: "type, or press/hold right ⌥ to talk" (keybind configurable).
 The hint has three states, and the host picks one (`docs/first-launch.md`): the standard hint; the first-run hint "give your first mate a task, or press/hold right ⌥ to talk" from the moment the first subscription connects until the captain's first turn ("give" is not "chat", "task" is the frame); and, while the first-launch gate is up, `disabled` with the line "connect a subscription first".
-Disabled keeps the pill at full opacity, so its line reads over a bright desktop; it takes no typing, shows no submit control, and the host ignores hold-to-talk in the same state - the caption on the stage says what to do instead.
-Before the host has read whether the gate is up, it holds the input the same way but keeps the pill at full strength with its usual hint, so a launch that is ready never fades in.
+Disabled keeps the Field at full opacity, so its line reads over a bright desktop; it takes no typing, shows no submit control, and the host ignores hold-to-talk in the same state - the caption on the stage says what to do instead.
+Before the host has read whether the gate is up, it holds the input the same way but keeps the Field at full strength with its usual hint, so a launch that is ready never fades in.
 No error color: an empty app is not a fault.
 The empty field is one line, so an input too narrow for a hint shows its shorter form, never a hint cut off mid-sentence.
 Each shorter form keeps what the empty box does not already say: "press/hold right ⌥ to talk", "give your first mate a task" and "transcribing"; "message your first mate" (dictation off) fits whole.
@@ -22,16 +22,16 @@ A key whose name is longer than a Mac's glyph, such as Linux's right Ctrl, can o
 The first-run hint keeps its key the same way, before its frame: "give your first mate a task, or hold right Ctrl to talk".
 The gated line fits the disabled input whole.
 
-Shape: one line is exactly the pill - `--prompt-height` tall, `--prompt-radius` (half of it), the send control inline on the right.
-The field is a textarea at `--text-md` on `--leading-body`.
-It grows one line at a time, instantly, up to 8 lines, or less when its top would reach the first mate's frame (about 6 lines at the 960 × 640 minimum window), and then scrolls inside.
-The radius stays `--prompt-radius` at every height: a pill at one line, a rounded rectangle taller.
+Shape: one line is exactly `--prompt-height` tall (a line of draft over the tool row, `--space-3` above the draft and `--space-2` around the row), square at `--prompt-radius` (`--radius-m`) at every height.
+The draft is a textarea at `--text-md` on `--leading-body`, reading from the left; the empty hint reads from the left too.
+It grows one line at a time, instantly, up to 8 lines, or less when its top would reach the first mate's frame (about 5 lines at the 960 × 640 minimum window), and then scrolls inside.
+The tool row is one `--control-h-md` tall and never grows with the draft.
 The shell stays clear at every height - its hairline alone, never acrylic, never blur.
-In the card overlay (`docs/card-overlay.md`) the same input hangs 12px under the pager, typed only, no wider than the card or 560px, on the overlay's pill surface (`--bg-1`, `--line-1`, `--shadow-overlay`) so it reads over any scene; the newest round above it stands on the same surface at `--radius-m`.
+In the card overlay (`docs/card-overlay.md`) the same input hangs 12px under the pager, typed only, no wider than the card or 560px, on the overlay's surface (`--bg-1`, `--line-1`, `--shadow-overlay`) so it reads over any scene; the newest round above it stands on the same surface at `--radius-m`.
 
-Rows, top to bottom: the chip row (only when something is attached), the text, and the foot row (only when the draft is multi-line - it holds a line break, wraps, or carries a chip - or while recording).
-The foot row carries the key hint on the left (`--text-sm`, `--fg-3`, keys as `KeyCap` at the kbd style (`--text-sm`): "⏎ send · ⇧⏎ new line"; inside an open code block "in a code block ⏎ adds a line · ⌘⏎ sends"), then the count, then the send control on the right.
-The text keeps the send control's column clear at every height, so no line re-wraps when the control moves down to the foot row.
+Rows, top to bottom: the chip row (only when something is attached), the draft, and the tool row.
+The tool row holds Add files on the left, then, only when the draft is multi-line - it holds a line break, wraps, or carries a chip - the key hint (`--text-sm`, `--fg-3`, keys as `KeyCap` at the kbd style (`--text-sm`): "⏎ send · ⇧⏎ new line"; inside an open code block "in a code block ⏎ adds a line · ⌘⏎ sends"), then the count, then the send control on the right once there is something to send.
+The send control never sits beside the draft, so no line re-wraps when the draft grows.
 
 The stage lifts: the input is pinned by its bottom, `--space-9` above the floor.
 Short windows: in a page shorter than 864 px (a 1280 × 720 window, or a larger size) the stage's air gives way in proportion - the input's foot down to `--space-3` above the floor, the gap between the top bar and the stack, and the gap between the pager and the last turn - so a card keeps the room it has in an 864 px page down to a 720 px one, and the input's foot never comes down past the notices hanging under it.
@@ -45,10 +45,10 @@ Per-line growth itself is instant.
 
 The last turn (captain's Approve and build on FI3-1089's plan: "Working…", and on INF-2483's plan: the spinning mark; drawn as INF-1770's Chat layout, the captain's Approve and build): the captain's last two messages, each with the first mate's reply, in a slot hung 10 px above the input's top edge, so they never move it; nothing else shows there, and the notices stay under the input.
 A round is the captain's words and the reply under them; the newest round sits nearest the input, and the older round 10 px above it at 50% opacity.
-The captain's words sit on the right in a soft grey bubble: `--fg-1` mixed at 8%, corners 11, 11, 4 and 11 px, padding 2 px by 10 px, `--text-sm` in `--fg-1` on a 22 px row, at most 75% of the width.
+The captain's words sit on the Field's right edge in a soft grey bubble, and the reply's mark on its left edge, the two lines on the Field's own edges: `--fg-1` mixed at 8%, corners 11, 11, 4 and 11 px, padding 2 px by 10 px, `--text-sm` in `--fg-1` on a 22 px row, at most 75% of the width.
 2 px below, the reply sits on the left as plain `--text-sm` in `--fg-1` on a 20 px row, at most 80% of the width, after the first mate's mark: the app's 14 px hexagon in `--accent`, 8 px before the words.
 On desktop, newest ordinary words rest at 75% `--fg-2` mixed with 25% `--fg-3`, with a 4% `--fg-1` bubble over transparent (INF-1968’s C, the captain’s Approve and build).
-Hovering a round or focusing its button lights only that round's words, never its sibling's; resting anywhere on the strip lays one `--bg-3` fill with `--radius-m` corners behind the whole strip, 6 px past it on every side (once the older has dissolved, the newest round alone, which then takes presses across its whole width); composer focus alone brightens neither.
+Hovering a round or focusing its button lights only that round's words, never its sibling's; resting anywhere on the strip lays one `--bg-3` fill with `--radius-m` corners behind the whole strip, 6 px past it above and below and on the Field's own edges at its sides (once the older has dissolved, the newest round alone, which then takes presses across its whole width); composer focus alone brightens neither.
 The newest round immediately restores ordinary words to `--fg-1` and the bubble to 8%, with no animation or timer; leaving and blurring restores rest.
 The older round keeps its colors and lifts from 50% to full opacity while hovered or focused, returning to 50% afterwards.
 The captain’s written-in choice keeps the mark cyan (`--accent`) at rest and while reading; the working mark, Working… and problem colors stay unchanged.
@@ -103,7 +103,7 @@ Files keep exact clipboard text in memory until send, when the app writes the wh
 Four files per message, 5 MB UTF-8 each; the same chips and caps apply in card replies.
 
 Files: the shell is a drop target, covering its chips; only the input under the pointer lights its border `--accent`, and a file dropped anywhere else is ignored.
-An **Add files** icon button (paperclip, `--fg-2`) sits left of the field and opens the system picker, so everything a drop does has a keyboard path.
+An **Add files** icon button (paperclip, `--fg-2`) sits at the left of the tool row and opens the system picker, so everything a drop does has a keyboard path.
 A dropped or chosen picture or UTF-8 text file becomes a chip with its name: pictures with a thumbnail and the file's size, text files as the file chip with "size · Ready"; a file still being read shows the name, "Preparing" and a Cancel (×) control, and send waits for it.
 An unsupported format (PDF, office document, archive) becomes no chip: its absolute path is typed into the field at the caret, one per line, as ordinary editable text.
 A file with no place on disk gets a notice instead of a made-up path.
@@ -118,15 +118,15 @@ Trim it, or paste the long part so it goes as a file.”
 Screen readers hear the count at band changes.
 Recall and failed sends preserve file chips.
 
-Recording keeps the draft: the text stays, read-only and dimmed, and the foot row becomes abandon · waveform · accept · submit.
-With an empty draft the text row folds away, so recording from an empty input is the one-row waveform pill.
+Recording keeps the draft: the text stays, read-only and dimmed, and the tool row becomes abandon · waveform · accept · submit, fading in over `--dur-fast`; leaving it is a cut, and nothing moves.
+With an empty draft the draft row stays empty without its hint, so the Field keeps its height and the stage stays still.
 The transcript lands at the caret, with a space before it only when the character before is not already a space (or the start), and a space after it only when the next character is not a space or closing punctuation.
 Esc abandons and never clears a draft.
 
 Dictating into another field: the key writes where the person is typing.
-With focus in a card's reply, a note's comment or the crewmate's message box, the recording is that field's, and the main input stays as it was: no waveform pill, no "transcribing" hint.
+With focus in a card's reply, a note's comment or the crewmate's message box, the recording is that field's, and the main input stays as it was: no waveform, no "transcribing" hint.
 That field keeps its draft on screen, read-only and dimmed to the same 55%, and keeps the focus.
-Under it, at the field's own width, the dictation mark: a 28 px row of abandon (28 px `IconButton`, danger, the Escape key) · waveform (the pill's own, 24 px tall) · accept (28 px, ok); there is no submit, because the field's own Enter sends.
+Under it, at the field's own width, the dictation mark: a 28 px row of abandon (28 px `IconButton`, danger, the Escape key) · waveform (the Field's own, 24 px tall) · accept (28 px, ok); there is no submit, because the field's own Enter sends.
 While the words come back the same row reads "transcribing what you said" in `--text-sm` `--fg-3`, so the field does not jump when the mark goes.
 The transcript lands at that field's caret by the same spacing rule, and the caret goes after it.
 The quiet notice strip's voice lines - the download consent and progress, microphone access, errors - hang under that field too, at its width, below the mark; the main input carries them only when the recording is its own.
@@ -138,12 +138,12 @@ Trim: whitespace alone is empty - no send control, and Enter does nothing.
 On send, leading blank lines and trailing whitespace go; the first line's indentation and interior blank lines stay.
 A trailing line break stays in the draft while typing.
 
-Under the pill: the quiet notice strip, at the pill's own width (edges aligned, `box-sizing: border-box`), `--bg-1` on a `--line-1` hairline, `--radius-m`, one `--text-sm` `--fg-2` sentence or two and at most two `sm` buttons on the right (ghost for the way out, primary for the acknowledgement).
+Under the Field: the quiet notice strip, at the Field's own width (edges aligned, `box-sizing: border-box`), `--bg-1` on a `--line-1` hairline, `--radius-m`, one `--text-sm` `--fg-2` sentence or two and at most two `sm` buttons on the right (ghost for the way out, primary for the acknowledgement).
 It hangs in its own container below the input, keeping the input in place while the notice fits beneath it.
 When a refusal needs more room, the input lifts enough to keep the whole notice in the window, and first-launch setup stays above the input in its own scrolling band.
 It carries the voice model's download consent, progress and errors, microphone access (macOS asking, which clears by itself once answered; access off, with "Close" / "Open System Settings", and on Linux naming the desktop's privacy settings with "Close" alone; a computer whose administrator decides, with "Close"), the first launch's Diagnostics disclosure ("Turn off" / "OK"), and the composer's own line (one ghost "Dismiss notice") when it kept what the captain typed or pasted instead of taking it: "Up to 4 pictures per message.", "That picture is over 5 MB.", "Too long to send.
 Trim it, or paste the long part so it goes as a file." and "That message did not send.", "Up to 4 files per message." and "That text is over 5 MB."
-The composer's line sits first, nearest the pill; the words live in `src/shared/composer.ts`.
+The composer's line sits first, nearest the Field; the words live in `src/shared/composer.ts`.
 It never stacks more than one message a subject and never uses an error color for news that is not a fault.
 
 Never lose a draft: nothing typed or pasted disappears without being sent.

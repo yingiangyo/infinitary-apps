@@ -233,11 +233,11 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   Cards, stack peeks and card/thread pairs are solid `--bg-2`, with no backdrop blur, `--line-1` borders and the unchanged highlight/drop shadow.
   Their material is the `--card-*` tokens (`--card-bg`, `--card-blur`, `--card-border`, `--card-shadow`).
   Frames stay transparent and the picture viewer is unchanged.
-  On the see-through window, Settings' boxes fill with `--bg-1` or `--bg-2` at 55% and each section's rows join into one box parted by hairlines; opaque windows keep solid `--bg-1` boxes, one per row (`components/core/SettingsTabs.prompt.md`).
+  Settings draws one `--bg-2` card per section, its rows parted by hairlines; on the see-through window the fills are 55% (`components/core/SettingsTabs.prompt.md`).
   No colored left-border accents.
 - **Radii:** square.
   `--radius-xs`, `-s`, `-m`, `-l` and `--radius-bar` are all 0, kept as names so a surface says what it is; only `--radius-pill` and a dot are round.
-  The voice input is a pill at one line; taller, it keeps `--prompt-radius` (half its one-line height), never a larger one.
+  The voice input is a square Field (`--prompt-radius` is `--radius-m`) at every height: the draft over a tool row, attach on the left and send on the right.
 - **Shadows/glow:** shadows are for depth only (dark, diffuse), in three steps: `--shadow-rest` sits on the page, `--shadow-lifted` rises off it, `--shadow-overlay` floats above everything (menus, popovers, dialogs).
   There is no glow: `--glow-accent` is `none`, and `--accent-glow` and `--hot-glow` are faint tints.
 - **Motion:** 160 in place (`--dur-fast`), 360 for a surface (`--dur-med`), 700 for a dissolve (`--dur-slow`); the card stack, popovers, hover summaries and icon-button labels have their own moves below (the captain's Build it on FI3-747's livelier-motion prototype, 2026-10-03).

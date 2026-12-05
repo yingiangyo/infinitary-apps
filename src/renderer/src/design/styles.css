@@ -360,13 +360,21 @@ html[data-card-maximized] [data-prompt-notices] {
   overflow: hidden;
 }
 
-/* Placeholder text stays centered in the empty voice input, but the field
-   itself is left-aligned so the caret blinks on the left, not the center.
-   It takes the theme's placeholder token: the browser's own grey is the
-   same in every theme and falls under 3:1 over the tinted material. */
+/* The empty Field's hint reads from the left, where the caret blinks. It
+   takes the theme's placeholder token: the browser's own grey is the same in
+   every theme and falls under 3:1 over the tinted material. */
 [data-voice-input-field]::placeholder {
-  text-align: center;
   color: var(--fg-3);
+}
+/* The tool row turns into the live waveform: it fades in, nothing moves, and
+   leaving it is a cut. */
+[data-voice-input-tools="recording"] {
+  animation: voice-tools-in var(--dur-fast) var(--ease-out);
+}
+@keyframes voice-tools-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Stage reveals never own geometry, the pager, or close-out. Keyed surfaces

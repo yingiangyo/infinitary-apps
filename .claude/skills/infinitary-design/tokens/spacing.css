@@ -11,12 +11,12 @@
   --space-9: 96px;
   /* layout - dock rails are at least one fifth of the window, not resizable */
   --rail-width: max(300px, 20vw);
-  /* layout - the voice input: one line is the pill, and the radius stays half of it at every height */
-  --prompt-height: calc(var(--space-7) + var(--space-1));
-  --prompt-radius: calc(var(--prompt-height) / 2);
-  /* layout - a card's reply field: one line of --text-sm is the pill (2px is its hairline), and the radius stays half of it at every height */
+  /* layout - the voice input is a square Field: a line of draft over a tool row, and it grows upward from this height */
+  --prompt-height: calc(var(--space-8) + var(--space-4));
+  --prompt-radius: var(--radius-m);
+  /* layout - a card's reply field: one line of --text-sm (2px is its hairline); it stays square at every height */
   --reply-height: calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);
-  --reply-radius: calc(var(--reply-height) / 2);
+  --reply-radius: var(--radius-m);
   /* layout - the height of a control in a row of controls: sm for a pill, a chip or a segmented control, md for a button or an input */
   --control-h-sm: 24px;
   --control-h-md: 32px;
