@@ -35,6 +35,37 @@ import XCTest
         }
     }
 
+    /// The cinch (the first mate shortening its conversation): the tiger is drawn tight inside a ring with its motes
+    /// streaming in from beyond its points. Held as tight as ever, the drawing still changes as the motes stream and the
+    /// ring's glint turns, so what differs is the figure round the tiger and not the tiger's size.
+    func testTheCinchHasAVisibleDrawing() throws {
+        let inMs = CharacterCinch.settings["inMs"]!
+        for theme in [ColorScheme.dark, .light] {
+            func drawing(_ pose: CharacterPose, named name: String? = nil) throws -> Data {
+                let renderer = ImageRenderer(content: Canvas { context, size in CharacterPainter.draw(pose, in: &context, size: size) }
+                    .frame(width: 280, height: 280).padding(16).background(PhoneTheme.background).environment(\.colorScheme, theme))
+                renderer.scale = 2
+                let image = try XCTUnwrap(renderer.uiImage)
+                if let name {
+                    let picture = XCTAttachment(image: image)
+                    picture.name = "\(name)-\(theme == .dark ? "dark" : "light")"; picture.lifetime = .keepAlways; add(picture)
+                }
+                return try XCTUnwrap(image.pngData())
+            }
+            var working = CharacterPose(mode: .working, cur: .of(.working), heat: 1, milliseconds: 2200)
+            working.lid = working.cur.lidBase
+            func held(_ seconds: Double) -> CharacterPose {
+                var pose = working
+                pose.cinch = CharacterCinch.Frame(phase: .hold, k: 1, t: inMs + seconds * 1000, holdS: seconds, u: 0, vis: 1, lift: 0, holdEnd: .infinity)
+                pose.cinchGate = 1
+                return pose
+            }
+            let tight = try drawing(held(1.5), named: "native-scene-cinch")
+            XCTAssertNotEqual(try drawing(working), tight, "A first mate that is shortening its conversation draws differently from one that is not")
+            XCTAssertNotEqual(try drawing(held(1.8)), tight, "Held as tight, the motes stream and the glint turns")
+        }
+    }
+
     /// INF-1066: a full-scene timing sample must not count its nested first-mate draw twice.
     func testFrameSamplesKeepTheirDrawingScopeAndSource() {
         let metrics = CharacterFrameMetrics()
