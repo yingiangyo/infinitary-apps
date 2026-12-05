@@ -12,13 +12,12 @@ struct CharacterCalm: Sendable, Equatable {
     static var breathMax: Double { tuning["breathMax"]! }
     /// The rings' rest angles (outer, inner): outer point up, inner flat side up.
     static var rest: [Double] { [tuning["restOuter"]!, tuning["restInner"]!] }
-    /// How far out each ring stands, as a share of the canvas (CALM_RING_RADIUS in firstmatePainter.ts), and how much
-    /// stronger than the breath's light the thin line is drawn (RING_GAIN in calm.ts); the numbers are read from the
-    /// generated data once it carries them.
-    static var radius: [Double] { [tuning["ringOuter"] ?? 0.4, tuning["ringInner"] ?? 0.248] }
-    static var gain: Double { tuning["ringGain"] ?? 2.4 }
+    /// How far out each ring stands, as a share of the canvas (CALM_RING_RADIUS), and how much stronger than the breath's
+    /// light the thin line is drawn (RING_GAIN).
+    static var radius: [Double] { [tuning["ringOuter"]!, tuning["ringInner"]!] }
+    static var gain: Double { tuning["ringGain"]! }
     /// The inner ring takes this share of the outer ring's light.
-    private static let innerShare = 0.85
+    private static var innerShare: Double { tuning["innerShare"]! }
 
     /// The rings' own light, moved only at the fade rates.
     var ring = 0.0

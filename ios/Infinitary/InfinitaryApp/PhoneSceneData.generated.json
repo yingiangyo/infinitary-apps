@@ -724,7 +724,11 @@
     "breathS": 6,
     "breathMax": 0.35,
     "restOuter": 0,
-    "restInner": 0.5235987755982988
+    "restInner": 0.5235987755982988,
+    "ringOuter": 0.4,
+    "ringInner": 0.248,
+    "ringGain": 2.4,
+    "innerShare": 0.85
   },
   "cinch": {
     "tightness": 0.45,

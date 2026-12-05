@@ -26,11 +26,14 @@ export const CALM = {
 /** The rings' rest angles while listening (outer, inner): outer point up, inner flat side up, as on the app icon. */
 export const CALM_REST: readonly [number, number] = [0, Math.PI / 6];
 
+/** How far out each ring stands, as a share of the canvas, at the app icon's pose. */
+export const CALM_RING_RADIUS = [0.4, 0.248] as const;
+
 /** The inner ring takes this share of the outer ring's light. */
-const INNER_SHARE = 0.85;
+export const INNER_SHARE = 0.85;
 
 /** The breath tops out at `breathMax`; the line is drawn this many times stronger, so a thin ring reads. */
-const RING_GAIN = 2.4;
+export const RING_GAIN = 2.4;
 
 /** One frame's step of a light toward where it is going, bounded by the fade rates. */
 export function fadeToward(from: number, target: number, dt: number): number {

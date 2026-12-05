@@ -10,6 +10,7 @@ import {
 } from "./blackhole";
 import {
   CALM_REST,
+  CALM_RING_RADIUS,
   type CalmLights,
   createCalmLights,
   drawRingLight,
@@ -220,8 +221,6 @@ const BODY_RADIUS_SHARE = 0.27;
 const STATE_EASE_PER_SECOND = 10;
 /** What a crystal asks of the working targets, blended in by the crystal amount: the eyes open a little. */
 const CRYSTAL_TARGETS: Partial<StateTargets> = { lidBase: 0.12, eyeScale: 1.05 };
-/** The calm rings: how far out each stands, as a share of the canvas, at the app icon's pose (./calm CALM_REST). */
-const CALM_RING_RADIUS = [0.4, 0.248] as const;
 /** The tiger's face is this share of its square tall: how far its middle stands above its base. */
 const FACE_HALF_HEIGHT = (0.5 * TIGER.bounds.height) / TIGER.box.size;
 
