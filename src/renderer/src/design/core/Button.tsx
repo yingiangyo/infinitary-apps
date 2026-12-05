@@ -116,7 +116,7 @@ const keyStyle: React.CSSProperties = {
   fontFamily: "var(--font-mono)",
   fontSize: "var(--text-sm)",
   fontWeight: 500,
-  color: "color-mix(in srgb, currentColor 60%, transparent)",
+  color: "color-mix(in srgb, currentColor 72%, transparent)",
 };
 
 export function Button({
