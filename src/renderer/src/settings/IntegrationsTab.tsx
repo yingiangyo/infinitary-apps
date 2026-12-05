@@ -42,7 +42,16 @@ import {
 } from "react";
 import { useCopyCode } from "../accounts/CopyCode";
 import { useShellStore } from "../app/store";
-import { Badge, Button, Input, RowMenu, StatusDot, type StatusDotTone, Switch } from "../design";
+import {
+  Badge,
+  Button,
+  Chip,
+  Input,
+  RowMenu,
+  StatusDot,
+  type StatusDotTone,
+  Switch,
+} from "../design";
 import { focusWithRing } from "../design/focus";
 import { useFirstMateName, useHereAs } from "../devices/useFirstMatePlace";
 import {
@@ -725,7 +734,8 @@ export function IntegrationsTab() {
                     style={{ display: "contents" }}
                   >
                     {kind.kind === "mcp" ? (
-                      <button
+                      <Chip
+                        as="button"
                         ref={addChip}
                         type="button"
                         className="fm-connect-chip"
@@ -735,7 +745,7 @@ export function IntegrationsTab() {
                       >
                         {plusIcon}
                         <span>{INTEGRATIONS_MCP_WORDS.add}</span>
-                      </button>
+                      </Chip>
                     ) : kind.kind === "github" ? (
                       <HostChip
                         host={{ host: INTEGRATIONS_SIGN_IN_HOST, name: kind.name }}
@@ -743,7 +753,8 @@ export function IntegrationsTab() {
                         onConnect={signIn}
                       />
                     ) : kind.kind === "google" && googleNeedsSetup ? (
-                      <button
+                      <Chip
+                        as="button"
                         type="button"
                         className="fm-connect-chip"
                         data-forge-chip={kind.kind}
@@ -753,7 +764,7 @@ export function IntegrationsTab() {
                       >
                         {plusIcon}
                         <span>{kind.name}</span>
-                      </button>
+                      </Chip>
                     ) : (
                       <HostChip
                         host={{ host: kind.kind, name: kind.name }}
@@ -768,7 +779,8 @@ export function IntegrationsTab() {
                   (pick) =>
                     !view.integrations.some((row) => row.kind === "mcp" && row.runs === pick.runs),
                 ).map((pick) => (
-                  <button
+                  <Chip
+                    as="button"
                     key={pick.runs}
                     type="button"
                     className="fm-connect-chip"
@@ -778,7 +790,7 @@ export function IntegrationsTab() {
                   >
                     {plusIcon}
                     <span>{pick.name}</span>
-                  </button>
+                  </Chip>
                 ))}
               {hostSignIn.chips}
             </div>

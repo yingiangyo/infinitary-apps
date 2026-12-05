@@ -20,37 +20,6 @@
   transform: translateX(-50%);
 }
 
-.fm-pf-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line-1);
-  background: transparent;
-  color: var(--fg-2);
-  font: 500 var(--text-sm) / 1 var(--font-ui);
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background var(--dur-fast),
-    border-color var(--dur-fast),
-    color var(--dur-fast);
-}
-
-.fm-pf-pill:hover {
-  background: var(--bg-3);
-}
-
-/* The focused pill: the one accent in the window's chrome. */
-.fm-pf-pill[aria-checked="true"],
-.fm-pf-pill[data-pf-focused] {
-  background: var(--accent-dim);
-  border-color: var(--accent);
-  color: var(--fg-1);
-}
-
 /* A project with nothing waiting and nothing working reads dimmer. */
 .fm-pf-pill[data-pf-quiet] {
   color: var(--fg-3);

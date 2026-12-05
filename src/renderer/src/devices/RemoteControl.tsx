@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
-import { StatusDot } from "../design";
+import { Chip, StatusDot } from "../design";
 import { textIsHidden, useOverflowTitle } from "../design/core/overflowTitle";
 import {
   backWords,
@@ -122,7 +122,13 @@ export function ViewPill() {
   if (!mac) return null;
   if (words)
     return (
-      <div className="fm-remote-pill" role="status" data-view-pill={mac.readOnly ?? mac.contact}>
+      <Chip
+        as="div"
+        size="md"
+        className="fm-remote-pill"
+        role="status"
+        data-view-pill={mac.readOnly ?? mac.contact}
+      >
         <StatusDot
           tone="warn"
           label={m.devicesRemoteChangesOff()}
@@ -131,11 +137,13 @@ export function ViewPill() {
         <span data-view-pill-words="" ref={repeats ? noticeFit.ref : undefined}>
           {words}
         </span>
-      </div>
+      </Chip>
     );
   if (!back) return null;
   return (
-    <div
+    <Chip
+      as="div"
+      size="md"
       className="fm-remote-pill"
       role="status"
       data-view-pill="back"
@@ -149,7 +157,7 @@ export function ViewPill() {
       <span data-view-pill-words="" ref={noticeFit.ref}>
         {backWords(mac)}
       </span>
-    </div>
+    </Chip>
   );
 }
 

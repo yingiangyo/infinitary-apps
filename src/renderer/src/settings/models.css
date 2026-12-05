@@ -119,18 +119,11 @@
 }
 
 .fm-models-chip {
-  display: inline-flex;
   align-items: stretch;
+  gap: 0;
   max-width: 100%;
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-pill);
-  background: var(--bg-1);
+  padding-inline: 0;
   overflow: hidden;
-}
-
-.fm-models-chip[data-selected] {
-  border-color: var(--accent);
-  background: var(--accent-dim);
 }
 
 .fm-models-chip[data-picked] {

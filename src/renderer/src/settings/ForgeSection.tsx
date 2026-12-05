@@ -32,7 +32,7 @@ import { INTEGRATIONS_SIGN_IN_HOST, integrationHostArrival } from "@shared/integ
 import { type FormEvent, useCallback, useEffect, useId, useState } from "react";
 import { CopyCode } from "../accounts/CopyCode";
 import { useShellStore } from "../app/store";
-import { Button, Input, type InputProps, type StatusDotTone } from "../design";
+import { Button, Chip, Input, type InputProps, type StatusDotTone } from "../design";
 import { useHereAs } from "../devices/useFirstMatePlace";
 import { ForgeBrowserAside } from "./ForgeBrowserAside";
 import { GitHubCliLine } from "./GitHubCliLine";
@@ -264,7 +264,8 @@ export function HostChip({
   onConnect: () => void;
 }) {
   return (
-    <button
+    <Chip
+      as="button"
       type="button"
       className="fm-connect-chip"
       data-forge-chip={host.host || host.name}
@@ -275,7 +276,7 @@ export function HostChip({
     >
       {plusIcon}
       <span>{busy ? m.settingsForgeConnecting() : host.name}</span>
-    </button>
+    </Chip>
   );
 }
 

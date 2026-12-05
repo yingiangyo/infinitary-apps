@@ -1,7 +1,7 @@
 import { PRIVATE_SITES_WORDS, type PrivateSitesView } from "@shared/privateSites";
 import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
-import { Button, Input } from "../design";
+import { Button, Chip, Input } from "../design";
 import { useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
 import { plusIcon } from "./ForgeSection";
 import "../accounts/connectChips.css";
@@ -169,7 +169,8 @@ export function PrivateSitesSectionView({
               </p>
             )}
             <div className="fm-connect-chips">
-              <button
+              <Chip
+                as="button"
                 ref={chip}
                 type="button"
                 className="fm-connect-chip"
@@ -180,7 +181,7 @@ export function PrivateSitesSectionView({
               >
                 {plusIcon}
                 <span>{PRIVATE_SITES_WORDS.open}</span>
-              </button>
+              </Chip>
             </div>
           </>
         )}

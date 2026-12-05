@@ -360,23 +360,6 @@
   color: var(--fg-2);
   min-width: 0;
 }
-.fm-custom-tag {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  border-radius: var(--radius-pill);
-  padding: 0 var(--space-2);
-  border: 1px solid var(--line-1);
-  color: var(--fg-3);
-  white-space: nowrap;
-}
-.fm-custom-tag[data-tone="ok"] {
-  color: var(--ok);
-  border-color: var(--ok);
-}
-.fm-custom-tag[data-tone="warn"] {
-  color: var(--warn);
-  border-color: var(--warn);
-}
 .fm-custom-acts {
   margin-inline-start: auto;
   display: flex;
@@ -512,10 +495,6 @@
   overflow-wrap: anywhere;
 }
 
-.fm-custom-tag[data-tone="danger"] {
-  color: var(--danger);
-  border-color: var(--danger);
-}
 /* The listed models' filter, its count and Add N shown, on one line above the picks. */
 .fm-custom-pick-tools {
   display: flex;

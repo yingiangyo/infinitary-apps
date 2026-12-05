@@ -75,6 +75,7 @@ export { CARD_STACK_WIDTH, CardStack, type CardStackProps } from "./cards/CardSt
 export { ResponseCard, type ResponseCardKind, type ResponseCardProps } from "./cards/ResponseCard";
 export { Badge, type BadgeProps, type BadgeTone } from "./core/Badge";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./core/Button";
+export { Chip, type ChipProps, type ChipTone } from "./core/Chip";
 export type { ImageAttachment } from "./core/ComposerField";
 export {
   GroupedChecks,

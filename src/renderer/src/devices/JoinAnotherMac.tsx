@@ -22,7 +22,7 @@ import {
 } from "@shared/remoteLogin";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { Button, Input, MicroLabel, StatusDot } from "../design";
+import { Button, Chip, Input, MicroLabel, StatusDot } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { focusWithRing } from "../design/focus";
 import { useCopied } from "../settings/DevicesLinks";
@@ -478,7 +478,8 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
           <MicroLabel>{m.devicesJoinElsewhere({ computer: COMPUTER.one })}</MicroLabel>
           <div className="fm-connect-chips" data-connect-chips="stage">
             {setUp && (
-              <button
+              <Chip
+                as="button"
                 type="button"
                 className="fm-connect-chip"
                 data-join-set-up-chip=""
@@ -486,9 +487,10 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
               >
                 {plusIcon}
                 <span>{m.devicesJoinSetUpChip()}</span>
-              </button>
+              </Chip>
             )}
-            <button
+            <Chip
+              as="button"
               type="button"
               className="fm-connect-chip"
               data-join-chip=""
@@ -497,8 +499,9 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
             >
               {plusIcon}
               <span>{m.devicesJoinPasteChip()}</span>
-            </button>
-            <button
+            </Chip>
+            <Chip
+              as="button"
               type="button"
               className="fm-connect-chip"
               data-join-address-chip=""
@@ -507,7 +510,7 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
             >
               {plusIcon}
               <span>{m.devicesJoinAddressChip()}</span>
-            </button>
+            </Chip>
           </div>
         </div>
         {props.outside === true && (

@@ -3,7 +3,7 @@ import type { CustomApiFileView, CustomFileConnection } from "@shared/customApiF
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { useShellStore } from "../app/store";
-import { Button, Input } from "../design";
+import { Button, Chip, Input } from "../design";
 import { useCutWords } from "../design/core/overflowTitle";
 import { isView } from "../devices/viewWords";
 import { CustomApiDialog, CustomApiForm } from "./CustomApiForm";
@@ -202,9 +202,9 @@ export function FileConnectionRow({
         {definition && (
           <span className="fm-custom-mono fm-custom-address">{definition.baseUrl}</span>
         )}
-        <span className="fm-custom-tag" data-tone={connection.refused ? "danger" : "idle"}>
+        <Chip mono className="fm-custom-tag" tone={connection.refused ? "danger" : "outline"}>
           {connection.refused ? m.accountsCustomApiFileNotRead() : m.accountsCustomApiFileNew()}
-        </span>
+        </Chip>
         {definition && !connection.refused && (
           <span className="fm-custom-acts">
             <Button variant="secondary" size="sm" onClick={() => setApproving(true)}>

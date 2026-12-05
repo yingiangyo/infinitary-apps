@@ -13,7 +13,7 @@ import {
 } from "@shared/providers";
 import type React from "react";
 import { useId, useState } from "react";
-import { Button, Input } from "../design";
+import { Button, Chip, Input } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { CopyCodeButton, useCopyCode } from "./CopyCode";
@@ -108,7 +108,8 @@ function ProviderChip({
 }) {
   const rest = useRestLabel(reason, { fact: true });
   return (
-    <button
+    <Chip
+      as="button"
       type="button"
       className="fm-connect-chip"
       data-connect-provider={providerId}
@@ -123,7 +124,7 @@ function ProviderChip({
       }}
     >
       {children}
-    </button>
+    </Chip>
   );
 }
 
@@ -294,7 +295,8 @@ export function ProviderChips({
     <div className="fm-connect-chips" data-connect-chips={variant}>
       {groups.firstmate.map(chip)}
       {place === "here" && (
-        <button
+        <Chip
+          as="button"
           type="button"
           className="fm-connect-chip"
           data-connect-custom-api
@@ -302,10 +304,11 @@ export function ProviderChips({
         >
           {plusIcon}
           <span>{m.accountsConnectCustomApi()}</span>
-        </button>
+        </Chip>
       )}
       {place === "there" && custom && (
-        <button
+        <Chip
+          as="button"
           type="button"
           className="fm-connect-chip"
           data-connect-custom-api
@@ -316,7 +319,7 @@ export function ProviderChips({
           {plusIcon}
           <span>{m.accountsConnectCustomApi()}</span>
           {custom.note && <span className="fm-connect-chip-note">{custom.note}</span>}
-        </button>
+        </Chip>
       )}
       {customOpen && (
         <CustomApiDialog label={m.accountsCustomApiAddTitle()} onClose={() => setCustomOpen(false)}>
@@ -328,7 +331,9 @@ export function ProviderChips({
         // ends a line with its group on the next.
         <span className="fm-connect-group" data-connect-group="crew">
           {groups.firstmate.length > 0 && <span className="fm-connect-sep" aria-hidden="true" />}
-          <span className="fm-connect-label" data-micro-label="">{m.accountsConnectCrewOnly()}</span>
+          <span className="fm-connect-label" data-micro-label="">
+            {m.accountsConnectCrewOnly()}
+          </span>
           {groups.crew.map(chip)}
         </span>
       )}

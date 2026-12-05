@@ -41,7 +41,14 @@ import { VoiceNotice } from "../app/VoiceNotice";
 import { replyDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
 import { prefersReducedMotion } from "../character/reducedMotion";
-import { Button, focusWithRing, IconButton, type ImageAttachment, MicroLabel } from "../design";
+import {
+  Button,
+  Chip,
+  focusWithRing,
+  IconButton,
+  type ImageAttachment,
+  MicroLabel,
+} from "../design";
 import { CardSizeContext } from "../design/cards/CardSize";
 import { ComposerCount, ComposerCountAnnouncer, ComposerField } from "../design/core/ComposerField";
 import { isComposing } from "../design/core/composing";
@@ -1064,8 +1071,11 @@ export function MessageList({
         {status !== undefined ? <StatusLine version={status}>{tailRow}</StatusLine> : tailRow}
       </div>
       {above && (
-        <button
-          type="button"
+        <Chip
+          as="button"
+          caps
+          mono
+          tone={unread ? "accent" : "outline"}
           data-thread-jump={unread ? "unread" : "foot"}
           aria-label={threadJumpLabel(unread?.count ?? 0)}
           aria-keyshortcuts={jumpKeys["aria-keyshortcuts"]}
@@ -1074,7 +1084,7 @@ export function MessageList({
         >
           {threadJumpWords(unread?.count ?? 0)}
           {jumpKeys.keys && <span data-thread-jump-key="">{jumpKeys.keys}</span>}
-        </button>
+        </Chip>
       )}
     </div>
   );

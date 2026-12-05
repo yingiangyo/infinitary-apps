@@ -7,7 +7,7 @@ import { levelDefaultReasoning } from "@shared/routingPolicy";
 import type React from "react";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Button, IconButton, Input, SlotBadge, Switch, useRestLabel } from "../design";
+import { Button, Chip, IconButton, Input, SlotBadge, Switch, useRestLabel } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { fixedKeys } from "../design/core/fixedKeys";
 import {
@@ -338,7 +338,11 @@ export function ModelLevels({
           </span>
         )}
         {model.place && <span className="fm-models-place">{model.place}</span>}
-        {model.isNew && <span className="fm-models-new" data-micro-label="" data-tone="accent">{m.settingsLevelsNew()}</span>}
+        {model.isNew && (
+          <span className="fm-models-new" data-micro-label="" data-tone="accent">
+            {m.settingsLevelsNew()}
+          </span>
+        )}
       </>
     );
   };
@@ -347,11 +351,11 @@ export function ModelLevels({
     const key = offeringKey(model);
     const pinned = isPinned(model);
     return (
-      <span
+      <Chip
         key={key}
         className="fm-models-chip"
         data-model-row={key}
-        data-selected={selectedKey === key ? "" : undefined}
+        selected={selectedKey === key}
         data-pinned={pinned ? "" : undefined}
         data-picked={drag?.key === key && drag.from === level ? "" : undefined}
       >
@@ -390,7 +394,7 @@ export function ModelLevels({
             ×
           </PillRemove>
         )}
-      </span>
+      </Chip>
     );
   };
 
@@ -537,7 +541,8 @@ export function ModelLevels({
             {moreMatches.length > 0 && (
               <>
                 <span
-                  className="fm-models-label" data-micro-label=""
+                  className="fm-models-label"
+                  data-micro-label=""
                   style={{ padding: "var(--space-2) var(--space-2) var(--space-1)" }}
                 >
                   {m.settingsLevelsPickerMore()}
@@ -591,7 +596,9 @@ export function ModelLevels({
           className="fm-models-checks"
           style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}
         >
-          <span className="fm-models-label" data-micro-label="">{m.settingsLevelsPanelLevels()}</span>
+          <span className="fm-models-label" data-micro-label="">
+            {m.settingsLevelsPanelLevels()}
+          </span>
           {SLOTS.map((slot) => {
             const used = model.slots.includes(slot);
             return (
@@ -695,7 +702,9 @@ export function ModelLevels({
             data-drop={offPlan?.kind}
           >
             <div className="fm-models-lane-head">
-              <span className="fm-models-label" data-micro-label="">{m.settingsLevelsNotInUse()}</span>
+              <span className="fm-models-label" data-micro-label="">
+                {m.settingsLevelsNotInUse()}
+              </span>
               <span className="fm-models-hint">{m.settingsLevelsNotInUseHint()}</span>
             </div>
             <div className="fm-models-chips">
@@ -717,7 +726,7 @@ export function ModelLevels({
       {drag &&
         dragged &&
         createPortal(
-          <span
+          <Chip
             ref={ghost}
             className="fm-models-chip fm-models-ghost"
             data-pinned={isPinned(dragged) ? "" : undefined}
@@ -730,7 +739,7 @@ export function ModelLevels({
           >
             <span className="fm-models-chip-name">{face(dragged)}</span>
             {drag.from !== "off" && <span className="fm-models-chip-x">×</span>}
-          </span>,
+          </Chip>,
           document.body,
         )}
     </div>

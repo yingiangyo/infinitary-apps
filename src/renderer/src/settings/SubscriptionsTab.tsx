@@ -36,7 +36,16 @@ import {
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import type { RowMenuItem } from "../design";
-import { Button, Input, MicroLabel, QuotaMicroMeter, RowMenu, StatusDot, Switch } from "../design";
+import {
+  Button,
+  Chip,
+  Input,
+  MicroLabel,
+  QuotaMicroMeter,
+  RowMenu,
+  StatusDot,
+  Switch,
+} from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useRestLabel } from "../design/core/restLabel";
 import { clockOf, offersKeepGoing, rowView } from "./accountRows";
@@ -208,14 +217,24 @@ export function FirstmateAccountSelect({
 function AccountMark({
   words,
   style,
+  chip,
   children,
   ...data
 }: {
   words: string;
-  style: React.CSSProperties;
+  style?: React.CSSProperties;
+  /** Drawn as an accent Chip rather than a bare glyph. */
+  chip?: boolean;
   children: React.ReactNode;
 } & Record<`data-${string}`, string>) {
   const rest = useRestLabel(words, { fact: true });
+  if (chip)
+    return (
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: a fact shown on rest is a stop of its own, so the keyboard reads it as the pointer does
+      <Chip tone="accent" caps mono role="img" aria-label={words} tabIndex={0} {...rest} {...data}>
+        {children}
+      </Chip>
+    );
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: a fact shown on rest is a stop of its own, so the keyboard reads it as the pointer does
     <span role="img" aria-label={words} tabIndex={0} {...rest} {...data} style={style}>
@@ -600,18 +619,7 @@ export function AccountRow({
                   <AccountMark
                     words={SUBSCRIPTIONS_WORDS.firstmateAccountTagTitle}
                     data-firstmate-account=""
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 10,
-                      letterSpacing: "var(--tracking-label)",
-                      textTransform: "uppercase",
-                      color: "var(--accent)",
-                      border: "1px solid var(--line-2)",
-                      borderRadius: "var(--radius-s)",
-                      padding: "1px 6px",
-                      whiteSpace: "nowrap",
-                      lineHeight: 1.4,
-                    }}
+                    chip
                   >
                     {SUBSCRIPTIONS_WORDS.firstmateAccountTag}
                   </AccountMark>

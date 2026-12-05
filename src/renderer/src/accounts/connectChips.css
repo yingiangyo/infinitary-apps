@@ -17,43 +17,12 @@
   gap: 8px;
 }
 
-.fm-connect-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: transparent;
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-pill);
-  padding: 3px 10px;
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  color: var(--fg-2);
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
-}
-
 .fm-connect-chips[data-connect-chips="stage"] .fm-connect-chip {
-  padding: 4px 12px 4px 9px;
+  min-block-size: var(--control-h-md);
+  padding-inline: var(--space-3);
   font-size: var(--text-sm);
   color: var(--fg-1);
   background: var(--bg-1);
-}
-
-.fm-connect-chip:hover:not(:disabled, [aria-disabled="true"]) {
-  background: var(--bg-3);
-  color: var(--fg-1);
-  border-color: var(--line-2);
-}
-
-/* A chip off for a reason stays a Tab stop (aria-disabled) and looks the same. */
-.fm-connect-chip:disabled,
-.fm-connect-chip[aria-disabled="true"] {
-  cursor: default;
-  opacity: 0.5;
 }
 
 .fm-connect-chip-note {

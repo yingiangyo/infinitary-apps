@@ -31,3 +31,109 @@
   font-weight: var(--weight-regular);
   letter-spacing: 0;
 }
+
+/* The chip (design/core/Chip.tsx): a short mark or a small choice at a
+   control height. Tone is data-tone, a selected one is the accent. */
+[data-chip] {
+  --chip-fg: var(--fg-2);
+  --chip-bg: transparent;
+  --chip-line: var(--line-1);
+  --chip-hover: var(--hover-bg);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-h-sm);
+  padding-inline: var(--space-2);
+  border: 1px solid var(--chip-line);
+  border-radius: var(--radius-s);
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+[data-chip][data-tone="neutral"] {
+  --chip-bg: var(--bg-3);
+  --chip-line: transparent;
+}
+[data-chip][data-tone="accent"],
+[data-chip][data-selected] {
+  --chip-fg: var(--accent);
+  --chip-bg: var(--accent-dim);
+  --chip-line: var(--accent);
+}
+[data-chip][data-tone="ok"] {
+  --chip-fg: var(--ok);
+  --chip-bg: var(--ok-dim);
+  --chip-line: transparent;
+}
+[data-chip][data-tone="warn"] {
+  --chip-fg: var(--warn);
+  --chip-bg: var(--warn-dim);
+  --chip-line: transparent;
+}
+[data-chip][data-tone="danger"] {
+  --chip-fg: var(--danger);
+  --chip-bg: var(--danger-dim);
+  --chip-line: transparent;
+}
+[data-chip][data-tone="accent"]:not([data-selected]) {
+  --chip-line: transparent;
+}
+[data-chip][data-tone="ok"],
+[data-chip][data-tone="warn"],
+[data-chip][data-tone="danger"],
+[data-chip][data-tone="accent"] {
+  --chip-hover: color-mix(in srgb, var(--chip-fg) 16%, var(--chip-bg));
+}
+[data-chip][data-size="md"] {
+  min-block-size: var(--control-h-md);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+}
+[data-chip][data-caps] {
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+[data-chip][data-mono] {
+  font-family: var(--font-mono);
+}
+[data-chip-dot] {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+button[data-chip] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+@media (hover: hover) and (pointer: fine) {
+  button[data-chip]:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--chip-hover);
+    border-color: var(--line-2);
+  }
+  button[data-chip][data-selected]:hover:not(:disabled, [aria-disabled="true"]) {
+    border-color: var(--accent);
+  }
+}
+button[data-chip]:active:not(:disabled, [aria-disabled="true"]) {
+  scale: 0.97;
+}
+/* A chip off for a reason stays a Tab stop (aria-disabled) and looks the same. */
+[data-chip]:disabled,
+[data-chip][aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  button[data-chip]:active:not(:disabled, [aria-disabled="true"]) {
+    scale: 1;
+  }
+}

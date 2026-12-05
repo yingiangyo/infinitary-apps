@@ -26,7 +26,7 @@ import type { DeviceSignIns } from "@shared/signIns";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../accounts/connectChips.css";
 import { useShellStore } from "../app/store";
-import { RowMenu } from "../design";
+import { Chip, RowMenu } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useHereAs } from "../devices/useFirstMatePlace";
 import { isView, updateThereWords } from "../devices/viewWords";
@@ -1427,8 +1427,11 @@ export function DevicesTabView(
             <AddingRow key={mac.address} mac={mac} />
           ))}
         <div className="fm-devices-foot">
-          <span className="fm-devices-foot-label" data-micro-label="">{m.settingsDevicesAdd()}</span>
-          <button
+          <span className="fm-devices-foot-label" data-micro-label="">
+            {m.settingsDevicesAdd()}
+          </span>
+          <Chip
+            as="button"
             type="button"
             className="fm-connect-chip"
             data-device-add="mac"
@@ -1438,8 +1441,9 @@ export function DevicesTabView(
           >
             {plusIcon}
             <span>{m.settingsDevicesAddComputer()}</span>
-          </button>
-          <button
+          </Chip>
+          <Chip
+            as="button"
             type="button"
             className="fm-connect-chip"
             data-device-add="phone"
@@ -1448,8 +1452,9 @@ export function DevicesTabView(
           >
             {plusIcon}
             <span>{m.settingsDevicesAddPhone()}</span>
-          </button>
-          <button
+          </Chip>
+          <Chip
+            as="button"
             type="button"
             className="fm-connect-chip"
             data-device-add="user"
@@ -1458,7 +1463,7 @@ export function DevicesTabView(
           >
             {plusIcon}
             <span>{m.settingsDevicesAddUser()}</span>
-          </button>
+          </Chip>
         </div>
         {props.askingAddress && !props.packageUpdate && <AddressQuestion {...props} />}
         {props.confirming && <ConfirmQuestion question={props.confirming} {...props} />}

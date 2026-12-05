@@ -1,7 +1,7 @@
 import { CUSTOM_READS_PICTURES, CUSTOM_TOKEN_FAILURE, type CustomApiView } from "@shared/customApi";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
-import { Badge, Button, StatusDot } from "../design";
+import { Badge, Button, Chip, StatusDot } from "../design";
 import { CustomReasoningStatus } from "./CustomReasoningStatus";
 import { CUSTOM_EXCEPTION_WORDS } from "./customApiFailures";
 import "./customApi.css";
@@ -103,18 +103,19 @@ export function RemoteCustomConnection({
         <h3>{view.label}</h3>
         <span className="fm-custom-mono fm-custom-address">{view.baseUrl}</span>
         {view.baseUrl.startsWith("http:") && (
-          <span className="fm-custom-tag" data-tone="warn">
+          <Chip mono className="fm-custom-tag" tone="warn">
             {m.accountsCustomApiUnencrypted()}
-          </span>
+          </Chip>
         )}
         {view.home && (
-          <span className="fm-custom-tag" data-custom-home-tag>
+          <Chip mono className="fm-custom-tag" data-custom-home-tag>
             {m.accountsCustomApiHomeTag({ home: home.this })}
-          </span>
+          </Chip>
         )}
-        <span
+        <Chip
+          mono
           className="fm-custom-tag"
-          data-tone={view.tokenCommandFailed ? "danger" : ready ? "ok" : "idle"}
+          tone={view.tokenCommandFailed ? "danger" : ready ? "ok" : "outline"}
         >
           {view.tokenCommandFailed
             ? CUSTOM_TOKEN_FAILURE.status
@@ -125,7 +126,7 @@ export function RemoteCustomConnection({
                 : checked
                   ? m.accountsCustomApiStatusPaused()
                   : m.accountsCustomApiStatusPausedNotChecked()}
-        </span>
+        </Chip>
         <span className="fm-custom-acts">
           {replaced ? null : view.home?.state === "changed" && homeDefinition ? (
             <Button variant="secondary" size="sm" onClick={() => setEditing(true)}>
@@ -336,26 +337,29 @@ export function CustomApiAccountsSection() {
               <h3>{view.label}</h3>
               <span className="fm-custom-mono fm-custom-address">{view.baseUrl}</span>
               {view.baseUrl.startsWith("http:") && (
-                <span className="fm-custom-tag" data-tone="warn">
+                <Chip mono className="fm-custom-tag" tone="warn">
                   {m.accountsCustomApiUnencrypted()}
-                </span>
+                </Chip>
               )}
               {view.tokenCommand && (
-                <span className="fm-custom-tag">{m.accountsCustomApiTokenCommand()}</span>
+                <Chip mono className="fm-custom-tag">
+                  {m.accountsCustomApiTokenCommand()}
+                </Chip>
               )}
               {view.addressException && (
-                <span className="fm-custom-tag" data-tone="warn">
+                <Chip mono className="fm-custom-tag" tone="warn">
                   {CUSTOM_EXCEPTION_WORDS.tag}
-                </span>
+                </Chip>
               )}
               {view.file && (
-                <span className="fm-custom-tag" data-custom-file-tag>
+                <Chip mono className="fm-custom-tag" data-custom-file-tag>
                   {m.accountsCustomApiFileTag()}
-                </span>
+                </Chip>
               )}
-              <span
+              <Chip
+                mono
                 className="fm-custom-tag"
-                data-tone={view.tokenCommandFailed ? "danger" : ready ? "ok" : "idle"}
+                tone={view.tokenCommandFailed ? "danger" : ready ? "ok" : "outline"}
               >
                 {view.tokenCommandFailed
                   ? CUSTOM_TOKEN_FAILURE.status
@@ -364,7 +368,7 @@ export function CustomApiAccountsSection() {
                     : checked
                       ? m.accountsCustomApiStatusPaused()
                       : m.accountsCustomApiStatusPausedNotChecked()}
-              </span>
+              </Chip>
               <span className="fm-custom-acts">
                 {replaced ? null : view.file?.state === "changed" && fromFile?.definition ? (
                   <Button variant="secondary" size="sm" onClick={() => setApproving(view)}>

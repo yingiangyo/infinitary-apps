@@ -43,7 +43,7 @@ function trackStyle(disabled: boolean | undefined): CSSProperties {
     padding: "var(--space-1)",
     background: "var(--bg-0)",
     border: "1px solid var(--line-1)",
-    borderRadius: "var(--radius-pill)",
+    borderRadius: "var(--radius-s)",
     opacity: disabled ? 0.4 : 1,
     pointerEvents: disabled ? "none" : "auto",
   };
@@ -60,12 +60,12 @@ function pillStyle(checked: boolean, disabled: boolean | undefined): CSSProperti
     fontSize: "var(--text-xs)",
     fontWeight: 500,
     lineHeight: 1,
-    height: "var(--space-5)",
+    height: "var(--control-h-sm)",
     padding: "0 var(--space-3)",
     color: checked ? "var(--accent)" : "var(--fg-3)",
     background: checked ? "var(--accent-dim)" : "transparent",
     border: `1px solid ${checked ? "var(--accent)" : "var(--line-1)"}`,
-    borderRadius: "var(--radius-pill)",
+    borderRadius: "var(--radius-s)",
     cursor: disabled ? "default" : "pointer",
     whiteSpace: "nowrap",
   };

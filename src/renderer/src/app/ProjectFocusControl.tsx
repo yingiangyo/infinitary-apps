@@ -3,7 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { elsewhereWords, type ProjectPill } from "@shared/projectFocus";
 import type React from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { IconButton } from "../design";
+import { Chip, IconButton } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
 import { motionToken } from "../design/motion";
 import { type CommandKeys, useCommandKeys } from "./keyHints";
@@ -138,11 +138,13 @@ function OptionPill({
   );
   return (
     // biome-ignore lint/a11y/useSemanticElements: a native radio cannot hold the pill's counts it is drawn with
-    <button
+    <Chip
+      as="button"
       {...rest}
       ref={ref}
       type="button"
       role="radio"
+      selected={checked}
       className="fm-pf-pill fm-pf-slide"
       aria-checked={checked ? "true" : "false"}
       aria-label={wordsOf(item.name, item.waiting, item.working)}
@@ -174,7 +176,7 @@ function OptionPill({
     >
       {item.name}
       <Counts waiting={item.waiting} working={item.working} />
-    </button>
+    </Chip>
   );
 }
 
@@ -464,7 +466,8 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
           ))}
       </div>
       {hidden.length > 0 && !measuring && (
-        <button
+        <Chip
+          as="button"
           ref={moreRef}
           type="button"
           className="fm-pf-pill fm-pf-slide"
@@ -482,7 +485,7 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
         >
           <span className="fm-pf-n" style={{ color: "inherit" }}>{`+${hidden.length}`}</span>
           <Counts waiting={hiddenWaiting} working={0} />
-        </button>
+        </Chip>
       )}
       <span className="fm-pf-slide" style={slide("fold", shownIds.length + 2)}>
         <IconButton
@@ -537,10 +540,12 @@ function SummaryPill({
     [ref, restRef],
   );
   return (
-    <button
+    <Chip
+      as="button"
       {...rest}
       ref={setRef}
       type="button"
+      selected={focused}
       className="fm-pf-pill"
       data-project-focus-pill=""
       data-pf-focused={focused ? "" : undefined}
@@ -554,7 +559,7 @@ function SummaryPill({
       {name}
       <Counts waiting={waiting} working={working} />
       <span className="fm-pf-arrow">{arrow(false)}</span>
-    </button>
+    </Chip>
   );
 }
 

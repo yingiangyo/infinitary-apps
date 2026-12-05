@@ -7,7 +7,7 @@ import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { useCardSound } from "../cards/playingSound";
 import { onReducedMotionChange, prefersReducedMotion } from "../character/reducedMotion";
-import { IconButton } from "../design";
+import { Chip, IconButton } from "../design";
 import { readAmbientBands } from "./ambient";
 import {
   describeOwnStyle,
@@ -235,7 +235,7 @@ export function AmbientSoundControl() {
         <SoundMark off={off} hushed={hushed} silent={volume === 0} />
       </IconButton>
       <div className="ambient-volume-reveal" data-open={open || undefined} inert={!open}>
-        <div className="ambient-volume-pill">
+        <Chip as="div" mono className="ambient-volume-pill">
           <button
             ref={name}
             type="button"
@@ -288,7 +288,7 @@ export function AmbientSoundControl() {
           <span className="ambient-volume-percent" aria-hidden="true">
             {volume}%
           </span>
-        </div>
+        </Chip>
       </div>
     </div>
   );

@@ -54,15 +54,9 @@
 
 .ambient-volume-pill {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  height: 28px;
   padding-inline: 3px var(--space-2);
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-pill);
   background: var(--bg-2);
-  color: var(--fg-2);
-  font: var(--text-xs) var(--font-mono);
+  font-weight: var(--weight-regular);
 }
 
 .ambient-volume-percent {
