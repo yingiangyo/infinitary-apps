@@ -24,7 +24,7 @@ The gated line fits the disabled input whole.
 
 Shape: one line is exactly `--prompt-height` tall (a line of draft over the tool row, `--space-3` above the draft and `--space-2` around the row), square at `--prompt-radius` (`--radius-m`) at every height.
 The draft is a textarea at `--text-md` on `--leading-body`, reading from the left; the empty hint reads from the left too.
-It grows one line at a time, instantly, up to 8 lines, or less when its top would reach the first mate's frame (about 5 lines at the 960 × 640 minimum window), and then scrolls inside.
+It grows one line at a time, instantly, up to 8 lines, or less when its top would reach the first mate's frame (about 6 lines at the 960 × 640 minimum window), and then scrolls inside.
 The tool row is one `--control-h-md` tall and never grows with the draft.
 The shell stays clear at every height - its hairline alone, never acrylic, never blur.
 In the card overlay (`docs/card-overlay.md`) the same input hangs 12px under the pager, typed only, no wider than the card or 560px, on the overlay's surface (`--bg-1`, `--line-1`, `--shadow-overlay`) so it reads over any scene; the newest round above it stands on the same surface at `--radius-m`.
@@ -38,7 +38,7 @@ Short windows: in a page shorter than 864 px (a 1280 × 720 window, or a larger 
 The input is centered on the window, at most 560 px wide and `--space-4` clear of each docked rail, and never narrower than 328 px, its width with Activity and Tasks both expanded in the 960 px window at 100%, where every hint has a form that fits its line.
 Where a larger Size would leave it less, the docked rails fold for it as they do for a card, with or without a card up: their panels go out of sight, keep running and keep their saved choices, and come back when a wider window or a smaller Size gives the room back.
 The input is never drawn over a collapsed side panel's header at a rail's foot, which takes no card room and so can sit under it in a narrow window: with no card up, the input's foot stands on the highest such header it shares columns with; while a card is up, those headers step aside (hidden in place, their pages running) and the input keeps its foot, so the card keeps its room, and they come back when the last card goes.
-Its growth is the runtime variable `--prompt-rise` (its height minus `--prompt-height`, plus the last turn's share while it shows (`lastTurnRise`: 76 px with two rounds, 22 px with one); the host writes it on the document, it is not a token).
+Its growth is the runtime variable `--prompt-rise` (its height minus 52 px, the one-line height the stage's air was drawn for, plus the last turn's share while it shows (`lastTurnRise`: 76 px with two rounds, 22 px with one); the host writes it on the document, it is not a token).
 The first mate and the card lift by half of it; the card's height cap shrinks by all of it, so the air between a tall card and the input never closes (the card body scrolls); the last turn rides above the input's top edge.
 The lift eases over `--dur-fast` on `--ease-out`, and nothing moves under reduced motion.
 Per-line growth itself is instant.

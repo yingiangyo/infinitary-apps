@@ -104,7 +104,7 @@ The Edit menu's Redo item reaches the page only when the platform has something 
   That window at 100% leaves the input 328px, the narrowest it is drawn: where a larger Size would leave it less between docked panels, the panels fold away instead (`docs/renderer.md`, "Docked rails and the input's room").
   The voice hint has a shortest form too, "hold right ⌥ to talk", for a key whose name is longer than a Mac's glyph: at that window Linux's "press/hold right Ctrl to talk" is a few pixels too wide, and "hold right Ctrl to talk" fits.
   The first-run hint has the same form before its frame, "give your first mate a task, or hold right ⌥ to talk": at the default window Linux's full first-run hint is too wide, and that one fits.
-- The room: the shell is at most `promptShellMax(innerHeight)` tall, which puts its top exactly at the first mate's frame bottom once the frame has lifted (8 lines at 800 px, about 5 at the 640 px minimum), less `LAST_TURN_RISE` while the last turn shows, and less what collapsed panel headers lift its foot by.
+- The room: the shell is at most `promptShellMax(innerHeight)` tall, which puts its top exactly at the first mate's frame bottom once the frame has lifted (8 lines at 800 px, about 6 at the 640 px minimum), less `LAST_TURN_RISE` while the last turn shows, and less what collapsed panel headers lift its foot by.
 - Multi-line means a line break, a wrap, or a chip.
   Then the tool row shows its hint beside Add files, ahead of the count and send.
   A first word that starts with `/` and could still be `/feedback` shows the hint too, naming the command: "/feedback: tell Infinitary's maker about a problem or an idea" (`typingSlashCommand`; `docs/feedback.md`).

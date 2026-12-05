@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   MATE_FRAME,
   PROMPT_FLOOR,
-  PROMPT_HEIGHT,
+  PROMPT_STAGE_BASE,
   promptShellMax,
   STAGE_LIFT,
 } from "./promptGeometry";
 
 function edges(height: number, shell: number) {
-  const rise = shell - PROMPT_HEIGHT;
+  const rise = shell - PROMPT_STAGE_BASE;
   return {
     frameBottom: height / 2 - STAGE_LIFT - rise / 2 + MATE_FRAME / 2,
     shellTop: height - PROMPT_FLOOR - shell,
@@ -26,11 +26,11 @@ describe("promptShellMax", () => {
     }
   });
 
-  it("leaves room for eight lines at 800 and about five at the 640 minimum", () => {
+  it("leaves room for eight lines at 800 and about six at the 640 minimum", () => {
     const line = 16 * 1.55;
     // The Field's chrome: border, the top padding, the tool row and the bottom padding.
     const chrome = 2 + 12 + 32 + 8;
     expect(Math.floor((promptShellMax(800) - chrome) / line)).toBeGreaterThanOrEqual(8);
-    expect(Math.floor((promptShellMax(640) - chrome) / line)).toBe(5);
+    expect(Math.floor((promptShellMax(640) - chrome) / line)).toBe(6);
   });
 });

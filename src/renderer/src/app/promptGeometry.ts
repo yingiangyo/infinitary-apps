@@ -9,6 +9,14 @@
 export const PROMPT_FLOOR = 96;
 /** One line over the tool row: the Field (`--prompt-height`). */
 export const PROMPT_HEIGHT = 80;
+/**
+ * The one-line height the stage's air was drawn for (the old pill's 52px).
+ * The card's height cap and the Firstmate's lift measure the composer's rise
+ * from it, so a Field `PROMPT_STAGE_EXTRA` taller than the pill keeps the same
+ * air between the pager and the input and the same room for the card.
+ */
+export const PROMPT_STAGE_BASE = 52;
+export const PROMPT_STAGE_EXTRA = PROMPT_HEIGHT - PROMPT_STAGE_BASE;
 /** The Firstmate and the card are centred this far above the stage's middle. */
 export const STAGE_LIFT = 60;
 /** The Firstmate's frame (HomeMate's `size`). */
@@ -74,7 +82,7 @@ export function promptFoldsRails(windowWidth: number, left: number, right: numbe
  * The tallest the input's shell may be in a window `windowHeight` tall.
  *
  * With the shell `h` tall its top is at `H - PROMPT_FLOOR - h`, and the
- * frame's bottom at `H/2 - STAGE_LIFT - (h - PROMPT_HEIGHT)/2 + MATE_FRAME/2`.
+ * frame's bottom at `H/2 - STAGE_LIFT - (h - PROMPT_STAGE_BASE)/2 + MATE_FRAME/2`.
  * Keeping the first at or below the second gives this bound: 376 px in an
  * 800 px window (8 lines fit), 216 px at the 640 px minimum (about 6).
  * A window a larger size makes shorter than that gives back the stage's air
@@ -84,5 +92,5 @@ export function promptFoldsRails(windowWidth: number, left: number, right: numbe
  * than the frame does, so HomePrompt takes the lift off this bound.
  */
 export function promptShellMax(windowHeight: number): number {
-  return windowHeight - 2 * PROMPT_FLOOR + 2 * STAGE_LIFT - MATE_FRAME - PROMPT_HEIGHT;
+  return windowHeight - 2 * PROMPT_FLOOR + 2 * STAGE_LIFT - MATE_FRAME - PROMPT_STAGE_BASE;
 }

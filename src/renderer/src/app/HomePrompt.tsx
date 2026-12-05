@@ -29,7 +29,13 @@ import { focusTakenElsewhere } from "./focusRecovery";
 import { useCommandKeys } from "./keyHints";
 import { LastTurn, useCardUp } from "./LastTurn";
 import { usePromptFoot } from "./promptFoot";
-import { lastTurnLane, lastTurnRise, promptFoldsRails, promptShellMax } from "./promptGeometry";
+import {
+  lastTurnLane,
+  lastTurnRise,
+  PROMPT_STAGE_EXTRA,
+  promptFoldsRails,
+  promptShellMax,
+} from "./promptGeometry";
 import { foldRails, useShellLayout } from "./shellLayout";
 import { useShellStore } from "./store";
 import { shownStrip, stripRoundHeight } from "./strip";
@@ -237,7 +243,7 @@ export const HomePrompt = memo(function HomePrompt() {
       const oneLine = Number.parseFloat(getComputedStyle(shell).minHeight) || 0;
       const growth = Math.max(0, shell.getBoundingClientRect().height - oneLine);
       root.style.setProperty("--prompt-growth", `${growth}px`);
-      root.style.setProperty("--prompt-rise", `${growth + laneRise}px`);
+      root.style.setProperty("--prompt-rise", `${growth + laneRise + PROMPT_STAGE_EXTRA}px`);
     };
     const observer = new ResizeObserver(publish);
     observer.observe(shell);
