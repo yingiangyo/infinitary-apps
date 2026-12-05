@@ -1234,6 +1234,8 @@ A project-access failure remains unknown; a generic forge sign-in cannot prove a
 
 Placement renews demand on the existing `ComputerResourceFeed`, shared with screens and permitted panels; it creates no sampler or second timer.
 A start awaits the shared in-flight resource round through `readCurrent`, so an initially empty cache cannot repeatedly miss the ready sweep.
+It finishes that round before it starts its probes of each computer (`readPlacementFacts`), never beside them: a quiet feed's first window is a quarter second, which the processes those probes start can fill, so a reading taken beside them counts Automatic's own probes as the computer's load.
+A computer whose reading covers less than a second and leaves it short of processors for the task is read again over the feed's next round (`readNext`) before Automatic can refuse it: a quarter second can fall wholly inside a short burst of other work, while the next round measures on from its end, nearly two seconds.
 `TaskService.placement.commitPlacement` evaluates all durable pending commitments and writes the choice and stable preparation order in one transaction before asynchronous preparation.
 Commitment records one bounded historical snapshot with the chosen computer, model, demand, candidate reading ages, pending capacity and typed rejection reasons.
 `preparationStarted` is written before work begins; a closed unsent commitment can be released without guessing.
@@ -1478,6 +1480,8 @@ Nothing of the home's sign-ins is sent here, and nothing of these goes to the ho
   A computer older than that contract omits both, and the home shows the chip disabled.
   A sign-in runs the provider's own flow into this computer's store, and each step - a prompt, a link or a code to read, its end - goes to the home once as `inf:work:sign-in`, asked while the home is in reach and never again.
   Nothing opens a browser here: the link is the captain's to open, on the home's screen.
+  The home draws this computer's accounts with the same group as its own (`AccountGroup`, `src/renderer/src/settings/AccountGroup.tsx`): the same order, rows, menu and sign-in step (`SignInStep`), a refused change's words under its row, and the same custom connection block (`CustomConnection`); only the paste-back step, the capability and out-of-reach notes, Retry, the first mate's own account and model controls, the connection file and the home's Use on buttons that copy a connection to another computer differ by place; each row's and block's Use on project list is the same on both.
+  A card's Sign in for an account here lands on its row in this computer's group; while this computer is reconnecting, out of reach or older, its row says so, and the sign-in starts once when it is back while Settings stays open (`arrivalNext`).
   A browser sign-in whose link sends the browser back to the Mac it opens on (Codex's `localhost:1455`, OpenRouter's own; `returnsToLoopback`, `src/shared/signIns.ts`) waits for that return here, where the captain's browser on another Mac never comes: its page cannot be reached there, so the home asks for that page's address, which Pi's flow takes whole, never a code its page does not show.
   Another user on the home's Mac shares its loopback, so the return reaches the sign-in here and it usually finishes by itself, with the address as the way back when it does not.
   Codex's code to read (Pi's "Device code login") needs no paste, but only once the person turns on device code login in ChatGPT's security settings, so the choice stays the captain's.
