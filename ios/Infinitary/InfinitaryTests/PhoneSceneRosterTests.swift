@@ -63,7 +63,7 @@ import XCTest
         let summary = "frames=\(frames.count) during_stall=\(during.count) stall_s=\(released - held)"
         print("NATIVE_SCENE_STALL \(summary)")
         XCTAssertGreaterThan(during.count, 1, "The scene draws while the main thread is held; \(summary)")
-        XCTAssertNotEqual(during.first?.rotation, during.last?.rotation, "The scene moves while the main thread is held; \(summary)")
+        XCTAssertNotEqual(during.first?.clock, during.last?.clock, "The scene moves while the main thread is held; \(summary)")
     }
 
     /// Approved batch gate: real task delivery facts name the batch; the native painter turns only an active batch.
@@ -97,8 +97,8 @@ import XCTest
                     picture.name = "native-scene-batch-gate-formations-dark"
                     picture.lifetime = .keepAlways; add(picture)
                 }
-                // Freeze solid orientation and placement so any pixel difference comes from the batch gate alone.
-                glyph.point = CGPoint(x: 60, y: 60); glyph.spin = 0
+                // Freeze placement so any pixel difference comes from the batch gate alone.
+                glyph.point = CGPoint(x: 60, y: 60)
                 let fixed = glyph
                 func picture(_ at: Double, _ still: Bool, _ theme: ColorScheme) throws -> UIImage {
                     let cache = CharacterPainter.Cache()
@@ -205,7 +205,6 @@ import XCTest
             XCTAssertFalse(homeCrew.isEmpty); XCTAssertTrue(homeCrew.allSatisfy { $0.px == ring["glyphPx"] })
             let advanced = motion.frame(roster: roster, now: 2, settled: false)
             XCTAssertEqual(advanced.glyphs.first { $0.task.id == remoteID }?.point, remote.point)
-            XCTAssertEqual(advanced.glyphs.first { $0.task.id == remoteID }?.spin, remote.spin)
             // INF-2566: the render thread draws on between touch-down and the tap's recognition (the phone check's iPhone
             // rest part missed an orbiting crewmate so), so a tap reads the frame on screen when the finger landed.
             let riding = PhoneSceneMotion()
