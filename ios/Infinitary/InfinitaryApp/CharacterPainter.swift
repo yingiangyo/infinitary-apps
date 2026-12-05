@@ -114,30 +114,31 @@ enum CharacterPainter {
                                   askew: p.mode == .confused ? band(et, 0.12, 0.12, 0.8, 0.14) : 0, lookX: look.x, lookY: look.y)
 
         // The points: each figure takes them somewhere, and a point away from the face is drawn as a dot where it is.
-        var points = TigerPoints(at: [])
+        var points: TigerPoints?
         let flight = p.cinch.map(CharacterCinch.motes)
         let figured = blackhole > 0.001 || constellation != nil || saturn > 0.001 || galaxy > 0.001 || variant == .sphere || nova != nil
             || meteor != nil || flight != nil
         var trails: [(point: CGPoint, angle: Double, k: Double)] = [], glints: [(point: CGPoint, q: Double)] = []
         if figured {
-            points = TigerPoints(at: TigerStage.landings(c: c, faceWidth: faceWidth, body: home))
-            CharacterBlackhole.place(blackhole, points: &points, c: c, r: radius, time: time)
-            if let variant, let constellation { CharacterSky.place(variant, constellation, k: sky, points: &points, c: c, r: radius, time: time) }
-            CharacterSky.place(saturn: saturn, points: &points, c: c, r: radius, time: time)
-            CharacterSky.place(galaxy: galaxy, points: &points, c: c, r: radius, time: time)
-            if variant == .sphere { CharacterWarp.place(sphere: et, points: &points, c: c, r: radius, time: time) }
-            if nova != nil { trails = CharacterSupernova.place(nova: et, points: &points, c: c, r: radius, time: time) }
-            if variant == .storm { glints = CharacterMeteors.place(storm: et, points: &points) }
+            var placed = TigerPoints(at: TigerStage.landings(c: c, faceWidth: faceWidth, body: home))
+            CharacterBlackhole.place(blackhole, points: &placed, c: c, r: radius, time: time)
+            if let variant, let constellation { CharacterSky.place(variant, constellation, k: sky, points: &placed, c: c, r: radius, time: time) }
+            CharacterSky.place(saturn: saturn, points: &placed, c: c, r: radius, time: time)
+            CharacterSky.place(galaxy: galaxy, points: &placed, c: c, r: radius, time: time)
+            if variant == .sphere { CharacterWarp.place(sphere: et, points: &placed, c: c, r: radius, time: time) }
+            if nova != nil { trails = CharacterSupernova.place(nova: et, points: &placed, c: c, r: radius, time: time) }
+            if variant == .storm { glints = CharacterMeteors.place(storm: et, points: &placed) }
             // In the hush each point twinkles as a star on the tiger, and a meteor's light lights it.
             if hush > 0.001 || meteorLit > 0.001 {
                 for i in 0..<16 {
                     let star = hush * (0.5 + 0.5 * twinkle(time * 3.1 + Double(i) * 2.3))
-                    points.white[i] = max(points.white[i], 0.55 * star, 0.8 * meteorLit)
+                    placed.white[i] = max(placed.white[i], 0.55 * star, 0.8 * meteorLit)
                 }
             }
+            points = placed
         }
         // The tiger fades toward a ghost by how far its points have gone.
-        let shown = (1 - (1 - moves.ghost) * min(1, points.away)) * (1 - 0.58 * hush) * dim
+        let shown = (1 - (1 - moves.ghost) * min(1, points?.away ?? 0)) * (1 - 0.58 * hush) * dim
 
         // The figures that sit behind the tiger.
         CharacterBlackhole.drawUnder(blackhole, c: c, r: radius, ink: ink, in: &context)
@@ -175,7 +176,7 @@ enum CharacterPainter {
         TigerPainter.draw(drawn, masks: TigerPainter.firstMasks, in: context)
 
         // The points that are away: each a dot where it is, lit while it is a lit star.
-        if figured {
+        if let points {
             let unit = s / 280
             for i in 0..<16 {
                 let gone = max(points.gone[i], points.storm[i]), lit = points.white[i]
@@ -191,11 +192,11 @@ enum CharacterPainter {
         if !glints.isEmpty { CharacterMeteors.drawGlints(glints, wire: face, background: bg, boost: 1, k: s / 280, in: &context) }
         if let constellation { CharacterSky.drawConstellation(constellation, k: sky, et: et, c: c, r: radius, ink: ink, in: &context) }
         CharacterSky.drawSaturnOver(k: saturn, c: c, r: radius, ink: ink, in: &context)
-        if let frame = p.cinch, let flight, p.cinchGate > 0.01, !p.still {
+        if let frame = p.cinch, let flight, let points, p.cinchGate > 0.01, !p.still {
             CharacterCinch.drawOver(frame, motes: flight.motes, k: p.cinchK, gate: p.cinchGate, c: c, r0: s * moves.cinchRingShare, size: s,
                                     corners: points.at, bright: face, in: &context)
         }
-        if blackhole > 0.001 {
+        if blackhole > 0.001, let points {
             // The black hole's two eye lights, caught in the disk: the far one rides up the lensed arc.
             CharacterBlackhole.drawOver(blackhole, points: points, c: c, r: radius, time: time, ink: ink, in: &context)
             let spots = TigerPainter.eyeSpots(tiger)
