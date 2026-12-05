@@ -583,6 +583,7 @@ function MoreMenu({
     <div
       ref={ref}
       className="fm-pf-menu"
+      data-menu-panel=""
       role="menu"
       aria-label={m.shellProjectMoreMenu()}
       data-project-focus-menu=""
@@ -610,6 +611,7 @@ function MoreMenu({
           type="button"
           role="menuitemradio"
           className="fm-pf-item"
+          data-menu-row=""
           aria-checked={focus === project.id ? "true" : "false"}
           data-project-focus-option={project.key}
           onClick={() => onPick(project.id)}

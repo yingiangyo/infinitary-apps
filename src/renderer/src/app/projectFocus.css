@@ -114,36 +114,10 @@
 .fm-pf-menu {
   position: absolute;
   top: 44px;
-  z-index: 5;
+  z-index: var(--z-menu);
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 4px;
-  background: var(--bg-2);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-m);
-  box-shadow: var(--shadow-overlay, 0 8px 24px rgba(0, 0, 0, 0.4));
-}
-
-.fm-pf-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: 26px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: var(--radius-s);
-  background: transparent;
-  color: var(--fg-2);
-  font: 500 var(--text-sm) / 1 var(--font-ui);
-  cursor: pointer;
-  white-space: nowrap;
-  text-align: start;
-}
-
-.fm-pf-item:hover {
-  background: var(--bg-3);
 }
 
 .fm-pf-item[aria-checked="true"] {

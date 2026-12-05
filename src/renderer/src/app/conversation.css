@@ -261,7 +261,6 @@
   overflow-wrap: anywhere;
 }
 
-.conversation-empty,
 .conversation-notice {
   margin: 0;
   color: var(--fg-3);

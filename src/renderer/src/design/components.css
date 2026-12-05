@@ -137,3 +137,39 @@ button[data-chip]:active:not(:disabled, [aria-disabled="true"]) {
     scale: 1;
   }
 }
+
+/* The menu panel (design/core/MenuPanel.tsx): the one surface of everything
+   that opens from a control and floats over the window, and its rows. */
+[data-menu-panel] {
+  box-sizing: border-box;
+  padding: var(--space-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-m);
+  background: var(--settings-solid-bg-2, var(--bg-2));
+  color: var(--fg-1);
+  box-shadow: var(--shadow-overlay);
+}
+[data-menu-row] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: var(--control-h-md);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-menu-row]:hover:not([aria-disabled="true"]) {
+    background: var(--hover-bg);
+  }
+}

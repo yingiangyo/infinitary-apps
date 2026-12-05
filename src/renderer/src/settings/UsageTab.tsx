@@ -22,7 +22,7 @@ import { type KeyboardEvent, type RefObject, useEffect, useRef, useState } from 
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { KeyedText } from "../cards/TaskKey";
-import { Button, GroupedPills } from "../design";
+import { Button, Empty, GroupedPills } from "../design";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { SectionLabel, SettingError } from "./settingRows";
 import { CostPerTask } from "./UsageCostPerTask";
@@ -249,11 +249,16 @@ function UsageBody({
   return (
     <>
       {summary.total.records === 0 ? (
-        <div className="fm-usage-empty" data-usage-empty="">
-          <h3>{m.settingsUsageEmptyTitle()}</h3>
-          <p className="fm-usage-muted">{m.settingsUsageEmptyLead()}</p>
-          <p className="fm-usage-muted">{m.settingsUsageEmptyNote()}</p>
-        </div>
+        <Empty
+          as="div"
+          align="center"
+          title={m.settingsUsageEmptyTitle()}
+          className="fm-usage-empty"
+          data-usage-empty=""
+        >
+          <p style={{ margin: 0 }}>{m.settingsUsageEmptyLead()}</p>
+          <p style={{ margin: 0 }}>{m.settingsUsageEmptyNote()}</p>
+        </Empty>
       ) : (
         <>
           <div className="fm-usage-readouts">

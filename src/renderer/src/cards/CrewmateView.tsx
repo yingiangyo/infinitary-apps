@@ -25,7 +25,7 @@ import { VoiceNotice } from "../app/VoiceNotice";
 import { crewmateDestination } from "../attachments/destinations";
 import { isPreparing } from "../attachments/intake";
 import { useFileIntake } from "../attachments/useFileIntake";
-import { IconButton, type ImageAttachment, KeyCap, StatusDot } from "../design";
+import { Empty, IconButton, type ImageAttachment, KeyCap, StatusDot } from "../design";
 import { CARD_MAX_HEIGHT, cardFloor } from "../design/cards/ResponseCard";
 import { ComposerCount, ComposerField } from "../design/core/ComposerField";
 import { thisDesktop } from "../design/core/desktop";
@@ -686,9 +686,9 @@ export function CrewmateView({
         />
       ) : (
         (transcript || transcriptFailed) && (
-          <div className="fm-crew-empty" data-crew-empty="">
+          <Empty as="div" className="fm-crew-empty" data-crew-empty="">
             {transcriptFailed ? WORDS.unreadable : WORDS.empty}
-          </div>
+          </Empty>
         )
       )}
     </div>

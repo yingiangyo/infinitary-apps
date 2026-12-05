@@ -58,18 +58,13 @@
 }
 .inf-annotation-popover {
   position: fixed;
-  z-index: 20;
+  z-index: var(--z-bar);
   box-sizing: border-box;
   width: 320px;
   max-width: calc(100vw - 16px);
   max-height: calc(100vh - 16px);
   overflow: auto;
   padding: var(--space-3);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-m);
-  background: var(--bg-2);
-  color: var(--fg-1);
-  box-shadow: var(--shadow-overlay);
   font: var(--text-sm) / var(--leading-body) var(--font-ui);
 }
 /* A note on a place is written over the picture viewer, which covers the window. */

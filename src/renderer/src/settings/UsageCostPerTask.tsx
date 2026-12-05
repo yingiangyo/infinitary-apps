@@ -12,6 +12,7 @@ import {
   type UsageUnit,
 } from "@shared/usage";
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
+import { Empty } from "../design";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { SettingError } from "./settingRows";
 import {
@@ -147,9 +148,9 @@ export function CostBody({
       {drawn ? (
         <CostChart series={series} unit={unit} since={costs.since} onPoint={setPointed} />
       ) : (
-        <p className="fm-usage-muted fm-usage-cost-empty" data-usage-cost-empty="">
+        <Empty align="center" className="fm-usage-cost-empty" data-usage-cost-empty="">
           {m.settingsUsageCostTooFew()}
-        </p>
+        </Empty>
       )}
       <p className="fm-usage-legend" data-usage-cost-legend="">
         {pointed ? costPointWords(pointed, unit) : costLegend(series, unit)}
@@ -436,10 +437,10 @@ function CostFilter<K extends string | null>({
         </span>
         {chevron}
       </summary>
-      <fieldset className="fm-usage-cost-menu" tabIndex={-1}>
+      <fieldset className="fm-usage-cost-menu" data-menu-panel="" tabIndex={-1}>
         <legend className="fm-usage-cost-menu-legend">{label}</legend>
         <div className="fm-usage-cost-menu-list">
-          <label>
+          <label data-menu-row="">
             <input
               type="checkbox"
               checked={picked === null}
@@ -449,7 +450,7 @@ function CostFilter<K extends string | null>({
             <span>{all}</span>
           </label>
           {options.map((option) => (
-            <label key={option.key ?? ""}>
+            <label key={option.key ?? ""} data-menu-row="">
               <input
                 type="checkbox"
                 value={option.key ?? ""}

@@ -418,6 +418,7 @@ export function AnnotationPopover({
     <div
       ref={pop}
       className="inf-annotation-popover"
+      data-menu-panel=""
       // A note on a place is written over the picture viewer or the Browser tab.
       data-note-place={pick.note.place ? "" : undefined}
       role="dialog"

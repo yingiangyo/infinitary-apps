@@ -29,7 +29,7 @@ import {
 } from "react";
 import { openIntegrations, openUsageConnection } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
-import { Badge, Button, Input, SecretField } from "../design";
+import { Badge, Button, Empty, Input, SecretField } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { isView } from "../devices/viewWords";
 import { SecretQuestion } from "./SecretQuestion";
@@ -380,9 +380,9 @@ function SecretsPage() {
         {problem && <Badge tone="warn">{problem}</Badge>}
       </header>
       {notEnabled ? (
-        <div className="fm-secrets-empty">
-          <p role="status">{SECRETS_WORDS.disabled}</p>
-        </div>
+        <Empty className="fm-secrets-empty" role="status">
+          {SECRETS_WORDS.disabled}
+        </Empty>
       ) : !view ? (
         <p role="status">{m.settingsSecretsReading()}</p>
       ) : (
@@ -559,15 +559,13 @@ function SecretsPage() {
             )}
             <div className="fm-settings-list">
               {entries.length === 0 ? (
-                <div className="fm-secrets-empty">
-                  <p>
-                    {all.length
-                      ? SECRETS_WORDS.noMatch
-                      : canWrite || setUpThere
-                        ? SECRETS_WORDS.noneYet
-                        : SECRETS_WORDS.waitingStorage}
-                  </p>
-                </div>
+                <Empty className="fm-secrets-empty">
+                  {all.length
+                    ? SECRETS_WORDS.noMatch
+                    : canWrite || setUpThere
+                      ? SECRETS_WORDS.noneYet
+                      : SECRETS_WORDS.waitingStorage}
+                </Empty>
               ) : (
                 <ul className="fm-secrets-entries">
                   {entries.map((entry) => (

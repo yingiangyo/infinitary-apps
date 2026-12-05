@@ -16,6 +16,7 @@ import { SentRows } from "../cards/SentRows";
 import { ResponseCard } from "../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../design/core/Badge";
 import { GroupedPills } from "../design/core/GroupedPills";
+import { Empty } from "../design/panel/Empty";
 import {
   type ConversationLoaded,
   conversationReadingPlaceId,
@@ -366,7 +367,7 @@ function Cards({
   const now = Date.now();
   const answered = answeredCards(rounds, new Set(waiting.map((card) => card.id)));
   if (waiting.length === 0 && answered.length === 0)
-    return <p className="conversation-empty">{m.shellConversationNoCards()}</p>;
+    return <Empty className="conversation-empty">{m.shellConversationNoCards()}</Empty>;
   const when = (at: number) =>
     sameDay(at, now) ? timeWords(at) : `${dayWords(at, now)} ${timeWords(at)}`;
   return (
@@ -624,7 +625,7 @@ export function ConversationCard({
         )}
         {view === "everything" ? (
           loaded && rounds.length === 0 ? (
-            <p className="conversation-empty">{m.shellConversationEmpty()}</p>
+            <Empty className="conversation-empty">{m.shellConversationEmpty()}</Empty>
           ) : (
             <Everything rounds={rounds} busy={busy} onOpen={openCard} />
           )

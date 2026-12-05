@@ -20,8 +20,7 @@
   outline: none;
   box-shadow: var(--focus-ring-inset);
 }
-.fm-crew-earlier,
-.fm-crew-empty {
+.fm-crew-earlier {
   font-family: var(--font-ui);
   color: var(--fg-3);
   margin-bottom: var(--space-2);

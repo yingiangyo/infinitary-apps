@@ -1,5 +1,5 @@
 import type React from "react";
-import { forwardRef, useState } from "react";
+import { forwardRef } from "react";
 
 /**
  * The row menu's panel and items (design skill RowMenu), shared by the
@@ -77,19 +77,14 @@ export const MenuPanel = forwardRef<
       ref={ref}
       role="menu"
       aria-label={label}
+      data-menu-panel=""
       style={{
         position: "fixed",
-        zIndex: 4,
+        zIndex: "var(--z-menu)",
         minWidth: 180,
         maxWidth: `calc(100vw - ${EDGE * 2}px)`,
-        boxSizing: "border-box",
         maxHeight: `calc(100vh - ${EDGE * 2}px)`,
         overflowY: "auto",
-        background: "var(--bg-2)",
-        border: "1px solid var(--line-2)",
-        borderRadius: "var(--radius-m)",
-        boxShadow: "var(--shadow-overlay)",
-        padding: 6,
         display: "flex",
         flexDirection: "column",
         gap: 2,
@@ -123,7 +118,6 @@ export const MenuPanel = forwardRef<
 });
 
 function MenuItem({ item, onPick }: { item: MenuAction; onPick: () => void }) {
-  const [hover, setHover] = useState(false);
   const dim = item.disabled === true;
   const setting = item.checked !== undefined;
   const choice = item.chosen !== undefined;
@@ -147,23 +141,10 @@ function MenuItem({ item, onPick }: { item: MenuAction; onPick: () => void }) {
       aria-keyshortcuts={item.keyShortcuts}
       aria-disabled={dim || undefined}
       onClick={onPick}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+      data-menu-row=""
       style={{
-        background: hover && !dim ? "var(--bg-3)" : "transparent",
-        border: 0,
-        textAlign: "start",
-        padding: "7px 10px",
-        borderRadius: "var(--radius-s)",
-        fontFamily: "var(--font-ui)",
-        fontSize: "var(--text-sm)",
-        color: dim ? "var(--fg-3)" : item.tone === "danger" ? "var(--danger)" : "var(--fg-1)",
-        cursor: dim ? "default" : "pointer",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: 12,
-        whiteSpace: "nowrap",
+        color: dim ? "var(--fg-3)" : item.tone === "danger" ? "var(--danger)" : undefined,
+        cursor: dim ? "default" : undefined,
       }}
     >
       {item.detail ? (

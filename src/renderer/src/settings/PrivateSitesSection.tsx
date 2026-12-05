@@ -1,7 +1,7 @@
 import { PRIVATE_SITES_WORDS, type PrivateSitesView } from "@shared/privateSites";
 import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
-import { Button, Chip, Input } from "../design";
+import { Button, Chip, Empty, Input } from "../design";
 import { useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
 import { plusIcon } from "./ForgeSection";
 import "../accounts/connectChips.css";
@@ -81,9 +81,9 @@ export function PrivateSitesSectionView({
         <p className="fm-integrations-door-lead">{PRIVATE_SITES_WORDS.lead}</p>
       </div>
       {view.sites.length === 0 ? (
-        <p className="fm-private-sites-empty" data-private-sites-empty="">
+        <Empty className="fm-private-sites-empty" data-private-sites-empty="">
           {PRIVATE_SITES_WORDS.empty}
-        </p>
+        </Empty>
       ) : (
         <ul className="fm-private-sites-list" aria-label={PRIVATE_SITES_WORDS.title}>
           {view.sites.map((site) => (
