@@ -79,16 +79,18 @@ enum CharacterPainter {
         let et = p.progress, now = p.milliseconds, time = now / 1000
         let variant = p.mode == .fidget ? p.variant : nil
         let warp = CharacterWarp.pose(of: p)
-        let nova = CharacterSupernova.body(of: p), novaEyes = nova.map { _ in CharacterSupernova.eyes(et) }
+        // Algol and the supernova are the tiger's own; Reduce Motion's still stands whole.
+        let nova = CharacterSupernova.plays(p), novaEyes = nova ? CharacterSupernova.eyes(et) : nil
+        let algolEyes = variant == .algol && !p.still ? CharacterSky.algolEyes(et) : nil
         let meteor = CharacterMeteors.body(of: p), meteorEyes = CharacterMeteors.eyes(of: p)
         let reply = p.mode.reply ? CharacterReply.frame(p.mode, et) : CharacterReply()
         // The sky fidgets share one envelope, the variant picking the figure.
         let sky = variant.map(isSky) == true ? CharacterSky.envelope(et) : 0
         let constellation = CharacterSky.constellation(variant)
-        let saturn = variant == .saturn ? sky : 0, galaxy = variant == .galaxy ? sky : 0, algol = variant == .algol ? sky : 0
+        let saturn = variant == .saturn ? sky : 0, galaxy = variant == .galaxy ? sky : 0
         let blackhole = variant == .blackhole ? CharacterSky.envelope(et) : 0
-        // Algol's eclipse dims the whole character's light.
-        let dim = algol > 0.001 ? CharacterSky.algolDim(algol, et) : 1
+        // Algol's eclipse dims the tiger's light, and so does the dark beat before the supernova breaks it.
+        let dim = algolEyes != nil ? CharacterSky.algolDim(et) : nova ? CharacterSupernova.light(et) : 1
 
         // The face is the accent, lifted a little toward white while a light passes; the eyes are the app background.
         var meteorLit = 0.0
@@ -98,35 +100,33 @@ enum CharacterPainter {
         }
         let hush = meteor?.hush ?? 0
         let lightBackground = (bg.r + bg.g + bg.b) / 3 > 128
-        let lift = lightBackground ? 0 : min(0.6, p.flicker * 0.5 + reply.glow * 0.25 + meteorLit * 0.4 + (nova.map { min(1, $0.glow - 1) * 0.15 } ?? 0))
+        let lift = lightBackground ? 0 : min(0.6, p.flicker * 0.5 + reply.glow * 0.25 + meteorLit * 0.4 + (nova ? max(CharacterSupernova.collapse(et) * (1 - CharacterSupernova.hush(et)), CharacterSupernova.flash(et)) * 0.15 : 0))
         let face = acc.mix(whiteHot, max(0, lift)), glow = acc.mix(whiteHot, 0.2), dimmed = face.mix(bg, 0.5)
         let ink = CharacterSky.Ink(acc: face, dim: dimmed, bg: bg, size: s)
         let moves = TigerPose.moves
 
-        // The tiger and where it has its sixteen points: through a supernova's collapse they stay home, for the figure draws them in.
+        // The tiger and where it has its sixteen points.
         let faceWidth = s * TigerPainter.faceShare, radius = s * TigerStage.radiusShare * p.cur.scale * (warp?.scale ?? 1)
-        let body = TigerStage.drawn(p, fall: TigerStage.fall(p))
-        let home = nova != nil && et < CharacterSupernova.data.schedule["bounceAt"]! ? TigerStage.drawn(p) : body
+        let body = TigerStage.drawn(p)
         let look = p.still ? (x: 0.0, y: 0.0) : (x: p.eyeX, y: p.eyeY)
         let wide = p.cur.eyeScale * (novaEyes?.wide ?? 1) * (meteorEyes?.wide ?? 1)
         let eyeBlackhole = blackhole > 0.001 ? min(1, blackhole * 1.25) : 0
-        var eyes = TigerPose.eyes(lid: max(p.lid, eyeBlackhole * 0.9, 0), happy: p.happy > 0.5 ? p.happy : 0, wink: p.wink, wide: wide,
+        let eyes = TigerPose.eyes(lid: max(p.lid, eyeBlackhole * 0.9, 0), happy: p.happy > 0.5 ? p.happy : 0, wink: p.wink, wide: wide,
                                   askew: p.mode == .confused ? band(et, 0.12, 0.12, 0.8, 0.14) : 0, lookX: look.x, lookY: look.y)
 
         // The points: each figure takes them somewhere, and a point away from the face is drawn as a dot where it is.
         var points: TigerPoints?
         let flight = p.cinch.map(CharacterCinch.motes)
-        let figured = blackhole > 0.001 || constellation != nil || saturn > 0.001 || galaxy > 0.001 || variant == .sphere || nova != nil
+        let figured = blackhole > 0.001 || constellation != nil || saturn > 0.001 || galaxy > 0.001 || variant == .sphere
             || meteor != nil || flight != nil
-        var trails: [(point: CGPoint, angle: Double, k: Double)] = [], glints: [(point: CGPoint, q: Double)] = []
+        var glints: [(point: CGPoint, q: Double)] = []
         if figured {
-            var placed = TigerPoints(at: TigerStage.landings(c: c, faceWidth: faceWidth, body: home))
+            var placed = TigerPoints(at: TigerStage.landings(c: c, faceWidth: faceWidth, body: body))
             CharacterBlackhole.place(blackhole, points: &placed, c: c, r: radius, time: time)
             if let variant, let constellation { CharacterSky.place(variant, constellation, k: sky, points: &placed, c: c, r: radius, time: time) }
             CharacterSky.place(saturn: saturn, points: &placed, c: c, r: radius, time: time)
             CharacterSky.place(galaxy: galaxy, points: &placed, c: c, r: radius, time: time)
             if variant == .sphere { CharacterWarp.place(sphere: et, points: &placed, c: c, r: radius, time: time) }
-            if nova != nil { trails = CharacterSupernova.place(nova: et, points: &placed, c: c, r: radius, time: time) }
             if variant == .storm { glints = CharacterMeteors.place(storm: et, points: &placed) }
             // In the hush each point twinkles as a star on the tiger, and a meteor's light lights it.
             if hush > 0.001 || meteorLit > 0.001 {
@@ -142,16 +142,12 @@ enum CharacterPainter {
 
         // The figures that sit behind the tiger.
         CharacterBlackhole.drawUnder(blackhole, c: c, r: radius, ink: ink, in: &context)
-        if nova != nil {
-            CharacterSupernova.drawRemnant(et, c: c, r: radius, wire: face, background: bg, boost: 1, in: &context)
-            CharacterSupernova.drawTrails(trails, r: radius, wire: face, background: bg, boost: 1, in: &context)
-        }
         if variant == .sphere {
             CharacterWarp.drawSphere(et, c: c, r: radius, time: time, bright: face, background: bg, boost: 1, in: &context)
         }
         CharacterSky.drawSaturnUnder(k: saturn, c: c, r: radius, ink: ink, in: &context)
         CharacterSky.drawGalaxyUnder(k: galaxy, c: c, r: radius, time: time, ink: ink, in: &context)
-        CharacterSky.drawAlgolUnder(k: algol, c: c, r: radius, ink: ink, in: &context)
+        if algolEyes != nil { CharacterSky.drawAlgolUnder(et, c: c, r: radius, ink: ink, in: &context) }
         if let frame = p.cinch, p.cinchGate > 0.01 {
             CharacterCinch.drawUnder(frame, k: p.cinchK, gate: p.cinchGate, arrival: flight?.arrival ?? 0, still: p.still, c: c, r0: s * moves.cinchRingShare, size: s,
                                      dim: dimmed, bright: face, boost: 1, in: &context)
@@ -164,19 +160,17 @@ enum CharacterPainter {
         }
 
         let tiger = TigerPainter.Look(cx: c, cy: c, width: faceWidth, body: body, eyes: eyes, face: face.color(shown), cut: bg.color(1))
-        // Algol's pair are the tiger's own eyes, moved onto the orbit; the covered one shrinks as it fades.
-        if algol > 0.001 {
-            let spots = TigerPainter.eyeSpots(tiger), square = TigerPainter.square(faceWidth)
-            func moved(_ eye: TigerEyeShape, side: Double, at spot: CGPoint) -> TigerEyeShape {
-                let to = CharacterSky.algolEye(algol, side: side, base: spot, c: c, r: radius, et: et)
-                let size = to.depth * (0.35 + 0.65 * to.alpha)
-                return TigerEyeShape(sx: eye.sx * size, sy: eye.sy * size, dx: eye.dx + (to.point.x - spot.x) / square, dy: eye.dy + (to.point.y - spot.y) / square)
+        if nova && CharacterSupernova.shattered(et) {
+            // The tiger in pieces: its eyes left lit behind, and each wedge of its face flown out and turned.
+            TigerPainter.drawEyes(tiger, color: face.color(1), masks: TigerPainter.firstMasks, in: context)
+            let pivot = CharacterSupernova.data.tiger["pivot"]! * radius
+            for (index, piece) in TigerPainter.pieces.enumerated() {
+                let at = CharacterSupernova.piece(index, et)
+                TigerPainter.draw(piece, of: tiger, out: at.out * radius, turn: at.turn, pivot: pivot, in: context)
             }
-            eyes = (right: moved(eyes.right, side: 1, at: spots.right), left: moved(eyes.left, side: -1, at: spots.left))
+        } else {
+            TigerPainter.draw(tiger, masks: TigerPainter.firstMasks, in: context)
         }
-        var drawn = tiger
-        drawn.eyes = eyes
-        TigerPainter.draw(drawn, masks: TigerPainter.firstMasks, in: context)
 
         // The points that are away: each a dot where it is, lit while it is a lit star.
         if let points {
@@ -194,6 +188,15 @@ enum CharacterPainter {
         if !glints.isEmpty { CharacterMeteors.drawGlints(glints, wire: face, background: bg, boost: 1, k: s / 280, in: &context) }
         if let constellation { CharacterSky.drawConstellation(constellation, k: sky, et: et, c: c, r: radius, ink: ink, in: &context) }
         CharacterSky.drawSaturnOver(k: saturn, c: c, r: radius, ink: ink, in: &context)
+        if let algolEyes {
+            // Algol's companion crosses in front, and the tiger's eyes stay lit on it, one of them winking.
+            CharacterSky.drawAlgolOver(et, c: c, r: radius, ink: ink, in: &context)
+            if algolEyes.lit > 0.01 {
+                var lit = tiger
+                lit.eyes = TigerPose.eyes(lid: 0, happy: 0, wink: algolEyes.wink, wide: 1, askew: 0, lookX: 0, lookY: 0)
+                TigerPainter.drawEyes(lit, color: face.color(algolEyes.lit), masks: TigerPainter.firstMasks, in: context)
+            }
+        }
         if let frame = p.cinch, let flight, let points, p.cinchGate > 0.01, !p.still {
             CharacterCinch.drawOver(frame, motes: flight.motes, k: p.cinchK, gate: p.cinchGate, c: c, r0: s * moves.cinchRingShare, size: s,
                                     corners: points.at, bright: face, in: &context)
@@ -215,7 +218,7 @@ enum CharacterPainter {
     }
 
     private static func isSky(_ variant: CharacterMachine.Fidget) -> Bool {
-        variant == .orion || variant == .dipper || variant == .saturn || variant == .galaxy || variant == .algol
+        variant == .orion || variant == .dipper || variant == .saturn || variant == .galaxy
     }
 
     private static func circle(_ x: Double, _ y: Double, _ r: Double) -> Path { Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)) }

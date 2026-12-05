@@ -336,6 +336,7 @@ final class CharacterMotion: @unchecked Sendable {
             } else if machine.variant == .yawn { look = (0, -0.35 * pulse(et, 0.12, 0.62)) }
             else if machine.variant == .blackhole { look = (0, 0.12) }
             else if machine.variant == .saturn { look = (0, 0.1) }
+            else if machine.variant == .algol { look = CharacterSky.algolEyes(et).look }
             else if let warp { look = warp.look }
             else if let supernova { look = supernova.look }
             else if let meteorEyes { look = meteorEyes.look }

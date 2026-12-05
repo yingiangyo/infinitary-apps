@@ -45,10 +45,15 @@ enum TigerStage {
         return body
     }
 
-    /// How small the tiger is through the supernova: it falls in with the collapse, is a point through the blast and grows
-    /// back as its pieces come home. 1 outside it.
-    static func fall(_ p: CharacterPose) -> Double {
-        p.mode == .fidget && p.variant == .supernova ? CharacterSupernova.scale(p.progress) : 1
+    /// How small the tiger is through the supernova: it braces before the break and grows back as it flies apart.
+    /// 1 outside it.
+    static func fall(_ p: CharacterPose) -> Double { CharacterSupernova.plays(p) ? CharacterSupernova.scale(p.progress) : 1 }
+
+    /// How far the braced tiger trembles this frame, as fractions of the square. Nothing outside the supernova.
+    static func tremble(_ p: CharacterPose) -> (x: Double, y: Double) {
+        guard CharacterSupernova.plays(p) else { return (0, 0) }
+        let by = CharacterSupernova.tremble(p.progress, seconds: p.milliseconds / 1000), radius = radiusShare * p.cur.scale * canvasPerSquare
+        return (by.x * radius, by.y * radius)
     }
 
     /// The body as the stage last drew it, before the lean: the move, blended from where it started for a moment.
@@ -58,13 +63,13 @@ enum TigerStage {
     }
 
     /// The body as drawn: the gaze leans the whole tiger a little toward where it looks, and the state sizes it.
-    /// `fall` shrinks it about the middle of its face, not its base, as the supernova does. Reduce Motion's still is the
-    /// tiger at rest.
-    static func drawn(_ p: CharacterPose, fall: Double = 1) -> TigerBody {
+    /// The supernova shrinks it about the middle of its face, not its base, and trembles it. Reduce Motion's still is
+    /// the tiger at rest.
+    static func drawn(_ p: CharacterPose) -> TigerBody {
         guard !p.still else { return .rest }
-        let body = shown(p), lean = TigerPose.lean(lookX: p.eyeX, lookY: p.eyeY)
+        let body = shown(p), lean = TigerPose.lean(lookX: p.eyeX, lookY: p.eyeY), fall = fall(p), tremble = tremble(p)
         let scale = (p.mode == .listening ? TigerPose.moves.listeningScale : 1) * p.cur.scale * CharacterCinch.body(p.cinchK).scale
-        return TigerBody(x: body.x + lean.x, y: body.y + lean.y + (fall - 1) * faceHalfHeight * body.sy * scale, rot: body.rot + lean.rot,
+        return TigerBody(x: body.x + lean.x + tremble.x, y: body.y + lean.y + (fall - 1) * faceHalfHeight * body.sy * scale + tremble.y, rot: body.rot + lean.rot,
                          sx: body.sx * scale * fall, sy: body.sy * scale * fall)
     }
 

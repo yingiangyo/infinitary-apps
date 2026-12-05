@@ -112,18 +112,12 @@ export function movePoint(
   ];
 }
 
-/** Paints the tiger: the face in one color, the eyes cut out of it in another. */
-export function drawTiger(
-  ctx: CanvasRenderingContext2D,
-  look: TigerLook,
-  outline: "face" | "cub" = "face",
-): void {
+/** Moves the canvas into the svg's own units for a look: its place, its body's turn and its size. */
+function enterTiger(ctx: CanvasRenderingContext2D, look: TigerLook): number {
   const body = look.body ?? REST_BODY;
   const unit = unitFor(look.width);
   const square = squareFor(look.width);
-  const { right, left, [outline]: face } = tigerShapes();
   const base = faceMiddle();
-  ctx.save();
   ctx.translate(
     look.cx + body.x * square,
     look.cy + (TIGER.bounds.height * unit) / 2 + body.y * square,
@@ -131,6 +125,36 @@ export function drawTiger(
   ctx.rotate(body.rot);
   ctx.scale(body.sx * unit, body.sy * unit);
   ctx.translate(-base.x, -base.y);
+  return unit;
+}
+
+/** Fills both eyes with `color`, each scaled and moved about its own middle as the look has it. */
+function fillEyes(ctx: CanvasRenderingContext2D, look: TigerLook, color: string): void {
+  const { right, left } = tigerShapes();
+  ctx.fillStyle = color;
+  for (const [shape, eye, at] of [
+    [right, look.eyes.right, TIGER.right.center],
+    [left, look.eyes.left, TIGER.left.center],
+  ] as const) {
+    ctx.save();
+    ctx.translate(at.x + eye.dx * TIGER.box.size, at.y + eye.dy * TIGER.box.size);
+    ctx.scale(eye.sx, eye.sy);
+    ctx.translate(-at.x, -at.y);
+    fillShape(ctx, shape);
+    ctx.restore();
+  }
+}
+
+/** Paints the tiger: the face in one color, the eyes cut out of it in another. */
+export function drawTiger(
+  ctx: CanvasRenderingContext2D,
+  look: TigerLook,
+  outline: "face" | "cub" = "face",
+): void {
+  const body = look.body ?? REST_BODY;
+  const { [outline]: face } = tigerShapes();
+  ctx.save();
+  const unit = enterTiger(ctx, look);
   if (look.ring) {
     const keep = ctx.globalAlpha;
     ctx.globalAlpha = look.ring.alpha;
@@ -145,18 +169,65 @@ export function drawTiger(
   fillShape(ctx, face);
   // The eyes are holes in the face, so they are the background at full strength however faded the face is.
   ctx.globalAlpha = 1;
-  ctx.fillStyle = look.cut;
-  for (const [shape, eye, at] of [
-    [right, look.eyes.right, TIGER.right.center],
-    [left, look.eyes.left, TIGER.left.center],
-  ] as const) {
-    ctx.save();
-    ctx.translate(at.x + eye.dx * TIGER.box.size, at.y + eye.dy * TIGER.box.size);
-    ctx.scale(eye.sx, eye.sy);
-    ctx.translate(-at.x, -at.y);
-    fillShape(ctx, shape);
-    ctx.restore();
-  }
+  fillEyes(ctx, look, look.cut);
+  ctx.restore();
+}
+
+/** Paints the two eyes alone in `color`, where the look has them: the eyes lit with no face round them. */
+export function drawTigerEyes(ctx: CanvasRenderingContext2D, look: TigerLook, color: string): void {
+  ctx.save();
+  enterTiger(ctx, look);
+  fillEyes(ctx, look, color);
+  ctx.restore();
+}
+
+/** The middle of the face in the svg's units: the point a piece's two cuts meet at. */
+const faceCenter = () => ({
+  x: TIGER.bounds.x + TIGER.bounds.width / 2,
+  y: TIGER.bounds.y + TIGER.bounds.height / 2,
+});
+
+/**
+ * Paints one piece of the face, the wedge between the cuts at `from` and `to` (rad, about the middle of the face),
+ * with no eyes: moved `out` px along the direction `mid`, and turned by `turn` about a point `pivot` px along it.
+ */
+export function drawTigerPiece(
+  ctx: CanvasRenderingContext2D,
+  look: TigerLook,
+  piece: { from: number; to: number; mid: number },
+  out: number,
+  turn: number,
+  pivot: number,
+): void {
+  const { face } = tigerShapes();
+  const cos = Math.cos(piece.mid);
+  const sin = Math.sin(piece.mid);
+  const [mx, my] = movePoint(
+    look.cx,
+    look.cy,
+    look.width,
+    look.body ?? REST_BODY,
+    look.cx,
+    look.cy,
+  );
+  const px = mx + cos * (out + pivot);
+  const py = my + sin * (out + pivot);
+  ctx.save();
+  ctx.translate(px, py);
+  ctx.rotate(turn);
+  ctx.translate(cos * out - px, sin * out - py);
+  enterTiger(ctx, look);
+  const center = faceCenter();
+  const far = 2 * TIGER.box.size;
+  ctx.beginPath();
+  ctx.moveTo(center.x, center.y);
+  ctx.lineTo(center.x + Math.cos(piece.from) * far, center.y + Math.sin(piece.from) * far);
+  ctx.lineTo(center.x + cos * far, center.y + sin * far);
+  ctx.lineTo(center.x + Math.cos(piece.to) * far, center.y + Math.sin(piece.to) * far);
+  ctx.closePath();
+  ctx.clip();
+  ctx.fillStyle = look.face;
+  fillShape(ctx, face);
   ctx.restore();
 }
 
