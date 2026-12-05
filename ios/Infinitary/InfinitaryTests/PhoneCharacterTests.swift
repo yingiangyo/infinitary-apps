@@ -158,7 +158,8 @@ import XCTest
     func testNativeCinchMatchesDesktopReadings() throws {
         struct Reading: Decodable {
             struct Frame: Decodable { let phase: String; let k, vis, lift, holdS, u: Double }
-            let endedAt: Double?; let t: Double; let frame: Frame?
+            struct Mote: Decodable { let slot: Int; let u: Double }
+            let endedAt: Double?; let t: Double; let frame: Frame?; let motes: [Mote]; let arrival: Double
         }
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "PhoneCinchTraces.generated", withExtension: "json"))
         let readings = try JSONDecoder().decode([Reading].self, from: Data(contentsOf: url))
@@ -172,6 +173,11 @@ import XCTest
             let pairs: [(Double, Double)] = [(native.k, expected.k), (native.vis, expected.vis), (native.lift, expected.lift),
                                              (native.holdS, expected.holdS), (native.u, expected.u)]
             for (mine, theirs) in pairs { XCTAssertEqual(mine, theirs, accuracy: 0.000001, label) }
+            let flight = CharacterCinch.motes(native)
+            let nativeSlots: [Int] = flight.motes.map { $0.slot }, desktopSlots: [Int] = reading.motes.map { $0.slot }
+            XCTAssertEqual(nativeSlots, desktopSlots, label)
+            for (mine, theirs) in zip(flight.motes, reading.motes) { XCTAssertEqual(mine.u, theirs.u, accuracy: 0.000001, label) }
+            XCTAssertEqual(flight.arrival, reading.arrival, accuracy: 0.000001, label)
         }
     }
 

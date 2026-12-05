@@ -5,12 +5,16 @@ import XCTest
 
 /// The supernova fidget plays on the phone as on the Mac (the captain's ask: "one more fidget animation added to the
 /// pool for the first mate character that's somewhat like a supernova explosion", approved reaching through the crew):
-/// its curves, the tiger's size, eyes and crew kick replay the desktop's own readings, only the crew circling the first
-/// mate are kicked, and every one of them ends on its own seat.
+/// its curves, eyes, vertices and crew kick replay the desktop's own readings, only the crew circling the first mate
+/// are kicked, and every one of them ends on its own seat.
 @MainActor final class PhoneSupernovaTests: XCTestCase {
     private struct Reading: Decodable {
-        let et, collapse, front, fade, flash, pulsar, scale, glow: Double
-        let eyes: [Double]
+        let et, collapse, front, fade, flash, pulsar: Double
+        let body, eyes: [Double]
+        let rank: [Int]
+        let points: [[Double]]
+        let progress, scale, white: [Double]
+        let trails: Int
         let kick: [Double]
     }
 
@@ -18,7 +22,7 @@ import XCTest
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "PhoneSupernovaTraces.generated", withExtension: "json"))
         let readings = try JSONDecoder().decode([Reading].self, from: Data(contentsOf: url))
         XCTAssertFalse(readings.isEmpty)
-        let close = 0.000001
+        let c = 100.0, r = 27.0, close = 0.000001
         for reading in readings {
             let et = reading.et, label = "at \(et)"
             XCTAssertEqual(CharacterSupernova.collapse(et), reading.collapse, accuracy: close, label)
@@ -26,12 +30,23 @@ import XCTest
             XCTAssertEqual(CharacterSupernova.fade(et), reading.fade, accuracy: close, label)
             XCTAssertEqual(CharacterSupernova.flash(et), reading.flash, accuracy: close, label)
             XCTAssertEqual(CharacterSupernova.pulsar(et), reading.pulsar, accuracy: close, label)
-            XCTAssertEqual(CharacterSupernova.scale(et), reading.scale, accuracy: close, label)
-            XCTAssertEqual(CharacterSupernova.body(et).glow, reading.glow, accuracy: close, label)
-            let eyes = CharacterSupernova.eyes(et)
+            let body = CharacterSupernova.body(et), eyes = CharacterSupernova.eyes(et)
+            for (mine, theirs) in zip([body.squeeze, body.spin, body.glow], reading.body) { XCTAssertEqual(mine, theirs, accuracy: close, label) }
             for (mine, theirs) in zip([eyes.look.x, eyes.look.y, eyes.lid, eyes.wide, eyes.gather], reading.eyes) {
                 XCTAssertEqual(mine, theirs, accuracy: close, label)
             }
+            var trails = 0
+            for i in 0..<16 {
+                let base = CGPoint(x: c + cos(Double(i) * 0.4) * r, y: c + sin(Double(i) * 0.7) * r)
+                let v = CharacterSupernova.vertex(i, rank: Double(reading.rank[i]), base: base, et: et, c: c, r: r, time: 3.5)
+                XCTAssertEqual(v.point.x, reading.points[i][0], accuracy: close, "\(label) vertex \(i)")
+                XCTAssertEqual(v.point.y, reading.points[i][1], accuracy: close, "\(label) vertex \(i)")
+                XCTAssertEqual(v.progress, reading.progress[i], accuracy: close, "\(label) vertex \(i)")
+                XCTAssertEqual(v.scale, reading.scale[i], accuracy: close, "\(label) vertex \(i)")
+                XCTAssertEqual(v.white, reading.white[i], accuracy: close, "\(label) vertex \(i)")
+                if v.trail != nil { trails += 1 }
+            }
+            XCTAssertEqual(trails, reading.trails, label)
             let frame = CharacterSupernova.Frame(et: et, t: 3.5, release: 1, coreR: 81, heat: 0)
             for (d, theirs) in zip([0.0, 60, 120, 180, 240], reading.kick) {
                 XCTAssertEqual(CharacterSupernova.kick(d, frame), theirs, accuracy: close, "\(label) \(d) px out")

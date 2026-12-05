@@ -16,8 +16,8 @@ import XCTest
         let lights: Int
         let lit: [Double]
         let flights: [[Double]]
-        let presence: Double
-        let glints: [[Double]]
+        let progress, scale, fade, white: [Double]
+        let glints: Int
     }
 
     func testTheMeteorsReplayTheDesktopsReadings() throws {
@@ -48,12 +48,16 @@ import XCTest
                 XCTAssertEqual(a, b, accuracy: close, label)
             }
             guard variant == .storm else { continue }
-            XCTAssertEqual(CharacterMeteors.presence(et, rank: reading.rank), reading.presence, accuracy: close, label)
-            let glints = CharacterMeteors.glints(et, rank: reading.rank, home: reading.home, c: 140)
-            XCTAssertEqual(glints.count, reading.glints.count, label)
-            for (mine, theirs) in zip(glints, reading.glints) {
-                for (a, b) in zip([mine.point.x, mine.point.y, mine.q], theirs) { XCTAssertEqual(a, b, accuracy: close, "\(label) glint") }
+            var glints = 0
+            for i in 0..<16 {
+                let v = CharacterMeteors.stormVertex(rank: reading.rank[i], et: et)
+                XCTAssertEqual(v.progress, reading.progress[i], accuracy: close, "\(label) point \(i)")
+                XCTAssertEqual(v.scale, reading.scale[i], accuracy: close, "\(label) point \(i)")
+                XCTAssertEqual(v.fade, reading.fade[i], accuracy: close, "\(label) point \(i)")
+                XCTAssertEqual(v.white, reading.white[i], accuracy: close, "\(label) point \(i)")
+                if v.glint != nil { glints += 1 }
             }
+            XCTAssertEqual(glints, reading.glints, label)
         }
     }
 
