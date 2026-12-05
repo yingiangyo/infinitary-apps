@@ -173,3 +173,26 @@ button[data-chip]:active:not(:disabled, [aria-disabled="true"]) {
     background: var(--hover-bg);
   }
 }
+
+/* A card body taller than its room fades out at its foot, so a line the
+   footer cuts reads as more below rather than lost; the fade shrinks as the
+   body scrolls and is gone at its end. A body that fits has no scroll
+   timeline, so the fade stays at zero. */
+@property --card-body-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes card-body-fade {
+  from {
+    --card-body-fade: var(--space-7);
+  }
+  to {
+    --card-body-fade: 0px;
+  }
+}
+[data-card-body] {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--card-body-fade)), transparent);
+  animation: card-body-fade linear both;
+  animation-timeline: scroll(self);
+}
