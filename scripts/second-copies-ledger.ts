@@ -358,6 +358,8 @@ export const LEDGER: Ledger = {
   },
 
   nameOnly: {
+    "src/shared/devices.ts DeviceChip":
+      "the typed fact a device row shows about one computer; Chip is the renderer's small pill component",
     "src/core/placed/placedLedger.ts PlacedLedger":
       "the home's record of the calls a conversation on another computer made; Ledger is the release notes' catalog",
     "src/core/standby/takeOver.ts TakeOverHere":
