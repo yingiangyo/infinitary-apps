@@ -6,8 +6,9 @@ Every crewmate is the same face, so the crew is plainly the first mate's own.
 ```
 Slot by size and bars (captain's board verdict, 2026-09-23): the slot the crewmate is served on reads at a glance in two cues, each stronger slot one step bigger with one more bar across its brow mark - **low** 0.86 of the glyph with one bar, **medium** 1 with two, **high** 1.14 with three, **premium** 1.3 with four.
 The bars are the count a person reads; the size backs it up across the room.
-The brow mark is the tiger's own, drawn again in straight whole pixels and cut out in the page color at full strength, as the eyes are: one upright stroke from just under the closed brow down to a point, at every slot, crossed by the bars, the lower the shorter, each end tapering to a point.
-The stroke's width, a bar's height and reach and the room between two bars are each a whole number of device pixels, so the count holds at 30 px (`cubMark` in `src/renderer/src/character/tiger/cub.ts`).
+The brow mark is the tiger's own, traced from its brushwork and cut out in the page color at full strength, as the eyes are: the tiger's stroke from just under the closed brow, crossed by the bars, and running a little past the slot's last bar to a tapered point.
+Each bar is one of the tiger's two real crossbars at its own length, thickness and lean, thick at the stroke and thin at the tips; the top bar is the longest and each one under it shorter and thinner, and a slot shows the bars from the top, so each slot's mark is the start of the next one's.
+Each bar sits on a whole device pixel, at least a pixel thick at the stroke, with at least 1.25 px of face between two bars, so the count holds at 30 px and on a 1x screen (`cubMark` in `src/renderer/src/character/tiger/cub.ts`).
 A crewmate whose slot is unknown draws as a low one - it claims no more than the app knows.
 The slot is never a hue, a label or a motion: status keeps the only color, and a still frame (reduced motion) carries the cub.
 A cub is ringed in the page color (1.4 px per 30 px of glyph), so one passing in front of the first mate, or of another cub, stays its own shape.
