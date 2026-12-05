@@ -4,7 +4,7 @@ import XCTest
 @testable import InfinitaryKit
 
 /// The crew are cubs that read by strength (the captain's board verdict on the slots): one face for every crewmate, a
-/// step bigger and one more stripe across its brow for each slot, and a ring in the page's color round the face so a cub never
+/// step bigger and one more bar across its brow mark for each slot, and a ring in the page's color round the face so a cub never
 /// merges with the first mate or another cub. The numbers are the desktop's, read from the generated `cubTiers`; the
 /// desktop's own tests (crewmate.test.ts) hold the same promises.
 @MainActor final class PhoneCrewCubsTests: XCTestCase {
@@ -63,11 +63,17 @@ import XCTest
         return found
     }
 
-    /// The stripes cut across a cub's brow: the holes in its painted face other than its two eyes.
-    private func stripes(in mask: [Bool], side: Int) -> Int {
-        let open = outside(mask, side: side)
-        let holes = (0..<mask.count).map { !mask[$0] && !open[$0] }
-        return pieces(of: holes, side: side, below: -1).count - 2
+    /// The bars across a cub's brow mark, which stands between its eyes: the most gaps a column there has with the face
+    /// above and below them. The stroke's own column has one, and a column beside it crosses every bar.
+    private func bars(in mask: [Bool], side: Int) -> Int {
+        let painted = (0..<side).filter { x in (0..<side).contains { mask[$0 * side + x] } }
+        guard let left = painted.first, let right = painted.last else { return 0 }
+        let middle = (left + right) / 2, near = max(2, (right - left) / 10)
+        return (middle - near...middle + near).map { x in
+            let column = (0..<side).map { mask[$0 * side + x] }
+            guard let top = column.firstIndex(of: true), let bottom = column.lastIndex(of: true), top < bottom else { return 0 }
+            return (top + 1...bottom).filter { !column[$0] && column[$0 - 1] }.count
+        }.max() ?? 0
     }
 
     /// The widest the painted pixels reach across, on the rows from the top to `row`.
@@ -98,16 +104,16 @@ import XCTest
     /// The width, in points, of a cub of `step` for a glyph of 100 points.
     private func width(_ step: CubTiers.Step) -> Double { 100 * CharacterCatalog.shared.cubTiers.width * step.size }
 
-    func testEachStrongerSlotIsABiggerCubWithOneMoreStripe() throws {
+    func testEachStrongerSlotIsABiggerCubWithOneMoreBarAcrossItsBrowMark() throws {
         let tiers = CharacterCatalog.shared.cubTiers
-        var widths: [Int] = [], stripes: [Int] = []
+        var widths: [Int] = [], bars: [Int] = []
         for slot in Self.slots {
             let step = tiers.step(slot), picture = try cub(step), mask = picture.painted(over: Self.paper)
             widths.append(reach(of: mask, side: picture.side, through: faceBottom(width(step))))
-            stripes.append(self.stripes(in: mask, side: picture.side))
+            bars.append(self.bars(in: mask, side: picture.side))
             XCTAssertTrue(pieces(of: mask, side: picture.side, below: faceBottom(width(step)) + 2).isEmpty, "nothing is drawn under the \(slot) cub's face")
         }
-        XCTAssertEqual(stripes, [1, 2, 3, 4])
+        XCTAssertEqual(bars, [1, 2, 3, 4])
         for (narrow, wide) in zip(widths, widths.dropFirst()) { XCTAssertLessThan(narrow, wide, "each slot's cub is bigger than the last: \(widths)") }
     }
 
@@ -123,7 +129,7 @@ import XCTest
         let tiers = CharacterCatalog.shared.cubTiers
         for step in tiers.steps {
             let label = "the \(Self.slots[step.rank]) cub"
-            // Its face alone on the page, the eyes and the stripes filled in.
+            // Its face alone on the page, the eyes and the brow mark filled in.
             let alone = try cub(step, ring: 0, cut: Self.ink), side = alone.side, ring = tiers.ring * 100 / tiers.ringPer
             let lastRow = faceBottom(width(step)) + Int(ring.rounded(.up)) + 2
             var silhouette = alone.painted(over: Self.paper)
@@ -212,20 +218,20 @@ import XCTest
         return reached
     }
 
-    /// Through the scene's painter, as the crew are drawn on the phone: each slot is its own size and count of stripes, and a
+    /// Through the scene's painter, as the crew are drawn on the phone: each slot is its own size and count of bars across the brow mark, and a
     /// slot nobody knows is a low one.
     func testTheSceneDrawsEachCrewmateAtItsSlot() throws {
         let tiers = CharacterCatalog.shared.cubTiers
         for scheme in [ColorScheme.light, .dark] {
-            var widths: [Int] = [], stripes: [Int] = []
+            var widths: [Int] = [], bars: [Int] = []
             for slot in Self.slots {
                 let (glyph, roster) = try lone(slot)
                 let picture = try scene(glyph, roster, scheme: scheme), mask = picture.painted(over: page(scheme), by: 40)
                 let bottom = faceBottom(glyph.size * tiers.width * tiers.step(slot).size)
                 widths.append(reach(of: mask, side: picture.side, through: bottom))
-                stripes.append(self.stripes(in: mask, side: picture.side))
+                bars.append(self.bars(in: mask, side: picture.side))
             }
-            XCTAssertEqual(stripes, [1, 2, 3, 4], "\(scheme)")
+            XCTAssertEqual(bars, [1, 2, 3, 4], "\(scheme)")
             for (narrow, wide) in zip(widths, widths.dropFirst()) { XCTAssertLessThan(narrow, wide, "\(scheme): \(widths)") }
             let low = try lone("low"), expected = try scene(low.glyph, low.roster, scheme: scheme)
             for slot in [nil, "ultra"] as [String?] {

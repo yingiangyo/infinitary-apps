@@ -113,7 +113,7 @@ try {
       orbit: DEFAULT_ORBIT, remoteTrip: REMOTE_TRIP, program: Object.fromEntries(Object.entries(CONSTELLATION).filter(([, value]) => typeof value === "number")),
       firstmateID: FIRSTMATE_SESSION_ID, dependency: { ...DEPENDENCY_VISUAL, phase: satellitePhase(0, 1, 0, true) },
       targets: FM_STATES, durations: EMOTE_DURATION_MS, fidgets: FIDGET_DURATION_MS,
-      cubTiers: CUB_TIERS, cub: { face: CUB_FACE, eye: CUB.eye, stripe: CUB.stripe }, gemWires: GEM_WIRES, planes: CROWDED_PLANES,
+      cubTiers: CUB_TIERS, cub: { face: CUB_FACE, eye: CUB.eye, mark: CUB.mark }, gemWires: GEM_WIRES, planes: CROWDED_PLANES,
       ring: { startRadiusPx: GROWING_RING.startRadiusPx, remoteShare: CLUSTER_LAYOUT.sizeShare, glyphPx: PLANES_GLYPH_PX,
         remoteGlyphPx: CLUSTER_LAYOUT.crewGlyphPx, crowdedGlyphPx: CLUSTER_LAYOUT.crowdedGlyphPx, crowdedCrew: CLUSTER_LAYOUT.crowdedCrew }, constellations: { orion: ORION, dipper: BIG_DIPPER },
       saturn: SATURN, galaxy: GALAXY, algol: ALGOL, flicker: FLICKER_TUNING, calm: { ...CALM, ...CALM_FRAME, ringGain: RING_GAIN, centerX: calmCenter()[0], centerY: calmCenter()[1], stillX: calmCenter(true)[0], stillY: calmCenter(true)[1] }, cinch: CINCH, warp: warpData(), supernova: supernovaData(),

@@ -123,7 +123,6 @@ function recordingContext() {
   const scales: Array<[number, number]> = [];
   let dash: number[] = [];
   const fills: { style: string; alpha: number }[] = [];
-  const rects: { style: string; alpha: number; width: number; height: number }[] = [];
   /** Every call in order, with its arguments: two identical logs paint identical pixels. */
   const log: string[] = [];
   const ctx = {
@@ -154,10 +153,6 @@ function recordingContext() {
       fills.push({ style: String(ctx.fillStyle), alpha: ctx.globalAlpha });
       log.push(`F${String(ctx.fillStyle)}@${ctx.globalAlpha}`);
     },
-    fillRect: (x: number, y: number, width: number, height: number) => {
-      rects.push({ style: String(ctx.fillStyle), alpha: ctx.globalAlpha, width, height });
-      log.push(`B${x},${y},${width},${height},${String(ctx.fillStyle)}@${ctx.globalAlpha}`);
-    },
     setLineDash: (segments: number[]) => {
       dash = [...segments];
       if (dash.length) dashes.push(dash);
@@ -175,7 +170,6 @@ function recordingContext() {
     log,
     dashes,
     arcs,
-    rects,
     scales,
   };
 }
@@ -305,13 +299,22 @@ describe("a crewmate's cub follows the slot it is served on", () => {
   };
   /** The cub's own scale (the face from the svg's units to pixels). */
   const faceScale = (rec: ReturnType<typeof paint>) => rec.scales[0]?.[0] ?? Number.NaN;
-  /** The face is the fill before the two eyes: a working cub's halo may come before it. */
-  const faceOf = (rec: ReturnType<typeof paint>) => rec.fills[rec.fills.length - 3]?.style ?? "";
+  /** What is cut out of the face in the app background, painted after it: the two eyes, then the brow mark. */
+  const cutsOf = (rec: ReturnType<typeof paint>) => {
+    const cut = rec.fills.at(-1)?.style;
+    const face = rec.fills.findLastIndex((fill) => fill.style !== cut);
+    return rec.fills.slice(face + 1);
+  };
+  /** The face is the fill before its cuts: a working cub's halo may come before it. */
+  const faceOf = (rec: ReturnType<typeof paint>) =>
+    rec.fills[rec.fills.length - cutsOf(rec).length - 1]?.style ?? "";
+  /** The bars across the brow mark: the cuts other than the two eyes and the mark's own stroke. */
+  const barsOf = (rec: ReturnType<typeof paint>) => cutsOf(rec).length - 3;
 
-  it("draws a bigger cub with one more stripe across its brow for a stronger slot", () => {
+  it("draws a bigger cub with one more bar across its brow mark for a stronger slot", () => {
     const seen = TIERS.map((tier) => {
       const rec = paint({ ...settled, tier });
-      return { stripes: rec.rects.length, size: faceScale(rec) };
+      return { stripes: barsOf(rec), size: faceScale(rec) };
     });
     expect(seen.map((cub) => cub.stripes)).toEqual([1, 2, 3, 4]);
     expect(seen.map((cub) => cub.stripes)).toEqual(TIERS.map((tier) => CUB_TIERS[tier].stripes));
@@ -322,21 +325,20 @@ describe("a crewmate's cub follows the slot it is served on", () => {
     }
   });
 
-  it("cuts every stripe out in the app background, whole pixels tall and apart", () => {
-    const rec = paint({ ...settled, tier: "premium" }, [238, 241, 247]);
-    for (const stripe of rec.rects) {
-      expect(channels(stripe.style)).toEqual([238, 241, 247]);
-      expect(stripe.alpha).toBe(1);
-      expect(stripe.height).toBeGreaterThanOrEqual(1);
-      expect(Number.isInteger(stripe.height)).toBe(true);
-      expect(Number.isInteger(stripe.width)).toBe(true);
+  it("cuts the brow mark out in the app background at full strength, however faded the cub", () => {
+    const rec = paint({ ...settled, tier: "premium", alpha: 0.5 }, [238, 241, 247]);
+    const cuts = cutsOf(rec);
+    expect(cuts).toHaveLength(2 + 1 + 4);
+    for (const cut of cuts.slice(2)) {
+      expect(channels(cut.style)).toEqual([238, 241, 247]);
+      expect(cut.alpha).toBe(1);
     }
   });
 
   it("paints a crewmate whose slot is unknown exactly as a low one", () => {
     const unknown = paint(settled);
     expect(unknown.log).toEqual(paint({ ...settled, tier: "low" }).log);
-    expect(unknown.rects).toHaveLength(1);
+    expect(barsOf(unknown)).toBe(1);
     expect(cubTierOf(undefined)).toBe(CUB_TIERS.low);
   });
 
@@ -362,7 +364,7 @@ describe("a crewmate's cub follows the slot it is served on", () => {
 
   it("draws one face and two eyes cut out of it, the eyes in the app background", () => {
     const rec = paint(settled, [238, 241, 247]);
-    expect(rec.fills).toHaveLength(3);
+    expect(rec.fills).toHaveLength(3 + 2);
     expect(channels(rec.fills[0]?.style ?? "")).toEqual(colors.accent);
     expect(channels(rec.fills[1]?.style ?? "")).toEqual([238, 241, 247]);
     expect(channels(rec.fills[2]?.style ?? "")).toEqual([238, 241, 247]);

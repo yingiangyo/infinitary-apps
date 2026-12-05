@@ -87,7 +87,7 @@ enum TigerPainter {
     }
 
     /// A cub: the tiger's outline with its brow closed, small and still, its eyes large and narrowed as far as it is
-    /// working (0 to 1), and one stripe across its brow for each step of its slot. Its ring, at `ring` opacity, is painted
+    /// working (0 to 1), and its brow mark with one bar across it for each step of its slot. Its ring, at `ring` opacity, is painted
     /// first so the face covers its inner half; it keeps the cub apart from whatever it passes in front of.
     static func drawCub(x: Double, y: Double, width: Double, working: Double, face: PenColor, cut: PenColor, step: CubTiers.Step,
                         ring: Double, in pen: ScenePen) {
@@ -104,12 +104,12 @@ enum TigerPainter {
         eyes.right.sx *= cub.eye; eyes.right.sy *= cub.eye
         eyes.left.sx *= cub.eye; eyes.left.sy *= cub.eye
         draw(Look(cx: x, cy: y, width: width, eyes: eyes, face: face, cut: cut), masks: cubMasks, in: pen)
-        // Like the eyes, the stripes are cut out: the background at full strength however faded the face is.
-        var bars = pen
-        bars.opacity = 1
+        // Like the eyes, the mark is cut out: the background at full strength however faded the face is.
+        var marks = pen
+        marks.opacity = 1
         let origin = CGPoint(x: faceBounds.midX, y: faceBounds.midY)
-        for bar in cub.bars(step.stripes, middle: CGPoint(x: x, y: y), origin: origin, unit: unit, pixel: 1 / Double(pen.scale)) {
-            bars.fill(Path(bar), with: .color(cut))
+        for outline in cub.outlines(step.stripes, middle: CGPoint(x: x, y: y), origin: origin, unit: unit, pixel: 1 / Double(pen.scale)) {
+            marks.fill(outline, with: .color(cut))
         }
     }
 }

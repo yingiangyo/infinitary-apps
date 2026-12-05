@@ -17,8 +17,8 @@ import type { Slot } from "@shared/modelSlots";
 // fading and swelling a touch - with no onset and no new hue; reduced motion holds it whole at mid light.
 //
 // The slot a crewmate runs on (captain's board verdict, 2026-09-23) reads at a glance: every cub is the same face, and
-// each stronger slot is one step bigger with one more stripe across its brow (CUB_TIERS, ../tiger/cub), so low is a
-// small cub with one stripe and premium the largest with four. The stripes are the count a person reads; the size backs
+// each stronger slot is one step bigger with one more bar across its brow mark (CUB_TIERS, ../tiger/cub), so low is a
+// small cub with one bar and premium the largest with four. The bars are the count a person reads; the size backs
 // it up across the room. A cub is ringed in the app background, so one passing in front of the first mate, or of
 // another cub, stays its own shape.
 //
@@ -110,7 +110,7 @@ const WHITE_HOT: Rgb = [255, 244, 224];
 const CUB = { width: 1.15, bg: [5, 7, 13] as Rgb } as const;
 
 /**
- * What a cub shows of its slot: how big it is against the glyph's size, and how many stripes cross its brow. One step
+ * What a cub shows of its slot: how big it is against the glyph's size, and how many bars cross its brow mark. One step
  * each way per slot; the phone reads the same table (scripts/generate-phone-scene.ts).
  */
 export const CUB_TIERS: Readonly<

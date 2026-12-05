@@ -4,9 +4,10 @@ Every crewmate is the same face, so the crew is plainly the first mate's own.
 ```jsx
 <Crewmate status="working" tier="high" size={24}/>
 ```
-Slot by size and stripes (captain's board verdict, 2026-09-23): the slot the crewmate is served on reads at a glance in two cues, each stronger slot one step bigger with one more stripe across its brow - **low** 0.86 of the glyph with one stripe, **medium** 1 with two, **high** 1.14 with three, **premium** 1.3 with four.
-The stripes are the count a person reads; the size backs it up across the room.
-A stripe is a straight bar cut out of the brow in the page color at full strength, as the eyes are; each bar's width, height and gap is a whole number of device pixels, so the bars keep hard edges at 30 px.
+Slot by size and bars (captain's board verdict, 2026-09-23): the slot the crewmate is served on reads at a glance in two cues, each stronger slot one step bigger with one more bar across its brow mark - **low** 0.86 of the glyph with one bar, **medium** 1 with two, **high** 1.14 with three, **premium** 1.3 with four.
+The bars are the count a person reads; the size backs it up across the room.
+The brow mark is the tiger's own, drawn again in straight whole pixels and cut out in the page color at full strength, as the eyes are: one upright stroke from just under the closed brow down to a point, at every slot, crossed by the bars, the lower the shorter, each end tapering to a point.
+The stroke's width, a bar's height and reach and the room between two bars are each a whole number of device pixels, so the count holds at 30 px (`cubMark` in `src/renderer/src/character/tiger/cub.ts`).
 A crewmate whose slot is unknown draws as a low one - it claims no more than the app knows.
 The slot is never a hue, a label or a motion: status keeps the only color, and a still frame (reduced motion) carries the cub.
 A cub is ringed in the page color (1.4 px per 30 px of glyph), so one passing in front of the first mate, or of another cub, stays its own shape.

@@ -1,4 +1,4 @@
-import { CUB, CUB_FACE, cubStripes } from "./cub";
+import { CUB, CUB_FACE, type CubPoint, cubMark } from "./cub";
 import { TIGER } from "./tiger";
 import { REST_BODY, type TigerBody, type TigerEyeShape, tigerEyes } from "./tigerPose";
 import type { TigerSegment } from "./tigerShape";
@@ -183,7 +183,7 @@ export function eyeSpots(look: TigerLook): Array<{ side: number; x: number; y: n
 
 /**
  * A cub (./cub): the tiger's outline with its brow closed, small and still, its eyes large and narrowed as far as it
- * is working (0 to 1), and `stripes` bars cut across its brow for the slot it runs on. The ring round it, when asked
+ * is working (0 to 1), and the brow mark with `stripes` bars across it for the slot it runs on. The ring round it, when asked
  * for, keeps it apart from whatever it passes in front of.
  */
 export function drawCub(
@@ -224,12 +224,22 @@ export function drawCub(
     "cub",
   );
   const pixel = 1 / ((typeof window === "undefined" ? 1 : window.devicePixelRatio) || 1);
-  const bars = cubStripes(stripes, x, y, unitFor(width), pixel);
-  if (bars.length === 0) return;
-  // Like the eyes, the stripes are cut out: the background at full strength however faded the face is.
+  const mark = cubMark(stripes, x, y, unitFor(width), pixel);
+  if (mark.bars.length === 0) return;
+  // Like the eyes, the mark is cut out: the background at full strength however faded the face is.
   const keep = ctx.globalAlpha;
   ctx.globalAlpha = 1;
   ctx.fillStyle = cut;
-  for (const bar of bars) ctx.fillRect(bar.x, bar.y, bar.width, bar.height);
+  const cutOut = (outline: readonly CubPoint[]) => {
+    ctx.beginPath();
+    outline.forEach(([px, py], index) => {
+      if (index) ctx.lineTo(px, py);
+      else ctx.moveTo(px, py);
+    });
+    ctx.closePath();
+    ctx.fill();
+  };
+  cutOut(mark.stem);
+  for (const bar of mark.bars) cutOut(bar);
   ctx.globalAlpha = keep;
 }

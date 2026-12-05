@@ -62,7 +62,7 @@ struct CharacterCatalog: Decodable, Sendable {
     let tigerMoves: TigerMoves
     /// What a cub shows of its crewmate's slot (CUB_TIERS in crewmate.ts).
     let cubTiers: CubTiers
-    /// The cub's own drawing (tiger/cub.ts): the outline with its brow closed, its larger eyes and its stripes.
+    /// The cub's own drawing (tiger/cub.ts): the outline with its brow closed, its larger eyes and its brow mark.
     let cub: CubShape
     static let shared: CharacterCatalog = {
         // A generated app resource, checked alongside the theme and contract at the phone gate.

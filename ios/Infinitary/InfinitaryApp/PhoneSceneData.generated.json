@@ -1132,12 +1132,23 @@
       ]
     ],
     "eye": 1.55,
-    "stripe": {
-      "x": 300,
-      "y": 263,
-      "width": 96,
-      "height": 16,
-      "gap": 15
+    "mark": {
+      "x": 310,
+      "brow": 188,
+      "top": 198,
+      "stem": 20,
+      "end": 322,
+      "tail": 26,
+      "first": 222,
+      "pitch": 28,
+      "height": 14,
+      "lengths": [
+        124,
+        116,
+        102,
+        86
+      ],
+      "taper": 0.55
     }
   },
   "gemWires": [

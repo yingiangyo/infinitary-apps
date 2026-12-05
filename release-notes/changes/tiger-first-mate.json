@@ -4,7 +4,7 @@
       "id": "tiger-first-mate",
       "kind": "improvement",
       "title": "Your first mate is now a tiger",
-      "body": "The first mate in the middle of the window is a tiger, and each crewmate circling it is a small tiger cub. The tiger breathes while it waits, watches your pointer, blinks, hops when it greets you and tilts its head when it thinks. A cub is a step bigger and wears one more stripe across its brow for each level the crewmate runs at, so you can tell a quick job from a heavy one at a glance. The first mate's longer tricks, like the black hole and the supernova, are drawn in thin lines with the tiger in the middle. With reduced motion on, the tiger holds still. iPhone and iPad draw the same.",
+      "body": "The first mate in the middle of the window is a tiger, and each crewmate circling it is a small tiger cub. The tiger breathes while it waits, watches your pointer, blinks, hops when it greets you and tilts its head when it thinks. A cub wears the tiger's brow mark, and each level the crewmate runs at adds a bar across it and a step of size, so you can tell a quick job from a heavy one. The first mate's longer tricks, like the black hole and the supernova, are drawn in thin lines with the tiger in the middle. With reduced motion on, the tiger holds still. iPhone and iPad draw the same.",
       "area": "firstmate",
       "picture": {
         "dark": "tiger-first-mate-dark.webp",
