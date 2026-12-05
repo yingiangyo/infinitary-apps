@@ -41,7 +41,7 @@
 .fm-join-head {
   margin: 0 0 var(--space-1);
   font-size: var(--text-base);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--fg-1);
 }
 

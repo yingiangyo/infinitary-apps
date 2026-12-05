@@ -505,7 +505,7 @@ html[data-panel-dragging] iframe {
   position: fixed;
   top: 0;
   inset-inline-start: 0;
-  z-index: 1000;
+  z-index: var(--z-popover);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -516,7 +516,7 @@ html[data-panel-dragging] iframe {
   box-shadow: var(--shadow-overlay);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--fg-1);
   white-space: nowrap;
   overflow: hidden;

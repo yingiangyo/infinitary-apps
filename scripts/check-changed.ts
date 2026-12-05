@@ -218,6 +218,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
           ...renderer,
         ],
       });
+    if (files.some((file) => /^src\/renderer\/.*\.(css|tsx?)$/.test(file)))
+      steps.push({
+        label: "adherence css",
+        command: "node",
+        args: ["scripts/lint-adherence-css.ts"],
+      });
     for (const args of checkScripts(scripts.check ?? ""))
       steps.push({ label: args.join(" "), command: "node", args });
     // The pull request's first step. It reads commits, so it waits for the

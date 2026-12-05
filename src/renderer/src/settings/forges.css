@@ -45,7 +45,7 @@
 
 .fm-forges-name {
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--fg-1);
   white-space: nowrap;
 }

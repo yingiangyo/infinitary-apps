@@ -57,7 +57,7 @@
 }
 .fm-usage-conn-headers legend {
   color: var(--fg-1);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   font-size: var(--text-sm);
 }
 .fm-usage-conn-header {

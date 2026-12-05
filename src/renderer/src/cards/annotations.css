@@ -77,14 +77,14 @@
 }
 .inf-annotate-offer {
   position: fixed;
-  z-index: 20;
+  z-index: var(--z-bar);
   display: flex;
   border-radius: var(--radius-m);
   background: var(--bg-2);
   box-shadow: var(--shadow-overlay);
 }
 .inf-annotation-popover strong {
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 .inf-annotation-popover blockquote {
   margin: var(--space-2) 0;

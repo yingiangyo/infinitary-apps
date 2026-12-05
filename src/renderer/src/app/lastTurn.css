@@ -90,7 +90,7 @@
   content: "";
   position: absolute;
   inset: -6px 0;
-  z-index: -1;
+  z-index: var(--z-below);
   border-radius: var(--radius-m);
   background: var(--bg-3);
   opacity: 0;
@@ -109,7 +109,7 @@
   content: "";
   position: absolute;
   inset: -5px 0;
-  z-index: -1;
+  z-index: var(--z-below);
 }
 /* The older round, at the strength the captain chose. */
 [data-last-turn-pair][data-older] {

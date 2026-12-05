@@ -14,7 +14,7 @@
   margin: 0;
   color: var(--fg-1);
   font-size: var(--text-md);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 .fm-custom-api p {
   margin: 0;
@@ -28,7 +28,7 @@
   color: var(--fg-3);
 }
 .fm-custom-hint b {
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--fg-2);
 }
 .fm-custom-body {
@@ -146,7 +146,7 @@
 }
 .fm-custom-box legend {
   color: var(--fg-1);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   font-size: var(--text-sm);
 }
 .fm-custom-certificates {
@@ -190,7 +190,7 @@
 }
 .fm-custom-models-title {
   color: var(--fg-1);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 .fm-custom-avail {
   display: flex;
@@ -353,7 +353,7 @@
 .fm-custom-conn-head h3 {
   margin: 0;
   font-size: var(--text-base);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--fg-1);
 }
 .fm-custom-address {
@@ -427,7 +427,7 @@
 .fm-custom-overlay {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--z-dialog);
   display: flex;
   align-items: center;
   justify-content: center;

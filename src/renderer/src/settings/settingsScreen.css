@@ -24,7 +24,7 @@
   cursor: pointer;
   font-family: var(--font-ui);
   font-size: var(--text-base);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--settings-quiet-fg, var(--fg-3));
   text-align: start;
   transition:

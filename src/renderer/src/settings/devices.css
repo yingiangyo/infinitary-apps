@@ -67,7 +67,7 @@
 
 .fm-devices-name {
   font-size: var(--text-base);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--fg-1);
   overflow-wrap: anywhere;
 }
