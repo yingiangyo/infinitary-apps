@@ -158,7 +158,7 @@ enum CharacterWarp {
         }
     }
 
-    /// The tunnel, head-on: a glow at its far end, six ribs twisting down its walls, rings pouring out.
+    /// The tunnel, head-on: three rings at its far end, six ribs twisting down its walls, rings pouring out.
     private static func tunnel(_ b: Backdrop, in context: inout ScenePen) {
         let w = b.w, k = w.k, rt = 67.0, z0 = w.tv * 0.5
         func off(_ z: Double) -> CGPoint {
@@ -166,8 +166,9 @@ enum CharacterWarp {
             return CGPoint(x: cos(w.t * 0.55) * m, y: sin(w.t * 0.43 + 1) * m)
         }
         let o = off(1), far = CGPoint(x: b.cx + o.x, y: b.cy + o.y)
-        context.fill(Path(CGRect(x: far.x - 80, y: far.y - 80, width: 160, height: 160)), with: .radialGradient(
-            PenGradient(colors: [b.col.mix(white, 0.6).color(clamp01(0.26 * k * b.boost)), b.col.color(0)]), center: far, startRadius: 0, endRadius: 69))
+        for (radius, alpha) in [(9.0, 0.5), (24, 0.28), (46, 0.12)] {
+            context.stroke(ring(far.x, far.y, radius), with: shade(b.col, alpha * k * b.boost), lineWidth: 1.3)
+        }
         let rib = StrokeStyle(lineWidth: 0.8, lineCap: .round)
         for m in 0..<6 {
             var previous = CGPoint.zero
@@ -273,23 +274,21 @@ enum CharacterWarp {
         }
     }
 
-    /// The sphere itself, under the tiger: the background swallowing what is inside, the far side's
-    /// stars bent into arcs toward the rim, and a bright rim that flares as the crew pass through.
+    /// The sphere itself, under the tiger: the background swallowing what is inside, the far side's stars bent into
+    /// arcs toward the rim, and a thin rim that thickens as the crew pass through.
     static func drawSphere(_ et: Double, c: Double, r: Double, time: Double, bright: RGB, background: RGB, boost: Double, in context: inout ScenePen) {
         let k = envelope(et), rs = sphereRadius(et, r)
         guard rs >= 0.5 else { return }
-        let disc = ring(c, c, rs), center = CGPoint(x: c, y: c)
+        let disc = ring(c, c, rs), hair = 1.3 * 2 * c / 280
         context.fill(disc, with: shade(background, 0.95 * clamp01(k * 1.5)))
-        context.fill(disc, with: .radialGradient(PenGradient(colors: [bright.mix(white, 0.4).color(0.13 * k), bright.color(0.03 * k)]), center: center, startRadius: 0, endRadius: rs))
-        let swirl = time * 0.22 + 5 * easeInOut(clamp01((et - 0.44) / 0.14)), far = bright.mix(white, 0.55)
+        let swirl = time * 0.22 + 5 * easeInOut(clamp01((et - 0.44) / 0.14))
         for star in data.inner {
             let u = star[0], rho = rs * (0.1 + 0.86 * pow(u, 0.55)), length = 0.03 + 0.55 * pow(u, 5), angle = star[1] + swirl * (1.25 - u * 0.5)
             let arc = polyline(8) { v in CGPoint(x: c + cos(angle + v * length) * rho, y: c + sin(angle + v * length) * rho) }
-            context.stroke(arc, with: shade(far, k * star[2] * 0.8 * (0.35 + 0.65 * u) * boost), style: StrokeStyle(lineWidth: 0.6 + 0.9 * star[2], lineCap: .round))
+            context.stroke(arc, with: shade(bright, k * star[2] * 0.8 * (0.35 + 0.65 * u) * boost), style: StrokeStyle(lineWidth: hair, lineCap: .round))
         }
         let through = pulse(et, 0.45, 0.13)
-        context.stroke(disc, with: shade(bright.mix(white, 0.4), (0.12 + 0.2 * through) * k * boost), lineWidth: 7)
-        context.stroke(disc, with: shade(bright.mix(white, 0.55 + 0.35 * through), 0.85 * k * boost), lineWidth: 1.4)
+        context.stroke(disc, with: shade(bright, (0.7 + 0.3 * through) * k * boost), lineWidth: hair * (1 + through))
     }
 
     // MARK: the crew
