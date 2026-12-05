@@ -58,7 +58,8 @@ try {
   const meteors = await runner.import<typeof import("../src/renderer/src/character/meteors.ts")>(join(character, "meteors.ts"));
   const { CINCH, cinchFrame, cinchMotes } = await runner.import<typeof import("../src/renderer/src/character/cinch.ts")>(join(character, "cinch.ts"));
   const { FLICKER_TUNING } = await runner.import<typeof import("../src/renderer/src/character/flicker.ts")>(join(character, "flicker.ts"));
-  const { CALM, CALM_REST, CALM_RING_RADIUS, INNER_SHARE, RING_GAIN } = await runner.import<typeof import("../src/renderer/src/character/calm.ts")>(join(character, "calm.ts"));
+  const { CUB, CUB_FACE } = await runner.import<typeof import("../src/renderer/src/character/tiger/cub.ts")>(join(character, "tiger/cub.ts"));
+  const { CALM, CALM_FRAME, RING_GAIN, calmCenter } = await runner.import<typeof import("../src/renderer/src/character/calm.ts")>(join(character, "calm.ts"));
   const { REPLY_EMOTES, replyFrame } = await runner.import<typeof import("../src/renderer/src/character/replies.ts")>(join(character, "replies.ts"));
   const { CAPTAIN_BREATH_MS, CrewOrbit, DEFAULT_ORBIT, PLANES_GLYPH_PX, REMOTE_TRIP, WAIT_ARC_RATE } = await runner.import<typeof import("../src/renderer/src/character/crew/orbit.ts")>(join(character, "crew/orbit.ts"));
   const { CORNERS, FIXED_STARS, JITTER, NARROW_STEP_DEG, REACH_DEG, RHO, ROOM_PX, STEP_DEG, skyPlaces } = await runner.import<typeof import("../src/renderer/src/character/crew/fixedStars.ts")>(join(character, "crew/fixedStars.ts"));
@@ -112,10 +113,10 @@ try {
       orbit: DEFAULT_ORBIT, remoteTrip: REMOTE_TRIP, program: Object.fromEntries(Object.entries(CONSTELLATION).filter(([, value]) => typeof value === "number")),
       firstmateID: FIRSTMATE_SESSION_ID, dependency: { ...DEPENDENCY_VISUAL, phase: satellitePhase(0, 1, 0, true) },
       targets: FM_STATES, durations: EMOTE_DURATION_MS, fidgets: FIDGET_DURATION_MS,
-      cubTiers: CUB_TIERS, gemWires: GEM_WIRES, planes: CROWDED_PLANES,
+      cubTiers: CUB_TIERS, cub: { face: CUB_FACE, eye: CUB.eye, stripe: CUB.stripe }, gemWires: GEM_WIRES, planes: CROWDED_PLANES,
       ring: { startRadiusPx: GROWING_RING.startRadiusPx, remoteShare: CLUSTER_LAYOUT.sizeShare, glyphPx: PLANES_GLYPH_PX,
         remoteGlyphPx: CLUSTER_LAYOUT.crewGlyphPx, crowdedGlyphPx: CLUSTER_LAYOUT.crowdedGlyphPx, crowdedCrew: CLUSTER_LAYOUT.crowdedCrew }, constellations: { orion: ORION, dipper: BIG_DIPPER },
-      saturn: SATURN, galaxy: GALAXY, algol: ALGOL, flicker: FLICKER_TUNING, calm: { ...CALM, restOuter: CALM_REST[0], restInner: CALM_REST[1], ringOuter: CALM_RING_RADIUS[0], ringInner: CALM_RING_RADIUS[1], ringGain: RING_GAIN, innerShare: INNER_SHARE }, cinch: CINCH, warp: warpData(), supernova: supernovaData(),
+      saturn: SATURN, galaxy: GALAXY, algol: ALGOL, flicker: FLICKER_TUNING, calm: { ...CALM, ...CALM_FRAME, ringGain: RING_GAIN, centerX: calmCenter()[0], centerY: calmCenter()[1], stillX: calmCenter(true)[0], stillY: calmCenter(true)[1] }, cinch: CINCH, warp: warpData(), supernova: supernovaData(),
       meteors: meteorsData(),
       tiger: parseTigerSvg(readFileSync(join(character, "tiger/tiger.svg"), "utf8")), tigerMoves: TIGER_MOVES,
       captain: { ...CAPTAIN_LIGHT, breathMs: CAPTAIN_BREATH_MS },
@@ -304,6 +305,8 @@ try {
       "enum GlanceTigerData {",
       `    static let bounds: [Double] = [${shape.bounds.x}, ${shape.bounds.y}, ${shape.bounds.width}, ${shape.bounds.height}]`,
       `    static let face: [Double] = [${numbers(shape.face)}]`,
+      `    static let cubFace: [Double] = [${numbers(CUB_FACE)}]`,
+      `    static let cubEye: Double = ${CUB.eye}`,
       `    static let rightEye: [Double] = [${numbers(shape.right.segments)}]`,
       `    static let leftEye: [Double] = [${numbers(shape.left.segments)}]`,
       "}",

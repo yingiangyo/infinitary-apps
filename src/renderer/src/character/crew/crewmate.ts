@@ -17,9 +17,10 @@ import type { Slot } from "@shared/modelSlots";
 // fading and swelling a touch - with no onset and no new hue; reduced motion holds it whole at mid light.
 //
 // The slot a crewmate runs on (captain's board verdict, 2026-09-23) reads at a glance: every cub is the same face, and
-// each stronger slot is one step bigger with one more pip under it (CUB_TIERS), so low is a small cub and one pip, and
-// premium the largest and four. The pips are the count a person reads; the size backs it up across the room. A cub is
-// ringed in the app background, so one passing in front of the first mate, or of another cub, stays its own shape.
+// each stronger slot is one step bigger with one more stripe across its brow (CUB_TIERS, ../tiger/cub), so low is a
+// small cub with one stripe and premium the largest with four. The stripes are the count a person reads; the size backs
+// it up across the room. A cub is ringed in the app background, so one passing in front of the first mate, or of
+// another cub, stays its own shape.
 //
 // A fixed star (INF-3634, ./fixedStars.ts), a crewmate whose task is listed under Pinned, wears a glint under its
 // face: four thin rays in its own light lifted toward white, the long ones up and down,
@@ -27,7 +28,7 @@ import type { Slot } from "@shared/modelSlots";
 
 import { noise1, TAU } from "../face";
 import { FLICKER_TUNING } from "../flicker";
-import { type CubMark, drawCub } from "../tiger/tigerPath";
+import { drawCub } from "../tiger/tigerPath";
 import { CONSTELLATION } from "./constellation";
 import { FIXED_STARS } from "./fixedStars";
 import type { CrewmateFrame, DependencyLink, PacketFrame, ProgramFrame } from "./orbit";
@@ -109,23 +110,20 @@ const WHITE_HOT: Rgb = [255, 244, 224];
 const CUB = { width: 1.15, bg: [5, 7, 13] as Rgb } as const;
 
 /**
- * What a cub shows of its slot: how big it is against the glyph's size, and how many pips stand under it. One step
+ * What a cub shows of its slot: how big it is against the glyph's size, and how many stripes cross its brow. One step
  * each way per slot; the phone reads the same table (scripts/generate-phone-scene.ts).
  */
 export const CUB_TIERS: Readonly<
-  Record<Slot, { size: number; pips: number }> & {
-    pip: { radius: number; gap: number; below: number };
+  Record<Slot, { size: number; stripes: number }> & {
     ring: number;
     ringPer: number;
     width: number;
   }
 > = {
-  low: { size: 0.86, pips: 1 },
-  medium: { size: 1, pips: 2 },
-  high: { size: 1.14, pips: 3 },
-  premium: { size: 1.3, pips: 4 },
-  /** A pip's radius and the gap between pips, as shares of the cub's face width, and how far under the face they stand. */
-  pip: { radius: 0.06, gap: 0.2, below: 0.16 },
+  low: { size: 0.86, stripes: 1 },
+  medium: { size: 1, stripes: 2 },
+  high: { size: 1.14, stripes: 3 },
+  premium: { size: 1.3, stripes: 4 },
   /** The ring round the cub, in px, per `ringPer` px of glyph. */
   ring: 1.4,
   ringPer: 30,
@@ -134,7 +132,7 @@ export const CUB_TIERS: Readonly<
 };
 
 /** A crewmate whose slot is unknown draws as a low one. */
-export const cubTierOf = (tier: Slot | undefined): { size: number; pips: number } =>
+export const cubTierOf = (tier: Slot | undefined): { size: number; stripes: number } =>
   tier ? CUB_TIERS[tier] : CUB_TIERS.low;
 function mix(a: Rgb, b: Rgb, t: number): Rgb {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -443,7 +441,6 @@ export function drawCrewmate(
   const narrowed = Math.max(0, work * (1 - (f.wait ?? 0)));
   const tier = cubTierOf(f.tier);
   const width = s * CUB_TIERS.width * tier.size * f.unfold;
-  const mark: CubMark = { pips: tier.pips, ...CUB_TIERS.pip };
   drawCub(
     ctx,
     px,
@@ -453,7 +450,7 @@ export function drawCrewmate(
     rgba(col, 1),
     rgba(colors.bg ?? CUB.bg, 1),
     { alpha: Math.min(1, f.alpha * f.unfold), width: (CUB_TIERS.ring * s) / CUB_TIERS.ringPer },
-    mark,
+    tier.stripes,
   );
   ctx.globalAlpha = 1;
 }

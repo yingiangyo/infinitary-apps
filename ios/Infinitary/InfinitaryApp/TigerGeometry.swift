@@ -56,6 +56,13 @@ struct TigerGeometry: Decodable, Sendable {
         let face, rightEye, leftEye: PenMask
     }
 
+    /// A cub's masks: its own outline (`CubShape.face`) with the tiger's eyes.
+    func cubMasks(face: Path, longSide: Int) -> Masks {
+        Masks(face: PenMask(face, bounds: bounds, longSide: longSide),
+              rightEye: PenMask(rightEyePath, bounds: bounds, longSide: longSide),
+              leftEye: PenMask(leftEyePath, bounds: bounds, longSide: longSide))
+    }
+
     /// Each path cut into a mask over `bounds`, `longSide` pixels across.
     func masks(longSide: Int) -> Masks {
         Masks(face: PenMask(facePath, bounds: bounds, longSide: longSide),
@@ -63,7 +70,7 @@ struct TigerGeometry: Decodable, Sendable {
               leftEye: PenMask(leftEyePath, bounds: bounds, longSide: longSide))
     }
 
-    private static func path(_ segments: [Segment]) -> Path {
+    static func path(_ segments: [Segment]) -> Path {
         Path { path in
             for segment in segments {
                 switch segment {

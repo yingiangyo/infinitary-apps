@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { CUB } from "../tiger/cub";
 import {
   type CrewColors,
   CUB_TIERS,
@@ -122,6 +123,7 @@ function recordingContext() {
   const scales: Array<[number, number]> = [];
   let dash: number[] = [];
   const fills: { style: string; alpha: number }[] = [];
+  const rects: { style: string; alpha: number; width: number; height: number }[] = [];
   /** Every call in order, with its arguments: two identical logs paint identical pixels. */
   const log: string[] = [];
   const ctx = {
@@ -152,6 +154,10 @@ function recordingContext() {
       fills.push({ style: String(ctx.fillStyle), alpha: ctx.globalAlpha });
       log.push(`F${String(ctx.fillStyle)}@${ctx.globalAlpha}`);
     },
+    fillRect: (x: number, y: number, width: number, height: number) => {
+      rects.push({ style: String(ctx.fillStyle), alpha: ctx.globalAlpha, width, height });
+      log.push(`B${x},${y},${width},${height},${String(ctx.fillStyle)}@${ctx.globalAlpha}`);
+    },
     setLineDash: (segments: number[]) => {
       dash = [...segments];
       if (dash.length) dashes.push(dash);
@@ -169,6 +175,7 @@ function recordingContext() {
     log,
     dashes,
     arcs,
+    rects,
     scales,
   };
 }
@@ -296,21 +303,18 @@ describe("a crewmate's cub follows the slot it is served on", () => {
     drawCrewmate(rec.ctx, frame, 0, 0, { ...colors, bg }, 5_000);
     return rec;
   };
-  /** The cub's own scale (the face from the svg's units to pixels) and its pips, the fills after the face and the two eyes. */
+  /** The cub's own scale (the face from the svg's units to pixels). */
   const faceScale = (rec: ReturnType<typeof paint>) => rec.scales[0]?.[0] ?? Number.NaN;
-  const pipsOf = (_rec: ReturnType<typeof paint>, tier = "low" as (typeof TIERS)[number]) =>
-    CUB_TIERS[tier].pips;
-  /** The face is the fill before the two eyes and the pips: a working cub's halo may come before it. */
-  const faceOf = (rec: ReturnType<typeof paint>, tier = "low" as (typeof TIERS)[number]) =>
-    rec.fills[rec.fills.length - pipsOf(rec, tier) - 3]?.style ?? "";
+  /** The face is the fill before the two eyes: a working cub's halo may come before it. */
+  const faceOf = (rec: ReturnType<typeof paint>) => rec.fills[rec.fills.length - 3]?.style ?? "";
 
-  it("draws a bigger cub with one more pip for a stronger slot", () => {
+  it("draws a bigger cub with one more stripe across its brow for a stronger slot", () => {
     const seen = TIERS.map((tier) => {
       const rec = paint({ ...settled, tier });
-      return { pips: rec.arcs.length, size: faceScale(rec) };
+      return { stripes: rec.rects.length, size: faceScale(rec) };
     });
-    expect(seen.map((cub) => cub.pips)).toEqual([1, 2, 3, 4]);
-    expect(seen.map((cub) => cub.pips)).toEqual(TIERS.map((tier) => CUB_TIERS[tier].pips));
+    expect(seen.map((cub) => cub.stripes)).toEqual([1, 2, 3, 4]);
+    expect(seen.map((cub) => cub.stripes)).toEqual(TIERS.map((tier) => CUB_TIERS[tier].stripes));
     for (let step = 1; step < seen.length; step++) {
       expect(seen[step]?.size ?? 0).toBeGreaterThan(
         seen[step - 1]?.size ?? Number.POSITIVE_INFINITY,
@@ -318,28 +322,39 @@ describe("a crewmate's cub follows the slot it is served on", () => {
     }
   });
 
+  it("cuts every stripe out in the app background, whole pixels tall and apart", () => {
+    const rec = paint({ ...settled, tier: "premium" }, [238, 241, 247]);
+    for (const stripe of rec.rects) {
+      expect(channels(stripe.style)).toEqual([238, 241, 247]);
+      expect(stripe.alpha).toBe(1);
+      expect(stripe.height).toBeGreaterThanOrEqual(1);
+      expect(Number.isInteger(stripe.height)).toBe(true);
+      expect(Number.isInteger(stripe.width)).toBe(true);
+    }
+  });
+
   it("paints a crewmate whose slot is unknown exactly as a low one", () => {
     const unknown = paint(settled);
     expect(unknown.log).toEqual(paint({ ...settled, tier: "low" }).log);
-    expect(unknown.arcs).toHaveLength(1);
+    expect(unknown.rects).toHaveLength(1);
     expect(cubTierOf(undefined)).toBe(CUB_TIERS.low);
   });
 
   it("keeps the status color on every cub: ice cyan idle, ember working", () => {
     for (const tier of TIERS) {
       const idle = paint({ ...settled, tier });
-      expect(channels(faceOf(idle, tier))).toEqual(colors.accent);
+      expect(channels(faceOf(idle))).toEqual(colors.accent);
       const working = paint({ ...settled, tier, work: 1, status: "working" });
-      expect(channels(faceOf(working, tier))).toEqual(colors.hot);
+      expect(channels(faceOf(working))).toEqual(colors.hot);
     }
   });
 
   it("lights every cub toward white on a flicker, never whitening one at rest", () => {
     for (const tier of TIERS) {
       const rest = paint({ ...settled, tier });
-      expect(whiteHot(faceOf(rest, tier))).toBe(false);
-      const lit = channels(faceOf(paint({ ...settled, tier, flicker: 2 }), tier));
-      const base = channels(faceOf(rest, tier));
+      expect(whiteHot(faceOf(rest))).toBe(false);
+      const lit = channels(faceOf(paint({ ...settled, tier, flicker: 2 })));
+      const base = channels(faceOf(rest));
       expect(lit[0]).toBeGreaterThan(base[0] ?? 0);
       expect(lit[1]).toBeGreaterThan(base[1] ?? 0);
     }
@@ -347,7 +362,7 @@ describe("a crewmate's cub follows the slot it is served on", () => {
 
   it("draws one face and two eyes cut out of it, the eyes in the app background", () => {
     const rec = paint(settled, [238, 241, 247]);
-    expect(rec.fills).toHaveLength(3 + 1);
+    expect(rec.fills).toHaveLength(3);
     expect(channels(rec.fills[0]?.style ?? "")).toEqual(colors.accent);
     expect(channels(rec.fills[1]?.style ?? "")).toEqual([238, 241, 247]);
     expect(channels(rec.fills[2]?.style ?? "")).toEqual([238, 241, 247]);
@@ -386,8 +401,8 @@ describe("a crewmate's cub follows the slot it is served on", () => {
     const idle = eyeHeight(paint(settled));
     const working = eyeHeight(paint({ ...settled, work: 1, status: "working" }));
     const banked = eyeHeight(paint({ ...settled, work: 1, wait: 1, status: "working" }));
-    expect(idle).toBeCloseTo(1, 6);
-    expect(working).toBeCloseTo(0.52, 6);
-    expect(banked).toBeCloseTo(1, 6);
+    expect(idle).toBeCloseTo(CUB.eye, 6);
+    expect(working).toBeCloseTo(0.52 * CUB.eye, 6);
+    expect(banked).toBeCloseTo(idle, 6);
   });
 });

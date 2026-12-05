@@ -187,8 +187,12 @@ const CONFUSED_ROT = 9 * DEG;
 /** A tilt comes in over 18% of its emote and goes out over 14%: the way out is the shorter. */
 const ENTER_SHARE = 0.18;
 const EXIT_SHARE = 0.14;
+/** How wide the tiger's face is drawn, as a share of its canvas. */
+export const TIGER_FACE_SHARE = 0.62;
 /** The listening lean-in. */
 export const LISTENING_SCALE = 1.04;
+/** Where the tiger looks while it listens: straight at the person, a little down. */
+export const LISTENING_LOOK: readonly [number, number] = [0, 0.9];
 /** A change of move takes the tiger from the pose it is in, over this long (ms), ease-out. */
 export const RETARGET_MS = 140;
 /** How much of the tiger is left once every one of its points has gone. */
@@ -299,6 +303,7 @@ export const TIGER_MOVES = {
   enterShare: ENTER_SHARE,
   exitShare: EXIT_SHARE,
   listeningScale: LISTENING_SCALE,
+  listeningLook: LISTENING_LOOK,
   retargetMs: RETARGET_MS,
   ghost: GHOST,
   fireballTurn: FIREBALL_TURN,

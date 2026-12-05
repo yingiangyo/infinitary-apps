@@ -242,8 +242,8 @@ import XCTest
     }
 
     /// INF-8768: people feel unwell watching the first mate spin while it listens, and the captain asked for the spin
-    /// to become the calm slow breath. The rings hold the app icon's pose, so the drawing four seconds in and nine
-    /// seconds in differ only by the slow breath's light.
+    /// to become the calm slow breath. The frame round the tiger holds its place, so the drawing four seconds in and
+    /// nine seconds in differ only by the slow breath's light.
     func testTheFirstMateListensInTheIconsPose() throws {
         CharacterCues.greetingPending = false
         let motion = CharacterMotion()
@@ -263,15 +263,17 @@ import XCTest
         XCTAssertEqual(body.x, 0)
         XCTAssertEqual(body.sx, 1)
         XCTAssertGreaterThan(TigerStage.drawn(.still(.listening, at: 0)).sx, 0)
-        // Hold everything but the rings' place equal: the breath's light, the eyes and the clock.
+        // Hold everything but the frame's place equal: the breath's light on its corners and sides, the eyes and the clock.
         var first = breathing
-        first.calm?.ring = 0; late.calm?.ring = 0
+        for light in [\CharacterCalm.ring, \CharacterCalm.side] {
+            first.calm?[keyPath: light] = CharacterCalm.breathMax; late.calm?[keyPath: light] = CharacterCalm.breathMax
+        }
         (first.eyeX, first.eyeY, first.lid) = (0, 0, 0); (late.eyeX, late.eyeY, late.lid) = (0, 0, 0)
         first.milliseconds = late.milliseconds
         first.flicker = 0; late.flicker = 0
         let held = try pixels(first)
         XCTAssertFalse(held.isEmpty)
-        XCTAssertEqual(differing(held, try pixels(late)), 0, "The rings stand where they stood")
+        XCTAssertEqual(differing(held, try pixels(late)), 0, "The frame stands where it stood")
     }
 
     private func pixels(_ pose: CharacterPose) throws -> [UInt8] {

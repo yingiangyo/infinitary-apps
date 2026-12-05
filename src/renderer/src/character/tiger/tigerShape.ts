@@ -24,6 +24,8 @@ export type TigerShape = {
   face: readonly TigerSegment[];
   /** The face's own box inside `box`, which the tiger is centered and sized by. */
   bounds: TigerBounds;
+  /** The middle of the face's filled area, which sits below the middle of its box: what the eye takes as its center. */
+  middle: { x: number; y: number };
   right: TigerEye;
   left: TigerEye;
 };
@@ -137,41 +139,65 @@ export function parsePathData(data: string): TigerSegment[] {
   return segments;
 }
 
-/** The box a drawn segment list covers, its curves sampled. */
-function boundsOf(segments: readonly TigerSegment[]): TigerBounds {
-  let low = { x: Number.POSITIVE_INFINITY, y: Number.POSITIVE_INFINITY };
-  let high = { x: Number.NEGATIVE_INFINITY, y: Number.NEGATIVE_INFINITY };
+/** Every point a segment list passes through, each curve as sixteen chords, one list per closed outline. */
+function outlinesOf(segments: readonly TigerSegment[]): Array<Array<[number, number]>> {
+  const outlines: Array<Array<[number, number]>> = [];
   let x = 0;
   let y = 0;
-  const take = (px: number, py: number) => {
-    low = { x: Math.min(low.x, px), y: Math.min(low.y, py) };
-    high = { x: Math.max(high.x, px), y: Math.max(high.y, py) };
-  };
   for (const segment of segments) {
-    if (segment[0] === "M" || segment[0] === "L") {
-      x = segment[1];
-      y = segment[2];
-      take(x, y);
-    } else if (segment[0] === "C") {
+    if (segment[0] === "M") outlines.push([]);
+    const outline = outlines[outlines.length - 1];
+    if (!outline || segment[0] === "Z") continue;
+    if (segment[0] === "C") {
       const [, x1, y1, x2, y2, ex, ey] = segment;
       for (let step = 1; step <= 16; step++) {
         const t = step / 16;
         const u = 1 - t;
-        take(
+        outline.push([
           u * u * u * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * ex,
           u * u * u * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * ey,
-        );
+        ]);
       }
       x = ex;
       y = ey;
+    } else {
+      x = segment[1];
+      y = segment[2];
+      outline.push([x, y]);
     }
   }
+  return outlines;
+}
+
+/** The box a drawn segment list covers, its curves sampled. */
+function boundsOf(segments: readonly TigerSegment[]): TigerBounds {
+  const points = outlinesOf(segments).flat();
+  const xs = points.map(([x]) => x);
+  const ys = points.map(([, y]) => y);
+  const low = { x: Math.min(...xs), y: Math.min(...ys) };
   return {
     x: round(low.x),
     y: round(low.y),
-    width: round(high.x - low.x),
-    height: round(high.y - low.y),
+    width: round(Math.max(...xs) - low.x),
+    height: round(Math.max(...ys) - low.y),
   };
+}
+
+/** The middle of the area a segment list fills. A hole winds the other way, so its area comes off. */
+function middleOf(segments: readonly TigerSegment[]): { x: number; y: number } {
+  let area = 0;
+  let sumX = 0;
+  let sumY = 0;
+  for (const outline of outlinesOf(segments)) {
+    outline.forEach(([x, y], index) => {
+      const [nextX, nextY] = outline[(index + 1) % outline.length] as [number, number];
+      const cross = x * nextY - nextX * y;
+      area += cross;
+      sumX += (x + nextX) * cross;
+      sumY += (y + nextY) * cross;
+    });
+  }
+  return { x: round(sumX / (3 * area)), y: round(sumY / (3 * area)) };
 }
 
 function dataOf(svg: string, id: string): string {
@@ -198,6 +224,7 @@ export function parseTigerSvg(svg: string): TigerShape {
     box: { x: Number(box[1]), y: Number(box[2]), size: Number(box[3]) },
     face,
     bounds: boundsOf(face),
+    middle: middleOf(face),
     right: eye("eye-right"),
     left: eye("eye-left"),
   };

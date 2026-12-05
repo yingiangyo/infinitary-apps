@@ -1,3 +1,4 @@
+import { CUB, CUB_FACE, cubStripes } from "./cub";
 import { TIGER } from "./tiger";
 import { REST_BODY, type TigerBody, type TigerEyeShape, tigerEyes } from "./tigerPose";
 import type { TigerSegment } from "./tigerShape";
@@ -20,10 +21,11 @@ const shapeOf = (segments: readonly TigerSegment[]): Shape => {
   return { path, segments };
 };
 
-let shapes: { face: Shape; right: Shape; left: Shape } | null = null;
+let shapes: { face: Shape; cub: Shape; right: Shape; left: Shape } | null = null;
 const tigerShapes = () => {
   shapes ??= {
     face: shapeOf(TIGER.face),
+    cub: shapeOf(CUB_FACE),
     right: shapeOf(TIGER.right.segments),
     left: shapeOf(TIGER.left.segments),
   };
@@ -111,11 +113,15 @@ export function movePoint(
 }
 
 /** Paints the tiger: the face in one color, the eyes cut out of it in another. */
-export function drawTiger(ctx: CanvasRenderingContext2D, look: TigerLook): void {
+export function drawTiger(
+  ctx: CanvasRenderingContext2D,
+  look: TigerLook,
+  outline: "face" | "cub" = "face",
+): void {
   const body = look.body ?? REST_BODY;
   const unit = unitFor(look.width);
   const square = squareFor(look.width);
-  const { face, right, left } = tigerShapes();
+  const { right, left, [outline]: face } = tigerShapes();
   const base = faceMiddle();
   ctx.save();
   ctx.translate(
@@ -175,12 +181,10 @@ export function eyeSpots(look: TigerLook): Array<{ side: number; x: number; y: n
   });
 }
 
-/** The pips under a cub: how many, and their size and spacing, as shares of the cub's face width. */
-export type CubMark = { pips: number; radius: number; gap: number; below: number };
-
 /**
- * A cub: the tiger's face, small and still, its eyes narrowed as far as it is working (0 to 1). The ring round it,
- * when asked for, keeps it apart from whatever it passes in front of, and its pips under it count its slot.
+ * A cub (./cub): the tiger's outline with its brow closed, small and still, its eyes large and narrowed as far as it
+ * is working (0 to 1), and `stripes` bars cut across its brow for the slot it runs on. The ring round it, when asked
+ * for, keeps it apart from whatever it passes in front of.
  */
 export function drawCub(
   ctx: CanvasRenderingContext2D,
@@ -191,7 +195,7 @@ export function drawCub(
   face: string,
   cut: string,
   ring?: { alpha: number; width: number },
-  mark?: CubMark,
+  stripes = 0,
 ): void {
   const eyes = tigerEyes({
     lid: 0.32 * working,
@@ -202,23 +206,30 @@ export function drawCub(
     lookX: 0,
     lookY: 0,
   });
-  drawTiger(ctx, {
-    cx: x,
-    cy: y,
-    width,
-    eyes,
-    face,
-    cut,
-    ...(ring ? { ring: { color: cut, width: ring.width, alpha: ring.alpha } } : {}),
-  });
-  if (!mark || mark.pips < 1) return;
-  const radius = width * mark.radius;
-  const step = width * mark.gap;
-  const top = y + (TIGER.bounds.height * unitFor(width)) / 2 + width * mark.below;
-  ctx.fillStyle = face;
-  for (let i = 0; i < mark.pips; i++) {
-    ctx.beginPath();
-    ctx.arc(x + (i - (mark.pips - 1) / 2) * step, top, radius, 0, Math.PI * 2);
-    ctx.fill();
+  for (const eye of [eyes.right, eyes.left]) {
+    eye.sx *= CUB.eye;
+    eye.sy *= CUB.eye;
   }
+  drawTiger(
+    ctx,
+    {
+      cx: x,
+      cy: y,
+      width,
+      eyes,
+      face,
+      cut,
+      ...(ring ? { ring: { color: cut, width: ring.width, alpha: ring.alpha } } : {}),
+    },
+    "cub",
+  );
+  const pixel = 1 / ((typeof window === "undefined" ? 1 : window.devicePixelRatio) || 1);
+  const bars = cubStripes(stripes, x, y, unitFor(width), pixel);
+  if (bars.length === 0) return;
+  // Like the eyes, the stripes are cut out: the background at full strength however faded the face is.
+  const keep = ctx.globalAlpha;
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = cut;
+  for (const bar of bars) ctx.fillRect(bar.x, bar.y, bar.width, bar.height);
+  ctx.globalAlpha = keep;
 }

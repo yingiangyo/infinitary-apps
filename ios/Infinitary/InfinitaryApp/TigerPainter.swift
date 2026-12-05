@@ -7,8 +7,10 @@ enum TigerPainter {
     static let geometry = CharacterCatalog.shared.tiger
     /// The first mate's masks, fine enough for a face 190 points across on a three-times screen.
     static let firstMasks = geometry.masks(longSide: 640)
-    /// A cub's, which is small on the screen.
-    static let cubMasks = geometry.masks(longSide: 192)
+    /// A cub's own drawing (tiger/cub.ts), and its masks, which are small on the screen.
+    static let cub = CharacterCatalog.shared.cub
+    private static let cubFace = TigerGeometry.path(cub.face)
+    static let cubMasks = geometry.cubMasks(face: cubFace, longSide: 192)
 
     /// How wide the first mate's face is drawn, as a share of its canvas (TIGER_FACE_SHARE).
     static let faceShare = 0.62
@@ -80,13 +82,13 @@ enum TigerPainter {
     private static let cubRings: [PenMask] = tiers.steps.map { step in
         let reach = tiers.ring * faceBounds.width / (tiers.ringPer * tiers.width * step.size)
         let bounds = geometry.bounds.insetBy(dx: -reach - 1, dy: -reach - 1)
-        let outline = geometry.facePath.strokedPath(StrokeStyle(lineWidth: 2 * reach, lineJoin: .round))
+        let outline = cubFace.strokedPath(StrokeStyle(lineWidth: 2 * reach, lineJoin: .round))
         return PenMask(outline, bounds: bounds, longSide: Int((192 * bounds.width / geometry.bounds.width).rounded()))
     }
 
-    /// A cub: the tiger's face, small and still, its eyes narrowed as far as it is working (0 to 1). Its ring, at
-    /// `ring` opacity, is painted first so the face covers its inner half; it keeps the cub apart from whatever it
-    /// passes in front of. The pips under the face count its slot.
+    /// A cub: the tiger's outline with its brow closed, small and still, its eyes large and narrowed as far as it is
+    /// working (0 to 1), and one stripe across its brow for each step of its slot. Its ring, at `ring` opacity, is painted
+    /// first so the face covers its inner half; it keeps the cub apart from whatever it passes in front of.
     static func drawCub(x: Double, y: Double, width: Double, working: Double, face: PenColor, cut: PenColor, step: CubTiers.Step,
                         ring: Double, in pen: ScenePen) {
         let unit = unit(width), top = y + faceBounds.height * unit / 2
@@ -98,12 +100,16 @@ enum TigerPainter {
             rim.translateBy(x: -base.x, y: -base.y)
             rim.fill(cubRings[step.rank], with: cut)
         }
-        let eyes = TigerPose.eyes(lid: 0.32 * working, happy: 0, wink: 0, wide: 1, askew: 0, lookX: 0, lookY: 0)
+        var eyes = TigerPose.eyes(lid: 0.32 * working, happy: 0, wink: 0, wide: 1, askew: 0, lookX: 0, lookY: 0)
+        eyes.right.sx *= cub.eye; eyes.right.sy *= cub.eye
+        eyes.left.sx *= cub.eye; eyes.left.sy *= cub.eye
         draw(Look(cx: x, cy: y, width: width, eyes: eyes, face: face, cut: cut), masks: cubMasks, in: pen)
-        let pip = tiers.pip, radius = width * pip.radius
-        for index in 0..<step.pips {
-            let at = CGPoint(x: x + (Double(index) - Double(step.pips - 1) / 2) * width * pip.gap, y: top + width * pip.below)
-            pen.fill(Path(ellipseIn: CGRect(x: at.x - radius, y: at.y - radius, width: radius * 2, height: radius * 2)), with: .color(face))
+        // Like the eyes, the stripes are cut out: the background at full strength however faded the face is.
+        var bars = pen
+        bars.opacity = 1
+        let origin = CGPoint(x: faceBounds.midX, y: faceBounds.midY)
+        for bar in cub.bars(step.stripes, middle: CGPoint(x: x, y: y), origin: origin, unit: unit, pixel: 1 / Double(pen.scale)) {
+            bars.fill(Path(bar), with: .color(cut))
         }
     }
 }

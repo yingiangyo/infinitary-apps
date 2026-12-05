@@ -20,7 +20,7 @@ import XCTest
                 pose.lid = pose.cur.lidBase
                 let reply = CharacterReply.frame(mode, pose.progress)
                 pose.happy = reply.happy; pose.lid = max(pose.lid, reply.lid)
-                if mode == .listening { pose.calm = CharacterCalm(ring: CharacterCalm.breathMax); pose.calmGate = 1 }
+                if mode == .listening { pose.calm = CharacterCalm(ring: CharacterCalm.breathMax, side: CharacterCalm.breathMax); pose.calmGate = 1 }
                 let frame = pose
                 let renderer = ImageRenderer(content: Canvas { context, size in CharacterPainter.draw(frame, in: &context, size: size) }
                     .frame(width: 280, height: 280).padding(16).background(PhoneTheme.background).environment(\.colorScheme, theme))

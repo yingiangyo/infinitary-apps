@@ -22,7 +22,7 @@ struct CharacterCatalog: Decodable, Sendable {
     let galaxy: [String: Double]
     let algol: [String: Double]
     let flicker: [String: Double]
-    /// The calm listening (calm.ts): its fade rates, slow breath and the rings' rest angles.
+    /// The calm listening (calm.ts): its fade rates, slow breath, and the frame's reach, cuts and middle.
     let calm: [String: Double]
     /// The cinch while the first mate shortens its conversation (INF-3011): the captain's settings and the look's constants.
     let cinch: [String: Double]
@@ -62,6 +62,8 @@ struct CharacterCatalog: Decodable, Sendable {
     let tigerMoves: TigerMoves
     /// What a cub shows of its crewmate's slot (CUB_TIERS in crewmate.ts).
     let cubTiers: CubTiers
+    /// The cub's own drawing (tiger/cub.ts): the outline with its brow closed, its larger eyes and its stripes.
+    let cub: CubShape
     static let shared: CharacterCatalog = {
         // A generated app resource, checked alongside the theme and contract at the phone gate.
         let url = Bundle.main.url(forResource: "PhoneSceneData.generated", withExtension: "json")!

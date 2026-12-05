@@ -156,9 +156,12 @@ enum CharacterPainter {
             CharacterCinch.drawUnder(frame, k: p.cinchK, gate: p.cinchGate, arrival: flight?.arrival ?? 0, still: p.still, c: c, r0: s * moves.cinchRingShare, size: s,
                                      dim: dimmed, bright: face, boost: 1, in: &context)
         }
-        // The calm rings: the outer one round the tiger, behind it.
-        let calm = p.calm.flatMap { p.calmGate > 0.01 ? $0 : nil }
-        calm?.draw(ring: 0, gate: p.calmGate, color: face.color(1), c: c, size: s, in: &context)
+        // The calm frame stands behind the tiger, clear of it; Reduce Motion's still shows it as one picture.
+        if p.still, p.mode == .listening {
+            CharacterCalm().draw(gate: 1, still: true, color: face.color(1), c: c, size: s, in: &context)
+        } else if let calm = p.calm, p.calmGate > 0.01 {
+            calm.draw(gate: p.calmGate, still: false, color: face.color(1), c: c, size: s, in: &context)
+        }
 
         let tiger = TigerPainter.Look(cx: c, cy: c, width: faceWidth, body: body, eyes: eyes, face: face.color(shown), cut: bg.color(1))
         // Algol's pair are the tiger's own eyes, moved onto the orbit; the covered one shrinks as it fades.
@@ -186,7 +189,6 @@ enum CharacterPainter {
                 context.fill(circle(at.x, at.y, dot), with: .color(face.color(min(1, visible))))
             }
         }
-        calm?.draw(ring: 1, gate: p.calmGate, color: bg.color(1), c: c, size: s, in: &context)
 
         // The figures that stand in front of it.
         if !glints.isEmpty { CharacterMeteors.drawGlints(glints, wire: face, background: bg, boost: 1, k: s / 280, in: &context) }

@@ -75,17 +75,23 @@ enum GlanceTiger {
 
     private static let face = path(GlanceTigerData.face)
     private static let eyes = [path(GlanceTigerData.rightEye), path(GlanceTigerData.leftEye)]
+    /// The cub as Home draws it (tiger/cub.ts): the outline with its brow closed and the eyes larger, about their own middles.
+    private static let cubFace = path(GlanceTigerData.cubFace)
+    private static let cubEyes = eyes.map { eye in
+        let middle = CGPoint(x: eye.boundingRect.midX, y: eye.boundingRect.midY), larger = GlanceTigerData.cubEye
+        return eye.applying(CGAffineTransform(translationX: middle.x, y: middle.y).scaledBy(x: larger, y: larger).translatedBy(x: -middle.x, y: -middle.y))
+    }
 
-    /// The face as wide as `width`, centered on `center`.
-    static func draw(in context: GraphicsContext, at center: CGPoint, width: Double, color: Color) {
+    /// The face as wide as `width`, centered on `center`; a `cub` is the small drawing of it.
+    static func draw(in context: GraphicsContext, at center: CGPoint, width: Double, color: Color, cub: Bool = false) {
         let bounds = GlanceTigerData.bounds
         let scale = width / bounds[2]
         let place = CGAffineTransform(translationX: center.x, y: center.y).scaledBy(x: scale, y: scale)
             .translatedBy(x: -(bounds[0] + bounds[2] / 2), y: -(bounds[1] + bounds[3] / 2))
         context.drawLayer { layer in
-            layer.fill(face.applying(place), with: .color(color))
+            layer.fill((cub ? cubFace : face).applying(place), with: .color(color))
             layer.blendMode = .destinationOut
-            for eye in eyes { layer.fill(eye.applying(place), with: .color(.black)) }
+            for eye in cub ? cubEyes : eyes { layer.fill(eye.applying(place), with: .color(.black)) }
         }
     }
 }
@@ -105,7 +111,7 @@ struct GlanceFirstMate: View {
             for n in 0..<crew {
                 let angle = -Double.pi / 2 + Double(n) * 2 * .pi / 6 + .pi / 6
                 let cub = CGPoint(x: center.x + cos(angle) * side * 0.44, y: center.y + sin(angle) * side * 0.4)
-                GlanceTiger.draw(in: context, at: cub, width: max(12, side * 0.12), color: colors.hot)
+                GlanceTiger.draw(in: context, at: cub, width: max(12, side * 0.12), color: colors.hot, cub: true)
             }
         }
         .accessibilityLabel(PhoneMessages.phoneCharacterFirstMate())

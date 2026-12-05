@@ -4,7 +4,7 @@ import XCTest
 @testable import InfinitaryKit
 
 /// The crew are cubs that read by strength (the captain's board verdict on the slots): one face for every crewmate, a
-/// step bigger and one more pip under it for each slot, and a ring in the page's color round the face so a cub never
+/// step bigger and one more stripe across its brow for each slot, and a ring in the page's color round the face so a cub never
 /// merges with the first mate or another cub. The numbers are the desktop's, read from the generated `cubTiers`; the
 /// desktop's own tests (crewmate.test.ts) hold the same promises.
 @MainActor final class PhoneCrewCubsTests: XCTestCase {
@@ -63,6 +63,13 @@ import XCTest
         return found
     }
 
+    /// The stripes cut across a cub's brow: the holes in its painted face other than its two eyes.
+    private func stripes(in mask: [Bool], side: Int) -> Int {
+        let open = outside(mask, side: side)
+        let holes = (0..<mask.count).map { !mask[$0] && !open[$0] }
+        return pieces(of: holes, side: side, below: -1).count - 2
+    }
+
     /// The widest the painted pixels reach across, on the rows from the top to `row`.
     private func reach(of mask: [Bool], side: Int, through row: Int) -> Int {
         let columns = (0...row).flatMap { y in (0..<side).filter { mask[y * side + $0] } }
@@ -91,15 +98,16 @@ import XCTest
     /// The width, in points, of a cub of `step` for a glyph of 100 points.
     private func width(_ step: CubTiers.Step) -> Double { 100 * CharacterCatalog.shared.cubTiers.width * step.size }
 
-    func testEachStrongerSlotIsABiggerCubWithOneMorePip() throws {
+    func testEachStrongerSlotIsABiggerCubWithOneMoreStripe() throws {
         let tiers = CharacterCatalog.shared.cubTiers
-        var widths: [Int] = [], pips: [Int] = []
+        var widths: [Int] = [], stripes: [Int] = []
         for slot in Self.slots {
             let step = tiers.step(slot), picture = try cub(step), mask = picture.painted(over: Self.paper)
             widths.append(reach(of: mask, side: picture.side, through: faceBottom(width(step))))
-            pips.append(pieces(of: mask, side: picture.side, below: faceBottom(width(step)) + 2).count)
+            stripes.append(self.stripes(in: mask, side: picture.side))
+            XCTAssertTrue(pieces(of: mask, side: picture.side, below: faceBottom(width(step)) + 2).isEmpty, "nothing is drawn under the \(slot) cub's face")
         }
-        XCTAssertEqual(pips, [1, 2, 3, 4])
+        XCTAssertEqual(stripes, [1, 2, 3, 4])
         for (narrow, wide) in zip(widths, widths.dropFirst()) { XCTAssertLessThan(narrow, wide, "each slot's cub is bigger than the last: \(widths)") }
     }
 
@@ -115,7 +123,7 @@ import XCTest
         let tiers = CharacterCatalog.shared.cubTiers
         for step in tiers.steps {
             let label = "the \(Self.slots[step.rank]) cub"
-            // Its face alone on the page, the eyes filled in. The pips under it are not ringed, as on the desktop.
+            // Its face alone on the page, the eyes and the stripes filled in.
             let alone = try cub(step, ring: 0, cut: Self.ink), side = alone.side, ring = tiers.ring * 100 / tiers.ringPer
             let lastRow = faceBottom(width(step)) + Int(ring.rounded(.up)) + 2
             var silhouette = alone.painted(over: Self.paper)
@@ -204,20 +212,20 @@ import XCTest
         return reached
     }
 
-    /// Through the scene's painter, as the crew are drawn on the phone: each slot is its own size and count of pips, and a
+    /// Through the scene's painter, as the crew are drawn on the phone: each slot is its own size and count of stripes, and a
     /// slot nobody knows is a low one.
     func testTheSceneDrawsEachCrewmateAtItsSlot() throws {
         let tiers = CharacterCatalog.shared.cubTiers
         for scheme in [ColorScheme.light, .dark] {
-            var widths: [Int] = [], pips: [Int] = []
+            var widths: [Int] = [], stripes: [Int] = []
             for slot in Self.slots {
                 let (glyph, roster) = try lone(slot)
                 let picture = try scene(glyph, roster, scheme: scheme), mask = picture.painted(over: page(scheme), by: 40)
                 let bottom = faceBottom(glyph.size * tiers.width * tiers.step(slot).size)
                 widths.append(reach(of: mask, side: picture.side, through: bottom))
-                pips.append(pieces(of: mask, side: picture.side, below: bottom + 2).count)
+                stripes.append(self.stripes(in: mask, side: picture.side))
             }
-            XCTAssertEqual(pips, [1, 2, 3, 4], "\(scheme)")
+            XCTAssertEqual(stripes, [1, 2, 3, 4], "\(scheme)")
             for (narrow, wide) in zip(widths, widths.dropFirst()) { XCTAssertLessThan(narrow, wide, "\(scheme): \(widths)") }
             let low = try lone("low"), expected = try scene(low.glyph, low.roster, scheme: scheme)
             for slot in [nil, "ultra"] as [String?] {
@@ -278,7 +286,7 @@ import XCTest
                 let kept = (0..<face.count).filter { face[$0] }.map { gap(farPicture, $0) }.reduce(0, +)
                 XCTAssertEqual(Double(kept) / Double(shown), 0.5, accuracy: 0.03, "the \(slot) cub's face at half depth, \(scheme)")
 
-                // Over a page of its own color, the face's ring is the page's color at the same half (the pips are not ringed).
+                // Over a page of its own color, the face's ring is the page's color at the same half.
                 let ring = tiers.ring * near.size / tiers.ringPer, side = nearPicture.side
                 let bottom = faceBottom(near.size * tiers.width * tiers.step(slot).size) + Int(ring.rounded(.up)) + 2
                 var silhouette = face

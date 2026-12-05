@@ -8,14 +8,7 @@ import {
   drawBlackholeUnder,
   placeBlackholeVertices,
 } from "./blackhole";
-import {
-  CALM_REST,
-  CALM_RING_RADIUS,
-  type CalmLights,
-  createCalmLights,
-  drawRingLight,
-  stepCalmLights,
-} from "./calm";
+import { type CalmLights, createCalmLights, drawCalmFrame, stepCalmLights } from "./calm";
 import {
   CinchClock,
   cinchBody,
@@ -86,9 +79,11 @@ import {
   CINCH_RING_SHARE,
   FIREBALL_TURN,
   GHOST,
+  LISTENING_LOOK,
   LISTENING_SCALE,
   REST_BODY,
   RETARGET_MS,
+  TIGER_FACE_SHARE,
   TIGER_LANDINGS,
   type TigerBody,
   type TigerEyeShape,
@@ -213,8 +208,8 @@ function fmRgbaOf(c: Rgb, alpha: number): string {
 
 const WHITE_HOT: Rgb = [255, 244, 224];
 
-/** How wide the tiger's face is drawn, as a share of the canvas. */
-export const TIGER_FACE_SHARE = 0.62;
+export { TIGER_FACE_SHARE };
+
 /** The radius the character's own garnish, figures and warps are sized by, as a share of the canvas. */
 const BODY_RADIUS_SHARE = 0.27;
 /** How fast the state's eyes and size ease in, per second: 95% of the way in 300 ms. */
@@ -552,7 +547,7 @@ export function drawFrame(
       : 0
     : sim.calmGate + ((state === "listening" ? 1 : 0) - sim.calmGate) * Math.min(dt * 4, 1);
 
-  if (state === "listening") sim.gaze.look(0, 0.9);
+  if (state === "listening") sim.gaze.look(LISTENING_LOOK[0], LISTENING_LOOK[1]);
   else if (state === "working")
     sim.gaze.look(cinchB.look[0] * (1 - ck), cinchB.look[1] - 0.75 * ck);
   else if (state === "ponder") sim.gaze.look(-0.7, -0.8);
@@ -818,17 +813,15 @@ export function drawFrame(
       }
     : null;
   if (cinchEnv) drawCinchUnder(cinchEnv, cinchFlight.arrival);
-  // The calm rings: the outer one round the tiger, behind it.
-  const calmRing = (ri: 0 | 1): number[][] => {
-    const group = FM_RINGS[ri] as readonly number[];
-    return group.map((_, k) => {
-      const ang = (CALM_REST[ri] as number) + (k / group.length) * TAU - Math.PI / 2;
-      const radius = (CALM_RING_RADIUS[ri] as number) * size;
-      return [c + Math.cos(ang) * radius, c + Math.sin(ang) * radius];
-    });
-  };
+  // The calm frame stands behind the tiger, clear of it.
   if (sim.calmGate > 0.01) {
-    drawRingLight(ctx, sim.calm, calmRing(0), 0, sim.calmGate, faceRgb, size / 280);
+    drawCalmFrame(ctx, sim.calm, {
+      c,
+      size,
+      gate: sim.calmGate,
+      color: faceRgb,
+      still: reduced,
+    });
   }
 
   const look = {
@@ -874,9 +867,6 @@ export function drawFrame(
     ctx.beginPath();
     ctx.arc(p[0], p[1], radius, 0, TAU);
     ctx.fill();
-  }
-  if (sim.calmGate > 0.01) {
-    drawRingLight(ctx, sim.calm, calmRing(1), 1, sim.calmGate, sim.bgRgb, size / 280);
   }
   if (stormGlints.length > 0)
     drawMeteorStormGlints(ctx, stormGlints, { wire: faceRgb, bg: sim.bgRgb, boost: 1 });

@@ -145,8 +145,8 @@ struct CharacterPose: Sendable {
     var cinch: CharacterCinch.Frame?
     var cinchGate = 0.0
     var still = false
-    /// The calm rings' slow breath while listening in a moving frame; nil in Reduce Motion's still (CharacterCalm), and
-    /// how far the listening state lets them show.
+    /// The calm frame's slow breath while listening in a moving frame; nil in Reduce Motion's still, which shows the
+    /// frame as one picture (CharacterCalm), and how far the listening state lets it show.
     var calm: CharacterCalm?
     var calmGate = 0.0
     /// The pose the tiger was in when its move last changed, and how far into the retarget from it the drawing is (1 once
