@@ -60,7 +60,7 @@ enum CharacterGarnish {
             }
         } else if p.mode == .tuck {
             if let kept = CharacterReply.tuckDot(t) {
-                let at = pose(c + kept.x * r, c + kept.y * r), halo = 9 * kept.r * px
+                let at = pose(c + kept.x * r, c + kept.y * r)
                 if t >= 0.36 {
                     for i in 1...2 {
                         if let back = CharacterReply.tuckDot(max(0.36, t - Double(i) * 0.025)) {
@@ -69,7 +69,6 @@ enum CharacterGarnish {
                         }
                     }
                 }
-                context.fill(Path(ellipseIn: CGRect(x: at.x - halo, y: at.y - halo, width: halo * 2, height: halo * 2)), with: .radialGradient(PenGradient(colors: [color.opacity(0.45 * kept.alpha), color.opacity(0)]), center: at, startRadius: 0, endRadius: halo))
                 dot(at.x, at.y, 3 * kept.r * px, 0.95 * kept.alpha)
             }
             let u = (t - 0.55) / 0.3

@@ -244,45 +244,40 @@ enum CharacterMeteors {
 
     private struct Ink {
         let wire, bg: RGB
-        let boost: Double
-        func blaze(_ k: Double) -> RGB { CharacterSupernova.blaze(wire, background: bg, k) }
+        let boost, k: Double
+        func blaze(_ mix: Double) -> RGB { CharacterSupernova.blaze(wire, background: bg, mix) }
     }
     private static func circle(_ p: CGPoint, _ r: Double) -> Path { Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)) }
+    private static func line(_ from: CGPoint, _ to: CGPoint) -> Path { Path { $0.move(to: from); $0.addLine(to: to) } }
 
-    /// A tapered streak with no outline, bright at its head and gone at its tail.
-    private static func streak(_ ink: Ink, _ tip: CGPoint, _ ux: Double, _ uy: Double, _ len: Double, _ w: Double, _ a: Double, _ k: Double,
+    /// A streak, bright at its head and fading in two steps to its tail: a thin line, a little wider for a bigger meteor.
+    private static func streak(_ ink: Ink, _ tip: CGPoint, _ ux: Double, _ uy: Double, _ len: Double, _ w: Double, _ a: Double, _ mix: Double,
                                in pen: inout ScenePen) {
         guard a >= 0.012, len >= 0.8 else { return }
-        let tail = CGPoint(x: tip.x - ux * len, y: tip.y - uy * len), nx = -uy * w * 0.5, ny = ux * w * 0.5
-        let shape = Path { p in
-            p.move(to: CGPoint(x: tip.x + nx, y: tip.y + ny)); p.addLine(to: tail)
-            p.addLine(to: CGPoint(x: tip.x - nx, y: tip.y - ny)); p.closeSubpath()
-        }
-        pen.fill(shape, with: .linearGradient(PenGradient(stops: [
-            .init(color: ink.blaze(k).color(min(1, a)), location: 0), .init(color: ink.blaze(k * 0.45).color(min(1, a * 0.58)), location: 0.3),
-            .init(color: ink.wire.color(0), location: 1),
-        ]), startPoint: tip, endPoint: tail))
+        let mid = CGPoint(x: tip.x - ux * len * 0.4, y: tip.y - uy * len * 0.4)
+        let style = StrokeStyle(lineWidth: min(1.3 * ink.k + w * 0.12, 3.2 * ink.k), lineCap: .round)
+        pen.stroke(line(tip, mid), with: .color(ink.blaze(mix).color(min(1, a))), style: style)
+        pen.stroke(line(mid, CGPoint(x: tip.x - ux * len, y: tip.y - uy * len)), with: .color(ink.wire.color(min(1, a * 0.35))), style: style)
     }
-    /// A four-point glint: two hairlines, each fading to nothing at its tips, turned by `angle`.
+    /// A four-point glint: two hairlines, each fainter toward its tips, turned by `angle`.
     private static func glint(_ ink: Ink, _ spot: CGPoint, _ arm: Double, _ a: Double, angle: Double = 0, in pen: inout ScenePen) {
         guard a >= 0.012 else { return }
+        let style = StrokeStyle(lineWidth: 1.3 * ink.k, lineCap: .round)
         for turn in [angle, angle + .pi / 2] {
             let dx = cos(turn) * arm, dy = sin(turn) * arm
-            let from = CGPoint(x: spot.x - dx, y: spot.y - dy), to = CGPoint(x: spot.x + dx, y: spot.y + dy)
-            pen.stroke(Path { $0.move(to: from); $0.addLine(to: to) }, with: .linearGradient(PenGradient(stops: [
-                .init(color: ink.wire.color(0), location: 0), .init(color: ink.blaze(0.8).color(min(1, a)), location: 0.5),
-                .init(color: ink.wire.color(0), location: 1),
-            ]), startPoint: from, endPoint: to), lineWidth: 1)
+            let inner = CGPoint(x: dx * 0.5, y: dy * 0.5)
+            pen.stroke(line(CGPoint(x: spot.x - inner.x, y: spot.y - inner.y), CGPoint(x: spot.x + inner.x, y: spot.y + inner.y)),
+                       with: .color(ink.blaze(0.8).color(min(1, a))), style: style)
+            let outer = Path { p in
+                p.move(to: CGPoint(x: spot.x - inner.x, y: spot.y - inner.y)); p.addLine(to: CGPoint(x: spot.x - dx, y: spot.y - dy))
+                p.move(to: CGPoint(x: spot.x + inner.x, y: spot.y + inner.y)); p.addLine(to: CGPoint(x: spot.x + dx, y: spot.y + dy))
+            }
+            pen.stroke(outer, with: .color(ink.wire.color(min(1, a * 0.35))), style: style)
         }
     }
-    /// A meteor's head: soft light with no edge, a bright core, and a glint on the bright ones.
+    /// A meteor's head: a bright core, and a glint on the bright ones.
     private static func head(_ ink: Ink, _ spot: CGPoint, _ w: Double, _ a: Double, glinting: Bool, in pen: inout ScenePen) {
         guard a >= 0.012 else { return }
-        let r = w * 3.6
-        pen.fill(circle(spot, r), with: .radialGradient(PenGradient(stops: [
-            .init(color: ink.blaze(0.6).color(min(1, a * 0.55)), location: 0), .init(color: ink.wire.color(min(1, a * 0.16)), location: 0.4),
-            .init(color: ink.wire.color(0), location: 1),
-        ]), center: spot, startRadius: 0, endRadius: r))
         pen.fill(circle(spot, w * 0.55), with: .color(ink.blaze(0.9).color(min(1, a))))
         if glinting { glint(ink, spot, w * 3.2, a * 0.75, in: &pen) }
     }
@@ -359,18 +354,10 @@ enum CharacterMeteors {
             head(ink, spot(rx, ry), f.w * 0.85 * k, a, glinting: f.w > 2.2 && life > 0.5, in: &pen)
         }
         guard u < 1 else { return }
-        // The head: a white core, light with no edge, and a glint that grows with each flare.
+        // The head: a white core and a glint that grows with each flare.
         let rx = p.x0 + p.ux * run, ry = p.y0 + p.uy * run, here = spot(rx, ry)
         let fl = flare(u), a = min(1, lum(u) * edge(rx, ry) * ink.boost)
-        let tail = min(run, reach * 1.05 * trail) * k
-        streak(ink, here, p.ux, p.uy, tail * 0.5, 30 * k, a * 0.13, 0.1, in: &pen)
-        streak(ink, here, p.ux, p.uy, tail * 0.8, 12 * k, a * 0.42, 0.3, in: &pen)
-        streak(ink, here, p.ux, p.uy, tail, 5 * k, a, 0.85, in: &pen)
-        let br = (34 + 40 * fl) * k
-        pen.fill(circle(here, br), with: .radialGradient(PenGradient(stops: [
-            .init(color: ink.blaze(0.8).color(a * 0.8), location: 0), .init(color: ink.blaze(0.3).color(a * 0.26), location: 0.25),
-            .init(color: ink.wire.color(0), location: 1),
-        ]), center: here, startRadius: 0, endRadius: br))
+        streak(ink, here, p.ux, p.uy, min(run, reach * 1.05 * trail) * k, 5 * k, a, 0.85, in: &pen)
         pen.fill(circle(here, (3 + 2 * fl) * k), with: .color(ink.blaze(0.95).color(a)))
         glint(ink, here, (40 + 74 * fl) * k, a * 0.9, in: &pen)
         glint(ink, here, (13 + 26 * fl) * k, a * 0.6, angle: .pi / 4, in: &pen)
@@ -379,7 +366,7 @@ enum CharacterMeteors {
     /// The storm's landing glints on the tiger, over its face: where each point lands now and the glint's age; `k` is the
     /// tiger's size over 280.
     static func drawGlints(_ glints: [(point: CGPoint, q: Double)], wire: RGB, background: RGB, boost: Double, k: Double, in pen: inout ScenePen) {
-        let ink = Ink(wire: wire, bg: background, boost: boost)
+        let ink = Ink(wire: wire, bg: background, boost: boost, k: k)
         for g in glints { glint(ink, g.point, (9 + 9 * (1 - g.q)) * k, pow(1 - g.q, 1.5) * boost, in: &pen) }
     }
     /// The same glints for the points standing where the tiger rests, `c` the canvas's middle.
@@ -437,7 +424,7 @@ enum CharacterMeteors {
     /// storm's points falling home; in front of the crew and the first mate: only the storm's nearest streaks.
     /// `scale` is the phone's share of the desktop's orbits.
     static func drawSky(_ f: Frame, at center: CGPoint, scale k: Double, palette: CharacterPainter.Palette, near: Bool, in pen: inout ScenePen) {
-        let ink = Ink(wire: palette.acc.mix(palette.hot, f.heat), bg: palette.bg, boost: palette.boost * f.release)
+        let ink = Ink(wire: palette.acc.mix(palette.hot, f.heat), bg: palette.bg, boost: palette.boost * f.release, k: k)
         guard ink.boost > 0.004 else { return }
         let et = f.et, secs = seconds(f.variant)
         if !near { drawStars(ink, et: et, t: f.t, center: center, k: k, in: &pen) }
