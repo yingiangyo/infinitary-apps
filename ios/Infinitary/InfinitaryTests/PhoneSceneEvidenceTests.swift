@@ -13,9 +13,6 @@ import XCTest
         let modes = CharacterMachine.Mode.allCases.filter { $0 != .fidget }
         let forms: [(CharacterMachine.Mode, CharacterMachine.Fidget?)] = modes.map { ($0, nil) }
             + CharacterMachine.Fidget.allCases.map { (.fidget, $0) }
-        // The desktop's shuffles of one length are one move of the tiger, so they draw one picture between them.
-        let shuffles = CharacterMachine.Fidget.allCases.filter { TigerPose.moves.shuffles.contains($0.rawValue) }
-        let sharedMoves = shuffles.count - Set(shuffles.map { CharacterMachine.length(.fidget, variant: $0) }).count
         for theme in [ColorScheme.dark, .light] {
             var drawings = Set<Data>()
             for (mode, variant) in forms {
@@ -33,7 +30,7 @@ import XCTest
                 picture.name = "native-scene-\(variant?.rawValue ?? mode.rawValue)-\(theme == .dark ? "dark" : "light")"
                 picture.lifetime = .keepAlways; add(picture)
             }
-            XCTAssertEqual(drawings.count, forms.count - sharedMoves, "Every approved form has its own rendered geometry")
+            XCTAssertEqual(drawings.count, forms.count, "Every approved form has its own rendered geometry")
         }
     }
 

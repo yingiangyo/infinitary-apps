@@ -174,23 +174,6 @@ const WIGGLE: readonly Frame[] = [
   frame(1, {}),
 ];
 const WIGGLE_MS = 1400;
-/** `t-fidget`: a shuffle left and right, run again for as long as the fidget lasts. */
-const SHUFFLE: readonly Frame[] = [
-  frame(0, {}),
-  frame(0.2, { x: -0.04, rot: -3 * DEG }),
-  frame(0.5, { x: 0.04, rot: 3 * DEG }),
-  frame(0.8, { x: -0.02, rot: 1.2 * DEG }),
-  frame(1, {}),
-];
-export const SHUFFLE_MS = 1200;
-/** The fidgets that were a picture of the sky, which a tiger cannot paint: it shuffles for them. The rest carry a pose of their own. */
-const SHUFFLES: ReadonlySet<FidgetVariant> = new Set([
-  "orion",
-  "dipper",
-  "saturn",
-  "galaxy",
-  "algol",
-]);
 /** `t-breathe` and `t-scan`, in seconds, and how far each moves the body. */
 const BREATHE_S = 4.2;
 const BREATHE = { sx: 0.018, sy: 0.015 } as const;
@@ -201,7 +184,7 @@ const ROLL = { from: 0.08, over: 0.75 } as const;
 /** The tilts of ponder and confusion. */
 const PONDER_ROT = -4 * DEG;
 const CONFUSED_ROT = 9 * DEG;
-/** A tilt or shuffle comes in over 18% of its emote and goes out over 14%: the way out is the shorter. */
+/** A tilt comes in over 18% of its emote and goes out over 14%: the way out is the shorter. */
 const ENTER_SHARE = 0.18;
 const EXIT_SHARE = 0.14;
 /** The listening lean-in. */
@@ -277,10 +260,7 @@ export function tigerMove({ state, variant, et, ms, seconds }: TigerMove): Tiger
         sx: Math.cos(2 * Math.PI * strongEaseInOut(clamp01((et - ROLL.from) / ROLL.over))),
       };
     }
-    if (variant === null || !SHUFFLES.has(variant)) return REST_BODY;
-    const swing = through(SHUFFLE, (ms % SHUFFLE_MS) / SHUFFLE_MS, strongEaseInOut);
-    const fade = envelope(et);
-    return { ...REST_BODY, x: swing.x * fade, rot: swing.rot * fade };
+    return REST_BODY;
   }
   return REST_BODY;
 }
@@ -304,9 +284,6 @@ export const TIGER_MOVES = {
   hopMs: HOP_MS,
   wiggle: WIGGLE,
   wiggleMs: WIGGLE_MS,
-  shuffle: SHUFFLE,
-  shuffleMs: SHUFFLE_MS,
-  shuffles: [...SHUFFLES],
   breatheS: BREATHE_S,
   breathe: BREATHE,
   scanS: SCAN_S,

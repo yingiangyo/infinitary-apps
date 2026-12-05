@@ -87,11 +87,7 @@ test("ponder and confusion tilt in, hold, and come back, going out faster than t
   }
 });
 
-test("a shuffle fades in and out, and a roll turns edge on at the half way and ends face on", () => {
-  const shuffle = (et: number) =>
-    tigerMove({ state: "fidget", variant: "orion", et, ms: et * 3000, seconds: 0 });
-  expect(shuffle(0).x).toBe(0);
-  expect(shuffle(1).x).toBeCloseTo(0, 9);
+test("a roll turns edge on at the half way and ends face on, and the other fidgets leave the body at rest", () => {
   const roll = (et: number) =>
     tigerMove({ state: "fidget", variant: "roll", et, ms: et * 2300, seconds: 0 });
   expect(roll(0).sx).toBeCloseTo(1, 9);
@@ -99,7 +95,19 @@ test("a shuffle fades in and out, and a roll turns edge on at the half way and e
   for (let step = 0; step <= 200; step++) edgeOn = Math.min(edgeOn, roll(step / 200).sx);
   expect(edgeOn).toBeLessThan(-0.99);
   expect(roll(1).sx).toBeCloseTo(1, 9);
-  for (const variant of ["yawn", "orbit", "tunnel", "supernova", "storm", "blackhole"] as const)
+  for (const variant of [
+    "yawn",
+    "orbit",
+    "tunnel",
+    "supernova",
+    "storm",
+    "blackhole",
+    "orion",
+    "dipper",
+    "saturn",
+    "galaxy",
+    "algol",
+  ] as const)
     expect(tigerMove({ state: "fidget", variant, et: 0.5, ms: 1000, seconds: 0 })).toEqual(
       REST_BODY,
     );

@@ -19,9 +19,6 @@ struct TigerMoves: Decodable, Sendable {
     let hopMs: [String: Double]
     let wiggle: [Frame]
     let wiggleMs: Double
-    let shuffle: [Frame]
-    let shuffleMs: Double
-    let shuffles: Set<String>
     let breatheS: Double
     let breathe: Breathe
     let scanS, scan: Double
@@ -104,10 +101,7 @@ enum TigerPose {
             if variant == .roll {
                 return TigerBody(sx: cos(2 * .pi * easeInOut(clamp01((et - moves.roll.from) / moves.roll.over))))
             }
-            guard let variant, moves.shuffles.contains(variant.rawValue) else { return .rest }
-            let swing = through(moves.shuffle, ms.truncatingRemainder(dividingBy: moves.shuffleMs) / moves.shuffleMs, easeInOut)
-            let fade = envelope(et)
-            return TigerBody(x: swing.x * fade, rot: swing.rot * fade)
+            return .rest
         default:
             return .rest
         }
