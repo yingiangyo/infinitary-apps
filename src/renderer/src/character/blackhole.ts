@@ -4,8 +4,8 @@ import { band, clamp01, easeInOut, easeOut, TAU } from "./face";
 // (firstmate/data/fm3000-blackhole-emote-proto-s1/report.md, 2026-09-05) - a
 // thin inclined accretion disk whose FAR side is gravitationally lensed over
 // the top of the shadow, the Luminet 1979 / Gargantua picture. The disk
-// ellipse and its lensed image are the two rings; Doppler beaming brightens
-// the approaching side; quanta escape the rim as a stylized Hawking cue.
+// ellipse and its lensed image are the two rings, drawn as thin lines on the
+// page; quanta escape the rim as a stylized Hawking cue.
 //
 // Physics honesty is part of the design: an accretion disk is ONE flat disk,
 // and the second ring here is that same disk's far side bent by gravity, not
@@ -16,7 +16,7 @@ import { band, clamp01, easeInOut, easeOut, TAU } from "./face";
 // The character keeps its identity through the emote: the same 16 vertices
 // wind into the disk (firstmatePainter.ts owns the projection and hands the points
 // here), the wires follow them as disk streamlines, and the eyes become two
-// hot spots caught in the disk, the far one riding up the lensed arc. The
+// bright spots caught in the disk, the far one riding up the lensed arc. The
 // emote's envelope, gaze and squint are unchanged from the shipped fidget.
 //
 // Everything is DOM-free apart from the CanvasRenderingContext2D it paints.
@@ -182,12 +182,7 @@ export function blackholeEye(
 export type BhColors = {
   acc: Rgb;
   dim: Rgb;
-  hot: Rgb;
   bg: Rgb;
-  /** 0..1 ember blend (busy). */
-  heat: number;
-  /** Alpha multiplier from the theme. */
-  boost: number;
 };
 
 export type BhEnv = {
@@ -204,58 +199,27 @@ export type BhEnv = {
   colors: BhColors;
 };
 
-const mixRgb = (a: Rgb, b: Rgb, t: number): Rgb => [
-  a[0] + (b[0] - a[0]) * t,
-  a[1] + (b[1] - a[1]) * t,
-  a[2] + (b[2] - a[2]) * t,
-];
 const rgba = (c: Rgb, a: number): string =>
   `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${Math.max(0, Math.min(1, a))})`;
-const WHITE: Rgb = [255, 246, 230];
 
-/** The wire family this frame: ice cyan, ember when the turn is running. */
-const wireRgb = (col: BhColors): Rgb => mixRgb(col.acc, col.hot, col.heat);
-
-/** A Doppler stroke gradient: bright on the approaching (left) side, dim opposite. */
-function dopplerStroke(env: BhEnv, extent: number, alpha: number, whiten: number): CanvasGradient {
-  const { ctx, c, colors } = env;
-  const wire = wireRgb(colors);
-  const g = ctx.createLinearGradient(c - extent, c, c + extent, c);
-  g.addColorStop(0, rgba(mixRgb(wire, WHITE, whiten), alpha));
-  g.addColorStop(0.5, rgba(wire, alpha * 0.68));
-  g.addColorStop(1, rgba(mixRgb(wire, colors.dim, 0.6), alpha * 0.26));
-  return g;
-}
+/** One hairline, in canvas px: the weight every line of a figure is drawn with. */
+const hairline = (size: number): number => (1.3 * size) / 280;
 
 /**
- * Painted BEFORE the crisp geometry: the disk's soft halo, then the shadow
- * and its bright rim, so dots and wires passing in front of the shadow really
- * are in front of it.
+ * Painted BEFORE the crisp geometry: the shadow, the app background swallowing
+ * whatever sits inside it, and its thin rim, so dots and wires passing in
+ * front of the shadow really are in front of it.
  */
 export function drawBlackholeUnder(env: BhEnv): void {
   const { ctx, bh, c, R, colors } = env;
   const hr = blackholeShadowRadius(bh, R);
-  const wire = wireRgb(colors);
-  // The disk's diffuse light: a soft ring-shaped halo outside the shadow.
-  const outer = LENS_OUTER_R * R;
-  const g = ctx.createRadialGradient(c, c, hr * 0.9, c, c, outer);
-  g.addColorStop(0, rgba(wire, 0));
-  g.addColorStop(0.12, rgba(wire, 0.14 * bh * colors.boost));
-  g.addColorStop(0.5, rgba(wire, 0.063 * bh * colors.boost));
-  g.addColorStop(1, rgba(wire, 0));
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.ellipse(c, c, outer, outer * (LENS_Q + 0.32), 0, 0, TAU);
-  ctx.fill();
   if (hr <= 0.5) return;
-  // The shadow: the app background, swallowing whatever sits inside it.
   ctx.fillStyle = rgba(colors.bg, 0.97 * Math.min(1, bh * 1.5));
   ctx.beginPath();
   ctx.arc(c, c, hr, 0, TAU);
   ctx.fill();
-  // The photon ring: a thin bright rim just outside the shadow.
-  ctx.strokeStyle = rgba(mixRgb(wire, WHITE, 0.55), 0.8 * bh * colors.boost);
-  ctx.lineWidth = Math.max(1.2, env.size * 0.006);
+  ctx.strokeStyle = rgba(colors.acc, 0.8 * bh);
+  ctx.lineWidth = hairline(env.size);
   ctx.beginPath();
   ctx.arc(c, c, hr * 1.06, 0, TAU);
   ctx.stroke();
@@ -290,11 +254,8 @@ function drawDiskChain(env: BhEnv, hr: number): void {
     if (da > Math.PI) da -= TAU;
     if (da < -Math.PI) da += TAU;
     const w = clamp01((formed - 0.25) / 0.75);
-    ctx.strokeStyle = rgba(
-      mixRgb(mixRgb(colors.acc, WHITE, 0.55 * (1 - u)), colors.hot, colors.heat * 0.5),
-      w * (0.85 - u * 0.35) * colors.boost * 0.9,
-    );
-    ctx.lineWidth = Math.max(1, env.size * 0.005) * (1.4 - u * 0.6);
+    ctx.strokeStyle = rgba(colors.acc, w * (0.85 - u * 0.35) * 0.9);
+    ctx.lineWidth = hairline(env.size);
     ctx.beginPath();
     for (let s = 0; s <= SEG; s++) {
       const f = s / SEG;
@@ -317,8 +278,7 @@ function drawDiskChain(env: BhEnv, hr: number): void {
 function drawHawkingPairs(env: BhEnv, hr: number): void {
   const { ctx, bh, c, R, tSec, colors } = env;
   if (bh <= 0.01 || hr < 0.5) return;
-  const wire = wireRgb(colors);
-  const bright = mixRgb(wire, WHITE, 0.45);
+  const wire = colors.acc;
   const dotR = Math.max(0.8, env.size * 0.0042);
   const flatten = 0.9;
   for (let k = 0; k < 12; k++) {
@@ -333,14 +293,14 @@ function drawHawkingPairs(env: BhEnv, hr: number): void {
     const out = easeOut(u);
     const rr = hr * 1.08 + out * R * QUANTA_REACH_R;
     const a = (1 - u) * (1 - u) * 0.85 * bh;
-    ctx.fillStyle = rgba(bright, a * colors.boost);
+    ctx.fillStyle = rgba(wire, a);
     ctx.beginPath();
     ctx.arc(c + ca * rr, c + sa * rr, dotR * (1 - u * 0.5), 0, TAU);
     ctx.fill();
     // A short trail behind it.
     const rt = hr * 1.08 + easeOut(Math.max(0, u - 0.06)) * R * QUANTA_REACH_R;
-    ctx.strokeStyle = rgba(bright, a * 0.35 * colors.boost);
-    ctx.lineWidth = dotR * 0.8;
+    ctx.strokeStyle = rgba(wire, a * 0.35);
+    ctx.lineWidth = hairline(env.size);
     ctx.beginPath();
     ctx.moveTo(c + ca * rt, c + sa * rt);
     ctx.lineTo(c + ca * rr, c + sa * rr);
@@ -349,7 +309,7 @@ function drawHawkingPairs(env: BhEnv, hr: number): void {
     if (u < 0.32) {
       const v = u / 0.32;
       const ri = hr * (1.06 - 0.32 * v);
-      ctx.fillStyle = rgba(wire, (1 - v) * 0.6 * bh * colors.boost);
+      ctx.fillStyle = rgba(wire, (1 - v) * 0.6 * bh);
       ctx.beginPath();
       ctx.arc(c + ca * ri, c + sa * ri, dotR * 0.8, 0, TAU);
       ctx.fill();
@@ -383,9 +343,8 @@ export function drawBlackholeOver(env: BhEnv): void {
   for (let k = 0; k < N; k++) {
     const t = k / (N - 1);
     const rho = inner + (outer - inner) * t ** 1.15;
-    const alpha = (0.55 - 0.22 * t) * form * colors.boost;
-    ctx.strokeStyle = dopplerStroke(env, outer, alpha, 0.6);
-    ctx.lineWidth = Math.max(1, env.size * 0.0045) * (1.25 - 0.4 * t);
+    ctx.strokeStyle = rgba(colors.acc, (0.7 - 0.3 * t) * form);
+    ctx.lineWidth = hairline(env.size);
     ctx.beginPath();
     for (let s = 0; s <= segs; s++) {
       lensedPoint(c, hr, rho, (s / segs) * TAU, tmp);
@@ -397,11 +356,11 @@ export function drawBlackholeOver(env: BhEnv): void {
   }
   // The secondary image: the disk's underside seen below the shadow,
   // squeezed into a thin dim arc hugging the rim (Luminet's lower arc).
-  const sec = form * 0.5 * colors.boost;
+  const sec = form * 0.5;
   for (let k = 0; k < 3; k++) {
     const rr = hr * (1.12 + 0.07 * k);
-    ctx.strokeStyle = dopplerStroke(env, outer, sec * (1 - k * 0.25), 0.35);
-    ctx.lineWidth = Math.max(0.8, env.size * 0.0028);
+    ctx.strokeStyle = rgba(colors.dim, sec * (1 - k * 0.25) * 1.6);
+    ctx.lineWidth = hairline(env.size);
     ctx.beginPath();
     ctx.ellipse(
       c,

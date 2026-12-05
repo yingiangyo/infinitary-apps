@@ -13,7 +13,7 @@ import type { Slot } from "@shared/modelSlots";
 // fact strip's running checks do; reduced motion holds the ring whole and still. The dashes keep it apart from the
 // beacon's full ring. Its face says where the wait is: ember for local work it left running, ice cyan for checks
 // outside. A crewmate waiting on the captain (INF-1543, the captain's direction A, the beacon) wears the Tasks row's
-// Waiting on you ring: a thin accent circle round its face, under a soft halo, that breathes slowly - brightening,
+// Waiting on you ring: a thin accent circle round its face that breathes slowly - brightening,
 // fading and swelling a touch - with no onset and no new hue; reduced motion holds it whole at mid light.
 //
 // The slot a crewmate runs on (captain's board verdict, 2026-09-23) reads at a glance: every cub is the same face, and
@@ -181,23 +181,20 @@ export const WAIT_LIGHT = {
 /**
  * The beacon, as the captain set it in INF-1543's preview: the ring as a
  * share of the glyph, its light breathing between `lo` and `hi` of the
- * accent, its swell, the halo's strength and reach, and the waiting
- * crewmate's wire strength.
+ * accent, its swell, and the waiting crewmate's wire strength.
  */
 export const CAPTAIN_LIGHT = {
   ring: 0.9,
   lo: 0.25,
   hi: 0.85,
   swell: 0.06,
-  halo: 0.12,
-  haloReach: 1.3,
   wire: 0.55,
   line: 1.2,
 } as const;
 
 /**
  * The beacon (INF-1543): the Tasks row's Waiting on you ring round the
- * solid, under a soft halo, breathing; a settled frame holds it at mid light.
+ * cub, breathing; a settled frame holds it at mid light.
  */
 function drawCaptainRing(
   ctx: CanvasRenderingContext2D,
@@ -209,17 +206,6 @@ function drawCaptainRing(
   const k = (f.captain ?? 0) * f.alpha * f.unfold;
   if (k <= 0.01) return;
   const b = f.captainBreath ?? 0.5;
-  const haloR = f.size * CAPTAIN_LIGHT.haloReach;
-  const haloA = CAPTAIN_LIGHT.halo * (0.4 + 0.6 * b) * k;
-  if (haloA > 0.005) {
-    const g = ctx.createRadialGradient(px, py, 0, px, py, haloR);
-    g.addColorStop(0, rgba(colors.accent, haloA));
-    g.addColorStop(1, rgba(colors.accent, 0));
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(px, py, haloR, 0, TAU);
-    ctx.fill();
-  }
   const r = f.size * CAPTAIN_LIGHT.ring * (1 + CAPTAIN_LIGHT.swell * (b - 0.5));
   ctx.globalAlpha = 1;
   ctx.lineCap = "round";
@@ -310,14 +296,8 @@ function drawGlint(
   const s = f.size;
   const long = FIXED_STARS.rays * s * (1 + FIXED_STARS.twinkleLength * tw);
   ctx.globalAlpha = 1;
-  const glow = ctx.createRadialGradient(px, py, 0, px, py, s);
-  glow.addColorStop(0, rgba(color, FIXED_STARS.glow * a));
-  glow.addColorStop(1, rgba(color, 0));
-  ctx.fillStyle = glow;
-  ctx.beginPath();
-  ctx.arc(px, py, s, 0, TAU);
-  ctx.fill();
-  const w = FIXED_STARS.rayWidth;
+  ctx.lineWidth = 1.3;
+  ctx.lineCap = "round";
   for (const [dx, dy, share] of [
     [0, -1, 1],
     [0, 1, 1],
@@ -326,17 +306,18 @@ function drawGlint(
   ] as const) {
     const tx = px + dx * long * share;
     const ty = py + dy * long * share;
-    const ray = ctx.createLinearGradient(px, py, tx, ty);
-    ray.addColorStop(0, rgba(color, a));
-    ray.addColorStop(0.4, rgba(color, a * 0.5));
-    ray.addColorStop(1, rgba(color, 0));
-    ctx.fillStyle = ray;
+    const mx = px + dx * long * share * 0.4;
+    const my = py + dy * long * share * 0.4;
+    ctx.strokeStyle = rgba(color, a);
     ctx.beginPath();
-    ctx.moveTo(px - dy * w, py + dx * w);
+    ctx.moveTo(px, py);
+    ctx.lineTo(mx, my);
+    ctx.stroke();
+    ctx.strokeStyle = rgba(color, a * 0.4);
+    ctx.beginPath();
+    ctx.moveTo(mx, my);
     ctx.lineTo(tx, ty);
-    ctx.lineTo(px + dy * w, py - dx * w);
-    ctx.closePath();
-    ctx.fill();
+    ctx.stroke();
   }
 }
 
@@ -435,13 +416,6 @@ export function drawCrewmate(
       ctx.fill();
     }
     const sr = 2.8 * f.spark * (s / 30) + 0.6;
-    const halo = ctx.createRadialGradient(px, py, 0, px, py, sr * 4);
-    halo.addColorStop(0, rgba(colors.accent, 0.35 * f.spark * f.alpha));
-    halo.addColorStop(1, rgba(colors.accent, 0));
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(px, py, sr * 4, 0, TAU);
-    ctx.fill();
     ctx.fillStyle = rgba(bright, 0.95 * f.spark * f.alpha);
     ctx.beginPath();
     ctx.arc(px, py, sr, 0, TAU);
@@ -455,21 +429,7 @@ export function drawCrewmate(
   const work = f.work;
   const flick = f.flicker;
   const light = crewmateLight(colors, work, f.wait, f.captain, f.job);
-  // A working crewmate carries a little light of its own, in its own heat;
-  // a completed request's flicker is a filament on the wires, so only a
-  // whisper of it spills here (../flicker `glowSpill`).
   const spill = flick * FLICKER_TUNING.glowSpill;
-  const haloA = (0.14 * work + 0.5 * spill) * f.alpha * f.unfold;
-  const haloR = s * (0.95 + 0.2 * spill);
-  if (haloA > 0.005) {
-    const g = ctx.createRadialGradient(px, py, 0, px, py, haloR);
-    g.addColorStop(0, rgba(light.color, haloA));
-    g.addColorStop(1, rgba(light.color, 0));
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(px, py, haloR, 0, TAU);
-    ctx.fill();
-  }
 
   const col = mix(light.color, WHITE_HOT, Math.min(1, f.flash * 0.5 + flick * 0.5 + spill * 0.4));
   // The cub is the first mate's face, still: its strength and the depth cue fade the face, and a crewmate that is
@@ -559,13 +519,6 @@ export function drawPacket(
 ): void {
   const x = cx + p.x;
   const y = cy + p.y;
-  const halo = ctx.createRadialGradient(x, y, 0, x, y, 9);
-  halo.addColorStop(0, rgba(colors.accent, 0.3 * p.alpha));
-  halo.addColorStop(1, rgba(colors.accent, 0));
-  ctx.fillStyle = halo;
-  ctx.beginPath();
-  ctx.arc(x, y, 9, 0, TAU);
-  ctx.fill();
   ctx.fillStyle = rgba(sparkColor(colors), 0.95 * p.alpha);
   ctx.beginPath();
   ctx.arc(x, y, 2.4, 0, TAU);
@@ -613,13 +566,10 @@ export function drawConstellation(
   const gem = program.gem > 0;
   if (program.lit > 0.01) {
     const reach = gem ? CONSTELLATION.gemPx * 2.6 : r * 3;
-    const glow = ctx.createRadialGradient(x, y, 0, x, y, reach);
-    glow.addColorStop(0, rgba(colors.accent, 0.3 * program.lit));
-    glow.addColorStop(1, rgba(colors.accent, 0));
-    ctx.fillStyle = glow;
+    ctx.strokeStyle = rgba(colors.accent, 0.5 * program.lit * colors.boost);
     ctx.beginPath();
-    ctx.arc(x, y, reach, 0, TAU);
-    ctx.fill();
+    ctx.arc(x, y, reach * 0.5, 0, TAU);
+    ctx.stroke();
   }
   ctx.strokeStyle = rgba(
     mix(quiet, colors.accent, program.lit),

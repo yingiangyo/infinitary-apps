@@ -22,10 +22,6 @@ export const FIXED_STARS = {
   /** The long rays, up and down, in glyph heights; the side rays are `sideRay` of them. */
   rays: 1.4,
   sideRay: 0.62,
-  /** A ray's half width at the solid, px. */
-  rayWidth: 1.15,
-  /** The glow's light at the center; it reaches one glyph out. */
-  glow: 0.22,
   /** The glint's light at rest, and how far the twinkle moves light and length. */
   light: 0.82,
   twinkle: 0.5,

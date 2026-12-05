@@ -95,7 +95,7 @@ export function drawAlgolUnder(env: AlgolEnv): void {
   if (e <= 0.02) return;
   ctx.save();
   ctx.strokeStyle = rgba(colors.dim, 0.4 * e * colors.boost);
-  ctx.lineWidth = Math.max(1, env.size * 0.0036);
+  ctx.lineWidth = (1.3 * env.size) / 280;
   ctx.setLineDash([2, 4]);
   ctx.beginPath();
   ctx.ellipse(c, c - ALGOL.eyeRise * R, ALGOL.sep * R, ALGOL.sep * R * ALGOL.flatten, 0, 0, TAU);

@@ -654,7 +654,7 @@ const blaze = (col: MeteorColors, k: number): Rgb =>
         col.wire[2] + (WHITE[2] - col.wire[2]) * k,
       ];
 
-/** A tapered streak with no outline, bright at its head (x, y) and gone at its tail. */
+/** A streak, bright at its head (x, y) and fading in two steps to its tail: a thin line, wider for a brighter meteor. */
 function streak(
   ctx: CanvasRenderingContext2D,
   col: MeteorColors,
@@ -668,23 +668,23 @@ function streak(
   k: number,
 ): void {
   if (a < 0.012 || len < 0.8) return;
-  const tx = x - ux * len;
-  const ty = y - uy * len;
-  const nx = -uy * w * 0.5;
-  const ny = ux * w * 0.5;
-  const g = ctx.createLinearGradient(x, y, tx, ty);
-  g.addColorStop(0, rgba(blaze(col, k), a));
-  g.addColorStop(0.3, rgba(blaze(col, k * 0.45), a * 0.58));
-  g.addColorStop(1, rgba(col.wire, 0));
-  ctx.fillStyle = g;
+  const mx = x - ux * len * 0.4;
+  const my = y - uy * len * 0.4;
+  ctx.lineCap = "round";
+  ctx.lineWidth = Math.min(1.3 + w * 0.12, 3.2);
+  ctx.strokeStyle = rgba(blaze(col, k), a);
   ctx.beginPath();
-  ctx.moveTo(x + nx, y + ny);
-  ctx.lineTo(tx, ty);
-  ctx.lineTo(x - nx, y - ny);
-  ctx.fill();
+  ctx.moveTo(x, y);
+  ctx.lineTo(mx, my);
+  ctx.stroke();
+  ctx.strokeStyle = rgba(col.wire, a * 0.35);
+  ctx.beginPath();
+  ctx.moveTo(mx, my);
+  ctx.lineTo(x - ux * len, y - uy * len);
+  ctx.stroke();
 }
 
-/** A four-point glint: two hairlines, each fading to nothing at its tips. */
+/** A four-point glint: two hairlines, each fainter toward its tips. */
 export function meteorGlint(
   ctx: CanvasRenderingContext2D,
   col: MeteorColors,
@@ -694,18 +694,22 @@ export function meteorGlint(
   a: number,
 ): void {
   if (a < 0.012) return;
-  ctx.lineWidth = 1;
+  ctx.lineWidth = 1.3;
+  ctx.lineCap = "round";
   for (const [dx, dy] of [
     [1, 0],
     [0, 1],
   ] as const) {
-    const g = ctx.createLinearGradient(x - dx * arm, y - dy * arm, x + dx * arm, y + dy * arm);
-    g.addColorStop(0, rgba(col.wire, 0));
-    g.addColorStop(0.5, rgba(blaze(col, 0.8), a));
-    g.addColorStop(1, rgba(col.wire, 0));
-    ctx.strokeStyle = g;
+    ctx.strokeStyle = rgba(blaze(col, 0.8), a);
     ctx.beginPath();
-    ctx.moveTo(x - dx * arm, y - dy * arm);
+    ctx.moveTo(x - dx * arm * 0.5, y - dy * arm * 0.5);
+    ctx.lineTo(x + dx * arm * 0.5, y + dy * arm * 0.5);
+    ctx.stroke();
+    ctx.strokeStyle = rgba(col.wire, a * 0.35);
+    ctx.beginPath();
+    ctx.moveTo(x - dx * arm * 0.5, y - dy * arm * 0.5);
+    ctx.lineTo(x - dx * arm, y - dy * arm);
+    ctx.moveTo(x + dx * arm * 0.5, y + dy * arm * 0.5);
     ctx.lineTo(x + dx * arm, y + dy * arm);
     ctx.stroke();
   }
@@ -721,7 +725,7 @@ export function drawMeteorStormGlints(
     meteorGlint(ctx, col, g.x, g.y, 9 + 9 * (1 - g.q), (1 - g.q) ** 1.5 * col.boost);
 }
 
-/** A meteor's head: soft light with no edge, a bright core, and a glint on the bright ones. */
+/** A meteor's head: a bright core, and a glint on the bright ones. */
 function head(
   ctx: CanvasRenderingContext2D,
   col: MeteorColors,
@@ -732,15 +736,6 @@ function head(
   glint: boolean,
 ): void {
   if (a < 0.012) return;
-  const r = w * 3.6;
-  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-  g.addColorStop(0, rgba(blaze(col, 0.6), a * 0.55));
-  g.addColorStop(0.4, rgba(col.wire, a * 0.16));
-  g.addColorStop(1, rgba(col.wire, 0));
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, TAU);
-  ctx.fill();
   ctx.fillStyle = rgba(blaze(col, 0.9), a);
   ctx.beginPath();
   ctx.arc(x, y, w * 0.55, 0, TAU);
@@ -889,7 +884,7 @@ function drawFireball(
     head(ctx, col, cx + rx, cy + ry, f.w * 0.85, a, f.w > 2.2 && k > 0.5);
   }
   if (u >= 1) return;
-  // The head: a white core, light with no edge, and a glint that grows with each flare.
+  // The head: a white core, a ring, and a glint that grows with each flare.
   const rx = FB.x0 + FB.ux * run;
   const ry = FB.y0 + FB.uy * run;
   const x = x0 + FB.ux * run;
@@ -897,18 +892,12 @@ function drawFireball(
   const fl = fireballFlare(u);
   const a = Math.min(1, fireballLum(u) * meteorEdge(rx, ry) * col.boost);
   const tail = Math.min(run, REACH * 1.05 * trail);
-  streak(ctx, col, x, y, FB.ux, FB.uy, tail * 0.5, 30, a * 0.13, 0.1);
-  streak(ctx, col, x, y, FB.ux, FB.uy, tail * 0.8, 12, a * 0.42, 0.3);
   streak(ctx, col, x, y, FB.ux, FB.uy, tail, 5, a, 0.85);
-  const br = 34 + 40 * fl;
-  const g = ctx.createRadialGradient(x, y, 0, x, y, br);
-  g.addColorStop(0, rgba(blaze(col, 0.8), a * 0.8));
-  g.addColorStop(0.25, rgba(blaze(col, 0.3), a * 0.26));
-  g.addColorStop(1, rgba(col.wire, 0));
-  ctx.fillStyle = g;
+  ctx.strokeStyle = rgba(blaze(col, 0.5), a * 0.5);
+  ctx.lineWidth = 1.3;
   ctx.beginPath();
-  ctx.arc(x, y, br, 0, TAU);
-  ctx.fill();
+  ctx.arc(x, y, 14 + 18 * fl, 0, TAU);
+  ctx.stroke();
   ctx.fillStyle = rgba(blaze(col, 0.95), a);
   ctx.beginPath();
   ctx.arc(x, y, 3 + 2 * fl, 0, TAU);

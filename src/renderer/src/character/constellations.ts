@@ -1,5 +1,5 @@
 import { clamp01, easeInOut, noise1, TAU } from "./face";
-import { mixRgb, type Rgb, rgba, type SkyColors, type SkyDots, type SkyPt, WHITE } from "./sky";
+import { rgba, type SkyColors, type SkyDots, type SkyPt } from "./sky";
 
 // Two constellation fidgets: Orion and the Big Dipper. The 16 vertices glide
 // onto the figure's stars - on a small arc each, so the wind-up reads as
@@ -228,16 +228,15 @@ export function drawConstellationOver(env: ConstellationEnv): void {
   if (formed <= 0) return;
   const a: [number, number] = [0, 0];
   const b: [number, number] = [0, 0];
-  const line: Rgb = mixRgb(colors.acc, WHITE, 0.25);
   ctx.save();
   ctx.lineCap = "round";
-  ctx.lineWidth = Math.max(1, env.size * 0.0043);
+  ctx.lineWidth = (1.3 * env.size) / 280;
   con.lines.forEach(([p, q], j) => {
     const grow = clamp01((et - 0.27 - j * 0.022) / 0.12) * formed;
     if (grow <= 0) return;
     starPoint(con, p, c, R, a);
     starPoint(con, q, c, R, b);
-    ctx.strokeStyle = rgba(line, 0.62 * grow * colors.boost);
+    ctx.strokeStyle = rgba(colors.acc, 0.62 * grow * colors.boost);
     ctx.beginPath();
     ctx.moveTo(a[0], a[1]);
     ctx.lineTo(a[0] + (b[0] - a[0]) * grow, a[1] + (b[1] - a[1]) * grow);
@@ -246,14 +245,10 @@ export function drawConstellationOver(env: ConstellationEnv): void {
   con.stars.forEach((s, si) => {
     if (!s.nebula) return;
     starPoint(con, si, c, R, a);
-    const r = R * 0.22;
-    const g = ctx.createRadialGradient(a[0], a[1], 0, a[0], a[1], r);
-    g.addColorStop(0, rgba(mixRgb(colors.acc, WHITE, 0.3), 0.28 * formed * colors.boost));
-    g.addColorStop(1, rgba(colors.acc, 0));
-    ctx.fillStyle = g;
+    ctx.strokeStyle = rgba(colors.acc, 0.45 * formed * colors.boost);
     ctx.beginPath();
-    ctx.arc(a[0], a[1], r, 0, TAU);
-    ctx.fill();
+    ctx.arc(a[0], a[1], R * 0.12, 0, TAU);
+    ctx.stroke();
   });
   ctx.restore();
 }

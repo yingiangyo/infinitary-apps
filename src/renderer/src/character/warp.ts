@@ -318,7 +318,7 @@ function starsHead(b: Backdrop, lens: number): void {
   }
 }
 
-/** The tunnel, head-on: a glow at its far end, six ribs twisting down its walls, rings pouring out. */
+/** The tunnel, head-on: two rings at its far end, six ribs twisting down its walls, rings pouring out. */
 function tunnel(b: Backdrop): void {
   const { ctx, w, cx, cy, col, boost } = b;
   const k = w.k;
@@ -330,12 +330,18 @@ function tunnel(b: Backdrop): void {
     return [Math.cos(w.t * 0.55) * m, Math.sin(w.t * 0.43 + 1) * m];
   };
   const o = off(1);
-  const g = ctx.createRadialGradient(cx + o[0], cy + o[1], 0, cx + o[0], cy + o[1], 69);
-  g.addColorStop(0, rgba(mixRgb(col, WHITE, 0.6), 0.26 * k * boost));
-  g.addColorStop(1, rgba(col, 0));
-  ctx.fillStyle = g;
-  ctx.fillRect(cx - 80 + o[0], cy - 80 + o[1], 160, 160);
   ctx.lineCap = "round";
+  ctx.lineWidth = 1.3;
+  for (const [radius, alpha] of [
+    [9, 0.5],
+    [24, 0.28],
+    [46, 0.12],
+  ] as const) {
+    ctx.strokeStyle = rgba(col, alpha * k * boost);
+    ctx.beginPath();
+    ctx.arc(cx + o[0], cy + o[1], radius, 0, TAU);
+    ctx.stroke();
+  }
   ctx.lineWidth = 0.8;
   for (let m = 0; m < 6; m++) {
     let px = 0;
@@ -535,7 +541,7 @@ export function drawWarpBackdrop(
 /**
  * The sphere itself, on the first mate's canvas under its wires: the
  * background swallowing what is inside, the far side's stars bent into arcs
- * toward the rim, and a bright rim that flares as the crew pass through.
+ * toward the rim, and a thin rim that thickens as the crew pass through.
  */
 export function drawWarpSphere(
   ctx: CanvasRenderingContext2D,
@@ -549,37 +555,29 @@ export function drawWarpSphere(
   const rs = sphereRadius(et, R);
   if (rs < 0.5) return;
   const col = colors.bright;
+  const hair = (1.3 * 2 * c) / 280;
   ctx.save();
   ctx.fillStyle = rgba(colors.bg, 0.95 * clamp01(k * 1.5));
   ctx.beginPath();
   ctx.arc(c, c, rs, 0, TAU);
   ctx.fill();
-  const g = ctx.createRadialGradient(c, c, 0, c, c, rs);
-  g.addColorStop(0, rgba(mixRgb(col, WHITE, 0.4), 0.13 * k));
-  g.addColorStop(1, rgba(col, 0.03 * k));
-  ctx.fillStyle = g;
-  ctx.fill();
   const swirl = tSec * 0.22 + 5 * easeInOut(clamp01((et - 0.44) / 0.14));
   ctx.lineCap = "round";
-  const far = mixRgb(col, WHITE, 0.55);
+  ctx.lineWidth = hair;
   for (const [u, a0, br] of WARP_STARS.inner) {
     const rho = rs * (0.1 + 0.86 * u ** 0.55);
     const len = 0.03 + 0.55 * u ** 5;
     const ang = a0 + swirl * (1.25 - u * 0.5);
-    ctx.strokeStyle = rgba(far, k * br * 0.8 * (0.35 + 0.65 * u) * colors.boost);
-    ctx.lineWidth = 0.6 + 0.9 * br;
+    ctx.strokeStyle = rgba(col, k * br * 0.8 * (0.35 + 0.65 * u) * colors.boost);
     ctx.beginPath();
     ctx.arc(c, c, rho, ang, ang + len);
     ctx.stroke();
   }
   const through = pulse(et, 0.45, 0.13);
-  ctx.strokeStyle = rgba(mixRgb(col, WHITE, 0.4), (0.12 + 0.2 * through) * k * colors.boost);
-  ctx.lineWidth = 7;
+  ctx.strokeStyle = rgba(col, (0.7 + 0.3 * through) * k * colors.boost);
+  ctx.lineWidth = hair * (1 + through);
   ctx.beginPath();
   ctx.arc(c, c, rs, 0, TAU);
-  ctx.stroke();
-  ctx.strokeStyle = rgba(mixRgb(col, WHITE, 0.55 + 0.35 * through), 0.85 * k * colors.boost);
-  ctx.lineWidth = 1.4;
   ctx.stroke();
   ctx.restore();
 }

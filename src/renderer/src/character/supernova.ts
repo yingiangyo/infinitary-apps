@@ -353,10 +353,10 @@ const rgba = (c: Rgb, a: number): string =>
 export const snBlaze = (col: SnColors, k: number): Rgb =>
   col.bg[0] + col.bg[1] + col.bg[2] > 380 ? col.wire : mixRgb(col.wire, WHITE, k);
 
-/**
- * The remnant's own soft light behind the eyes, painted on the first mate's
- * canvas under the wires.
- */
+/** One hairline: the weight every line of the blast and the remnant is drawn with, from the first mate's radius. */
+const hairline = (R: number): number => R * 0.0172;
+
+/** The remnant: two thin rings round the point the tiger shrank to, drawn under the tiger. */
 export function drawSupernovaRemnant(
   ctx: CanvasRenderingContext2D,
   et: number,
@@ -366,16 +366,20 @@ export function drawSupernovaRemnant(
 ): void {
   const k = band(et, S.bounceAt + 0.04, 0.08, S.returnAt, 0.14);
   if (k <= 0.01) return;
-  const g = ctx.createRadialGradient(c, c, 0, c, c, R * 0.75);
-  g.addColorStop(0, rgba(snBlaze(col, 0.5), 0.3 * k * col.boost));
-  g.addColorStop(1, rgba(col.wire, 0));
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(c, c, R * 0.75, 0, TAU);
-  ctx.fill();
+  ctx.lineWidth = hairline(R);
+  const ink = snBlaze(col, 0.5);
+  for (const [share, alpha] of [
+    [0.3, 0.55],
+    [0.55, 0.25],
+  ] as const) {
+    ctx.strokeStyle = rgba(ink, alpha * k * col.boost);
+    ctx.beginPath();
+    ctx.arc(c, c, R * share, 0, TAU);
+    ctx.stroke();
+  }
 }
 
-/** Each flying vertex's tail of light, back toward the center, under the wires. */
+/** Each flying vertex's tail, back toward the center, under the wires: a line that fades in two steps. */
 export function drawSupernovaTrails(
   ctx: CanvasRenderingContext2D,
   trails: readonly SnTrail[],
@@ -383,17 +387,22 @@ export function drawSupernovaTrails(
   col: SnColors,
 ): void {
   ctx.lineCap = "round";
-  ctx.lineWidth = 1.6;
+  ctx.lineWidth = hairline(R);
+  const ink = snBlaze(col, 0.5);
   for (const t of trails) {
     const len = R * 0.9 * t.k;
     const ex = t.x - Math.cos(t.a) * len;
     const ey = t.y - Math.sin(t.a) * len;
-    const g = ctx.createLinearGradient(t.x, t.y, ex, ey);
-    g.addColorStop(0, rgba(snBlaze(col, 0.5), 0.7 * t.k * col.boost));
-    g.addColorStop(1, rgba(col.wire, 0));
-    ctx.strokeStyle = g;
+    const mx = (t.x + ex) / 2;
+    const my = (t.y + ey) / 2;
+    ctx.strokeStyle = rgba(ink, 0.7 * t.k * col.boost);
     ctx.beginPath();
     ctx.moveTo(t.x, t.y);
+    ctx.lineTo(mx, my);
+    ctx.stroke();
+    ctx.strokeStyle = rgba(ink, 0.3 * t.k * col.boost);
+    ctx.beginPath();
+    ctx.moveTo(mx, my);
     ctx.lineTo(ex, ey);
     ctx.stroke();
   }
@@ -422,8 +431,8 @@ export function snSparkAt(spark: SnSpark, et: number, reach: number): { r: numbe
 
 /**
  * The blast, painted on the crew's far canvas behind every crewmate and the
- * first mate: the flash's bloom, rays and spikes; the afterglow, a soft
- * light with no edge; the pulsar's two beams; the frame's shards; and the
+ * first mate, in thin lines: the flash's disk and expanding ring, its rays and
+ * spikes; the shock's ring; the pulsar's two beams; the frame's shards; and the
  * shell of sparks, each on its own straight line with a streak while it is
  * fast and, for the brightest, a glint once it slows.
  */
@@ -443,54 +452,53 @@ export function drawSupernovaBlast(
   const wire = col.wire;
   const bright = snBlaze(col, 0.6);
   const soft = snBlaze(col, 0.25);
+  const hair = hairline(R);
   ctx.lineCap = "round";
   const fa = snFlash(et) * f.release;
   if (fa > 0.01) {
     const fu = (et - S.bounceAt) / S.flashFor;
     const hot = snBlaze(col, 0.9);
     const fr = reach * 0.85 * (0.6 + 0.4 * easeOut3(fu));
-    const bloom = ctx.createRadialGradient(cx, cy, 0, cx, cy, fr);
-    bloom.addColorStop(0, rgba(hot, fa));
-    bloom.addColorStop(0.13, rgba(hot, fa));
-    bloom.addColorStop(0.36, rgba(snBlaze(col, 0.45), 0.5 * fa));
-    bloom.addColorStop(1, rgba(wire, 0));
-    ctx.fillStyle = bloom;
+    ctx.fillStyle = rgba(hot, fa);
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.12 * (1 - 0.6 * clamp01(fu)), 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = rgba(hot, 0.7 * fa);
+    ctx.lineWidth = hair;
     ctx.beginPath();
     ctx.arc(cx, cy, fr, 0, TAU);
-    ctx.fill();
+    ctx.stroke();
     const rayMax = reach * 1.05;
     for (const ray of SN_RAYS) {
-      const x = cx + Math.cos(ray.a) * rayMax * ray.len;
-      const y = cy + Math.sin(ray.a) * rayMax * ray.len;
-      const g = ctx.createLinearGradient(cx, cy, x, y);
-      g.addColorStop(0, rgba(hot, Math.min(1, fa * ray.alpha * col.boost)));
-      g.addColorStop(1, rgba(wire, 0));
-      ctx.strokeStyle = g;
-      ctx.lineWidth = ray.width;
+      const cos = Math.cos(ray.a);
+      const sin = Math.sin(ray.a);
+      const alpha = Math.min(1, fa * ray.alpha * col.boost);
+      ctx.lineWidth = hair;
+      ctx.strokeStyle = rgba(hot, alpha);
       ctx.beginPath();
       ctx.moveTo(cx, cy);
-      ctx.lineTo(x, y);
+      ctx.lineTo(cx + cos * rayMax * ray.len * 0.5, cy + sin * rayMax * ray.len * 0.5);
+      ctx.stroke();
+      ctx.strokeStyle = rgba(wire, alpha * 0.4);
+      ctx.beginPath();
+      ctx.moveTo(cx + cos * rayMax * ray.len * 0.5, cy + sin * rayMax * ray.len * 0.5);
+      ctx.lineTo(cx + cos * rayMax * ray.len, cy + sin * rayMax * ray.len);
       ctx.stroke();
     }
   }
-  // The afterglow: soft light where the star was, with no edge anywhere.
-  const glowR = front * 0.9 + 1;
-  const ga = 0.2 * fade * clamp01((et - S.bounceAt) / S.flashFor / 0.3);
-  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowR);
-  glow.addColorStop(0, rgba(wire, ga));
-  glow.addColorStop(0.3, rgba(wire, ga * 0.5));
-  glow.addColorStop(0.62, rgba(wire, ga * 0.14));
-  glow.addColorStop(1, rgba(wire, 0));
-  ctx.fillStyle = glow;
+  // The shock: one thin ring riding the front of the blast.
+  const ga = 0.5 * fade * clamp01((et - S.bounceAt) / S.flashFor / 0.3);
+  ctx.strokeStyle = rgba(wire, ga);
+  ctx.lineWidth = hair;
   ctx.beginPath();
-  ctx.arc(cx, cy, glowR, 0, TAU);
-  ctx.fill();
+  ctx.arc(cx, cy, front * 0.9 + 1, 0, TAU);
+  ctx.stroke();
   const secs = (et - S.bounceAt) * (SUPERNOVA.durationMs / 1000);
   if (SUPERNOVA.pulsar) drawPulsar(ctx, f, cx, cy, front, bright, wire, col.boost);
   // The shards: the frame's 32 wires, broken off and tumbling outward.
   const shardA = fade * clamp01(1 - (et - S.fadeAt + 0.1) / 0.2);
   if (shardA > 0.01) {
-    ctx.lineWidth = 1.3;
+    ctx.lineWidth = hair;
     const shardCol = snBlaze(col, 0.5 * (1 - clamp01(secs / 0.5)));
     for (const s of SN_SHARDS) {
       const r = front * s.r;
@@ -514,11 +522,8 @@ export function drawSupernovaBlast(
     const y = cy + uy * r;
     const ink = spark.big ? bright : soft;
     if (tail > 1.5) {
-      const g = ctx.createLinearGradient(x, y, x - ux * tail, y - uy * tail);
-      g.addColorStop(0, rgba(ink, al * 0.85));
-      g.addColorStop(1, rgba(wire, 0));
-      ctx.strokeStyle = g;
-      ctx.lineWidth = spark.size * 1.3;
+      ctx.strokeStyle = rgba(ink, al * 0.45);
+      ctx.lineWidth = hair;
       ctx.beginPath();
       ctx.moveTo(x, y);
       ctx.lineTo(x - ux * tail, y - uy * tail);
@@ -531,7 +536,7 @@ export function drawSupernovaBlast(
     if (spark.glint && tail < 2.5) {
       const arm = spark.size * (2.4 + 1.6 * noise1(t * 4 + k));
       ctx.strokeStyle = rgba(bright, al * 0.6);
-      ctx.lineWidth = 0.7;
+      ctx.lineWidth = hair;
       ctx.beginPath();
       ctx.moveTo(x - arm, y);
       ctx.lineTo(x + arm, y);
@@ -564,20 +569,22 @@ function drawPulsar(
   const by = Math.sin(a) * 0.36;
   const len = Math.min(front * 0.9, f.coreR * 2.5) * Math.hypot(bx, by);
   const ang = Math.atan2(by, bx) - 0.38;
+  ctx.lineWidth = hairline(f.coreR) * 1.5;
   for (const s of [1, -1]) {
     const near = s * Math.sin(a) > 0;
     const d = ang + (s < 0 ? Math.PI : 0);
-    const tx = cx + Math.cos(d) * len;
-    const ty = cy + Math.sin(d) * len;
-    const g = ctx.createLinearGradient(cx, cy, tx, ty);
-    g.addColorStop(0, rgba(bright, (near ? 0.5 : 0.28) * k * boost));
-    g.addColorStop(1, rgba(wire, 0));
-    ctx.fillStyle = g;
-    const w = len * 0.07;
+    const alpha = (near ? 0.7 : 0.4) * k * boost;
+    const mx = cx + Math.cos(d) * len * 0.5;
+    const my = cy + Math.sin(d) * len * 0.5;
+    ctx.strokeStyle = rgba(bright, alpha);
     ctx.beginPath();
     ctx.moveTo(cx, cy);
-    ctx.lineTo(tx + Math.cos(d + Math.PI / 2) * w, ty + Math.sin(d + Math.PI / 2) * w);
-    ctx.lineTo(tx - Math.cos(d + Math.PI / 2) * w, ty - Math.sin(d + Math.PI / 2) * w);
-    ctx.fill();
+    ctx.lineTo(mx, my);
+    ctx.stroke();
+    ctx.strokeStyle = rgba(wire, alpha * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(mx, my);
+    ctx.lineTo(cx + Math.cos(d) * len, cy + Math.sin(d) * len);
+    ctx.stroke();
   }
 }

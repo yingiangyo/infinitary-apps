@@ -781,7 +781,7 @@ export function drawFrame(
           R,
           size,
           tSec,
-          colors: { acc: faceRgb, dim: dimRgb, hot: faceRgb, bg: sim.bgRgb, heat: 0, boost: 1 },
+          colors: { acc: faceRgb, dim: dimRgb, bg: sim.bgRgb },
         }
       : null;
   if (bhEnv) drawBlackholeUnder(bhEnv);
