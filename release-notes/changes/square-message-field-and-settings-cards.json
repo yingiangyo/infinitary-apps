@@ -4,12 +4,12 @@
       "id": "square-message-field-and-settings-cards",
       "kind": "improvement",
       "title": "A square message field, and calmer Settings and cards",
-      "body": "The message box is now a square field: your words on top, with Add files on the left and Send on the right underneath. While you talk, that row turns into the live sound bar. In Settings, every tab opens with its name and each section is one card with thin lines between its rows. A card's buttons share one height, a long choice gets a full-width line of its own instead of wrapping inside a small button, and a card's head shows its kind with one quiet line for the task, the model and the time.",
+      "body": "The message box is now a square field: your words on top, with Add files on the left and a square ink Send on the right underneath. While you talk, that row turns into the live sound bar. In Settings, every tab opens with its name and each section is one card with thin lines between its rows. On a card, each choice is a full-width line with its key at the right and the recommended one first, filled with ink; Chat and Decline sit together on one quiet line under them. A card's head shows its kind with one quiet line for the task, the model and the time.",
       "area": "message-box",
       "picture": {
         "dark": "square-message-field-and-settings-cards-dark.webp",
         "light": "square-message-field-and-settings-cards-light.webp",
-        "alt": "The message box as a square field with a few lines of words, Add files at the left of the row under them and Send at the right"
+        "alt": "The message box as a square field with a few lines of words, Add files at the left of the row under them and a square Send at the right"
       },
       "noDocsSite": "The pages name the message box and the Settings tabs, not their shape or spacing, so none needs to change.",
       "provenance": { "origin": "change" }

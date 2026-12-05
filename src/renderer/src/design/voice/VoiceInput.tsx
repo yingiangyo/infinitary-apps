@@ -239,6 +239,13 @@ export type VoiceInputProps = {
 const LINE_CAP = 8;
 /** A tool row control is one control height tall (`--control-h-md`). */
 const TOOL_SIZE = 32;
+
+/** The send button: a square of ink, as the Field's other controls are square. */
+const sendInk: React.CSSProperties = {
+  background: "var(--fg-1)",
+  color: "var(--bg-0)",
+  borderRadius: "var(--radius-m)",
+};
 const ROW_GAP = 10;
 const FIELD_PAD = 8;
 
@@ -472,7 +479,7 @@ export function VoiceInput({
       }}
       style={{
         flexShrink: 0,
-        background: "var(--accent-dim)",
+        ...sendInk,
         ...(over ? { opacity: 0.4, cursor: "default" } : {}),
       }}
     >
@@ -674,7 +681,7 @@ export function VoiceInput({
               size={TOOL_SIZE}
               tone="accent"
               onClick={onSubmit}
-              style={{ background: "var(--accent-dim)" }}
+              style={sendInk}
             >
               {VIco.up}
             </IconButton>

@@ -32,6 +32,7 @@ In the card overlay (`docs/card-overlay.md`) the same input hangs 12px under the
 Rows, top to bottom: the chip row (only when something is attached), the draft, and the tool row.
 The tool row holds Add files on the left, then, only when the draft is multi-line - it holds a line break, wraps, or carries a chip - the key hint (`--text-sm`, `--fg-3`, keys as `KeyCap` at the kbd style (`--text-sm`): "⏎ send · ⇧⏎ new line"; inside an open code block "in a code block ⏎ adds a line · ⌘⏎ sends"), then the count, then the send control on the right once there is something to send.
 The send control never sits beside the draft, so no line re-wraps when the draft grows.
+It is a square of ink (`--fg-1` fill, `--bg-0` arrow), the same on recording's submit.
 
 The stage lifts: the input is pinned by its bottom, `--space-9` above the floor.
 Short windows: in a page shorter than 864 px (a 1280 × 720 window, or a larger size) the stage's air gives way in proportion - the input's foot down to `--space-3` above the floor, the gap between the top bar and the stack, and the gap between the pager and the last turn - so a card keeps the room it has in an 864 px page down to a 720 px one, and the input's foot never comes down past the notices hanging under it.
