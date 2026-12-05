@@ -3,7 +3,7 @@ import { setCurrentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import recoveryFont from "../../.claude/skills/infinitary-design/assets/fonts/spacegrotesk-latin.woff2?url";
+import recoveryFont from "../../.claude/skills/infinitary-design/assets/fonts/geist-normal.woff2?url";
 import { fakeBridge } from "./bridge";
 import { ADDRESSES, AIR, gone, MINI, openDevices, rowAction, STUDIO, shown } from "./devicesTab";
 import { freshHome } from "./freshHome";

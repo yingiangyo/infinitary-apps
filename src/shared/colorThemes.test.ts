@@ -59,7 +59,7 @@ const WORKED_OUT: Record<
     accent: "#56949f",
     // Its gold #ea9d34 reaches only 2.2:1 on white, so it is darkened to reach 3:1.
     hot: "#d08405",
-    onAccent: "#05070d",
+    onAccent: "#0a0a0a",
   },
   "catppuccin-latte": {
     base: "light",
@@ -120,7 +120,7 @@ const WORKED_OUT: Record<
     fg3: "#80869d",
     accent: "#4078f2",
     hot: "#c18401",
-    onAccent: "#05070d",
+    onAccent: "#0a0a0a",
   },
   dracula: {
     base: "dark",
@@ -150,7 +150,7 @@ const WORKED_OUT: Record<
     fg3: "#8a88a1",
     accent: "#2aa298",
     hot: "#b78e00",
-    onAccent: "#05070d",
+    onAccent: "#0a0a0a",
   },
   "tokyo-night": {
     base: "dark",
@@ -283,8 +283,8 @@ describe("which theme a look shows", () => {
 
   it("gives a frame the theme's accent, or the base's own", () => {
     expect(frameThemeRule("dark", "dracula")).toContain("--accent: #bd93f9;");
-    expect(frameThemeRule("light", "dracula")).toContain("--accent: #0e8fd0;");
-    expect(frameThemeRule("dark", null)).toContain("--accent: #7fdcff;");
+    expect(frameThemeRule("light", "dracula")).toContain("--accent: #2e5ed3;");
+    expect(frameThemeRule("dark", null)).toContain("--accent: #8798ec;");
     expect(frameThemeRule("dark", null)).toMatch(
       /^:root, \[data-theme="light"\], \[data-theme="dark"\] \{/,
     );

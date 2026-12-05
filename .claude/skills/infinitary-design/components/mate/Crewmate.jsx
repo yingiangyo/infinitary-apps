@@ -12,7 +12,7 @@ export function Crewmate({status="idle",size=28,style}){
     const canvas=ref.current,ctx=canvas.getContext("2d");
     const dpr=window.devicePixelRatio||1;
     canvas.width=size*dpr;canvas.height=size*dpr;
-    let hot="#ffa257",accent="#7fdcff",boost=1,lastRead=0;
+    let hot="#fb923c",accent="#8798ec",boost=1,lastRead=0;
     let raf,a=Math.random()*6,last=performance.now(),speed=0.1;
     function frame(now){
       if(now-lastRead>400){ // live theme switches re-paint

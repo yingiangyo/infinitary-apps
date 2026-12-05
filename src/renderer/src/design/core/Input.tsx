@@ -5,7 +5,7 @@ export type InputProps = {
   placeholder?: string;
   value?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
-  /** Render in JetBrains Mono - for data-shaped values (hosts, ids). */
+  /** Render in Geist Mono - for data-shaped values (hosts, ids). */
   mono?: boolean;
   size?: "md" | "lg";
   style?: React.CSSProperties;

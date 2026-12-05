@@ -4,7 +4,7 @@ export type BadgeTone = "neutral" | "accent" | "ok" | "warn" | "danger" | "outli
 
 export type BadgeProps = {
   tone?: BadgeTone;
-  /** Render in JetBrains Mono - for data-shaped labels. */
+  /** Render in Geist Mono - for data-shaped labels. */
   mono?: boolean;
   /** Leading status dot in the tone color. */
   dot?: boolean;

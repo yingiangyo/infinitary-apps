@@ -35,7 +35,7 @@ describe("the pictures the viewer may show", () => {
       "https://example.com/a.png",
       "data:image/svg+xml,<svg/>",
       "data:text/html,<p>",
-      "app-frame://fonts/SpaceGrotesk.woff2",
+      "app-frame://fonts/Geist.woff2",
       "app-frame://images/../../etc/passwd",
       "app-frame://images/not-a-minted-name.png",
       `${served(1)}?x=1`,
@@ -60,8 +60,8 @@ describe("the pictures the viewer may show", () => {
 
 // INF-3107: a diagram the frame wrote out of the card opens as a picture, except in a playable preview.
 describe("a diagram the viewer shows", () => {
-  const face = "app-frame://fonts/spacegrotesk-latin.woff2";
-  const markup = `<svg xmlns="http://www.w3.org/2000/svg" width="750" height="120"><style>@font-face { font-family: "Space Grotesk"; src: url("${face}") format("woff2"); }</style><text>Card body</text></svg>`;
+  const face = "app-frame://fonts/geist-normal.woff2";
+  const markup = `<svg xmlns="http://www.w3.org/2000/svg" width="750" height="120"><style>@font-face { font-family: "Geist"; src: url("${face}") format("woff2"); }</style><text>Card body</text></svg>`;
   const drawing = DRAWING_SOURCE_PREFIX + encodeURIComponent(markup);
 
   it("opens a drawing the frame wrote, and no other SVG picture", () => {
@@ -83,7 +83,7 @@ describe("a diagram the viewer shows", () => {
 
   it("puts the card's own typefaces inside it, and leaves a face it cannot read as it was", async () => {
     const woff2 = "data:font/woff2;base64,d09GMgABAAA=";
-    const read = async (file: string) => (file === "spacegrotesk-latin.woff2" ? woff2 : undefined);
+    const read = async (file: string) => (file === "geist-normal.woff2" ? woff2 : undefined);
     const embedded = await withDrawingFaces(drawing, read);
     const inside = decodeURIComponent(embedded.slice(DRAWING_SOURCE_PREFIX.length));
     expect(inside).toBe(markup.replace(face, woff2));

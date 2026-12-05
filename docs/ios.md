@@ -590,7 +590,7 @@ The bar's strip, and on the way back upright the tab Home gives way to, follow t
 The task key sits inline before the words at micro size, as on the Mac's feed line.
 It exposes the full local timestamp to accessibility.
 `PhoneSymbol` supplies native outline template images for the system's tinted chrome.
-`PhoneStyle` holds the shared looks: `phoneTitle` draws a sheet's title inline in Space Grotesk and asks for the one-row bar on that sheet's page, so a new sheet titled without it keeps iOS 27.1's rail, the `.phone` field style is the app's field, and `phoneSheetSurface` leaves a sheet on the system's glass on iOS 26 and puts it on the panel color with a hairline at its edge on iOS 18.
+`PhoneStyle` holds the shared looks: `phoneTitle` draws a sheet's title inline in Geist and asks for the one-row bar on that sheet's page, so a new sheet titled without it keeps iOS 27.1's rail, the `.phone` field style is the app's field, and `phoneSheetSurface` leaves a sheet on the system's glass on iOS 26 and puts it on the panel color with a hairline at its edge on iOS 18.
 The message capsule's glass takes corners concentric with the screen's.
 It also holds `SensoryFeedback.phone`, the one soft tap played when the computer accepts a message, a card's answer or reply, or a task's start, continue, interrupt or steer, and when `returns` counts the computer back; a page turn plays none.
 Join, Leave and Forget ask in alerts, which keep the cancel choice in view; on iOS 26 a confirmation dialog becomes a popover that hides it, and the Join request has no button to anchor to.
@@ -1231,7 +1231,7 @@ The app is free, in the Productivity category with Developer Tools second, on iP
 
 ### The pictures
 
-Each picture puts the launch video's and the landing page's words above a real screen of the phone app, in the launch video's look: a dark background with a soft cyan glow, a No line in JetBrains Mono or a line under the headline, the headline in Space Grotesk, and the screen in a rounded window with a one-pixel line and no device frame.
+Each picture puts the launch video's and the landing page's words above a real screen of the phone app, in the launch video's look: a dark background, a No line in Geist Mono or a line under the headline, the headline in Geist, and the screen in a rounded window with a one-pixel line and no device frame.
 The words and the screen behind each picture are `STORE_PICTURES` in `scripts/app-store-pictures.ts`: hero, crew, deck, rigor, vendor, automation, panels and close; the pictures stay English for every language.
 
 The screens come from the phone check's store test, `PHONE_STORE_TEST` (`PhoneJourney+StorePictures.swift`), which no part runs and the sample part's pass at the store's sizes runs alone.
@@ -1826,7 +1826,7 @@ Set `INFINITARY_PHONE_RELEASE_EVIDENCE` to a folder outside the project to retai
 
 `node scripts/generate-phone-theme.ts` copies light/dark values, spacing and radii from the design skill into adaptive native colors and lengths, and writes each built-in color theme's palette as the computer works it out (`workOutTheme`), so the phone keeps no second copy of that math.
 It also writes the void into the `LaunchBackground` color asset that `Info.plist`'s launch screen names, because the system draws that screen before any Swift runs.
-The native TTF fonts are format-only conversions of the skill's Latin Space Grotesk and JetBrains Mono WOFF2 assets, retaining their original names and outlines.
+The native TTF fonts are format-only conversions of the skill's Geist and Geist Mono variable WOFF2 assets, retaining their original names and outlines.
 To regenerate them with FontTools and Brotli installed in a disposable Python environment, load each WOFF2 with `fontTools.ttLib.TTFont`, set `flavor = None`, and save it to the matching file under `InfinitaryApp/Fonts/`.
 The app includes their SIL Open Font License notice and the Apple packages' license and notice files.
 Swift package versions and revisions are pinned in the package and Xcode workspace lockfiles.

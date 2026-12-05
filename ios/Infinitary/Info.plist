@@ -31,5 +31,5 @@
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 <!-- INF-4794: the relay's grant for this phone's push address arrives as a background push (docs/ios.md, "Card pushes"). -->
 <key>UIBackgroundModes</key><array><string>remote-notification</string></array>
-<key>UIAppFonts</key><array><string>SpaceGrotesk.ttf</string><string>JetBrainsMono.ttf</string></array>
+<key>UIAppFonts</key><array><string>Geist.ttf</string><string>GeistMono.ttf</string></array>
 </dict></plist>

@@ -1,13 +1,13 @@
-/* Infinitary — typography. Space Grotesk for UI and display, JetBrains Mono for data, keybinds, code. */
+/* Infinitary — typography. Geist for UI and display, Geist Mono for data, keybinds, code. */
 /* Each stack is the chosen face, then the faces for other scripts, then the
    computer's own. The faces are Infinitary's until the captain chooses a font
    in Settings → Appearance, which sets them on the document (docs/fonts.md).
    --font-text is what the crew writes on cards, and follows the app's face
    unless a reading font is chosen. */
 :root {
-  --font-ui-face: "Space Grotesk";
+  --font-ui-face: "Geist";
   --font-text-face: var(--font-ui-face);
-  --font-mono-face: "JetBrains Mono";
+  --font-mono-face: "Geist Mono";
   --font-ui: var(--font-ui-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-text: var(--font-text-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-mono:
@@ -24,7 +24,7 @@
   --leading-tight: 1.15;
   --leading-snug: 1.35; /* a short run of lines: a title that wraps, a label in a dense row */
   --leading-body: 1.55;
-  --tracking-label: 0.09em; /* uppercase micro labels */
+  --tracking-label: 0.06em; /* uppercase micro labels */
   --tracking-display: -0.02em;
   --weight-light: 300;
   --weight-regular: 400;
@@ -47,7 +47,7 @@ a:hover {
   color: var(--accent-strong);
 }
 
-/* The languages Space Grotesk and JetBrains Mono do not draw take this
+/* The languages Geist and Geist Mono do not draw take this
    computer's own typeface for their script, after the chosen face so Latin
    words keep it (docs/i18n.md, "Typefaces for every language"). The
    document's lang names the language (src/renderer/src/app/language.ts); the

@@ -41,7 +41,7 @@ const DIM_GREY: OwnThemeAsk = {
 };
 const ALL_ORANGE: OwnThemeAsk = {
   name: "Pumpkin",
-  colors: { background: "#140a02", text: "#ffe6cc", accent: "#ff9a3d", hot: "#ffa257" },
+  colors: { background: "#140a02", text: "#ffe6cc", accent: "#ff8a50", hot: "#ffa257" },
 };
 
 const refusal = (ask: OwnThemeAsk) => {
@@ -85,8 +85,8 @@ describe("checking a person's own theme", () => {
 
   it("sends all orange back for hot and danger both too close to accent", () => {
     const words = refusal(ALL_ORANGE);
-    expect(words).toMatch(/hot #ffa257 is too close to accent #ff9a3d/);
-    expect(words).toMatch(/danger #[0-9a-f]{6} is too close to accent #ff9a3d/);
+    expect(words).toMatch(/hot #ffa257 is too close to accent #ff8a50/);
+    expect(words).toMatch(/danger #[0-9a-f]{6} is too close to accent #ff8a50/);
   });
 
   it("takes the colors left out from a built-in theme named in like", () => {

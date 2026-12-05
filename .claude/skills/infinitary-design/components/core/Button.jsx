@@ -3,7 +3,7 @@ import React from "react";
 // by a cramped flex row - the row's flexible content gives way instead.
 const base={fontFamily:"var(--font-ui)",fontSize:"var(--text-base)",fontWeight:500,borderRadius:"var(--radius-m)",cursor:"pointer",display:"inline-flex",alignItems:"center",gap:8,border:"1px solid transparent",transition:"background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out)",lineHeight:1,whiteSpace:"nowrap",flexShrink:0};
 const variants={
-  primary:{background:"var(--accent)",color:"#05070d",borderColor:"transparent"},
+  primary:{background:"var(--accent)",color:"var(--on-accent)",borderColor:"transparent"},
   secondary:{background:"transparent",color:"var(--fg-1)",borderColor:"var(--line-2)"},
   ghost:{background:"transparent",color:"var(--fg-2)",borderColor:"transparent"},
   danger:{background:"transparent",color:"var(--danger)",borderColor:"var(--danger)"}

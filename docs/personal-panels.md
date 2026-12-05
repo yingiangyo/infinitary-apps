@@ -121,7 +121,7 @@ It **rewrites nothing**: it returns findings the author reads and fixes, which i
 | `host-bridge` | refuse | Extension code never reaches for `window.infinitary`, or Infinitary's `window.infinitary`; it is handed props |
 | `raw-color` | warn | Names the nearest color token for a hex or rgb literal (a three-digit hex counts only where the line is about color: `#186` is a PR) |
 | `raw-font-size` | warn | Names the nearest step on the type scale |
-| `off-scale-radius` | warn | Names the nearest radius (3 / 6 / 10 / 16 / pill) |
+| `off-scale-radius` | warn | Names the nearest radius (square, or pill) |
 | `off-scale-shadow` | warn | Names the nearest of the three shadow steps |
 | `two-accents` | warn | One accent per panel; names both families it found |
 | `undeclared-integration` | refuse | A literal `integrations.call`, `.on` or `.show` names a connection, action or event the manifest does not name under `integrations`, in the words the app refuses the call with (`undeclaredIntegrationMessage`) |

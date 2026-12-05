@@ -171613,89 +171613,89 @@ ${FRAME_KEYBOARD_SCRIPT}
       return void 0;
     }
   }
-  const colorsCss = `/* Infinitary — color system. Dark ("deep space") is the default theme; light opts in via [data-theme="light"]. */
+  const colorsCss = `/* Infinitary — color system. Ink (dark) is the default theme; Paper (light) opts in via [data-theme="light"]. Neutrals carry no hue; the accent is a periwinkle blue. */
 :root {
-  --bg-0: #05070d; /* void — the opaque fallback behind --material-tint */
-  --material-tint: rgba(5, 7, 13, 1); /* opaque tint mixed toward clear by wash percentage */
-  --bg-1: #0a0e18; /* surface — panels, input shell */
-  --bg-2: #0f1424; /* raised — cards */
-  --bg-3: #161c30; /* overlay hover */
-  --line-1: rgba(150, 180, 255, 0.2); /* hairline borders, set for the material */
-  --line-2: rgba(150, 180, 255, 0.24); /* focused / active borders */
-  --fg-1: #e9eef8; /* primary text */
-  --fg-2: #98a4bd; /* secondary text */
-  --fg-3: #7a86a0; /* tertiary / placeholder, lifted for the material */
-  /* accent — ice cyan, the Firstmate's light */
-  --accent: #7fdcff;
-  --accent-strong: #38aae6;
-  --accent-dim: rgba(127, 220, 255, 0.14);
-  --accent-glow: rgba(127, 220, 255, 0.35);
-  --on-accent: #05070d; /* words and marks on an accent-filled control */
-  /* semantic — two chromatic families only: ice cyan (calm) and ember (hot) */
-  --ok: #7fdcff; /* calm cyan — done, pace ahead (same family as accent) */
-  --ok-dim: rgba(127, 220, 255, 0.14);
-  --hot: #ffa257; /* ember — the one hot color: energy, sun, fire */
-  --hot-dim: rgba(255, 162, 87, 0.14);
-  --hot-glow: rgba(255, 148, 66, 0.35);
-  --warn: #ffa257; /* attention, pace behind — ember */
-  --warn-dim: rgba(255, 162, 87, 0.14);
-  --danger: #ff6b52; /* lava — errors, exhausted quota (hot family, redder) */
-  --danger-dim: rgba(255, 107, 82, 0.12);
-  --captain: #b99aff; /* violet — the captain's own activity */
-  --captain-dim: rgba(185, 154, 255, 0.14);
-  --idle: #5d6884; /* dormant crewmates, inactive */
+  --bg-0: #0a0a0a; /* void — the opaque fallback behind --material-tint */
+  --material-tint: rgba(10, 10, 10, 1); /* opaque tint mixed toward clear by wash percentage */
+  --bg-1: #141414; /* surface — panels, input shell */
+  --bg-2: #1a1a1a; /* raised — cards */
+  --bg-3: #232323; /* overlay hover */
+  --line-1: rgba(255, 255, 255, 0.1); /* hairline borders, set for the material */
+  --line-2: rgba(255, 255, 255, 0.24); /* focused / active borders */
+  --fg-1: #ededed; /* primary text */
+  --fg-2: #a1a1a1; /* secondary text */
+  --fg-3: #8f8f8f; /* tertiary / placeholder; 4.8:1 or better on every surface */
+  /* accent — periwinkle, the Firstmate's light; 5.8:1 or better as text on every surface */
+  --accent: #8798ec;
+  --accent-strong: #a1b2fe;
+  --accent-dim: rgba(135, 152, 236, 0.14);
+  --accent-glow: rgba(135, 152, 236, 0.16);
+  --on-accent: #0a0a0a; /* words and marks on an accent-filled control */
+  /* semantic — one calm family (the accent) and one hot family (ember, redder as it gets worse) */
+  --ok: #8798ec; /* calm — done, pace ahead (same family as accent) */
+  --ok-dim: rgba(135, 152, 236, 0.14);
+  --hot: #fb923c; /* ember — the one hot color: energy, sun, fire */
+  --hot-dim: rgba(251, 146, 60, 0.12);
+  --hot-glow: rgba(251, 146, 60, 0.16);
+  --warn: #fb923c; /* attention, pace behind — ember */
+  --warn-dim: rgba(251, 146, 60, 0.12);
+  --danger: #ff6369; /* lava — errors, exhausted quota (hot family, redder) */
+  --danger-dim: rgba(255, 99, 105, 0.12);
+  --captain: #dd8acb; /* pink — the captain's own activity */
+  --captain-dim: rgba(221, 138, 203, 0.14);
+  --idle: #777a82; /* dormant crewmates, inactive */
   /* intelligence slots - celestial: supernova (lava) / sun / earth / moon.
      supernova sits above the sun and is the one slot the app never reaches
      for on its own. */
-  --slot-premium: #ff6b52;
-  --slot-high: #ffa257;
-  --slot-medium: #7fdcff;
-  --slot-low: #8a93a8;
-  /* wireframe characters (canvas) */
-  --wire-accent: #7fdcff;
-  --wire-hot: #ffa257;
-  --wire-dim: #2e6a8c; /* far side — same cyan family, darker */
+  --slot-premium: #ff6369;
+  --slot-high: #fb923c;
+  --slot-medium: #8798ec;
+  --slot-low: #9498a0;
+  /* wireframe characters (canvas): ink lines, one ember accent */
+  --wire-accent: #ededed;
+  --wire-hot: #fb923c;
+  --wire-dim: #434343; /* far side — the same ink at a quarter strength over the void */
   --wire-boost: 1; /* @kind other */ /* alpha multiplier — raised in light theme where thin lines wash out */
-  --halo-boost: 1.2; /* @kind other */ /* the Firstmate's halo, lifted so it reads over the material */
+  --halo-boost: 0.5; /* @kind other */ /* the Firstmate's halo, kept faint */
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --bg-0: #eef1f7;
-  --material-tint: rgba(238, 241, 247, 1);
-  --bg-1: #f7f9fc;
+  --bg-0: #fafafa;
+  --material-tint: rgba(250, 250, 250, 1);
+  --bg-1: #f2f2f2;
   --bg-2: #ffffff;
-  --bg-3: #e7ecf5;
-  --line-1: rgba(30, 50, 90, 0.18);
-  --line-2: rgba(30, 50, 90, 0.26);
-  --fg-1: #151b2b;
-  --fg-2: #4d5a75;
-  --fg-3: #6c7891;
-  --accent: #0e8fd0;
-  --accent-strong: #0a72a8;
-  --accent-dim: rgba(14, 143, 208, 0.1);
-  --accent-glow: rgba(14, 143, 208, 0.25);
-  --on-accent: #05070d;
-  --ok: #0e8fd0;
-  --ok-dim: rgba(14, 143, 208, 0.1);
-  --hot: #d97a1f;
-  --hot-dim: rgba(217, 122, 31, 0.12);
-  --hot-glow: rgba(217, 122, 31, 0.28);
-  --warn: #d97a1f;
-  --warn-dim: rgba(217, 122, 31, 0.12);
-  --danger: #cf4a2e;
-  --danger-dim: rgba(207, 74, 46, 0.1);
-  --captain: #7254c9;
-  --captain-dim: rgba(114, 84, 201, 0.12);
-  --idle: #8b96ad;
-  --slot-premium: #cf4a2e;
-  --slot-high: #d97a1f;
-  --slot-medium: #0e8fd0;
-  --slot-low: #8b96ad;
-  --wire-accent: #0a72a8;
-  --wire-hot: #e8760a;
-  --wire-dim: #82b4cf; /* far side — same cyan family, lighter/desaturated */
+  --bg-3: #ebebeb;
+  --line-1: rgba(0, 0, 0, 0.08);
+  --line-2: rgba(0, 0, 0, 0.21);
+  --fg-1: #171717;
+  --fg-2: #4d4d4d;
+  --fg-3: #666666;
+  --accent: #2e5ed3; /* 4.8:1 or better as text on every surface */
+  --accent-strong: #2348a1;
+  --accent-dim: rgba(46, 94, 211, 0.07);
+  --accent-glow: rgba(46, 94, 211, 0.12);
+  --on-accent: #ffffff;
+  --ok: #2e5ed3;
+  --ok-dim: rgba(46, 94, 211, 0.07);
+  --hot: #a54b00;
+  --hot-dim: rgba(165, 75, 0, 0.07);
+  --hot-glow: rgba(165, 75, 0, 0.12);
+  --warn: #a54b00;
+  --warn-dim: rgba(165, 75, 0, 0.07);
+  --danger: #c8102e;
+  --danger-dim: rgba(200, 16, 46, 0.07);
+  --captain: #943b84;
+  --captain-dim: rgba(148, 59, 132, 0.08);
+  --idle: #777a82;
+  --slot-premium: #c8102e;
+  --slot-high: #a54b00;
+  --slot-medium: #2e5ed3;
+  --slot-low: #6e7279;
+  --wire-accent: #171717;
+  --wire-hot: #c2410c;
+  --wire-dim: #c1c1c1; /* far side — the same ink at a quarter strength over the paper */
   --wire-boost: 1.4; /* @kind other */
-  --halo-boost: 1.2; /* @kind other */
+  --halo-boost: 0.5; /* @kind other */
   color-scheme: light;
 }
 /* Semantic aliases — declared on BOTH theme scopes so var() re-resolves inside [data-theme="light"] (aliases declared only on :root would freeze to dark values). */
@@ -171705,24 +171705,60 @@ ${FRAME_KEYBOARD_SCRIPT}
   --surface-input: var(--bg-1);
   --hover-bg: var(--bg-3); /* a row, an item or a button under the pointer */
   --selected-bg: var(--accent-dim); /* the row, tab or item that is chosen */
-  --focus-ring: 0 0 0 1px var(--line-2), 0 0 24px -6px var(--accent-glow);
+  /* The focus ring is neutral: a 2px ink (or paper) line, never the accent. */
+  --focus-ring: 0 0 0 2px var(--fg-3);
   /* The same ring, drawn inside an edge that cuts it. */
-  --focus-ring-inset: inset 0 0 0 1px var(--line-2), inset 0 0 24px -6px var(--accent-glow);
+  --focus-ring-inset: inset 0 0 0 2px var(--fg-3);
 }
 `;
-  const effectsCss = '/* Infinitary — radii, elevation, glow, blur, motion. */\n:root {\n  --radius-xs: 3px; /* small controls: a 14-16px box that must read square, not round */\n  --radius-s: 6px; /* badges, keycaps */\n  --radius-m: 10px; /* buttons, inputs */\n  --radius-l: 16px; /* cards, panels */\n  --radius-pill: 999px; /* voice input shell, pills */\n  --radius-bar: 2px; /* the end of a thin bar: a meter, a progress line, a scroll thumb */\n  /* elevation: rest sits on the page, lifted rises off it (a card), overlay floats above everything (a menu, a popover, a dialog) */\n  --shadow-rest: 0 1px 3px rgba(0, 0, 0, 0.5);\n  --shadow-lifted: 0 2px 10px rgba(0, 0, 0, 0.5);\n  --shadow-overlay: 0 8px 32px rgba(0, 0, 0, 0.6);\n  --glow-accent: 0 0 32px -8px var(--accent-glow);\n  /* solid card material: fill, blur, border and shadow of a card, a stack peek and a card/thread pair */\n  --card-bg: var(--bg-2);\n  --card-blur: none; /* @kind other */\n  --card-border: var(--line-1);\n  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 48px -24px rgba(0, 0, 0, 0.6);\n  --blur-overlay: blur(16px); /* @kind other */\n  /* motion — 160 in place, 360 for a surface, 700 for a dissolve; the card\n     stack, popovers, summaries and button labels have their own moves below */\n  --ease-drift: cubic-bezier(0.25, 0.1, 0.25, 1); /* @kind other */\n  --ease-out: cubic-bezier(0.32, 0.72, 0, 1); /* @kind other — the glide */\n  --dur-fast: 160ms; /* @kind other */\n  --dur-med: 360ms; /* @kind other */\n  --dur-slow: 700ms; /* @kind other */\n  --dur-fade: 160ms; /* @kind other — opacity-only opt-in, also under reduced motion */\n  --dur-quick: 200ms; /* @kind other — a popover grows, a summary slides or moves, a closed card drops away */\n  --dur-page: 300ms; /* @kind other — a card pages in, or comes forward after a close */\n  --dur-arrive: 420ms; /* @kind other — a card arrives on an empty stage */\n  --dur-popover-out: 120ms; /* @kind other */\n  --dur-summary-out: 100ms; /* @kind other */\n  --delay-label: 500ms; /* @kind other — the first icon-button label waits this long */\n  --hold-key-reminder: 5000ms; /* @kind other — the key reminder shows this long after a click */\n  --move-page: 32px; /* @kind other — paging slides this far, with the arrow */\n  --move-arrive: 12px; /* @kind other */\n  --move-drop: 10px; /* @kind other — a closed card drops this far */\n  --move-stack: 8px; /* @kind other — the next card comes forward from this far up */\n  --move-summary: 8px; /* @kind other — a summary slides this far from what it describes */\n  --scale-arrive: 0.98; /* @kind other */\n  --scale-stack: 0.97; /* @kind other — a card behind the shown one */\n  --scale-pop: 0.94; /* @kind other — a popover grows from this size */\n}\n[data-theme="light"] {\n  --shadow-rest: 0 1px 3px rgba(0, 0, 0, 0.08);\n  --shadow-lifted: 0 2px 10px rgba(0, 0, 0, 0.1);\n  --shadow-overlay: 0 8px 32px rgba(0, 0, 0, 0.12);\n  --card-bg: var(--bg-2);\n  --card-blur: none; /* @kind other */\n  --card-border: var(--line-1);\n  --card-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px -12px rgba(20, 30, 60, 0.28),\n    0 2px 8px -2px rgba(20, 30, 60, 0.1);\n}\n\n/* Shared by the shell and every frame. Character motion has its own guard.\n   Only short, explicitly opted-in opacity fades survive. */\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --dur-fast: 0ms;\n    --dur-med: 0ms;\n    --dur-slow: 0ms;\n    --dur-quick: 0ms;\n    --dur-page: 0ms;\n    --dur-arrive: 0ms;\n    --dur-popover-out: 0ms;\n    --dur-summary-out: 0ms;\n  }\n}\n';
-  const fontsCss = '/* Infinitary webfonts - Space Grotesk (UI/display) + JetBrains Mono (data/code).\n   Vendored locally from Google Fonts (SIL Open Font License 1.1) so the package is offline-complete.\n   Binaries live in assets/fonts/; regenerate by re-fetching the css2 URL below with a woff2-capable UA.\n   https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap */\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic-ext.woff2) format("woff2");\n  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-cyrillic.woff2) format("woff2");\n  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-greek.woff2) format("woff2");\n  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: italic;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-italic-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic-ext.woff2) format("woff2");\n  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-cyrillic.woff2) format("woff2");\n  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-greek.woff2) format("woff2");\n  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "JetBrains Mono";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/jetbrainsmono-normal-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-vietnamese.woff2) format("woff2");\n  unicode-range:\n    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-latin-ext.woff2) format("woff2");\n  unicode-range:\n    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}\n@font-face {\n  font-family: "Space Grotesk";\n  font-style: normal;\n  font-weight: 300 700;\n  font-display: swap;\n  src: url(../assets/fonts/spacegrotesk-latin.woff2) format("woff2");\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n';
+  const effectsCss = '/* Infinitary — radii, elevation, glow, blur, motion. */\n:root {\n  /* Every edge is square: the four rungs below are one value, kept as names so a surface says what it is.\n     Only a pill and a dot stay round. */\n  --radius-xs: 0; /* small controls: a 14-16px box */\n  --radius-s: 0; /* badges, keycaps */\n  --radius-m: 0; /* buttons, inputs */\n  --radius-l: 0; /* cards, panels */\n  --radius-pill: 999px; /* voice input shell, pills */\n  --radius-bar: 0; /* the end of a thin bar: a meter, a progress line, a scroll thumb */\n  /* elevation: rest sits on the page, lifted rises off it (a card), overlay floats above everything (a menu, a popover, a dialog) */\n  --shadow-rest: 0 1px 3px rgba(0, 0, 0, 0.5);\n  --shadow-lifted: 0 2px 10px rgba(0, 0, 0, 0.5);\n  --shadow-overlay: 0 8px 32px rgba(0, 0, 0, 0.6);\n  --glow-accent: none; /* the look has no glow; the recording input reads this one name */\n  /* solid card material: fill, blur, border and shadow of a card, a stack peek and a card/thread pair */\n  --card-bg: var(--bg-2);\n  --card-blur: none; /* @kind other */\n  --card-border: var(--line-1);\n  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 10px rgba(0, 0, 0, 0.5);\n  --blur-overlay: blur(16px); /* @kind other */\n  /* motion — 160 in place, 360 for a surface, 700 for a dissolve; the card\n     stack, popovers, summaries and button labels have their own moves below */\n  --ease-drift: cubic-bezier(0.25, 0.1, 0.25, 1); /* @kind other */\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* @kind other — the glide: starts fast, so a response is felt at once */\n  --dur-fast: 160ms; /* @kind other */\n  --dur-med: 360ms; /* @kind other */\n  --dur-slow: 700ms; /* @kind other */\n  --dur-fade: 160ms; /* @kind other — opacity-only opt-in, also under reduced motion */\n  --dur-quick: 200ms; /* @kind other — a popover grows, a summary slides or moves, a closed card drops away */\n  --dur-page: 300ms; /* @kind other — a card pages in, or comes forward after a close */\n  --dur-arrive: 420ms; /* @kind other — a card arrives on an empty stage */\n  --dur-popover-out: 120ms; /* @kind other */\n  --dur-summary-out: 100ms; /* @kind other */\n  --delay-label: 500ms; /* @kind other — the first icon-button label waits this long */\n  --hold-key-reminder: 5000ms; /* @kind other — the key reminder shows this long after a click */\n  --move-page: 32px; /* @kind other — paging slides this far, with the arrow */\n  --move-arrive: 12px; /* @kind other */\n  --move-drop: 10px; /* @kind other — a closed card drops this far */\n  --move-stack: 8px; /* @kind other — the next card comes forward from this far up */\n  --move-summary: 8px; /* @kind other — a summary slides this far from what it describes */\n  --scale-arrive: 0.98; /* @kind other */\n  --scale-stack: 0.97; /* @kind other — a card behind the shown one */\n  --scale-pop: 0.94; /* @kind other — a popover grows from this size */\n}\n[data-theme="light"] {\n  --shadow-rest: 0 1px 3px rgba(0, 0, 0, 0.08);\n  --shadow-lifted: 0 2px 10px rgba(0, 0, 0, 0.1);\n  --shadow-overlay: 0 8px 32px rgba(0, 0, 0, 0.12);\n  --card-bg: var(--bg-2);\n  --card-blur: none; /* @kind other */\n  --card-border: var(--line-1);\n  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.08), 0 2px 10px rgba(0, 0, 0, 0.1);\n}\n\n/* Shared by the shell and every frame. Character motion has its own guard.\n   Only short, explicitly opted-in opacity fades survive. */\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --dur-fast: 0ms;\n    --dur-med: 0ms;\n    --dur-slow: 0ms;\n    --dur-quick: 0ms;\n    --dur-page: 0ms;\n    --dur-arrive: 0ms;\n    --dur-popover-out: 0ms;\n    --dur-summary-out: 0ms;\n  }\n}\n';
+  const fontsCss = `/* Infinitary webfonts - Geist (UI/display) + Geist Mono (data/code).
+   Vendored locally from the Geist release (SIL Open Font License 1.1, Copyright (c) 2023 Vercel, in collaboration with
+   basement.studio) so the package is offline-complete. Binaries live in assets/fonts/, one variable file per style
+   (weight 100-900); they are the release's own Geist-Variable, Geist-Italic[wght], GeistMono-Variable and
+   GeistMono-Italic[wght] WOFF2 files, renamed. They draw Latin, Latin Extended in part, Vietnamese and Cyrillic;
+   Greek and the rest take the next face in the stack (tokens/typography.css).
+   https://github.com/vercel/geist-font */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/geist-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/geist-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/geistmono-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/geistmono-italic.woff2) format("woff2");
+}
+`;
   const spacingCss = "/* Infinitary — spacing scale (4px base). Generous whitespace is the default; density is the exception. */\n:root {\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-7: 48px;\n  --space-8: 64px;\n  --space-9: 96px;\n  /* layout - dock rails are at least one fifth of the window, not resizable */\n  --rail-width: max(300px, 20vw);\n  /* layout - the voice input: one line is the pill, and the radius stays half of it at every height */\n  --prompt-height: calc(var(--space-7) + var(--space-1));\n  --prompt-radius: calc(var(--prompt-height) / 2);\n  /* layout - a card's reply field: one line of --text-sm is the pill (2px is its hairline), and the radius stays half of it at every height */\n  --reply-height: calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);\n  --reply-radius: calc(var(--reply-height) / 2);\n  /* layout - the height of a control in a row of controls: sm for a pill, a chip or a segmented control, md for a button or an input */\n  --control-h-sm: 24px;\n  --control-h-md: 32px;\n  /* layout - the padding of a settings row and every row built like one */\n  --row-pad-block: 14px;\n  --row-pad-inline: 18px;\n  /* stacking - one rung for each kind of thing that sits over another, lowest first; a surface never takes a number of its own */\n  --z-below: -1; /* @kind other — a peek drawn behind the surface it belongs to */\n  --z-raised: 1; /* @kind other — a part lifted over its siblings inside one surface */\n  --z-menu: 10; /* @kind other — a menu or popover that opens from a control */\n  --z-bar: 20; /* @kind other — a bar or an indicator laid over the stage */\n  --z-overlay: 40; /* @kind other — a viewer, the command search, a panel's status mark */\n  --z-top-bar: 50; /* @kind other */\n  --z-dialog: 100; /* @kind other — a dialog that asks before something is shared or charged */\n  --z-popover: 1000; /* @kind other — a menu that must clear every surface and dialog */\n  --z-label: 2000; /* @kind other — an icon button's label, the topmost thing the app draws */\n}\n";
-  const typographyCss = `/* Infinitary — typography. Space Grotesk for UI and display, JetBrains Mono for data, keybinds, code. */
+  const typographyCss = `/* Infinitary — typography. Geist for UI and display, Geist Mono for data, keybinds, code. */
 /* Each stack is the chosen face, then the faces for other scripts, then the
    computer's own. The faces are Infinitary's until the captain chooses a font
    in Settings → Appearance, which sets them on the document (docs/fonts.md).
    --font-text is what the crew writes on cards, and follows the app's face
    unless a reading font is chosen. */
 :root {
-  --font-ui-face: "Space Grotesk";
+  --font-ui-face: "Geist";
   --font-text-face: var(--font-ui-face);
-  --font-mono-face: "JetBrains Mono";
+  --font-mono-face: "Geist Mono";
   --font-ui: var(--font-ui-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-text: var(--font-text-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-mono:
@@ -171739,7 +171775,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   --leading-tight: 1.15;
   --leading-snug: 1.35; /* a short run of lines: a title that wraps, a label in a dense row */
   --leading-body: 1.55;
-  --tracking-label: 0.09em; /* uppercase micro labels */
+  --tracking-label: 0.06em; /* uppercase micro labels */
   --tracking-display: -0.02em;
   --weight-light: 300;
   --weight-regular: 400;
@@ -171762,7 +171798,7 @@ a:hover {
   color: var(--accent-strong);
 }
 
-/* The languages Space Grotesk and JetBrains Mono do not draw take this
+/* The languages Geist and Geist Mono do not draw take this
    computer's own typeface for their script, after the chosen face so Latin
    words keep it (docs/i18n.md, "Typefaces for every language"). The
    document's lang names the language (src/renderer/src/app/language.ts); the
@@ -172154,40 +172190,40 @@ svg { ${pinned} }
 `;
   }
   const COLOR_TOKENS = [
-    { name: "--bg-0", dark: "#05070d", light: "#eef1f7" },
-    { name: "--material-tint", dark: "rgba(5, 7, 13, 1)", light: "rgba(238, 241, 247, 1)" },
-    { name: "--bg-1", dark: "#0a0e18", light: "#f7f9fc" },
-    { name: "--bg-2", dark: "#0f1424", light: "#ffffff" },
-    { name: "--bg-3", dark: "#161c30", light: "#e7ecf5" },
-    { name: "--line-1", dark: "rgba(150, 180, 255, 0.2)", light: "rgba(30, 50, 90, 0.18)" },
-    { name: "--line-2", dark: "rgba(150, 180, 255, 0.24)", light: "rgba(30, 50, 90, 0.26)" },
-    { name: "--fg-1", dark: "#e9eef8", light: "#151b2b" },
-    { name: "--fg-2", dark: "#98a4bd", light: "#4d5a75" },
-    { name: "--fg-3", dark: "#7a86a0", light: "#6c7891" },
-    { name: "--accent", dark: "#7fdcff", light: "#0e8fd0" },
-    { name: "--accent-strong", dark: "#38aae6", light: "#0a72a8" },
-    { name: "--accent-dim", dark: "rgba(127, 220, 255, 0.14)", light: "rgba(14, 143, 208, 0.1)" },
-    { name: "--accent-glow", dark: "rgba(127, 220, 255, 0.35)", light: "rgba(14, 143, 208, 0.25)" },
-    { name: "--on-accent", dark: "#05070d", light: "#05070d" },
-    { name: "--ok", dark: "#7fdcff", light: "#0e8fd0" },
-    { name: "--ok-dim", dark: "rgba(127, 220, 255, 0.14)", light: "rgba(14, 143, 208, 0.1)" },
-    { name: "--hot", dark: "#ffa257", light: "#d97a1f" },
-    { name: "--hot-dim", dark: "rgba(255, 162, 87, 0.14)", light: "rgba(217, 122, 31, 0.12)" },
-    { name: "--hot-glow", dark: "rgba(255, 148, 66, 0.35)", light: "rgba(217, 122, 31, 0.28)" },
-    { name: "--warn", dark: "#ffa257", light: "#d97a1f" },
-    { name: "--warn-dim", dark: "rgba(255, 162, 87, 0.14)", light: "rgba(217, 122, 31, 0.12)" },
-    { name: "--danger", dark: "#ff6b52", light: "#cf4a2e" },
-    { name: "--danger-dim", dark: "rgba(255, 107, 82, 0.12)", light: "rgba(207, 74, 46, 0.1)" },
-    { name: "--captain", dark: "#b99aff", light: "#7254c9" },
-    { name: "--captain-dim", dark: "rgba(185, 154, 255, 0.14)", light: "rgba(114, 84, 201, 0.12)" },
-    { name: "--idle", dark: "#5d6884", light: "#8b96ad" },
-    { name: "--slot-premium", dark: "#ff6b52", light: "#cf4a2e" },
-    { name: "--slot-high", dark: "#ffa257", light: "#d97a1f" },
-    { name: "--slot-medium", dark: "#7fdcff", light: "#0e8fd0" },
-    { name: "--slot-low", dark: "#8a93a8", light: "#8b96ad" },
-    { name: "--wire-accent", dark: "#7fdcff", light: "#0a72a8" },
-    { name: "--wire-hot", dark: "#ffa257", light: "#e8760a" },
-    { name: "--wire-dim", dark: "#2e6a8c", light: "#82b4cf" }
+    { name: "--bg-0", dark: "#0a0a0a", light: "#fafafa" },
+    { name: "--material-tint", dark: "rgba(10, 10, 10, 1)", light: "rgba(250, 250, 250, 1)" },
+    { name: "--bg-1", dark: "#141414", light: "#f2f2f2" },
+    { name: "--bg-2", dark: "#1a1a1a", light: "#ffffff" },
+    { name: "--bg-3", dark: "#232323", light: "#ebebeb" },
+    { name: "--line-1", dark: "rgba(255, 255, 255, 0.1)", light: "rgba(0, 0, 0, 0.08)" },
+    { name: "--line-2", dark: "rgba(255, 255, 255, 0.24)", light: "rgba(0, 0, 0, 0.21)" },
+    { name: "--fg-1", dark: "#ededed", light: "#171717" },
+    { name: "--fg-2", dark: "#a1a1a1", light: "#4d4d4d" },
+    { name: "--fg-3", dark: "#8f8f8f", light: "#666666" },
+    { name: "--accent", dark: "#8798ec", light: "#2e5ed3" },
+    { name: "--accent-strong", dark: "#a1b2fe", light: "#2348a1" },
+    { name: "--accent-dim", dark: "rgba(135, 152, 236, 0.14)", light: "rgba(46, 94, 211, 0.07)" },
+    { name: "--accent-glow", dark: "rgba(135, 152, 236, 0.16)", light: "rgba(46, 94, 211, 0.12)" },
+    { name: "--on-accent", dark: "#0a0a0a", light: "#ffffff" },
+    { name: "--ok", dark: "#8798ec", light: "#2e5ed3" },
+    { name: "--ok-dim", dark: "rgba(135, 152, 236, 0.14)", light: "rgba(46, 94, 211, 0.07)" },
+    { name: "--hot", dark: "#fb923c", light: "#a54b00" },
+    { name: "--hot-dim", dark: "rgba(251, 146, 60, 0.12)", light: "rgba(165, 75, 0, 0.07)" },
+    { name: "--hot-glow", dark: "rgba(251, 146, 60, 0.16)", light: "rgba(165, 75, 0, 0.12)" },
+    { name: "--warn", dark: "#fb923c", light: "#a54b00" },
+    { name: "--warn-dim", dark: "rgba(251, 146, 60, 0.12)", light: "rgba(165, 75, 0, 0.07)" },
+    { name: "--danger", dark: "#ff6369", light: "#c8102e" },
+    { name: "--danger-dim", dark: "rgba(255, 99, 105, 0.12)", light: "rgba(200, 16, 46, 0.07)" },
+    { name: "--captain", dark: "#dd8acb", light: "#943b84" },
+    { name: "--captain-dim", dark: "rgba(221, 138, 203, 0.14)", light: "rgba(148, 59, 132, 0.08)" },
+    { name: "--idle", dark: "#777a82", light: "#777a82" },
+    { name: "--slot-premium", dark: "#ff6369", light: "#c8102e" },
+    { name: "--slot-high", dark: "#fb923c", light: "#a54b00" },
+    { name: "--slot-medium", dark: "#8798ec", light: "#2e5ed3" },
+    { name: "--slot-low", dark: "#9498a0", light: "#6e7279" },
+    { name: "--wire-accent", dark: "#ededed", light: "#171717" },
+    { name: "--wire-hot", dark: "#fb923c", light: "#c2410c" },
+    { name: "--wire-dim", dark: "#434343", light: "#c1c1c1" }
   ];
   const BUILT_IN_THEMES = {
     "rose-pine": {
@@ -172360,7 +172396,7 @@ svg { ${pinned} }
     onAccent: 4.5
   };
   const APART = { accentHot: 0.12, accentDanger: 0.12, hotDanger: 0.06 };
-  const SHIPPED_ON_ACCENT = "#05070d";
+  const SHIPPED_ON_ACCENT = "#0a0a0a";
   const hexToRgb = (hex) => {
     const h = hex.replace("#", "");
     return [0, 2, 4].map((i) => Number.parseInt(h.slice(i, i + 2), 16) / 255);

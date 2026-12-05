@@ -9,7 +9,7 @@ import { type WindowMaterialKind, windowMaterialArgument } from "@shared/windowM
  * their pixel probes read the same frames they always did.
  */
 export type WindowMaterial =
-  | { kind: "opaque"; backgroundColor: "#05070d" }
+  | { kind: "opaque"; backgroundColor: "#0a0a0a" }
   | {
       kind: "translucent";
       backgroundColor: "#00000000";
@@ -17,7 +17,7 @@ export type WindowMaterial =
       visualEffectState: "active";
     };
 
-export const OPAQUE_VOID = "#05070d";
+export const OPAQUE_VOID = "#0a0a0a";
 
 export function mainWindowMaterial(input: {
   platform: NodeJS.Platform;

@@ -9,7 +9,7 @@
 @import "../../../.claude/skills/infinitary-design/tokens/colors.css";
 @import "../../../.claude/skills/infinitary-design/tokens/fonts.css";
 /*
- * The type tokens give each script Space Grotesk does not draw the visitor's
+ * The type tokens give each script Geist does not draw the visitor's
  * own typeface for it, by the page's lang, with tracking at zero
  * (docs/docs-site.md, "Languages"). They sit in the lowest layer, below all
  * of Starlight's, so only their custom properties and Arabic's zero tracking

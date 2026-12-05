@@ -30,7 +30,7 @@ export function Firstmate({state="idle",size=280,level=0,kick=0,style}){
     const canvas=ref.current,ctx=canvas.getContext("2d");
     const dpr=window.devicePixelRatio||1;
     canvas.width=size*dpr;canvas.height=size*dpr;
-    let accent="#7fdcff",dim="#5d6884",hot="#ffa257",accRgb=fmRgb(accent),dimRgb=fmRgb(dim),hotRgb=fmRgb(hot),boost=1,lastRead=0;
+    let accent="#8798ec",dim="#777a82",hot="#fb923c",accRgb=fmRgb(accent),dimRgb=fmRgb(dim),hotRgb=fmRgb(hot),boost=1,lastRead=0;
     let raf,a=0.4,b=0.9,hs=0,vel=0.5,lastKick=kickRef.current,last=performance.now();
     const cur={sa:0.05,sb:0.03,pulse:0.05,glow:0.35,shimmer:0,breath:0,flat:0,heat:0};
     function frame(now){

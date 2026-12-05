@@ -69,8 +69,8 @@
 000000000000000000000046 = { isa = PBXTargetDependency; target = 00000000000000000000003C; targetProxy = 000000000000000000000047; };
 000000000000000000000047 = { isa = PBXContainerItemProxy; containerPortal = 000000000000000000000001; proxyType = 1; remoteGlobalIDString = 00000000000000000000003C; remoteInfo = InfinitaryWidget; };
 000000000000000000000048 = { isa = PBXGroup; children = (000000000000000000000049, 00000000000000000000004A); name = WidgetFonts; path = InfinitaryApp/Fonts; sourceTree = "<group>"; };
-000000000000000000000049 = { isa = PBXFileReference; lastKnownFileType = file; path = SpaceGrotesk.ttf; sourceTree = "<group>"; };
-00000000000000000000004A = { isa = PBXFileReference; lastKnownFileType = file; path = JetBrainsMono.ttf; sourceTree = "<group>"; };
+000000000000000000000049 = { isa = PBXFileReference; lastKnownFileType = file; path = Geist.ttf; sourceTree = "<group>"; };
+00000000000000000000004A = { isa = PBXFileReference; lastKnownFileType = file; path = GeistMono.ttf; sourceTree = "<group>"; };
 00000000000000000000004B = { isa = PBXBuildFile; fileRef = 000000000000000000000049; };
 00000000000000000000004C = { isa = PBXBuildFile; fileRef = 00000000000000000000004A; };
 00000000000000000000004D = { isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (InfinitaryWidget.swift); target = 000000000000000000000006; };

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "new-look-ink-and-paper",
+      "kind": "improvement",
+      "title": "A new look: Ink and Paper",
+      "body": "Dark is now a near-black with a soft blue accent, and Light is an off-white with the same blue. Corners are square, the glow around the message box and the first mate is gone, and the app and the phone use a new typeface. Every line of text keeps enough contrast to read comfortably in both themes.",
+      "area": "settings",
+      "picture": {
+        "dark": "new-look-ink-and-paper-dark.webp",
+        "light": "new-look-ink-and-paper-light.webp",
+        "alt": "A decision card in the new look: square corners, gray surfaces and a blue accent"
+      },
+      "noDocsSite": "The docs site reads the same colors and typeface from the design tokens, and no page describes the old palette; its pictures of the app are retaken separately.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

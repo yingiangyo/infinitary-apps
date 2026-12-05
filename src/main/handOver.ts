@@ -71,7 +71,7 @@ export async function runHandOver(move: FolderMove, options: HandOverOptions): P
     title: options.names.to,
     width: 680,
     height: 640,
-    backgroundColor: dark ? "#05070d" : "#eef1f7",
+    backgroundColor: dark ? "#0a0a0a" : "#fafafa",
   });
   let finished = false;
   // A quit while the move works stops it first, so it leaves nothing changed,

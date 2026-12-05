@@ -500,7 +500,7 @@ private struct PhoneCardPagerButton: UIViewRepresentable {
             look.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { words in
                 var words = words
                 // PhoneFont.mono's face and size, scaled with Dynamic Type as its caption role is.
-                let mono = UIFont(name: "JetBrainsMono-Regular", size: 12) ?? .monospacedSystemFont(ofSize: 12, weight: .regular)
+                let mono = UIFont(name: "GeistMono-Regular", size: 12) ?? .monospacedSystemFont(ofSize: 12, weight: .regular)
                 words.font = UIFontMetrics(forTextStyle: .caption1).scaledFont(for: mono)
                 return words
             }
@@ -1314,7 +1314,7 @@ struct PhoneCardPane: View {
             if card.author == "firstmate", let meta = card.meta, meta != "firstmate" {
                 Text(meta).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
             }
-            Text(card.title).font(.custom("SpaceGrotesk-Light", size: 20, relativeTo: .title3).weight(.semibold))
+            Text(card.title).font(.custom("Geist-Regular", size: 20, relativeTo: .title3).weight(.semibold))
                 .accessibilityIdentifier("card-title")
             if let revised { Text(revised).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-revised") }
             if let asked = card.asked { PhoneAskedLine(asked: asked, open: $askedOpen) }

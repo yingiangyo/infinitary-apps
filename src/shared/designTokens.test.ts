@@ -60,17 +60,17 @@ describe("the token table mirrors the stylesheets", () => {
 
 describe("naming the nearest token", () => {
   it("recognises a token's own value, in either theme", () => {
-    expect(nearestColorToken("#7fdcff")).toBe("--accent");
-    expect(nearestColorToken("#0e8fd0")).toBe("--accent");
-    expect(nearestColorToken("rgb(255, 162, 87)")).toBe("--hot");
+    expect(nearestColorToken("#8798ec")).toBe("--accent");
+    expect(nearestColorToken("#2e5ed3")).toBe("--accent");
+    expect(nearestColorToken("rgb(251, 146, 60)")).toBe("--hot");
   });
 
   it("names a neighbour for a value the scale does not have", () => {
-    // A slightly-off cyan and a slightly-off ember, as a hand-written panel
+    // A slightly-off blue and a slightly-off ember, as a hand-written panel
     // tends to produce.
-    expect(nearestColorToken("#80ddff")).toBe("--accent");
-    expect(nearestColorToken("#ff9f50")).toBe("--hot");
-    expect(nearestColorToken("#000000")).toBe("--bg-0");
+    expect(nearestColorToken("#8999ed")).toBe("--accent");
+    expect(nearestColorToken("#fc9440")).toBe("--hot");
+    expect(nearestColorToken("#0b0b0b")).toBe("--bg-0");
     expect(nearestColorToken("not a color")).toBeUndefined();
   });
 
@@ -78,7 +78,8 @@ describe("naming the nearest token", () => {
     expect(nearestTextSizeToken(12)).toBe("--text-sm");
     expect(nearestTextSizeToken(13.5)).toBe("--text-base");
     expect(nearestRadiusToken(9)).toBe("--radius-m");
-    expect(nearestRadiusToken(4)).toBe("--radius-xs");
+    expect(nearestRadiusToken(4)).toBe("--radius-m");
+    expect(nearestRadiusToken(999)).toBe("--radius-pill");
   });
 
   it("keys a raw shadow on its blur", () => {

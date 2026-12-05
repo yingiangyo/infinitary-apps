@@ -235,8 +235,8 @@ export const COLOR_THEME_ATTRIBUTE = "data-color-theme";
 /** The id of the window's sheet that lays its color theme, and the attribute on it naming the base it was laid on. */
 export const COLOR_THEME_SHEET = { id: "inf-color-theme", base: "data-base" } as const;
 
-/** Words on accent-filled controls in Dark and Light, as colors.css has them. */
-export const SHIPPED_ON_ACCENT = "#05070d";
+/** The near-black words on an accent-filled control, as Ink's colors.css has them. */
+export const SHIPPED_ON_ACCENT = "#0a0a0a";
 
 // --- color math: sRGB, OKLab and OKLCH, WCAG contrast ---
 

@@ -1,11 +1,11 @@
 # Infinitary on iPhone and iPad
 
-The native SwiftUI shell uses the shared dark and light colors, Space Grotesk for words and JetBrains Mono for data.
+The native SwiftUI shell uses the shared dark and light colors, Geist for words and Geist Mono for data.
 Native controls keep Dynamic Type, VoiceOver, hardware-keyboard focus and platform-sized touch targets of at least 44 points.
 The screen is opaque, with the shared void background, raised cards, hairlines and one ice-cyan selection.
 Native colors, spacing and radii are generated from the shared tokens; cards use the card radius and fields the control radius.
 The launch screen is the shared void in each appearance, so the first frame is already the app's own surface, never pure white or black.
-Every sheet title is inline in Space Grotesk at the headline size, never the system's large bold title.
+Every sheet title is inline in Geist at the headline size, never the system's large bold title.
 The paste and Settings sheets sit on the panel color with a hairline at their edge.
 The phone's button is the Mac's row: rounded rectangles at the control radius, each its own width, drawn 37 points tall inside a 44-point touch area, at the trailing edge with the default last and filled with the accent, a danger choice in a red outline and the rest in a hairline outline; no button fills the width.
 Where a choice is a way in or a thing to pick rather than a decision, it is a row in a list instead.

@@ -51,14 +51,14 @@ function releaseCard(root: string, version: string, changes: StableChanges, publ
     const html = join(scratch, "card.html");
     writeFileSync(html, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Infinitary ${version}</title>
 <style>
-@font-face{font-family:Grotesk;src:url(${font("spacegrotesk-latin.woff2")});font-weight:300 700}
-@font-face{font-family:Mono;src:url(${font("jetbrainsmono-normal-latin.woff2")});font-weight:100 800}
+@font-face{font-family:Grotesk;src:url(${font("geist-normal.woff2")});font-weight:100 900}
+@font-face{font-family:Mono;src:url(${font("geistmono-normal.woff2")});font-weight:100 900}
 *{box-sizing:border-box} html,body{width:1600px;height:900px;margin:0;overflow:hidden}
-body{background:radial-gradient(ellipse 46% 60% at 50% 48%,#7fdcff21,transparent 70%),#05070d;color:#e9eef8;font-family:Grotesk,sans-serif;text-align:center}
+body{background:radial-gradient(ellipse 46% 60% at 50% 48%,#8798ec21,transparent 70%),#0a0a0a;color:#ededed;font-family:Grotesk,sans-serif;text-align:center}
 main{width:800px;height:900px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
 h1{display:flex;align-items:baseline;gap:22px;font-size:74px;font-weight:500;line-height:1.2;letter-spacing:-.02em;margin:0}
-h1 span{font:400 58px Mono,monospace;color:#98a4bd;letter-spacing:0}
-strong{font-size:${Math.min(352, 1150 / String(changes.total).length)}px;font-weight:300;line-height:.92;letter-spacing:-.04em;color:#7fdcff;margin-top:10px}
+h1 span{font:400 58px Mono,monospace;color:#a1a1a1;letter-spacing:0}
+strong{font-size:${Math.min(352, 1150 / String(changes.total).length)}px;font-weight:300;line-height:.92;letter-spacing:-.04em;color:#8798ec;margin-top:10px}
 p{font-size:80px;line-height:1.2;margin:0}
 footer{font:400 37px/1.3 Mono,monospace;color:#7a86a0;letter-spacing:.02em;margin-top:22px}
 </style><main><h1>Infinitary <span>${version}</span></h1><strong>${changes.total}</strong><p>changes shipped</p>

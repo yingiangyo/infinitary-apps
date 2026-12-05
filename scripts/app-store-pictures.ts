@@ -112,16 +112,16 @@ export function storePicturePage(words: StoreWords, screen: string, layout: Stor
   const font = (file: string) => `data:font/woff2;base64,${readFileSync(join(FONTS, file)).toString("base64")}`;
   const w = layout.window;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:"Space Grotesk";font-weight:300 700;src:url("${font("spacegrotesk-latin.woff2")}") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:100 800;src:url("${font("jetbrainsmono-normal-latin.woff2")}") format("woff2")}
-html,body{margin:0;width:${layout.width}px;height:${layout.height}px;overflow:hidden;background:#05070d}
-body{position:relative;font-family:"Space Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+@font-face{font-family:"Geist";font-weight:100 900;src:url("${font("geist-normal.woff2")}") format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:100 900;src:url("${font("geistmono-normal.woff2")}") format("woff2")}
+html,body{margin:0;width:${layout.width}px;height:${layout.height}px;overflow:hidden;background:#0a0a0a}
+body{position:relative;font-family:"Geist",sans-serif;-webkit-font-smoothing:antialiased}
 .glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 48% at 50% 64%,rgba(127,220,255,.11),rgba(127,220,255,0) 70%)}
 .words{position:absolute;left:0;right:0;top:${layout.top}px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.no{font-family:"JetBrains Mono",monospace;color:#7fdcff;font-size:${layout.no}px;margin-bottom:${layout.no * 0.8}px;white-space:nowrap}
-.headline{font-weight:600;letter-spacing:-.045em;line-height:1.07;color:#e9eef8;font-size:${layout.headline}px;max-width:${layout.measure}px;text-wrap:balance}
-.under{color:#7fdcff;font-weight:500;letter-spacing:-.02em;line-height:1.2;font-size:${layout.under}px;margin-top:${layout.under * 0.6}px;max-width:${layout.measure}px;text-wrap:balance}
-.window{position:absolute;left:${w.left}px;top:${w.top}px;width:${layout.width * w.scale}px;height:${layout.height * w.scale}px;border-radius:${w.radius}px;overflow:hidden;background:#05070d;
+.no{font-family:"Geist Mono",monospace;color:#8798ec;font-size:${layout.no}px;margin-bottom:${layout.no * 0.8}px;white-space:nowrap}
+.headline{font-weight:600;letter-spacing:-.045em;line-height:1.07;color:#ededed;font-size:${layout.headline}px;max-width:${layout.measure}px;text-wrap:balance}
+.under{color:#8798ec;font-weight:500;letter-spacing:-.02em;line-height:1.2;font-size:${layout.under}px;margin-top:${layout.under * 0.6}px;max-width:${layout.measure}px;text-wrap:balance}
+.window{position:absolute;left:${w.left}px;top:${w.top}px;width:${layout.width * w.scale}px;height:${layout.height * w.scale}px;border-radius:${w.radius}px;overflow:hidden;background:#0a0a0a;
   box-shadow:0 0 0 1px rgba(150,180,255,.30),0 24px 70px rgba(0,0,0,.65),0 0 90px rgba(127,220,255,.10)}
 .window img{display:block;width:100%;height:100%}
 </style></head><body><div class="glow"></div><div class="words">${words.no ? `<div class="no">${escape(words.no)}</div>` : ""}<div class="headline">${escape(words.headline)}</div>${words.under ? `<div class="under">${escape(words.under)}</div>` : ""}</div>
@@ -139,7 +139,7 @@ export async function composeStorePictures(pictures: { words: StoreWords; screen
       await page.setContent(storePicturePage(picture.words, picture.screen, layout), { waitUntil: "load" });
       // A face loads only once text uses it, so each is loaded by name, the No line's too on a picture without one.
       const fonts = await page.evaluate(async () => {
-        const faces = ["600 10px 'Space Grotesk'", "500 10px 'Space Grotesk'", "10px 'JetBrains Mono'"];
+        const faces = ["600 10px 'Geist'", "500 10px 'Geist'", "10px 'Geist Mono'"];
         await Promise.all(faces.map((face) => document.fonts.load(face)));
         await document.fonts.ready;
         return faces.map((face) => document.fonts.check(face));

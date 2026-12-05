@@ -30,11 +30,11 @@ describe("scriptOrder", () => {
 describe("fontDeclarations", () => {
   it("sets each chosen face with Infinitary's own after it, and leaves the rest to the tokens", () => {
     expect(fontDeclarations({ app: "Inter", code: "ui-monospace" }, [])).toEqual({
-      "--font-ui-face": '"Inter", "Space Grotesk"',
-      "--font-mono-face": 'ui-monospace, "JetBrains Mono"',
+      "--font-ui-face": '"Inter", "Geist"',
+      "--font-mono-face": 'ui-monospace, "Geist Mono"',
     });
     expect(fontDeclarations({ reading: "Iowan Old Style" }, [])).toEqual({
-      "--font-text-face": '"Iowan Old Style", "Space Grotesk"',
+      "--font-text-face": '"Iowan Old Style", "Geist"',
     });
     expect(fontDeclarations({}, [])).toEqual({});
   });
@@ -50,8 +50,8 @@ describe("fontDeclarations", () => {
   });
 
   it("writes a frame rule that wins over the tokens' own language rules", () => {
-    expect(fontStyleRule({ "--font-ui-face": '"Inter", "Space Grotesk"' })).toBe(
-      ':root { --font-ui-face: "Inter", "Space Grotesk" !important; }',
+    expect(fontStyleRule({ "--font-ui-face": '"Inter", "Geist"' })).toBe(
+      ':root { --font-ui-face: "Inter", "Geist" !important; }',
     );
     expect(fontStyleRule({})).toBe("");
   });

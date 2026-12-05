@@ -287,9 +287,9 @@ struct GlanceMessageBox: View {
 
 /// The app's type, the design skill's vendored faces, which the widget part carries in its own bundle.
 enum GlanceFont {
-    static let count = Font.custom("SpaceGrotesk-Light", size: 34)
-    static let headline = Font.custom("SpaceGrotesk-Light", size: 17).weight(.semibold)
-    static let body = Font.custom("SpaceGrotesk-Light", size: 14)
-    static let caption = Font.custom("SpaceGrotesk-Light", size: 13)
-    static let micro = Font.custom("JetBrainsMono-Regular", size: 10)
+    static let count = Font.custom("Geist-Regular", size: 34)
+    static let headline = Font.custom("Geist-Regular", size: 17).weight(.semibold)
+    static let body = Font.custom("Geist-Regular", size: 14)
+    static let caption = Font.custom("Geist-Regular", size: 13)
+    static let micro = Font.custom("GeistMono-Regular", size: 10)
 }

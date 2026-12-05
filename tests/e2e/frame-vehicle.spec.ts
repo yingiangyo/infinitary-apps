@@ -108,8 +108,8 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
       fetchBlocked,
       imgBlocked,
       injectedScriptRan,
-      uiFontLoaded: loaded("Space Grotesk"),
-      monoFontLoaded: loaded("JetBrains Mono"),
+      uiFontLoaded: loaded("Geist"),
+      monoFontLoaded: loaded("Geist Mono"),
       href: location.href,
       sessions,
       // A catalog read the built-in plugin does not declare (its frames read

@@ -169,7 +169,7 @@ async function probe(show: (results: Results) => void): Promise<Results> {
   );
   results.unpinnedLib = await tryScript("app-frame://lib/evil.mjs");
   results.otherHost = await tryScript("app-frame://mount/any");
-  results.fonts = await tryScript("app-frame://fonts/spacegrotesk-latin.woff2");
+  results.fonts = await tryScript("app-frame://fonts/geist-normal.woff2");
   results.appPlugin = await tryScript("app-plugin://host/react.mjs");
   results.undeclaredRead = await refusedIfThrows(async () => {
     const sub = inf.subscribe("tasks.board", {}, () => {});

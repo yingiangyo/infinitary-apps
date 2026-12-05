@@ -11,8 +11,8 @@ export type CaptureTheme = "dark" | "light";
 
 /** Window backing color, matching `--bg-0` in `tokens/colors.css` in the design skill. */
 export const CAPTURE_WINDOW_BACKGROUND: Record<CaptureTheme, string> = {
-  dark: "#05070d",
-  light: "#eef1f7",
+  dark: "#0a0a0a",
+  light: "#fafafa",
 };
 
 /**

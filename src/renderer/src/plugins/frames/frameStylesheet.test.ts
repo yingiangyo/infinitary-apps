@@ -22,8 +22,8 @@ describe("the frame stylesheet", () => {
       expect(faces).toContain(`url(app-frame://fonts/${name})`);
     }
     expect([...names].sort()).toEqual(readdirSync(fontsDir).sort());
-    expect(faces).toContain('font-family: "Space Grotesk"');
-    expect(faces).toContain('font-family: "JetBrains Mono"');
+    expect(faces).toContain('font-family: "Geist"');
+    expect(faces).toContain('font-family: "Geist Mono"');
   });
 
   it("carries the tokens, the faces, and the base rules, and is stable", () => {

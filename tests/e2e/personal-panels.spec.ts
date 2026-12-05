@@ -649,8 +649,8 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       expect(paints.light?.lum ?? 0).toBeGreaterThan(0.6);
       // The captain's own theme was left alone by the captures, and the
       // window never passed through a light or blank frame while the panel
-      // was built. Dark void (#05070d) sits near luminance 0.03; the light
-      // theme (#eef1f7) and an unstyled white document sit above 0.5.
+      // was built. Dark void (#0a0a0a) sits near luminance 0.03; the light
+      // theme (#fafafa) and an unstyled white document sit above 0.5.
       expect(await page.evaluate(() => document.body.dataset.theme)).toBe("dark");
       const flash = await pageBackgroundSamples(page);
       const lightFrames = flash.filter((sample) => sample.theme === "light" || sample.lum > 0.5);

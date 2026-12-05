@@ -13,7 +13,7 @@ function Waveform({level=0.6,height=28}){
   React.useEffect(()=>{
     const canvas=ref.current,ctx=canvas.getContext("2d");
     const dpr=window.devicePixelRatio||1;
-    let raf,w=0,accent="#7fdcff",lastRead=0;
+    let raf,w=0,accent="#8798ec",lastRead=0;
     function frame(now){
       if(now-lastRead>400){accent=(getComputedStyle(canvas).getPropertyValue("--accent")||accent).trim();lastRead=now;}
       const cw=canvas.clientWidth;

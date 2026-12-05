@@ -60,7 +60,7 @@ function fontOf(element: Locator): Promise<string> {
 /**
  * The first family an element draws in, by name. The browser quotes a
  * family only when its name needs it, so `C059` reads bare and
- * `Space Grotesk` in quotes.
+ * `Geist` in quotes.
  */
 async function firstFont(element: Locator): Promise<string> {
   const [first = ""] = (await fontOf(element)).split(",");
@@ -82,8 +82,8 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
     await emitCard(first);
     const body = cardBody(page, CARD_TITLE);
     await expect(body.locator("p").first()).toHaveText(CARD_WORDS);
-    expect(await firstFont(body.locator("body"))).toBe("Space Grotesk");
-    expect(await firstFont(body.locator("code"))).toBe("JetBrains Mono");
+    expect(await firstFont(body.locator("body"))).toBe("Geist");
+    expect(await firstFont(body.locator("code"))).toBe("Geist Mono");
 
     await openAppearance(first);
     const app = settingRow(page, "font-app").locator("select");
@@ -100,7 +100,7 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
     await app.selectOption(installed);
     await expect
       .poll(() => windowToken(page, "--font-ui"))
-      .toMatch(new RegExp(`^"${literal(installed)}", "Space Grotesk"`));
+      .toMatch(new RegExp(`^"${literal(installed)}", "Geist"`));
 
     await focusOn(code);
     await expect(code.locator("option").nth(1)).toHaveText(m.settingsFontComputer());
@@ -111,7 +111,7 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
     await expect(code).toHaveValue(COMPUTER_FONTS.code);
     await expect
       .poll(() => windowToken(page, "--font-mono"))
-      .toMatch(new RegExp(`^${cssFamily(COMPUTER_FONTS.code)}, "JetBrains Mono"`));
+      .toMatch(new RegExp(`^${cssFamily(COMPUTER_FONTS.code)}, "Geist Mono"`));
     await expect(code).toBeFocused();
 
     await expect
@@ -131,16 +131,14 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
   const second = await launchApp({ withMockProvider: true, userDataDir, homeDir });
   try {
     const { page } = second;
-    await expect
-      .poll(() => windowToken(page, "--font-ui-face"))
-      .toBe(`"${installed}", "Space Grotesk"`);
+    await expect.poll(() => windowToken(page, "--font-ui-face")).toBe(`"${installed}", "Geist"`);
     await openAppearance(second);
     const app = settingRow(page, "font-app").locator("select");
     await expect(app).toHaveValue(installed);
 
     await focusOn(app);
     await app.selectOption("");
-    await expect.poll(() => windowToken(page, "--font-ui")).toMatch(/^"Space Grotesk"/);
+    await expect.poll(() => windowToken(page, "--font-ui")).toMatch(/^"Geist"/);
     await expect
       .poll(() => page.evaluate(() => window.infinitary.settings.getAppearance()))
       .toMatchObject({ fonts: { code: COMPUTER_FONTS.code } });

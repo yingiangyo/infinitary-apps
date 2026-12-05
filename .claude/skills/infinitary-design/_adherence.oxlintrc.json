@@ -40,8 +40,8 @@
         "message": "Raw px value \u2014 use a design-system spacing token via var()."
       },
       {
-        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Space Grotesk|JetBrains Mono))/i]",
-        "message": "Font not provided by the design system. Available: Space Grotesk, JetBrains Mono."
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Geist Mono|Geist))/i]",
+        "message": "Font not provided by the design system. Available: Geist, Geist Mono."
       },
       {
         "selector": "JSXOpeningElement[name.name='ActivityFeedEvent'] > JSXAttribute > JSXIdentifier[name!=/^(?:time|kind|text|key|ref|className|style|children)$/]",
@@ -460,8 +460,8 @@
       "--leading-none": "font"
     },
     "fontFamilies": [
-      "JetBrains Mono",
-      "Space Grotesk"
+      "Geist",
+      "Geist Mono"
     ]
   }
 }

@@ -136,7 +136,7 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
 ## Sources
 - Quota-tracking domain model: see `docs/quota.md` at the project root for provider scopes, quota windows, pace and runway.
 - No Figma, codebase, or brand assets were provided.
-  **There is no logo**: render "Infinitary" in plain type (Space Grotesk 500) wherever a mark would go.
+  **There is no logo**: render "Infinitary" in plain type (Geist 500) wherever a mark would go.
   All visuals here are original.
 
 ## CONTENT FUNDAMENTALS
@@ -150,7 +150,7 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
 - **Vocabulary:** every word the app shows is written for someone who has never opened a terminal (`copy/Vocabulary.prompt.md`, the plain-language pass): the say / never-say table is the one home - your project, a pull request, the checks, a branch, a working copy for the isolated copy, merge, a commit, lint, your plan's allowance, your sign-in - and a technical name is allowed only where the person chose it, where it is the thing itself on screen in mono, or one click deeper.
   The first mate and crew write their own cards in the words they judge clearest, technical terms included; the table governs the app's own words.
   Never a banned-word list.
-- **Numbers & data** are always mono (JetBrains Mono): quotas, percentages, host specs, keybinds.
+- **Numbers & data** are always mono (Geist Mono): quotas, percentages, host specs, keybinds.
 - **Emoji:** never.
 - **Examples:** placeholder — "press/hold right ⌥ to talk"; decision card title — "Two ways to fix the flaky test"; crew strip — "3 working · 5 idle"; quota — "62% left · on pace · resets Fri".
 - **Card bodies:** semantic HTML in a sandboxed iframe, never one unstructured paragraph.
@@ -193,21 +193,22 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   A card whose script stops answering is replaced by one quiet line in the body (`--fg-3`, `--text-sm`: "This card stopped responding.") with a secondary small "Retry" Button beside it; the card chrome stays.
 
 ## VISUAL FOUNDATIONS
-- **Palette:** deep-space blue-black base (`--bg-0 #05070d`), ice-cyan accent (`--accent #7fdcff`) = the first mate's light.
-  Exactly two chromatic families: ice cyan for everything calm (accent, ok, medium bucket) and ember/lava (`--hot #ffa257`, `--danger #ff6b52`) for the occasional hot thing — energy, sun, fire: warnings, high-intelligence bucket, the working first mate.
+- **Palette:** Ink (dark, the default) and Paper (light), the captain's portfolio look: a gray base with no hue (`--bg-0 #0a0a0a` in Ink, `#fafafa` in Paper), hairlines that are white (Ink) or black (Paper) at low alpha, and one periwinkle accent (`--accent #8798ec` in Ink, `#2e5ed3` in Paper) = the first mate's light.
+  Every text token passes 4.5:1 on all four surfaces in both themes; `--accent` as text reaches 5.8:1 in Ink and 4.8:1 in Paper, and `--accent-strong` is the deeper step for text and hover fills.
+  Exactly two chromatic families: the blue for everything calm (accent, ok, medium bucket) and ember/lava (`--hot #fb923c`, `--danger #ff6369` in Ink) for the occasional hot thing — energy, sun, fire: warnings, high-intelligence bucket, the working first mate.
   Everything else is neutral gray.
-  Light theme via `[data-theme="light"]`.
+  Paper opts in via `[data-theme="light"]`; the code and Settings still call the two themes Dark and Light.
   **Themes:** a color theme lays its own values over every color token (the app's `docs/themes.md`), so the two families hold in it too: its accent is the calm family and its hot and danger the hot one, kept apart by the theme's distance checks.
   A view reads only the tokens and never names a color a theme would have to override; words on an accent fill use `--on-accent`, never a fixed dark.
   A theme sits on Dark or Light, its base, so a view that asks `data-theme` still gets one of the two.
   One accent at a time within each thing being read - a screen's chrome, and inside a card each figure on its own, so a card with several figures may light one element per figure; large areas are the tint over the desktop - `--material-tint`, the void at 40% by default - and read against the blurred desktop rather than as a fixed opaque color.
-- **Type:** Space Grotesk (UI/display, weights 300–600); JetBrains Mono (data).
+- **Type:** Geist (UI/display, weights 300–600 in use); Geist Mono (data); both are variable faces.
   The scale is `--text-xs` 11, `--text-sm` 13, `--text-base` 14, `--text-md` 16, `--text-lg` 20, `--text-num` 24 (a figure shown large), `--text-xl` 28 and `--text-display` 44, with line heights `--leading-none` 1, `--leading-tight` 1.15, `--leading-snug` 1.35 and `--leading-body` 1.55.
   **The font choice:** Settings → Appearance lets a person put any installed font, or the computer's own, in three places - the app (`--font-ui`), reading, what the crew writes on cards (`--font-text`, the app's face unless chosen), and code (`--font-mono`).
   The choice sets only each stack's face (`--font-ui-face`, `--font-text-face`, `--font-mono-face`), with Infinitary's own face after it for any letter it lacks, so every view follows by reading the tokens; a view never names a font outright.
   Previews drawn in a project's own look keep their own fonts.
   A layout never assumes a font's glyph width: a mono key hint reserves `--key-glyph`, which the window measures from the chosen code font.
-  Display is light (300–400) and large with tight tracking; labels are 11px uppercase tracked +0.09em.
+  Display is light (300–400) and large with tight tracking; labels are 11px uppercase tracked +0.06em.
   **One line beside a dot or an icon centres its letters, never its line box:** in a one-line row (a panel header, a feed line), every run of words is trimmed to its letters with `text-box: trim-both ex alphabetic` - an uppercase title with `cap alphabetic` - so each run's x-height (an uppercase title's cap height) sits on the same centre as the dot and the chevron at every Size and screen density.
   A line box centred by its box puts the baseline where that font's metrics round at device pixels, so 13px words drift below an 11px mono age and the dot on a 2x screen.
   A trimmed run that cuts with an ellipsis clips only sideways (`overflow-x: clip`), so its descenders stay whole, and a row of trimmed runs keeps its height with a `min-height` of one line.
@@ -221,7 +222,7 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   A side is named by its logical form - `margin-inline-start`, `padding-inline-end`, `border-inline-start`, `inset-inline-end`, `text-align: start` - never `left` or `right`; a box centred with `left: 50%` and `translateX(-50%)` mirrors to itself and stays physical, and a measured coordinate (a pointer's, an orbit's) is never mirrored.
   The rails stay where a person docked them, and the first mate and the crew orbit are drawn the same both ways (the app's `docs/i18n.md`, "Right to left").
 - **Languages:** each translated language has a glossary in `copy/glossary/<tag>.md`: its register, its typography and one word for each term of the Vocabulary, so every translation of the app says a thing the same way (`copy/glossary/README.md`).
-  Chinese, Japanese, Korean and Arabic take this computer's own typeface for their script after Space Grotesk and JetBrains Mono, with tracking at zero (`tokens/typography.css`).
+  Chinese, Japanese, Korean and Arabic take this computer's own typeface for their script after Geist and Geist Mono, with tracking at zero (`tokens/typography.css`).
 - **Backgrounds:** the window is translucent on macOS (the app's `docs/translucent-window.md`): native under-window material on shown Macs, tinted once by the body with `--material-tint` at the chosen wash opacity (40% by default); the app paints no other window-sized surface, no imagery, no gradients except a barely-there radial glow behind the first mate (`--accent-glow` at low opacity, lifted by `--halo-boost`).
   No textures, no patterns.
   Panels stay chromeless on the tint and the voice input's shell is its hairline alone; cards paint solid `--bg-2` without blur; only modal overlays keep their own blur.
@@ -234,12 +235,13 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   Frames stay transparent and the picture viewer is unchanged.
   On the see-through window, Settings' boxes fill with `--bg-1` or `--bg-2` at 55% and each section's rows join into one box parted by hairlines; opaque windows keep solid `--bg-1` boxes, one per row (`components/core/SettingsTabs.prompt.md`).
   No colored left-border accents.
-- **Radii:** 6 / 10 / 16 / pill, and `--radius-bar` (2) for the end of a thin bar.
+- **Radii:** square.
+  `--radius-xs`, `-s`, `-m`, `-l` and `--radius-bar` are all 0, kept as names so a surface says what it is; only `--radius-pill` and a dot are round.
   The voice input is a pill at one line; taller, it keeps `--prompt-radius` (half its one-line height), never a larger one.
 - **Shadows/glow:** shadows are for depth only (dark, diffuse), in three steps: `--shadow-rest` sits on the page, `--shadow-lifted` rises off it, `--shadow-overlay` floats above everything (menus, popovers, dialogs).
-  Glow (`--glow-accent`) is reserved for the first mate and active states.
+  There is no glow: `--glow-accent` is `none`, and `--accent-glow` and `--hot-glow` are faint tints.
 - **Motion:** 160 in place (`--dur-fast`), 360 for a surface (`--dur-med`), 700 for a dissolve (`--dur-slow`); the card stack, popovers, hover summaries and icon-button labels have their own moves below (the captain's Build it on FI3-747's livelier-motion prototype, 2026-10-03).
-  Entrances and moves use `--ease-out`, the glide (`cubic-bezier(0.32,0.72,0,1)`); state and bars use `--ease-drift`.
+  Entrances and moves use `--ease-out`, the glide (`cubic-bezier(0.23,1,0.32,1)`, which starts fast so a response is felt at once); state and bars use `--ease-drift`.
   Paging with the arrows slides the next card in from the arrow's side as the drawing it replaces slides out the other way, `--move-page` (32px) over `--dur-page` (300ms), and the page number slides with it.
   A close takes effect at once and never waits: the card leaves the stack, and only its drawing drops away, `--move-drop` (10px) down to `--scale-stack` (97%), fading over `--dur-quick` (200ms).
   Meanwhile the next card comes forward from the stack's edge, `--move-stack` (8px) up and from `--scale-stack`, over `--dur-page`, and the peeks behind it move up one place; the last card drops away the same way.
@@ -257,8 +259,8 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
 - **Hover:** background lifts to `--hover-bg` (`--bg-3`) or opacity 0.8→1; text stays put.
   **Selected:** the chosen row, tab or item is `--selected-bg`.
   **Press:** no shrink; background darkens slightly.
-  **Focus:** `--focus-ring` (hairline + soft glow), never a browser-default outline: the window and every frame draw it on whatever the keyboard reaches, over a selected row's tint rather than in place of it, and a part of the window F6 lands on (a panel's list, the shown card whole, Settings' tabs) draws it too; whatever an edge would cut draws `--focus-ring-inset`, the same hairline and glow turned inward: a card's body, which the card clips, the Activity list and a Tasks row or group header, which span the frame, and the Models heading, which its disclosure clips.
-  Never write `inset var(--focus-ring)`: `inset` turns only the first shadow, the hairline, inward, and the edge still cuts the glow.
+  **Focus:** `--focus-ring` (a 2px neutral line, never the accent), never a browser-default outline: the window and every frame draw it on whatever the keyboard reaches, over a selected row's tint rather than in place of it, and a part of the window F6 lands on (a panel's list, the shown card whole, Settings' tabs) draws it too; whatever an edge would cut draws `--focus-ring-inset`, the same ring turned inward: a card's body, which the card clips, the Activity list and a Tasks row or group header, which span the frame, and the Models heading, which its disclosure clips.
+  Never write `inset var(--focus-ring)`: draw `--focus-ring-inset`.
   **Facts shown on rest:** a fact the app shows on rest - a mark's meaning, a reset time, the exact time behind a short age, why a chip cannot be pressed, words cut short - is drawn in the icon button's label, never the native title, for the pointer's rest and the keyboard's focus alike.
   The element that holds it is a Tab stop of its own (words cut short only while cut), and its accessible name or description carries the same words, because the label is hidden from assistive technology (`docs/keyboard.md`, "Facts shown on rest").
   A control that cannot be pressed for a reason is marked off rather than disabled - dimmed, still a Tab stop, its reason on rest and as its description - and a fact that sits inside a control rides that control's focus and description.
@@ -314,12 +316,12 @@ What differs is decided by the system, never by the person's choice of desktop: 
 
 The Mac installer window is First light: a sunrise over a planet's edge, the feeling of a ship getting ready for takeoff.
 The window is 600 by 360 points; Finder centres the app at (140, 190) and the Applications shortcut at (460, 190), 96 pt icons with 13 pt names.
-The headline "Ready for takeoff" sits in the starry sky in Space Grotesk 500, with the app icon's hexagon drawn as a faint constellation at the upper left.
+The headline "Ready for takeoff" sits in the starry sky in Geist 500, with the app icon's hexagon drawn as a faint constellation at the upper left.
 Finder draws icon names in black over a background picture and never swaps the picture in dark mode, so the icons, their names, the drag line and the foot line all sit on the bright ground below the horizon.
 One accent-blue arc runs from the app to Applications over "Drag to Applications"; the foot line says to open the installed copy and eject the image.
 The window has no wizard, license dialog or motion, and its title is just "Infinitary".
 The artwork source is `packaging/build/dmg-background.svg`, with literal colors because the sky and sunrise are not theme colors.
-`scripts/render-dmg-background.mjs` renders it with the skill's Space Grotesk to `dmg-background.png` and `dmg-background@2x.png`, which the disk image joins into one Retina picture.
+`scripts/render-dmg-background.mjs` renders it with the skill's Geist to `dmg-background.png` and `dmg-background@2x.png`, which the disk image joins into one Retina picture.
 
 ## ICONOGRAPHY
 - **Icon set:** [Lucide](https://lucide.dev) via CDN (`lucide` UMD), stroke 1.5, sized 14–18px, colored `currentColor`.
@@ -333,7 +335,7 @@ The artwork source is `packaging/build/dmg-background.svg`, with literal colors 
   No logo was provided; this mark derives from the character itself.
 - The first mate and crewmate structures are canvas-rendered, never SVG icons.
 - **No logo exists** (none provided; none invented).
-  Wordmark = "Infinitary" in Space Grotesk 500.
+  Wordmark = "Infinitary" in Geist 500.
 
 ## Index
 - `styles.css` → `tokens/` (colors, typography, spacing, rails, effects, fonts).
@@ -362,7 +364,7 @@ KeyCap exists because keybinds are a first-class UI concept here.
 
 ## Offline completeness
 This package is fully self-contained; nothing loads from a CDN at runtime.
-- Fonts: Space Grotesk + JetBrains Mono woff2 binaries are vendored in `assets/fonts/` (SIL Open Font License 1.1); `tokens/fonts.css` declares local `@font-face` rules.
+- Fonts: Geist + Geist Mono woff2 binaries are vendored in `assets/fonts/` (SIL Open Font License 1.1); `tokens/fonts.css` declares local `@font-face` rules.
   Regeneration instructions are in the header of that file.
 - Mock runtime: the click-through pages (`ui_kits/`, `components/*.card.html`) load React 18.3.1, ReactDOM, and Babel standalone 7.29.0 from `vendor/` (verified against the upstream SRI hashes).
   This runtime is for the mock only - production code bundles its own dependencies.

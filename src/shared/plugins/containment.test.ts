@@ -104,9 +104,7 @@ describe("the plugin frame boundary", () => {
   // design system's typefaces and no kept font, however its address is spelled.
   it("lets a srcdoc card body load the design system's typefaces and no kept project font", () => {
     expect(SRCDOC_FONT_SOURCE).toBe("app-frame://fonts");
-    expect(frameFontUrl("spacegrotesk-latin.woff2").startsWith(`${SRCDOC_FONT_SOURCE}/`)).toBe(
-      true,
-    );
+    expect(frameFontUrl("geist-normal.woff2").startsWith(`${SRCDOC_FONT_SOURCE}/`)).toBe(true);
     expect(cardTypefaceUrl(`t1-${"0".repeat(32)}`, "woff2").startsWith(SRCDOC_FONT_SOURCE)).toBe(
       false,
     );

@@ -182,7 +182,7 @@ function lintFile(file: PanelSourceFile): PanelLintFinding[] {
       radius.line,
       "off-scale-radius",
       "warn",
-      `Radius ${px}px is off the scale (3 / 6 / 10 / 16 / pill): use var(${nearestRadiusToken(px)}).`,
+      `Radius ${px}px is off the scale (square, or pill): use var(${nearestRadiusToken(px)}).`,
     );
   }
 

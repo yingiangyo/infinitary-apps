@@ -30,9 +30,11 @@ git-lfs programs it also carries.
 This product includes dugite (https://github.com/desktop/dugite),
 Copyright (c) 2016 GitHub and contributors, licensed under the MIT License.
 
-JetBrains Mono and Space Grotesk are licensed under the SIL Open Font License,
-version 1.1. Their full notice accompanies the fonts in the app bundles and
-is in ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt in source.
+Geist and Geist Mono are Copyright (c) 2023 Vercel, in collaboration with
+basement.studio, and are licensed under the SIL Open Font License, version 1.1
+(https://github.com/vercel/geist-font). Their full notice accompanies the fonts
+in the app bundles and is in ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt
+in source.
 The Swift package notices are in ios/Infinitary/InfinitaryApp/Notices/.
 Electron and Chromium carry their own bundled license files.
 The Claude Agent SDK is separately licensed under its accompanying terms, which

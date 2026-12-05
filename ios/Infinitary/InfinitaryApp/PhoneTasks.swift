@@ -638,7 +638,7 @@ struct PhoneTasks: View {
     private static let markWidth: CGFloat = 12
     /// How wide a Backlog row's Start shows once a swipe holds it open: room for Try again.
     private static let startWidth: CGFloat = 104
-    private static let label = Font.custom("SpaceGrotesk-Light", size: 11, relativeTo: .caption2).weight(.medium)
+    private static let label = Font.custom("Geist-Regular", size: 11, relativeTo: .caption2).weight(.medium)
 
     /// A move from a row's long press that asks once: the Mac's sentence, its button, and Drop task's review.
     struct RowAsk: Identifiable {

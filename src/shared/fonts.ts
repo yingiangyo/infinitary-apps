@@ -50,9 +50,9 @@ export const COMPUTER_FONTS: Readonly<Record<FontSlot, string>> = {
 
 /** Infinitary's own font for each slot (the design skill's type tokens). */
 export const OWN_FONTS: Readonly<Record<FontSlot, string>> = {
-  app: "Space Grotesk",
-  reading: "Space Grotesk",
-  code: "JetBrains Mono",
+  app: "Geist",
+  reading: "Geist",
+  code: "Geist Mono",
 };
 
 const GENERIC_FAMILIES = new Set(["system-ui", "ui-monospace", "ui-sans-serif", "ui-serif"]);

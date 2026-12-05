@@ -182,8 +182,8 @@ function DevicesTab(){
 }
 /** Dark, Light and a few of the built-in themes under their makers' names, as the app's Theme row draws them. */
 const THEME_TILES=[
-  {value:"dark",label:"Dark",bg:"#05070d",card:"#0f1424",text:"#e9eef8",accent:"#7fdcff",hot:"#ffa257"},
-  {value:"light",label:"Light",bg:"#eef1f7",card:"#ffffff",text:"#151b2b",accent:"#0e8fd0",hot:"#d97a1f"},
+  {value:"dark",label:"Dark",bg:"#0a0a0a",card:"#1a1a1a",text:"#ededed",accent:"#8798ec",hot:"#fb923c"},
+  {value:"light",label:"Light",bg:"#fafafa",card:"#ffffff",text:"#171717",accent:"#2e5ed3",hot:"#a54b00"},
   {value:"rose-pine",label:"Rosé Pine",bg:"#191724",card:"#292341",text:"#e0def4",accent:"#9ccfd8",hot:"#f6c177"},
   {value:"catppuccin-latte",label:"Catppuccin Latte",bg:"#eff1f5",card:"#ffffff",text:"#4c4f69",accent:"#8839ef",hot:"#fd6309"},
   {value:"dracula",label:"Dracula",bg:"#282a36",card:"#363954",text:"#f8f8f2",accent:"#bd93f9",hot:"#ffb86c"},

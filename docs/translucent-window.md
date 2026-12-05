@@ -17,7 +17,7 @@ No island surfaces; hairlines at 1.5x, halo at 1.2x, no vignette, no text halo.
   40% was chosen from a stand-in color for that grey, not a reading of the material itself; the message box's hint takes `--fg-3`, never the browser's own placeholder grey.
 - **The renderer draws the tint, once.**
   The preload reads the material from its argv (`src/shared/windowMaterial.ts`, passed as `additionalArguments`) and marks `<html data-window-material>` before the first paint; on a translucent window `design/styles.css` paints `--material-tint` (the void color) at the chosen wash opacity.
-  The default is 40%; the slider spans 0–100% opacity: dark #05070d, light #eef1f7, or a color theme's own background (`docs/themes.md`).
+  The default is 40%; the slider spans 0–100% opacity: Ink #0a0a0a, Paper #fafafa, or a color theme's own background (`docs/themes.md`).
   One-time conversion maps the old 78%-ceiling settings to actual opacity; old full/default wash becomes 20% on that conversion.
   A subsequent one-time migration moves saved 20% to 0%, leaves other opacities alone, and records completion even when no wash is saved.
   A third one-time move (`wash-default-forty-v1`, after that one) moves saved 0% to the 40% default, deliberate choices of 0% included, leaves other opacities alone, and records completion even when no wash is saved.
@@ -57,7 +57,7 @@ Reduce transparency answers with today's opaque Settings, as do hidden windows a
 
 ## What stays opaque
 
-- Every hidden window (an e2e run, the panel capture window) keeps the `#05070d` backing and its body paints the opaque `--bg-0`, so every pixel probe reads the frames it always did; every other platform is opaque too.
+- Every hidden window (an e2e run, the panel capture window) keeps the `#0a0a0a` backing and its body paints the opaque `--bg-0`, so every pixel probe reads the frames it always did; every other platform is opaque too.
   Chromium composites the page over the color the window was created with, so a hidden window keeps an opaque backing that matches the theme.
 - Reduce transparency in macOS accessibility: `design/styles.css` answers `prefers-reduced-transparency: reduce` by painting the body `--bg-0` again.
 

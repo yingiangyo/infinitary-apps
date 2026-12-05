@@ -247,6 +247,6 @@ test("a preview draws its project's own font file, a damaged one is refused when
           ),
         url,
       );
-  expect(await loads(frameFontUrl("spacegrotesk-latin.woff2"))).toBe("loaded");
+  expect(await loads(frameFontUrl("geist-normal.woff2"))).toBe("loaded");
   expect(await loads(kept as string)).toBe("refused");
 });

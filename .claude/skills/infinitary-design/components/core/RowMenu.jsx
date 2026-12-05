@@ -35,6 +35,6 @@ export function RowMenu({label,items,size=28,style}){
 
 function MenuSwitch({on}){
   return <span aria-hidden="true" style={{position:"relative",flexShrink:0,width:28,height:16,boxSizing:"border-box",borderRadius:"var(--radius-pill)",background:on?"var(--accent)":"var(--bg-3)",border:"1px solid "+(on?"transparent":"var(--line-1)")}}>
-    <span style={{position:"absolute",top:2,insetInlineStart:on?14:2,width:10,height:10,borderRadius:"50%",background:on?"#05070d":"var(--fg-2)"}}></span>
+    <span style={{position:"absolute",top:2,insetInlineStart:on?14:2,width:10,height:10,borderRadius:"50%",background:on?"var(--on-accent)":"var(--fg-2)"}}></span>
   </span>;
 }

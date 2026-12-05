@@ -15,40 +15,40 @@ export type ScaleToken = { readonly name: string; readonly px: number };
 
 /** Every color token that resolves to a literal color in both themes. */
 export const COLOR_TOKENS: readonly ColorToken[] = [
-  { name: "--bg-0", dark: "#05070d", light: "#eef1f7" },
-  { name: "--material-tint", dark: "rgba(5, 7, 13, 1)", light: "rgba(238, 241, 247, 1)" },
-  { name: "--bg-1", dark: "#0a0e18", light: "#f7f9fc" },
-  { name: "--bg-2", dark: "#0f1424", light: "#ffffff" },
-  { name: "--bg-3", dark: "#161c30", light: "#e7ecf5" },
-  { name: "--line-1", dark: "rgba(150, 180, 255, 0.2)", light: "rgba(30, 50, 90, 0.18)" },
-  { name: "--line-2", dark: "rgba(150, 180, 255, 0.24)", light: "rgba(30, 50, 90, 0.26)" },
-  { name: "--fg-1", dark: "#e9eef8", light: "#151b2b" },
-  { name: "--fg-2", dark: "#98a4bd", light: "#4d5a75" },
-  { name: "--fg-3", dark: "#7a86a0", light: "#6c7891" },
-  { name: "--accent", dark: "#7fdcff", light: "#0e8fd0" },
-  { name: "--accent-strong", dark: "#38aae6", light: "#0a72a8" },
-  { name: "--accent-dim", dark: "rgba(127, 220, 255, 0.14)", light: "rgba(14, 143, 208, 0.1)" },
-  { name: "--accent-glow", dark: "rgba(127, 220, 255, 0.35)", light: "rgba(14, 143, 208, 0.25)" },
-  { name: "--on-accent", dark: "#05070d", light: "#05070d" },
-  { name: "--ok", dark: "#7fdcff", light: "#0e8fd0" },
-  { name: "--ok-dim", dark: "rgba(127, 220, 255, 0.14)", light: "rgba(14, 143, 208, 0.1)" },
-  { name: "--hot", dark: "#ffa257", light: "#d97a1f" },
-  { name: "--hot-dim", dark: "rgba(255, 162, 87, 0.14)", light: "rgba(217, 122, 31, 0.12)" },
-  { name: "--hot-glow", dark: "rgba(255, 148, 66, 0.35)", light: "rgba(217, 122, 31, 0.28)" },
-  { name: "--warn", dark: "#ffa257", light: "#d97a1f" },
-  { name: "--warn-dim", dark: "rgba(255, 162, 87, 0.14)", light: "rgba(217, 122, 31, 0.12)" },
-  { name: "--danger", dark: "#ff6b52", light: "#cf4a2e" },
-  { name: "--danger-dim", dark: "rgba(255, 107, 82, 0.12)", light: "rgba(207, 74, 46, 0.1)" },
-  { name: "--captain", dark: "#b99aff", light: "#7254c9" },
-  { name: "--captain-dim", dark: "rgba(185, 154, 255, 0.14)", light: "rgba(114, 84, 201, 0.12)" },
-  { name: "--idle", dark: "#5d6884", light: "#8b96ad" },
-  { name: "--slot-premium", dark: "#ff6b52", light: "#cf4a2e" },
-  { name: "--slot-high", dark: "#ffa257", light: "#d97a1f" },
-  { name: "--slot-medium", dark: "#7fdcff", light: "#0e8fd0" },
-  { name: "--slot-low", dark: "#8a93a8", light: "#8b96ad" },
-  { name: "--wire-accent", dark: "#7fdcff", light: "#0a72a8" },
-  { name: "--wire-hot", dark: "#ffa257", light: "#e8760a" },
-  { name: "--wire-dim", dark: "#2e6a8c", light: "#82b4cf" },
+  { name: "--bg-0", dark: "#0a0a0a", light: "#fafafa" },
+  { name: "--material-tint", dark: "rgba(10, 10, 10, 1)", light: "rgba(250, 250, 250, 1)" },
+  { name: "--bg-1", dark: "#141414", light: "#f2f2f2" },
+  { name: "--bg-2", dark: "#1a1a1a", light: "#ffffff" },
+  { name: "--bg-3", dark: "#232323", light: "#ebebeb" },
+  { name: "--line-1", dark: "rgba(255, 255, 255, 0.1)", light: "rgba(0, 0, 0, 0.08)" },
+  { name: "--line-2", dark: "rgba(255, 255, 255, 0.24)", light: "rgba(0, 0, 0, 0.21)" },
+  { name: "--fg-1", dark: "#ededed", light: "#171717" },
+  { name: "--fg-2", dark: "#a1a1a1", light: "#4d4d4d" },
+  { name: "--fg-3", dark: "#8f8f8f", light: "#666666" },
+  { name: "--accent", dark: "#8798ec", light: "#2e5ed3" },
+  { name: "--accent-strong", dark: "#a1b2fe", light: "#2348a1" },
+  { name: "--accent-dim", dark: "rgba(135, 152, 236, 0.14)", light: "rgba(46, 94, 211, 0.07)" },
+  { name: "--accent-glow", dark: "rgba(135, 152, 236, 0.16)", light: "rgba(46, 94, 211, 0.12)" },
+  { name: "--on-accent", dark: "#0a0a0a", light: "#ffffff" },
+  { name: "--ok", dark: "#8798ec", light: "#2e5ed3" },
+  { name: "--ok-dim", dark: "rgba(135, 152, 236, 0.14)", light: "rgba(46, 94, 211, 0.07)" },
+  { name: "--hot", dark: "#fb923c", light: "#a54b00" },
+  { name: "--hot-dim", dark: "rgba(251, 146, 60, 0.12)", light: "rgba(165, 75, 0, 0.07)" },
+  { name: "--hot-glow", dark: "rgba(251, 146, 60, 0.16)", light: "rgba(165, 75, 0, 0.12)" },
+  { name: "--warn", dark: "#fb923c", light: "#a54b00" },
+  { name: "--warn-dim", dark: "rgba(251, 146, 60, 0.12)", light: "rgba(165, 75, 0, 0.07)" },
+  { name: "--danger", dark: "#ff6369", light: "#c8102e" },
+  { name: "--danger-dim", dark: "rgba(255, 99, 105, 0.12)", light: "rgba(200, 16, 46, 0.07)" },
+  { name: "--captain", dark: "#dd8acb", light: "#943b84" },
+  { name: "--captain-dim", dark: "rgba(221, 138, 203, 0.14)", light: "rgba(148, 59, 132, 0.08)" },
+  { name: "--idle", dark: "#777a82", light: "#777a82" },
+  { name: "--slot-premium", dark: "#ff6369", light: "#c8102e" },
+  { name: "--slot-high", dark: "#fb923c", light: "#a54b00" },
+  { name: "--slot-medium", dark: "#8798ec", light: "#2e5ed3" },
+  { name: "--slot-low", dark: "#9498a0", light: "#6e7279" },
+  { name: "--wire-accent", dark: "#ededed", light: "#171717" },
+  { name: "--wire-hot", dark: "#fb923c", light: "#c2410c" },
+  { name: "--wire-dim", dark: "#434343", light: "#c1c1c1" },
 ];
 
 export const TEXT_SIZE_TOKENS: readonly ScaleToken[] = [
@@ -75,12 +75,12 @@ export const SPACE_TOKENS: readonly ScaleToken[] = [
 ];
 
 export const RADIUS_TOKENS: readonly ScaleToken[] = [
-  { name: "--radius-xs", px: 3 },
-  { name: "--radius-s", px: 6 },
-  { name: "--radius-m", px: 10 },
-  { name: "--radius-l", px: 16 },
+  { name: "--radius-xs", px: 0 },
+  { name: "--radius-s", px: 0 },
+  { name: "--radius-m", px: 0 },
+  { name: "--radius-l", px: 0 },
   { name: "--radius-pill", px: 999 },
-  { name: "--radius-bar", px: 2 },
+  { name: "--radius-bar", px: 0 },
 ];
 
 /** The shadow scale, by the blur radius that separates its rungs. */
@@ -93,7 +93,7 @@ export const SHADOW_TOKENS: readonly ScaleToken[] = [
 /**
  * The accent family. "One accent per panel" counts these: a panel that lights
  * two different families is lighting two things at once (design skill, VISUAL
- * FOUNDATIONS). `--ok` is the same ice cyan as `--accent` but says state, so
+ * FOUNDATIONS). `--ok` is the same blue as `--accent` but says state, so
  * it is counted with the state colors, not here.
  */
 export const ACCENT_TOKENS: readonly string[] = [
@@ -189,8 +189,10 @@ export function nearestTextSizeToken(px: number): string {
   return nearestOnScale(TEXT_SIZE_TOKENS, px);
 }
 
+/** The square rungs share one value, so a raw corner takes `--radius-m`, the one that names a control's corner. */
 export function nearestRadiusToken(px: number): string {
-  return nearestOnScale(RADIUS_TOKENS, px);
+  const nearest = nearestOnScale(RADIUS_TOKENS, px);
+  return RADIUS_TOKENS.find((token) => token.name === nearest)?.px === 0 ? "--radius-m" : nearest;
 }
 
 export function nearestSpaceToken(px: number): string {

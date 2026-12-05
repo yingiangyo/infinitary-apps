@@ -49,7 +49,7 @@ const KEY_GLYPH_TOKEN = "--key-glyph";
 
 /**
  * How wide one glyph of the chosen code font is at the key hint's size, so
- * a button leaves the key the room it takes rather than JetBrains Mono's.
+ * a button leaves the key the room it takes rather than Geist Mono's.
  * Nothing when the window cannot measure, as under a test's document.
  */
 function measuredKeyGlyph(doc: Document): string | null {

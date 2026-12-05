@@ -38,7 +38,7 @@ A frame's document is built with the fonts of its birth: the frame's stylesheet 
 A preview drawn in a project's own look keeps its own fonts, since it names them itself.
 
 A key hint on a button takes the room of the code font's glyphs: the window measures one glyph of the chosen code font and sets `--key-glyph`, and a button reserves that room for each glyph of the key (`keyPadding` in `src/renderer/src/design/core/Button.tsx`).
-Infinitary's own JetBrains Mono needs no measuring.
+Infinitary's own Geist Mono needs no measuring.
 
 ## Letters in other scripts
 

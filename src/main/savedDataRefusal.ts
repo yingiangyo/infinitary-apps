@@ -108,8 +108,8 @@ export function standaloneDocument(input: {
   theme?: "dark" | "light";
 }): string {
   const fonts = [
-    fontFace("spacegrotesk-latin.woff2", "Space Grotesk", "300 700"),
-    fontFace("jetbrainsmono-normal-latin.woff2", "JetBrains Mono", "100 800"),
+    fontFace("geist-normal.woff2", "Geist", "100 900"),
+    fontFace("geistmono-normal.woff2", "Geist Mono", "100 900"),
   ].join("\n");
   return `<!doctype html><html${input.theme === "light" ? ' data-theme="light"' : ""}><head><meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:">

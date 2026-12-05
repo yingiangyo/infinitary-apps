@@ -1,12 +1,8 @@
-Space Grotesk
-Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
-Source: https://github.com/google/fonts/blob/main/ofl/spacegrotesk/OFL.txt
+Geist and Geist Mono
+Copyright (c) 2023 Vercel, in collaboration with basement.studio
+Source: https://github.com/vercel/geist-font
 
-JetBrains Mono
-Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
-Source: https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/OFL.txt
-
-These fonts are the project's vendored Latin WOFF2 files converted to TTF without outline or naming changes.
+These fonts are the release's variable WOFF2 files, and the phone's TTF files are those files converted without outline or naming changes.
 Both are licensed under the SIL Open Font License, Version 1.1.
 
 -----------------------------------------------------------
