@@ -166,8 +166,7 @@
 }
 
 .fm-forges-registration summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: var(--space-1);
+  box-shadow: var(--focus-ring);
   border-radius: var(--radius-s);
 }
 

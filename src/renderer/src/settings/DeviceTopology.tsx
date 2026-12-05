@@ -199,8 +199,8 @@ export function DeviceTopology({
     const nodes = Array.from(plot.querySelectorAll("[data-device-select]"));
     const check = () => {
       const bounds = plot.getBoundingClientRect();
-      // Include the focus outline (2 px) and offset (2 px), scaled with the stage.
-      const ring = (4 * bounds.height) / height;
+      // Include the focus ring (2 px), scaled with the stage.
+      const ring = (2 * bounds.height) / height;
       const tiles = nodes.map((node) => node.getBoundingClientRect());
       if (
         tiles.some(

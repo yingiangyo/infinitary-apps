@@ -379,7 +379,6 @@ export function PanelsTab() {
                             gap: "var(--space-3)",
                             padding: "var(--space-2) var(--space-3)",
                             cursor: asked === id ? "default" : "grab",
-                            outlineOffset: -1,
                           }}
                         >
                           {asked === id && question.kind !== "idle" ? (

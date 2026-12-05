@@ -61,9 +61,8 @@
   background: color-mix(in srgb, var(--accent) 10%, var(--bg-1));
 }
 .fm-topology button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  z-index: 1;
+  box-shadow: var(--focus-ring);
+  z-index: var(--z-raised);
 }
 .fm-topology-stage[data-layout="map"] {
   position: relative;
