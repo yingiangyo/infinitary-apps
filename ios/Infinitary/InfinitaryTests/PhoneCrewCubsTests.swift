@@ -161,6 +161,162 @@ import XCTest
         }
     }
 
+    private typealias Glyph = PhoneSceneMotion.Glyph
+
+    /// The glyph the scene holds for a lone crewmate on `slot`, set where these pictures look and big enough to read.
+    private func lone(_ slot: String?, activity: String = "idle") throws -> (glyph: Glyph, roster: PhoneSceneRoster) {
+        var task: [String: Any] = ["id": "a", "key": "a", "projectId": "p", "kind": "work", "title": "a", "status": "active", "createdAt": 1.0,
+                                   "blockedBy": [String](), "activity": activity]
+        if let slot { task["tier"] = slot }
+        let json: [String: Any] = ["seq": 1, "tasks": [task], "projects": [["id": "p", "name": "Infinitary"]], "links": [[String: Any]]()]
+        let board = try JSONDecoder().decode(PhoneBoard.self, from: JSONSerialization.data(withJSONObject: json))
+        let roster = PhoneSceneRoster(board: board, presence: [], homeName: "Mac", inReach: true, generation: 1)
+        var glyph = try XCTUnwrap(PhoneSceneMotion().frame(roster: roster, now: 0, settled: true).glyphs.first)
+        glyph.point = Self.middle; glyph.px = 100; glyph.depth = 0.5
+        return (glyph, roster)
+    }
+
+    /// `glyph` painted by the scene's own painter on the page of `scheme`, or on `under`.
+    private func scene(_ glyph: Glyph, _ roster: PhoneSceneRoster, scheme: ColorScheme = .light, under: PenColor? = nil) throws -> Picture {
+        let palette = CharacterPainter.Palette(scheme)
+        let cg = try XCTUnwrap(ScenePen.bitmap(width: Self.side, height: Self.side))
+        cg.translateBy(x: 0, y: CGFloat(Self.side)); cg.scaleBy(x: 1, y: -1)
+        cg.setFillColor((under ?? palette.bg.color(1)).cg); cg.fill(CGRect(x: 0, y: 0, width: Self.side, height: Self.side))
+        var pen = ScenePen(cg)
+        PhoneCrewPainter.draw(PhoneSceneMotion.Frame(glyphs: [glyph], marks: [], packets: [], links: []), roster: roster, now: 0, still: true,
+                              in: &pen, palette: palette)
+        return Picture(cg)
+    }
+
+    private func page(_ scheme: ColorScheme) -> PenColor { CharacterPainter.Palette(scheme).bg.color(1) }
+
+    /// The pixels `mask` leaves that the page's own edge reaches without crossing it: the eyes' holes are not among them.
+    private func outside(_ mask: [Bool], side: Int) -> [Bool] {
+        var reached = [Bool](repeating: false, count: mask.count), stack = [0]
+        reached[0] = true
+        while let at = stack.popLast() {
+            let (x, y) = (at % side, at / side)
+            for (nx, ny) in [(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)] where nx >= 0 && nx < side && ny >= 0 && ny < side {
+                let next = ny * side + nx
+                if !mask[next] && !reached[next] { reached[next] = true; stack.append(next) }
+            }
+        }
+        return reached
+    }
+
+    /// Through the scene's painter, as the crew are drawn on the phone: each slot is its own size and count of pips, and a
+    /// slot nobody knows is a low one.
+    func testTheSceneDrawsEachCrewmateAtItsSlot() throws {
+        let tiers = CharacterCatalog.shared.cubTiers
+        for scheme in [ColorScheme.light, .dark] {
+            var widths: [Int] = [], pips: [Int] = []
+            for slot in Self.slots {
+                let (glyph, roster) = try lone(slot)
+                let picture = try scene(glyph, roster, scheme: scheme), mask = picture.painted(over: page(scheme), by: 40)
+                let bottom = faceBottom(glyph.size * tiers.width * tiers.step(slot).size)
+                widths.append(reach(of: mask, side: picture.side, through: bottom))
+                pips.append(pieces(of: mask, side: picture.side, below: bottom + 2).count)
+            }
+            XCTAssertEqual(pips, [1, 2, 3, 4], "\(scheme)")
+            for (narrow, wide) in zip(widths, widths.dropFirst()) { XCTAssertLessThan(narrow, wide, "\(scheme): \(widths)") }
+            let low = try lone("low"), expected = try scene(low.glyph, low.roster, scheme: scheme)
+            for slot in [nil, "ultra"] as [String?] {
+                let (glyph, roster) = try lone(slot)
+                XCTAssertEqual(try scene(glyph, roster, scheme: scheme), expected, "\(slot ?? "no slot") draws as low, \(scheme)")
+            }
+        }
+    }
+
+    /// Every step keeps the crewmate's status color: a working cub is warmer than an idle one, and a flicker lights it
+    /// toward white.
+    func testEveryCubKeepsItsStatusColorAndLightsTowardWhiteOnAFlicker() throws {
+        let tiers = CharacterCatalog.shared.cubTiers
+        /// The mean of `value` over the pixels of `mask` on the rows of the face.
+        func mean(_ picture: Picture, _ mask: [Bool], rows: ClosedRange<Int>, _ value: (Picture.Rgb) -> Int) -> Double {
+            let counted = rows.flatMap { y in (0..<picture.side).filter { mask[y * picture.side + $0] }.map { value(picture.color($0, y)) } }
+            return Double(counted.reduce(0, +)) / Double(max(1, counted.count))
+        }
+        for scheme in [ColorScheme.light, .dark] {
+            for slot in Self.slots {
+                let idle = try lone(slot), working = try lone(slot, activity: "running")
+                let rows = 0...faceBottom(idle.glyph.size * tiers.width * tiers.step(slot).size)
+                let calm = try scene(idle.glyph, idle.roster, scheme: scheme), busy = try scene(working.glyph, working.roster, scheme: scheme)
+                let calmMask = calm.painted(over: page(scheme), by: 40), busyMask = busy.painted(over: page(scheme), by: 40)
+                XCTAssertGreaterThan(mean(busy, busyMask, rows: rows) { $0.r - $0.b }, mean(calm, calmMask, rows: rows) { $0.r - $0.b },
+                                     "a working \(slot) cub is the warmer, \(scheme)")
+            }
+        }
+        for slot in Self.slots {
+            let idle = try lone(slot)
+            let rows = 0...faceBottom(idle.glyph.size * tiers.width * tiers.step(slot).size)
+            var flicker = idle.glyph
+            flicker.flicker = 1
+            let calm = try scene(idle.glyph, idle.roster, scheme: .dark), lit = try scene(flicker, idle.roster, scheme: .dark)
+            let both = zip(calm.painted(over: page(.dark), by: 40), lit.painted(over: page(.dark), by: 40)).map { $0 && $1 }
+            XCTAssertGreaterThan(mean(lit, both, rows: rows) { $0.r + $0.g + $0.b }, mean(calm, both, rows: rows) { $0.r + $0.g + $0.b },
+                                 "a flicker lights the \(slot) cub")
+        }
+    }
+
+    /// A cub on the far side of its orbit is as faint as it is far: its face fades with the glyph's alpha, and so does the
+    /// ring that keeps it apart from what it passes in front of.
+    func testACubFadesWithDepthAndItsRingWithIt() throws {
+        let tiers = CharacterCatalog.shared.cubTiers
+        for scheme in [ColorScheme.light, .dark] {
+            let bare = page(scheme)
+            func gap(_ picture: Picture, _ pixel: Int) -> Int {
+                let c = picture.color(pixel % picture.side, pixel / picture.side)
+                return abs(c.r - Int(bare.red * 255)) + abs(c.g - Int(bare.green * 255)) + abs(c.b - Int(bare.blue * 255))
+            }
+            for slot in Self.slots {
+                let (near, roster) = try lone(slot)
+                var far = near
+                far.alpha = 0.5
+                let nearPicture = try scene(near, roster, scheme: scheme), farPicture = try scene(far, roster, scheme: scheme)
+                let face = nearPicture.painted(over: bare, by: 40)
+                let shown = (0..<face.count).filter { face[$0] }.map { gap(nearPicture, $0) }.reduce(0, +)
+                let kept = (0..<face.count).filter { face[$0] }.map { gap(farPicture, $0) }.reduce(0, +)
+                XCTAssertEqual(Double(kept) / Double(shown), 0.5, accuracy: 0.03, "the \(slot) cub's face at half depth, \(scheme)")
+
+                // Over a page of its own color, the face's ring is the page's color at the same half (the pips are not ringed).
+                let ring = tiers.ring * near.size / tiers.ringPer, side = nearPicture.side
+                let bottom = faceBottom(near.size * tiers.width * tiers.step(slot).size) + Int(ring.rounded(.up)) + 2
+                var silhouette = face
+                for pixel in (bottom * side)..<side * side { silhouette[pixel] = false }
+                let zone = within(silhouette, side: side, ring - 1.5), open = outside(silhouette, side: side)
+                let over = try scene(far, roster, scheme: scheme, under: Self.ink)
+                let middle = [(bare.red, Self.ink.red), (bare.green, Self.ink.green), (bare.blue, Self.ink.blue)].map { Int(($0 + $1) / 2 * 255) }
+                var checked = 0
+                for pixel in 0..<bottom * side where zone[pixel] && open[pixel] {
+                    let c = over.color(pixel % side, pixel / side)
+                    XCTAssertLessThanOrEqual(max(abs(c.r - middle[0]), abs(c.g - middle[1]), abs(c.b - middle[2])), 24,
+                                             "the \(slot) cub's ring at half depth, \(scheme), at \(pixel % side), \(pixel / side)")
+                    checked += 1
+                }
+                XCTAssertGreaterThan(checked, 100, "the \(slot) cub has a ring to look at")
+            }
+        }
+    }
+
+    /// The hairline look: a crewmate waiting on the captain wears its ring and nothing round it, no halo out to where the
+    /// old one reached.
+    func testACrewmateWaitingOnYouWearsItsRingAndNoHalo() throws {
+        let lonely = try lone("low", activity: "running"), roster = lonely.roster
+        var glyph = lonely.glyph
+        glyph.captain = 1
+        let at = Self.middle, size = glyph.size
+        for scheme in [ColorScheme.light, .dark] {
+            let picture = try scene(glyph, roster, scheme: scheme)
+            XCTAssertTrue((Int(at.x + size * 0.9) - 3...Int(at.x + size * 0.9) + 3).contains { picture.away($0, Int(at.y), from: page(scheme), by: 8) },
+                          "\(scheme): the beacon's ring is drawn")
+            for x in Int(at.x + size * 1.0)...Int(at.x + size * 1.25) {
+                for y in Int(at.y - size * 0.1)...Int(at.y + size * 0.1) {
+                    XCTAssertFalse(picture.away(x, y, from: page(scheme), by: 2), "\(scheme): nothing glows at \(x), \(y)")
+                }
+            }
+        }
+    }
+
     /// `crew` crewmates on one computer, slots dealt round, every third one working.
     private func board(crew: Int) throws -> PhoneBoard {
         let tasks: [[String: Any]] = (0..<crew).map { i in
