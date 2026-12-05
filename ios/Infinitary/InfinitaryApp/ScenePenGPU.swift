@@ -9,6 +9,7 @@ final class ScenePenGPU {
     let device: MTLDevice
     private let shapes: [PenBatch.Blend: MTLRenderPipelineState]
     private let layers: MTLRenderPipelineState
+    private let masks: MTLRenderPipelineState
     private let blur: MTLRenderPipelineState
     static let pixelFormat = MTLPixelFormat.bgra8Unorm
 
@@ -32,7 +33,7 @@ final class ScenePenGPU {
             return made
         }
         guard let library, let vertex = library.makeFunction(name: "penVertex"), let fragment = library.makeFunction(name: "penFragment"),
-              let layerFragment = library.makeFunction(name: "penLayerFragment"),
+              let layerFragment = library.makeFunction(name: "penLayerFragment"), let maskFragment = library.makeFunction(name: "penMaskFragment"),
               let blurVertex = library.makeFunction(name: "penBlurVertex"), let blurFragment = library.makeFunction(name: "penBlurFragment")
         else { return nil }
         func pipeline(_ vertex: MTLFunction, _ fragment: MTLFunction, blend: PenBatch.Blend?) -> MTLRenderPipelineState? {
@@ -51,11 +52,11 @@ final class ScenePenGPU {
             return try? device.makeRenderPipelineState(descriptor: descriptor)
         }
         guard let normal = pipeline(vertex, fragment, blend: .normal), let additive = pipeline(vertex, fragment, blend: .additive),
-              let layers = pipeline(vertex, layerFragment, blend: .normal), let blur = pipeline(blurVertex, blurFragment, blend: nil)
+              let layers = pipeline(vertex, layerFragment, blend: .normal), let masks = pipeline(vertex, maskFragment, blend: .normal), let blur = pipeline(blurVertex, blurFragment, blend: nil)
         else { return nil }
         self.device = device
         shapes = [.normal: normal, .additive: additive]
-        self.layers = layers; self.blur = blur
+        self.layers = layers; self.masks = masks; self.blur = blur
     }
 
     /// Encodes `batch` into `target`, whose size is the batch's frame, using `slot`'s buffers.
@@ -82,6 +83,7 @@ final class ScenePenGPU {
             guard let pair = texture(slot, index - 1, width: batch.targets[index].width, height: batch.targets[index].height) else { return }
             textures[index] = pair
         }
+        let maskTextures = batch.masks.map { $0.texture(on: device) }
         // Each layer's quad reads only the part of its texture the layer drew.
         let records = instances.contents().bindMemory(to: PenInstance.self, capacity: max(1, total))
         for index in 0..<batch.targetCount {
@@ -97,7 +99,7 @@ final class ScenePenGPU {
             let layer = batch.targets[index]
             guard let pair = textures[index] else { return }
             draw(layer, offset: offsets[index], into: pair.0, width: layer.width, height: layer.height,
-                 instances: instances, points: points, textures: textures, commands: commands)
+                 instances: instances, points: points, textures: textures, masks: maskTextures, commands: commands)
             guard layer.blurHalf > 0 else { continue }
             for pass in 0..<6 {
                 // Horizontal then vertical, three times: vImage's three square box passes, ending in the layer's own texture.
@@ -119,11 +121,12 @@ final class ScenePenGPU {
             }
         }
         draw(batch.targets[0], offset: 0, into: target, width: batch.targets[0].width, height: batch.targets[0].height,
-             instances: instances, points: points, textures: textures, commands: commands)
+             instances: instances, points: points, textures: textures, masks: maskTextures, commands: commands)
     }
 
     private func draw(_ target: PenBatch.Target, offset: Int, into texture: MTLTexture, width: Int, height: Int,
-                      instances: MTLBuffer, points: MTLBuffer, textures: [Int: (MTLTexture, MTLTexture)], commands: MTLCommandBuffer) {
+                      instances: MTLBuffer, points: MTLBuffer, textures: [Int: (MTLTexture, MTLTexture)], masks maskTextures: [MTLTexture?],
+                      commands: MTLCommandBuffer) {
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = texture
         pass.colorAttachments[0].loadAction = .clear
@@ -145,6 +148,15 @@ final class ScenePenGPU {
                 guard let layer = textures[Int(target.instances[run.start].geo0.z)] else { continue }
                 encoder.setRenderPipelineState(layers)
                 encoder.setFragmentTexture(layer.0, index: 0)
+                encoder.setVertexBufferOffset((offset + run.start) * step, index: 0)
+                encoder.setFragmentBufferOffset((offset + run.start) * step, index: 0)
+                encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)
+                continue
+            }
+            if target.instances[run.start].kind == .mask {
+                guard let mask = maskTextures[Int(target.instances[run.start].geo0.x)] else { continue }
+                encoder.setRenderPipelineState(masks)
+                encoder.setFragmentTexture(mask, index: 0)
                 encoder.setVertexBufferOffset((offset + run.start) * step, index: 0)
                 encoder.setFragmentBufferOffset((offset + run.start) * step, index: 0)
                 encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)

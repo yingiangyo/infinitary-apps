@@ -20,7 +20,7 @@ final class CharacterFrameMetrics: @unchecked Sendable {
         let work: Double
         let mode: String
         let heat: Double
-        let rotation: Double
+        let clock: Double
     }
     private let lock = NSLock()
     private var source: String?
@@ -31,11 +31,11 @@ final class CharacterFrameMetrics: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         frames = []; self.source = source; self.drawing = drawing
     }
-    func record(start: Double, source: String, mode: String, heat: Double, rotation: Double, drawing: Drawing = .character) {
+    func record(start: Double, source: String, mode: String, heat: Double, clock: Double, drawing: Drawing = .character) {
         let end = ProcessInfo.processInfo.systemUptime
         lock.lock(); defer { lock.unlock() }
         if self.source == source && self.drawing == drawing {
-            frames.append(Frame(timestamp: start, work: end - start, mode: mode, heat: heat, rotation: rotation))
+            frames.append(Frame(timestamp: start, work: end - start, mode: mode, heat: heat, clock: clock))
         }
     }
     /// How many frames the named drawing has recorded since `start`, without ending the reading.

@@ -15,8 +15,8 @@ describe("reply emotes", () => {
         expect(f.sy, `${emote} sy at ${et}`).toBeCloseTo(1, 3);
         expect(f.lid, `${emote} lid at ${et}`).toBeCloseTo(0, 3);
         expect(f.happy, `${emote} happy at ${et}`).toBeLessThan(0.5);
-        // The salute's snap lands a whole quarter turn, which maps the
-        // tesseract onto itself; anything else would jump at the end.
+        // The salute's snap lands a whole quarter turn, which mapped the
+        // old body onto itself; anything else would jump at the end.
         const quarter = Math.PI / 2;
         const rest = ((f.spin % quarter) + quarter) % quarter;
         expect(Math.min(rest, quarter - rest), `${emote} spin at ${et}`).toBeCloseTo(0, 3);

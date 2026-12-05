@@ -54,7 +54,7 @@ When a member of the first orbit leaves while it is below its seats, the oldest 
 No member changes orbit except by that refill; fast threshold bounces do not reverse the move.
 The member's plane projection follows a spring, like its existing angle and radius; reduced motion settles it immediately.
 Reports, steers, launch trails and first mate cues use the same projected path as the member; home/away departures, failure nudges and working/idle colors are retained.
-Crowded glyphs use the approved roughly 25-pixel base; idle crew retain the slow spin and cool light rather than moving beyond the outer canvas boundary.
+Crowded glyphs use the approved roughly 25-pixel base; idle crew retain their cool light rather than moving beyond the outer canvas boundary.
 The far/near canvases also draw members in depth order within each layer.
 At the minimum window height the crowded formation scales uniformly to fit above the activity line and input, preserving the angles and relative radii; explicit historical ring mode stays at its original scale.
 The fit remains responsive with reduced motion enabled.
@@ -126,7 +126,7 @@ Nor does a supernova's kick reach a remote cluster ("The supernova" below), nor 
 The core creates a placed task's row with its computer in the same write (`CreateTaskInput.deviceId`), so the row's first `task_changed` already carries `executionDeviceId` and the crewmate spawns on its own cluster.
 A placement that still arrives after the spawn - an older home, or a moved task - takes the crewmate off the orbit it was on at once (`CrewOrbit.discard`: no departure, and no settled snap of the others, who re-space on their springs) and spawns it on the right one, still as a spark if it was one.
 
-The existing painter, solids, working/idle colors, review cues, request flickers, summaries and task-record interactions remain the owners.
+The existing painter, cubs, working/idle colors, review cues, request flickers, summaries and task-record interactions remain the owners.
 Spawns, reports, steers and home departures connect to the one first mate, not to a remote invisible character.
 
 `ComputerOrbits` (`character/crew/computers.ts`) retains the original home orbit and adds remote adaptive orbits behind the existing `CrewOrbit` painter.
@@ -136,7 +136,7 @@ The task board and `task_changed` carry `executionDeviceId`, the task's actual e
 Names and the project's current Runs on never determine identity.
 A paired view of an older home that has not published placement keeps the existing stage rather than inventing groups; clustering begins once the home supplies those facts.
 An unreachable peer remains configured, so it never collapses a multi-computer scene into the single-computer path.
-Its last painted crew positions and spin freeze, with cool dim solids and a line under its name; current activity, packets and animated review cues are not guessed.
+Its last painted crew positions freeze, with cool dim cubs and a line under its name; current activity, packets and animated review cues are not guessed.
 That line says why it is away with the word Devices uses (`awayWord`, `docs/devices.md` "Updating"): Updating while its update is followed, Connecting while its connection is being made, both in the name's quiet color, and Out of reach in the warning color otherwise (`tests/browser/crew-remote-away.test.tsx`).
 A removed computer that still owns active work keeps an unavailable cluster until those tasks leave.
 
@@ -194,7 +194,7 @@ A host-commissioned review task identifies the builder through its fixed parent 
 The task board and `task_changed` stream carry that typed `reviewOf` id; an ordinary child cannot trigger the cue.
 While the review task remains active (including an idle reviewer awaiting a re-review), the reviewer crewmate itself circles the builder it reviews, on the same circle a waiting crewmate uses ("Waiting on another crewmate" below): 64 scene pixels, 24 degrees per second, spanned by the builder's radial spoke and its main plane's normal.
 Besides the reviewer's own arrow (below), nothing else is drawn around the builder; the review has no electrons.
-The reviewer keeps its own solid, label, working/idle color and logical orbit membership, but reserves no angular space on the main orbit while circling.
+The reviewer keeps its own cub, label, working/idle color and logical orbit membership, but reserves no angular space on the main orbit while circling.
 The circle ends as soon as the review closes or the builder departs.
 Closing the review closes the reviewer's task, so the reviewer takes its existing departure.
 Its offset eases out on the springs over the fall, so it leaves from the seat it was drawn at and glides to its normal path; reduced motion settles at once.
@@ -238,7 +238,7 @@ A ring's radius is at least 40 px, wide enough for 30 px of arc a part, and a se
 A remote computer's group draws at half the scene's size with its glyphs at nearly full size, so its layout asks for the same room on screen.
 The rings keep their full size wherever the mark rides, so a part may pass beyond the window's edge or over another computer's crew.
 A part on the near half of its ring draws in front of the mark and its line brighter, 0.3 against 0.13 in the quiet color, 1 px.
-A live part's crewmate keeps its spark, solid, heat, label, summary and departure; once it has arrived it glides to its place on the springs a waiting crewmate's circle uses, without reserving angular space on the main orbit.
+A live part's crewmate keeps its spark, cub, heat, label, summary and departure; once it has arrived it glides to its place on the springs a waiting crewmate's circle uses, without reserving angular space on the main orbit.
 A seated part never circles a blocker, and every wait arrow it has stays, to another part or a task outside its parent, so the arrows into a busy blocker count every live waiter.
 
 The gem is the high tier's icosahedron, 10 px, turning half a radian a second inside the mark.
@@ -256,21 +256,22 @@ The near crew canvas publishes each program's ring count and gem share as `data-
 `constellation.test.ts` checks the program read from a board, the rings and their room between crewmates, the seats, the packets, the gem, the fold home, the settled frame and the summary's counts; `computers.test.ts` checks a mark on each of two computers with only its own crewmates and the whole program's gem, a mark kept between stages, and pointing at either copy; `tests/e2e/program-constellation.spec.ts` seeds a review program beside an umbrella task that draws none, reads its ring and gem off the painted stage, and reads a part's Part of row and the mark's own summary with its counts and running keys, and `tests/e2e/crew-board-delta.spec.ts` links two running parts above the delta trigger and reads the arrow between them.
 The phone's `PhoneSceneRosterTests` compares each running part's place on the ring to the desktop's `layoutProgram`.
 
-## Tier solids
+## The cub
 
-Each crewmate's solid is the intelligence slot it is served on (captain's board verdict, 2026-09-23; rules in the design skill's `components/mate/Crewmate.prompt.md`):
-
-| Slot | Solid | Corners | Wires |
-| --- | --- | ---: | ---: |
-| low | tetrahedron | 4 | 6 |
-| medium | octahedron | 6 | 12 |
-| high | icosahedron | 12 | 30 |
-| premium | geodesic sphere (the icosahedron, each face split in four) | 42 | 120 |
-
-Every solid is inscribed in the same sphere, so the glyph size, the ring, the planes and every motion are unchanged; denser solids draw finer.
-The slot is `TaskView.tier` - the newest routing decision's `served` slot (the asked slot on a row routed before `served` was recorded) - and rides `task_changed` so a re-route moves the solid live.
-A crewmate whose slot is unknown (it never routed) is the tetrahedron, pixel-identical to the pre-tier crewmate.
-The flicker, the filament tick and reduced motion apply to every solid's own wires; `crewmate.ts` owns the geometry (`TIER_SOLIDS`).
+Each crewmate is a small tiger cub: the first mate's own tiger redrawn for a face a dozen to forty pixels across (`tiger/cub.ts`, drawn by `drawCub` in `tiger/tigerPath.ts`), small and still, with its eyes cut out in the stage's background.
+At that size the tiger's notches, nose and eyes close up into a blot, so the cub keeps the tiger's outer outline with the brow closed between the inner ear tips (`cubFace`), leaves out the nose, and draws the tiger's own eyes `CUB.eye` (1.55) times larger.
+The face takes the crewmate's color, the working and idle colors the stage already uses, fades while the crewmate is idle and dims toward the far side of the orbit; its eyes narrow to half as it works (a lid of `0.32` of the working share, on the same blend as its color), and a banked wait keeps them open.
+It unfolds from a point when it arrives and folds back when it leaves, so every orbit number is unchanged: the glyph size, the ring, the planes and every motion.
+The captain's board verdict of 2026-09-23 gave each crewmate the solid of its intelligence slot, from a tetrahedron to a geodesic sphere; the cub keeps that verdict's reading at a glance with one face and two cues, both from `CUB_TIERS` in `crew/crewmate.ts`: each stronger slot is one step bigger (low 0.86, medium 1, high 1.14, premium 1.3 of the glyph) and carries one more bar across its brow mark (one to four), so the count is what a person reads and the size backs it up across the room.
+The brow mark is the tiger's own, traced from the run of its outline that the cub's closed brow covers (`CUB.mark`, `cubMark`), and cut out in the stage's background at full strength, as the eyes are.
+Its four bars, top to bottom, are each one of the tiger's two real crossbars at its own length, thickness and lean, thick at the stroke and thin at the tips; the top bar is the longest, each one under it shorter and thinner, at gaps that are not quite even.
+A slot shows the bars from the top, so each slot's mark is the start of the next one's.
+The stroke is the tiger's own stroke: it starts at least a pixel under the brow, so the outline and its ring stay whole, and at every slot runs `tail` past that slot's last bar, never less than two device pixels, to its tapered point.
+Each bar sits on a whole device pixel, is at least a pixel thick where it crosses the stroke and keeps at least `room` (1.25 px) of the face between it and the bar above, so on a small cub or a 1x screen the bars spread down the face rather than run together; the stroke is at least a pixel wide, and a face too small to hold the mark, still unfolding from a point, carries none.
+The slot is still `TaskView.tier`, the newest routing decision's `served` slot, and rides `task_changed`; a crewmate whose slot is unknown draws as a low one, and the slot also shows as the task's difficulty fact (`design/core/TaskFacts`).
+A cub's face is ringed in the stage's background color (`CUB_TIERS.ring`, 1.4 px per 30 px of glyph): a cub in the near layer passes in front of the first mate, which is the same color as the cub, and without the ring its cut-out eyes read as stray dots on the tiger and a cub over the tiger's ear as a mark on it, worst with about thirty crew in the light theme.
+The phone draws the same cub from the generated scene data (`cub` for the outline, the eyes and the brow mark, `cubTiers` for the sizes, the bar counts and the ring), and the Home Screen widget draws its outline and eyes from `GlanceTiger.generated.swift`.
+The flicker and reduced motion apply to the cub's light; `crewmate.ts` owns the drawing.
 
 ## Waiting on another crewmate
 
@@ -291,7 +292,7 @@ A missing blocker, or one with no crewmate yet (a queued task), is named in the 
 No crewmate is invented, and no one is moved onto another computer.
 Continuing, paused and unknown work keep their slots.
 The stage draws no words for a wait beneath a crewmate (captain, INF-38: "the center animation should be kept as clean as possible"): its task tile and its summary name the wait, and its Tasks row says `waiting` (the design skill's NowPanel, "Naming a wait").
-The solid, label, computer and logical orbit membership stay unchanged; angular spacing counts only occupants drawn on the main orbit.
+The cub, label, computer and logical orbit membership stay unchanged; angular spacing counts only occupants drawn on the main orbit.
 Clearing the wait removes the cue and inserts a visible seat in the widest gap on its original orbit; the existing springs glide the offset home.
 Reduced motion paints one settled frame.
 Inspecting a Tasks row does not pause the stage.
@@ -304,7 +305,7 @@ The Tasks gutter is specified in the design skill's NowPanel.
 ## The project focus
 
 While the window is focused on one project, or a pointer or the keyboard rests on a project's pill in the top bar's open row, every crewmate of another project drops to a quarter of its light (`OUT_OF_FOCUS_LIGHT`, the captain's staged level on INF-1091), and its model name and state word with it (`docs/project-focus.md`).
-A crewmate keeps its slot, plane, speed, colour and solid: nothing hides and nothing moves for the focus.
+A crewmate keeps its slot, plane, speed, colour and cub: nothing hides and nothing moves for the focus.
 The light eases over `--dur-med` each way and is a cut under reduced motion, where the stage repaints once for the change.
 A crewmate whose project the board does not name stays lit.
 While a crewmate's summary is open, from a pointer rest or its focused name, the stage lights that crewmate's project on every computer the same way, in place of the window's own light (INF-6951, `restedLight`); a program mark's summary lights its program's project.
@@ -318,7 +319,7 @@ The light is the last thing the orbit's frame passes through before it is painte
 - `orbitalPlanes.test.ts`: the staged two orbits' geometry and signed rates from the captain's settings, measured travel of rendered frames, the first orbit's growth a notch per arrival, its widening on the springs, depth/radius/bounds, the second orbit's opening at 25 and packing through 96, outward refills, the inner orbit's shrinking and closing, churn, stable survivors, packets/cues and reduced motion.
 - `tests/browser/crew-planes.test.tsx`: 48 idle crew seeded through the core's own task store, booted by a real core, at the smallest window: all on the stage, the crowded orbit inside the window and clear of the prompt as the crew are placed and once the planes have opened out, and a crewmate's summary still opens whole in the window.
   It reads the board the window's first read brings, with no push after it, so it fails if that read is dropped (INF-2526).
-- The `orbit`, `crewSignal`, painter/cue and crew ring browser tests exercise the unchanged lifecycle, commissioning, solids, posture and review cues.
+- The `orbit`, `crewSignal`, painter/cue and crew ring browser tests exercise the unchanged lifecycle, commissioning, cubs, posture and review cues.
   Each crew ring case in the browser layer (`tests/browser/crew-orbit-*.test.ts`, helpers in `tests/browser/crewOrbit.ts`) opens its own window on a fresh home with no crew, then replays the pushes the core sent as one idle crewmate went out and, for cancellation, as it was dropped (`crewStory`, `docs/testing.md` "The browser layer").
   Under reduced motion the arriving crewmate holds one still frame across 30 drawing frames.
   The display case stays a journey, `tests/e2e/crew-orbit.spec.ts`, since Chromium tells only a top-level page that the display density changed: it moves a reduced-motion ring to a display of twice the density and back with a device-metrics override, each layer keeps one backing pixel per device pixel, and the second visit shows the very picture of the first.
@@ -345,8 +346,8 @@ Paused/unknown postures stay cool; the Tasks dot's tooltip carries the reason.
 A background wait is working with a look of its own (captain's INF-676 direction A and INF-1777 plan): waiting on its checks (posture active, reason `checks`: a watched pull request's checks or a hand-started run), or on local work it left running (reason `job`: a host job, a heavy run on a computer, or the Claude client's background list).
 On the stage the crewmate stays counted among the working but banks: idle strength (0.6) and idle pace, no filament tick, no halo, sitting at the idle radius, inside a thin dashed cyan ring at 0.8 of the glyph, twelve dashes, whose brighter arc travels round at 1.6 radians a second, the fact strip's running-checks mark carried onto the stage.
 The dashes keep the ring apart from the beacon's full ring below.
-Its wires say where the wait is: ember for local work, because the crew is still somewhat active here, and blue for checks, because the wait is outside; local work outranks checks, as the posture already ranks it.
-It eases in and out on the working blend's own ease, the wires easing between the two colors while the ring stays, and heats back to full ember the moment a turn runs; reduced motion draws the dashed ring whole and still.
+Its face says where the wait is: ember for local work, because the crew is still somewhat active here, and blue for checks, because the wait is outside; local work outranks checks, as the posture already ranks it.
+It eases in and out on the working blend's own ease, the face easing between the two colors while the ring stays, and heats back to full ember the moment a turn runs; reduced motion draws the dashed ring whole and still.
 `WAIT_LIGHT` in `crewmate.ts` and `WAIT_ARC_RATE` in `orbit.ts` own the numbers, and `scripts/generate-phone-scene.ts` carries them to the phone's painter as `wait`.
 The shared mark draws it as a dot inside a dashed accent ring, the accent for checks and ember for local work, still reading `Working · Waiting for checks` or `Working · Background work continues`, and a checks row adds the dim word `checks`.
 `crewSignal.test.ts` and `crewmate.test.ts` check the stage look, `tests/e2e/task-wait-reason.spec.ts` reads the checks ring off the painted stage and the mark off the row and the record, `tests/e2e/work-posture.spec.ts` reads the background command's ember ring, and `PhoneSceneRosterTests` checks the phone's two waits.
@@ -354,7 +355,7 @@ Interrupted turns retain the danger dot unless continuing work is known.
 
 Waiting on the captain has a look of its own too, the beacon (captain's INF-1543 direction A, with the settings chosen in its preview).
 The one fact is the Tasks panel's: a crewmate whose task sits under Waiting on you (`nowGroupOf`), a ready decision, a required action or a put-aside card, wears it, whatever its posture says; on iPhone and iPad it is the phone's own Waiting on you group.
-The stage keeps it working or idle as its posture says and adds the row's ring: a thin accent circle at 0.9 of the glyph, 1.2 px, under a soft accent halo at 0.12 reaching 1.3 times the glyph, breathing once every 3.2 seconds between 0.25 and 0.85 of the accent with a 6% swell, its wires held at idle strength (0.55).
+The stage keeps it working or idle as its posture says and adds the row's ring: a thin accent circle at 0.9 of the glyph, 1.2 px, breathing once every 3.2 seconds between 0.25 and 0.85 of the accent with a 6% swell, its face held at idle strength (0.55).
 The breath starts at its faintest when the wait begins, so nothing flashes on; the blend eases in and out on the working blend's ease, and reduced motion draws the ring whole and still at mid light.
 `CAPTAIN_LIGHT` in `crewmate.ts` and `CAPTAIN_BREATH_MS` in `orbit.ts` own the numbers, and `scripts/generate-phone-scene.ts` carries them to the phone's painter (`PhoneCrewPainter.swift`) as `captain`.
 `crewSignal.test.ts` and `crewmate.test.ts` check the stage look, `tests/e2e/task-wait-reason.spec.ts` reads the ring's spread off the painted stage, and `PhoneSceneRosterTests` checks the phone's waiting crewmate and photographs its beacon in both themes.
@@ -398,7 +399,7 @@ Settings → Appearance → Crew model names is on by default, also on older ins
 Automatic orbit visibility never changes that stored choice.
 The switch takes effect at once and survives a restart with a fresh window profile; theme and wash writes preserve the choice.
 
-A crewmate's state word ("Working" while ember, "Idle" once cyan) is a second line on the same anchors, 4 px under the solid, drawn for someone new until each word has been seen in full (docs/first-launch.md "The crewmate's state words").
+A crewmate's state word ("Working" while ember, "Idle" once cyan) is a second line on the same anchors, 4 px under the cub, drawn for someone new until each word has been seen in full (docs/first-launch.md "The crewmate's state words").
 It reads these frames - only phase `orbiting` with the working blend settled - and follows every orbit, whether or not model names show.
 It hides with the character's frame behind cards, hides while its crewmate's summary is open, and never changes a color, a motion or a summary.
 
@@ -468,7 +469,7 @@ Once the record's read answers, the whole projection is that read's, the same on
 | TAGS | the tags the task carries, by name, wrapping, under Project; absent when it carries none (`docs/task-tags.md`) | `tasks.board` `tags` |
 | NOW | the crewmate's own newest doing - its own row, its newest action or its last sentence - and that doing's short age (`docs/task-record.md`, "The Now line") | `tasks.detail` `activityLog` and `said`, read only while that crewmate is pointed at, live while open |
 | MODEL (strip) | the full model display name, ending in an ellipsis before the row would wrap; absent before assignment | the one model-name lookup (`modelNames`, `src/shared/modelDisplayName.ts`) the labels, the record and the core's `ModelSlots.nameOf` use |
-| DIFFICULTY (strip) | how hard the task is, the level its routing asked for, as the `SlotBadge` Settings → Models draws it (Premium, Hard, Normal, Simple); the served level when the record cannot say; absent before routing | the routing decision's `asked` (`modelReason`), else `tasks.board` `tier`, the level the crewmate's solid shows |
+| DIFFICULTY (strip) | how hard the task is, the level its routing asked for, as the `SlotBadge` Settings → Models draws it (Premium, Hard, Normal, Simple); the served level when the record cannot say; absent before routing | the routing decision's `asked` (`modelReason`), else `tasks.board` `tier`, the level the crewmate's slot is served at |
 | PULL REQUEST, REVIEW (strip) | the pull request (or branch) by its label as plain text, then its checks as the merge card's dot and one state with how long they have run or took (`running for 11m`, `passed in 14m`), and on a second row a review's verdict; absent until the task has a change or a checks reading, except that a task with no change shows the newest run it started by hand and the app watched in a CHECKS cell (`docs/forge.md`, "The checks cell's time") | `tasks.board` `delivery`, the state through `currentCheckState` (`not read for this version` for a reading of an earlier version) |
 | Reasoning, footnote, check counts, watch schedules (record only) | the reasoning its session opened at, why it is lower than its level asks, every check state's count, a refusal's reason and each watch's next read; the summary never shows them (INF-2528) | `tasks.detail` `reasoning` (`docs/routing.md` "Reasoning effort"), `delivery`, `waits` |
 | Why this model (record only) | a disclosure under the strip: why that model was chosen, how the allowance decided and the ranked models; the summary never shows it (INF-1714) | `tasks.detail` `modelReason` and `modelChoice` (`docs/routing.md` "Why this model on the task record") |
@@ -574,7 +575,7 @@ The rush runs on stage time, so the pointer's slowdown and pause apply to it lik
 Reduced motion plays no black hole and no rush: the settled frame ignores the level.
 The near crew canvas publishes the travel speed as `data-crew-travel` (1 except during a rush), compare-before-write.
 
-`rush.test.ts` covers the schedule (ramp, hold, settle, a cut, a pinned clock, a new black hole mid-settle) and the streak's arc; `orbitalPlanes.test.ts` covers racing travel per orbit at ×36 on evenly spaced slots, the return to the normal pace, the spin share with an arrival unfolding on its usual schedule, streaks only while racing and behind the crewmate, and reduced motion; `crewmate.test.ts` the streak's paint under an unchanged solid; `computers.test.ts` the remote clusters' unchanged pace and absent streaks at the top of the rush.
+`rush.test.ts` covers the schedule (ramp, hold, settle, a cut, a pinned clock, a new black hole mid-settle) and the streak's arc; `orbitalPlanes.test.ts` covers racing travel per orbit at ×36 on evenly spaced slots, the return to the normal pace, the spin share with an arrival unfolding on its usual schedule, streaks only while racing and behind the crewmate, and reduced motion; `crewmate.test.ts` the streak's paint under an unchanged cub; `computers.test.ts` the remote clusters' unchanged pace and absent streaks at the top of the rush.
 
 ## The warps
 
@@ -629,8 +630,8 @@ A corner whose room runs out hands on to the lower right, then the upper right, 
 A hairline in the stars' own light joins neighbours in pin order within one corner, never across two.
 A star keeps its membership of its orbit, so the orbit's radius does not change, but it takes no seat: the seated crew re-space as if it had left, and make room again when it is unpinned.
 An arriving crewmate unfolds on its slot first and then rises to its star; a pinned crewmate eases there and back over about half a second, and a leaving one fades where it hangs.
-The glint is a soft glow one glyph out and four thin tapered rays behind the solid, the long pair 1.4 glyphs, in the crewmate's own light lifted a quarter toward white.
-It twinkles slowly from its own seed, and status keeps the solid's color and spin.
+The glint is four thin rays behind the cub, the long pair 1.4 glyphs, in the crewmate's own light lifted a quarter toward white.
+It twinkles slowly from its own seed, and status keeps the cub's color.
 A star sits a little in front of the orbit's middle, does not race in the rush, rides no warp and trails no streak.
 It neither circles nor is circled: a wait or review satellite of a star is drawn as an arrow, as on a constellation.
 A remote computer's cluster hangs its own stars inside its projection.

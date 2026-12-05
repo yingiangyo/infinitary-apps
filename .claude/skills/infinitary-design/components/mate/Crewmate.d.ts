@@ -1,6 +1,8 @@
 export interface CrewmateProps {
-  /** working = accent color, energetic spin; idle = dim, near-still. Rendered as a 3D tetrahedron — deliberately simpler than the Firstmate. */
+  /** working = ember with its eyes half closed; idle = ice cyan at a lower strength with its eyes open. Rendered as a still tiger cub — the first mate's own face redrawn small. */
   status?: "working" | "idle";
+  /** The slot the crewmate is served on: each stronger slot is one step bigger and carries one more bar across its brow mark (low 0.86 and one bar, medium 1 and two, high 1.14 and three, premium 1.3 and four). A crewmate whose slot is unknown is low. */
+  tier?: "low" | "medium" | "high" | "premium";
   /** Canvas size in px. Default 28. Crewmates stay small — never a focal point. */
   size?: number;
   style?: React.CSSProperties;

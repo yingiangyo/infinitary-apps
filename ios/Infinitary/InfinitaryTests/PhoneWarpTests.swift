@@ -59,6 +59,26 @@ import XCTest
         }
     }
 
+    /// The sphere's rim takes the tiger's points, the ones nearest the middle of its face first, and every one stands on it
+    /// while the sphere is open.
+    func testTheSphereTakesTheTigersPointsToItsRimInnerFirst() throws {
+        let c = 140.0, r = 280 * 0.27, base = CGPoint(x: c + 20, y: c - 12)
+        func rim(_ rank: Double, _ et: Double) -> (point: CGPoint, progress: Double)? {
+            CharacterWarp.sphereVertex(rank: rank, base: base, et: et, c: c, r: r, time: 1.5)
+        }
+        for rank in 0..<16 { XCTAssertNil(rim(Double(rank), 0), "rank \(rank) has not left before the sphere opens") }
+        XCTAssertNil(rim(0, 1))
+        let open = 0.45, radius = CharacterWarp.sphereRadius(open, r) * 1.02
+        for rank in 0..<16 {
+            let there = try XCTUnwrap(rim(Double(rank), open), "rank \(rank)")
+            XCTAssertEqual(hypot(there.point.x - c, there.point.y - c), radius, accuracy: 0.000001, "rank \(rank) stands on the rim")
+            XCTAssertEqual(there.progress, 1, accuracy: 0.000001)
+        }
+        let early = CharacterWarp.data.schedule["inAt"]! + 0.05
+        let inner = try XCTUnwrap(rim(0, early)), outer = rim(15, early)
+        XCTAssertGreaterThan(inner.progress, outer?.progress ?? 0, "the middle of the face goes first")
+    }
+
     /// INF-2039: the native scene check taps an orbiting crewmate where XCTest read it a moment before the touch lands.
     /// A warp speeds the home crew up until a trailing crewmate takes that point, so the check holds the tap until
     /// PhoneOrbitPace reads every home crewmate riding its orbit at its own pace. Read from the scene's own motion every

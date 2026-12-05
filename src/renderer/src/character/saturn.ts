@@ -1,5 +1,5 @@
 import { clamp01, easeInOut, TAU } from "./face";
-import { mixRgb, rgba, type SkyColors, type SkyDots, type SkyPt, WHITE } from "./sky";
+import { rgba, type SkyColors, type SkyDots, type SkyPt } from "./sky";
 
 // Saturn: the listening form's two hexagons become the ring system - the
 // outer hexagon the A ring, the inner one the B ring, with the Cassini
@@ -128,9 +128,9 @@ function drawRings(env: SaturnEnv, near: boolean, e: number): void {
   const a0 = near ? Math.PI : 0;
   const a1 = near ? TAU : Math.PI;
   const SEG = 40;
-  ctx.lineWidth = Math.max(1, env.size * 0.004);
+  ctx.lineWidth = (1.3 * env.size) / 280;
   for (const [r, alpha] of SATURN.streamlines) {
-    ctx.strokeStyle = rgba(mixRgb(colors.acc, WHITE, 0.25), alpha * e * colors.boost);
+    ctx.strokeStyle = rgba(colors.acc, alpha * e * colors.boost);
     ctx.beginPath();
     for (let s = 0; s <= SEG; s++) {
       saturnPoint(r, a0 + ((a1 - a0) * s) / SEG, c, R, tmp);
@@ -143,7 +143,7 @@ function drawRings(env: SaturnEnv, near: boolean, e: number): void {
 
 /**
  * Painted BEFORE the crisp geometry: the far half of the rings, then the
- * globe - the app background swallowing them, a soft limb, two cloud belts
+ * globe - the app background swallowing them, a thin rim, two cloud belts
  * and the ring shadow - so the wires and dots in front of the globe really
  * are in front of it.
  */
@@ -158,21 +158,14 @@ export function drawSaturnUnder(env: SaturnEnv): void {
   ctx.beginPath();
   ctx.arc(c, c, gr, 0, TAU);
   ctx.fill();
-  const limb = ctx.createRadialGradient(c, c, gr * 0.55, c, c, gr);
-  limb.addColorStop(0, rgba(colors.acc, 0));
-  limb.addColorStop(1, rgba(colors.acc, 0.16 * e * colors.boost));
-  ctx.fillStyle = limb;
-  ctx.beginPath();
-  ctx.arc(c, c, gr, 0, TAU);
-  ctx.fill();
-  ctx.strokeStyle = rgba(mixRgb(colors.acc, colors.dim, 0.35), 0.7 * e * colors.boost);
-  ctx.lineWidth = Math.max(1.2, env.size * 0.0046);
+  ctx.strokeStyle = rgba(colors.acc, 0.8 * e * colors.boost);
+  ctx.lineWidth = (1.3 * env.size) / 280;
   ctx.beginPath();
   ctx.arc(c, c, gr, 0, TAU);
   ctx.stroke();
   // Two cloud belts, curving with the globe.
   ctx.strokeStyle = rgba(colors.dim, 0.5 * e * colors.boost);
-  ctx.lineWidth = Math.max(1, env.size * 0.0036);
+  ctx.lineWidth = (1.3 * env.size) / 280;
   ctx.beginPath();
   ctx.ellipse(c, c - gr * 0.38, gr * 0.92, gr * 0.16, SATURN.tilt, Math.PI * 1.1, Math.PI * 1.9);
   ctx.stroke();

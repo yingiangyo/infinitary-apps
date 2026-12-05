@@ -236,8 +236,7 @@ export function drawCrystalUnder(env: CrEnv): void {
     ctx.moveTo(P[0], P[1]);
     ctx.lineTo(Q[0], Q[1]);
     ctx.stroke();
-    // The band: short segments lit by their height along the axis, a soft
-    // wide stroke under a bright core.
+    // The band: short segments lit by their height along the axis.
     for (let s = 0; s < SEGMENTS; s++) {
       const u0 = s / SEGMENTS;
       const u1 = (s + 1) / SEGMENTS;
@@ -252,12 +251,6 @@ export function drawCrystalUnder(env: CrEnv): void {
       const y0 = P[1] + (Q[1] - P[1]) * u0;
       const x1 = P[0] + (Q[0] - P[0]) * u1;
       const y1 = P[1] + (Q[1] - P[1]) * u1;
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = rgbaOf(colors.cool, Math.min(1, a * 0.35));
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.lineTo(x1, y1);
-      ctx.stroke();
       ctx.lineWidth = 1.3;
       ctx.strokeStyle = rgbaOf(colors.coolCore, Math.min(1, a));
       ctx.beginPath();

@@ -305,7 +305,7 @@ final class PhoneSceneMotion: @unchecked Sendable {
         var orbit: PhoneSceneRoster.Orbit?
         /// The group it sits in (`PhoneSceneRoster.groupID`): `home` is the first mate's own ring.
         var group = "home"
-        var depth = 0.5, spin = 0.0, alpha = 1.0, unfold = 1.0, work = 0.0, flicker = 0.0, nudge = 0.0
+        var depth = 0.5, alpha = 1.0, unfold = 1.0, work = 0.0, flicker = 0.0, nudge = 0.0
         var unknown = false, programPart = false
         /// A background wait's eased blend (banked, inside the dashed wait ring) and the share of it that is local work (ember wires).
         var wait = 0.0, job = 0.0
@@ -546,7 +546,7 @@ final class PhoneSceneMotion: @unchecked Sendable {
                 // A background wait keeps it working at an idle pace, banked, as on the desktop.
                 let wait = unknown ? nil : PhoneSceneRoster.wait(task), hot = !unknown && wait == nil && PhoneSceneRoster.working(task)
                 target[task.id] = Glyph(task: task, point: point, center: center, orbit: place, group: computer.id, depth: depth,
-                    spin: localTime * (hot ? 1.6 : 0.35), work: hot ? 1 : 0,
+                    work: hot ? 1 : 0,
                     unknown: unknown, programPart: computer.programParts.contains(task.id),
                     wait: wait == nil ? 0 : 1, job: wait == "job" ? 1 : 0,
                     batch: wait == "batch" || wait == "batch-running", batchRunning: wait == "batch-running",
@@ -569,8 +569,7 @@ final class PhoneSceneMotion: @unchecked Sendable {
                 // Shift by the center's own move, so an unmoved computer leaves the frozen point exact.
                 next.point = CGPoint(x: member.glyph.point.x + (glyph.center.x - member.glyph.center.x),
                                      y: member.glyph.point.y + (glyph.center.y - member.glyph.center.y))
-                next.spin = member.glyph.spin
-            } else if !initial && !settled { next.spin = member.glyph.spin + dt * (glyph.work > 0 ? 1.6 : 0.35) }
+            }
             next.work = member.glyph.work + (glyph.work - member.glyph.work) * eased
             next.wait = member.glyph.wait + (glyph.wait - member.glyph.wait) * eased
             // The wires' color only moves while it waits, so a wait ending keeps its hue as the ring fades.

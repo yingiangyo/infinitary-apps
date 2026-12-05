@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "tiger-breaks-and-eclipse",
+      "kind": "improvement",
+      "title": "The supernova and Algol tricks star the tiger itself",
+      "body": "Two of the first mate's tricks are redrawn. In the supernova the tiger braces, goes dark for a beat and breaks into pieces of itself that fly apart, while its eyes stay behind and look around until the pieces fall home. In Algol a dark disk comes round from behind the tiger and crosses its face, the tiger dims, and its eyes stay lit on the disk, with one wink at the middle of the eclipse. With reduced motion on, the tiger holds still. iPhone and iPad draw the same.",
+      "area": "firstmate",
+      "picture": {
+        "dark": "tiger-breaks-and-eclipse-dark.webp",
+        "light": "tiger-breaks-and-eclipse-light.webp",
+        "alt": "The first mate's tiger face broken into wedge-shaped pieces flying apart, its two eyes left in the middle, with thin sparks around it"
+      },
+      "noDocsSite": "No page describes how the first mate's tricks look; the first mate page only says it is drawn in the middle of the window.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

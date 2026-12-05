@@ -193,6 +193,16 @@ fragment float4 penLayerFragment(PenFragmentIn in [[stage_in]],
     return layer.sample(linear, in.st * i.geo0.xy) * i.paint.z;
 }
 
+/// A mask's coverage tinted by the instance's colour, sampled trilinearly so a mask drawn far smaller than its size does not shimmer.
+fragment float4 penMaskFragment(PenFragmentIn in [[stage_in]],
+                                const device PenInstance *instances [[buffer(0)]],
+                                texture2d<float> mask [[texture(0)]]) {
+    constexpr sampler trilinear(filter::linear, mip_filter::linear, address::clamp_to_edge);
+    PenInstance i = instances[in.instance];
+    float alpha = clamp(i.color0.a, 0.0, 1.0) * mask.sample(trilinear, in.st).r * i.paint.z;
+    return float4(clamp(i.color0.rgb, 0.0, 1.0) * alpha, alpha);
+}
+
 struct PenBlurIn { float4 position [[position]]; };
 
 vertex PenBlurIn penBlurVertex(uint vid [[vertex_id]]) {

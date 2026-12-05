@@ -1,157 +1,271 @@
 import SwiftUI
 
-/// The desktop sky figures, expressed in native paths. Layout and physical-looking proportions come
-/// from the generated catalog; all motion uses the scene's elapsed time, never frame counts.
+/// The tiger's sixteen points (`TigerPose.moves.landings`) where its body has them this frame, which every figure takes
+/// somewhere (firstmatePainter.ts): `gone` is how far a point has left the face for a figure, `storm` how far the storm
+/// has taken it, and `scale`, `fade` and `white` how the dot that marks a point away is sized, dimmed and lit.
+struct TigerPoints {
+    var at: [CGPoint]
+    var gone = [Double](repeating: 0, count: 16)
+    var storm = [Double](repeating: 0, count: 16)
+    var scale = [Double](repeating: 1, count: 16)
+    var fade = [Double](repeating: 1, count: 16)
+    var white = [Double](repeating: 0, count: 16)
+
+    init(at: [CGPoint]) { self.at = at }
+
+    /// How far the points have gone from the face on average, 0 to 1.
+    var away: Double { max(gone.reduce(0, +), storm.reduce(0, +)) / 16 }
+}
+
+/// The sky fidgets, Orion, the Big Dipper, Saturn, a spiral galaxy and Algol (sky.ts, constellations.ts, saturn.ts,
+/// galaxy.ts and algol.ts), drawn round the tiger. Each but Algol takes the tiger's points onto its figure by the one
+/// envelope, leaves the face as it is, and draws its lines and solids behind or in front of it in the face's colour and
+/// no other. Algol passes a dark disk in front of the tiger, whose eyes stay lit on it.
+/// All motion runs on the scene's elapsed time, never frame counts.
 enum CharacterSky {
-    static let rings = [[0, 1, 5, 4, 12, 8], [9, 11, 10, 14, 15, 13], [2, 3, 7, 6]]
-    static let winding = rings[2] + rings[0] + rings[1]
-    /// Each vertex's place in the winding, inner square first.
-    static let windingRank = (0..<16).map { winding.firstIndex(of: $0)! }
-    static func envelope(_ pose: CharacterPose) -> Double {
-        pose.mode == .fidget ? band(pose.progress, 0.05, 0.25, 0.8, 0.17) : 0
+    typealias RGB = CharacterPainter.RGB
+
+    /// The wind-up, hold and unwind every sky fidget shares with the black hole.
+    static func envelope(_ et: Double) -> Double { band(et, 0.05, 0.25, 0.8, 0.17) }
+
+    /// The three groups the figures lay the points in: the outer six, the middle six and the inner four.
+    static let rings = [Array(10..<16), Array(4..<10), Array(0..<4)]
+
+    /// What a figure's lines are drawn with: the face's colour, the dimmer one for structure behind, the page's for
+    /// solids, and the one hairline weight, 1.3 points on a canvas 280 across.
+    struct Ink {
+        let acc, dim, bg: RGB
+        let size: Double
+        var hair: Double { 1.3 * size / 280 }
+        func line(_ color: RGB, _ alpha: Double) -> ScenePen.Shading { .color(color.color(max(0, min(1, alpha)))) }
     }
-    static func twinkle(_ t: Double) -> Double { sin(t * 1.7) * 0.5 + sin(t * 2.9 + 1.3) * 0.3 + sin(t * 4.7 + 4.1) * 0.2 }
-    static func tilted(_ x: Double, _ y: Double, _ tilt: Double, _ c: Double) -> CGPoint {
+
+    private static func circle(_ x: Double, _ y: Double, _ r: Double) -> Path { Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)) }
+    private static func tilted(_ x: Double, _ y: Double, _ tilt: Double, _ c: Double) -> CGPoint {
         CGPoint(x: c + x * cos(tilt) - y * sin(tilt), y: c + x * sin(tilt) + y * cos(tilt))
     }
-    static func saturn(_ radius: Double, _ angle: Double, _ c: Double, _ r: Double) -> CGPoint {
-        let data = CharacterCatalog.shared.saturn
-        return tilted(cos(angle) * radius * r, -sin(angle) * radius * r * data.q, data.tilt, c)
+    /// An arc of an ellipse turned by `turn`, from angle `from` to `to`, as canvas draws it.
+    static func arc(_ center: CGPoint, _ rx: Double, _ ry: Double, turn: Double, from: Double, to: Double) -> Path {
+        polyline(40) { u in
+            let angle = from + (to - from) * u, x = cos(angle) * rx, y = sin(angle) * ry
+            return CGPoint(x: center.x + x * cos(turn) - y * sin(turn), y: center.y + x * sin(turn) + y * cos(turn))
+        }
     }
-    static func galaxy(_ arm: Int, _ angle: Double, _ time: Double, _ c: Double, _ r: Double) -> CGPoint {
-        let g = CharacterCatalog.shared.galaxy, radius = r * g["r0"]! * exp(g["pitch"]! * angle)
-        let a = angle + time * g["spin"]! + Double(arm) * .pi
+
+    // MARK: constellations
+
+    /// Each point's place in a constellation's settling order, 0 first.
+    private static let settling: [String: [Int]] = CharacterCatalog.shared.constellations.mapValues { con in
+        var rank = [Int](repeating: 0, count: 16)
+        for (place, point) in con.order.enumerated() { rank[point] = place }
+        return rank
+    }
+    static func constellation(_ variant: CharacterMachine.Fidget?) -> CharacterCatalog.Constellation? {
+        variant.flatMap { CharacterCatalog.shared.constellations[$0.rawValue] }
+    }
+    private static func star(_ con: CharacterCatalog.Constellation, _ index: Int, c: Double, r: Double) -> CGPoint {
+        let star = con.stars[index]
+        return CGPoint(x: c + (star.x * con.scale + con.offset[0]) * r, y: c + (star.y * con.scale + con.offset[1]) * r)
+    }
+
+    /// The points settling onto the figure's stars by the envelope `k`, staggered by rank, each on a small arc that
+    /// alternates sides, and sized, twinkled and lit as its star is.
+    static func place(_ variant: CharacterMachine.Fidget, _ con: CharacterCatalog.Constellation, k: Double, points: inout TigerPoints, c: Double, r: Double, time: Double) {
+        guard k > 0.001, let rank = settling[variant.rawValue] else { return }
+        for i in 0..<16 {
+            let blend = easeInOut(clamp01(k * 1.6 - Double(rank[i]) / 15 * 0.6))
+            points.gone[i] = blend
+            guard blend > 0 else { continue }
+            let slot = con.slots[i], star = con.stars[slot], to = Self.star(con, slot, c: c, r: r), from = points.at[i]
+            let dx = to.x - from.x, dy = to.y - from.y, bulge = sin(blend * .pi) * 0.14 * (i & 1 == 1 ? 1 : -1)
+            points.at[i] = CGPoint(x: from.x + dx * blend - dy * bulge, y: from.y + dy * blend + dx * bulge)
+            points.scale[i] *= 1 + (max(0.55, 1.5 - 0.22 * star.mag) - 1) * blend
+            points.fade[i] *= 1 + 0.18 * twinkle(time * 5 + Double(slot) * 2.3) * blend
+            if star.white == true { points.white[i] = 0.85 * blend } else if star.nebula == true { points.white[i] = 0.35 * blend }
+        }
+    }
+
+    /// The stick figure tracing itself line by line once the stars are placed, and a ring where a nebula sits.
+    static func drawConstellation(_ con: CharacterCatalog.Constellation, k: Double, et: Double, c: Double, r: Double, ink: Ink, in context: inout ScenePen) {
+        guard k > 0.02 else { return }
+        let formed = clamp01((k - 0.85) / 0.15)
+        guard formed > 0 else { return }
+        for (index, edge) in con.lines.enumerated() {
+            let grow = clamp01((et - 0.27 - Double(index) * 0.022) / 0.12) * formed
+            guard grow > 0 else { continue }
+            let a = star(con, edge[0], c: c, r: r), b = star(con, edge[1], c: c, r: r)
+            context.stroke(Path { $0.move(to: a); $0.addLine(to: CGPoint(x: a.x + (b.x - a.x) * grow, y: a.y + (b.y - a.y) * grow)) },
+                           with: ink.line(ink.acc, 0.62 * grow), style: StrokeStyle(lineWidth: ink.hair, lineCap: .round))
+        }
+        for (index, star) in con.stars.enumerated() where star.nebula == true {
+            let at = Self.star(con, index, c: c, r: r)
+            context.stroke(circle(at.x, at.y, r * 0.12), with: ink.line(ink.acc, 0.45 * formed), lineWidth: ink.hair)
+        }
+    }
+
+    // MARK: Saturn
+
+    private static var saturn: CharacterCatalog.Saturn { CharacterCatalog.shared.saturn }
+
+    /// A point of the ring plane at radius `radius` (in R) and azimuth `angle`, on the canvas.
+    static func saturnPoint(_ radius: Double, _ angle: Double, c: Double, r: Double) -> CGPoint {
+        tilted(cos(angle) * radius * r, sin(angle) * radius * r * saturn.q, saturn.tilt, c)
+    }
+
+    /// The outer ring of points the A ring, the middle the B ring with the Cassini division between, and the inner four
+    /// the globe's cloud belt. The far half of a ring passes behind the globe and a point there fades out.
+    static func place(saturn k: Double, points: inout TigerPoints, c: Double, r: Double, time: Double) {
+        guard k > 0.001 else { return }
+        let data = saturn, e = easeInOut(clamp01(k))
+        for (group, indices) in rings.enumerated() {
+            let radius = group == 0 ? data.ringA : group == 1 ? data.ringB : data.globe * 0.97
+            let speed = group == 0 ? data.spinA : group == 1 ? data.spinB : data.spinBelt
+            for (slot, i) in indices.enumerated() {
+                let angle = time * speed + (Double(slot) + (group == 1 ? 0.5 : 0)) / Double(indices.count) * 2 * .pi
+                let to = saturnPoint(radius, angle, c: c, r: r), from = points.at[i]
+                points.gone[i] = e
+                points.at[i] = CGPoint(x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e)
+                if sin(angle) < 0 && (group == 2 || hypot(to.x - c, to.y - c) < data.globe * r * 0.98) { points.fade[i] *= 1 - e * 0.92 }
+            }
+        }
+    }
+
+    private static func drawRings(near: Bool, e: Double, c: Double, r: Double, ink: Ink, in context: inout ScenePen) {
+        for line in saturn.streamlines {
+            context.stroke(polyline(40) { saturnPoint(line[0], (near ? .pi : 0) + $0 * .pi, c: c, r: r) },
+                           with: ink.line(ink.acc, line[1] * e), lineWidth: ink.hair)
+        }
+    }
+
+    /// Behind the tiger: the far half of the rings, then the globe, the page's colour swallowing them, with a rim and two
+    /// cloud belts, so what stands in front of it really does.
+    static func drawSaturnUnder(k: Double, c: Double, r: Double, ink: Ink, in context: inout ScenePen) {
+        let e = easeInOut(clamp01(k))
+        guard e > 0.01 else { return }
+        drawRings(near: false, e: e, c: c, r: r, ink: ink, in: &context)
+        let globe = saturn.globe * r
+        context.fill(circle(c, c, globe), with: ink.line(ink.bg, 0.94 * e))
+        context.stroke(circle(c, c, globe), with: ink.line(ink.acc, 0.8 * e), lineWidth: ink.hair)
+        context.stroke(arc(CGPoint(x: c, y: c - globe * 0.38), globe * 0.92, globe * 0.16, turn: saturn.tilt, from: .pi * 1.1, to: .pi * 1.9),
+                       with: ink.line(ink.dim, 0.5 * e), lineWidth: ink.hair)
+        context.stroke(arc(CGPoint(x: c, y: c + globe * 0.42), globe * 0.9, globe * 0.16, turn: saturn.tilt, from: .pi * 0.1, to: .pi * 0.9),
+                       with: ink.line(ink.dim, 0.5 * e), lineWidth: ink.hair)
+    }
+
+    /// In front of the tiger: the near half of the rings.
+    static func drawSaturnOver(k: Double, c: Double, r: Double, ink: Ink, in context: inout ScenePen) {
+        let e = easeInOut(clamp01(k))
+        guard e > 0.01 else { return }
+        drawRings(near: true, e: e, c: c, r: r, ink: ink, in: &context)
+    }
+
+    // MARK: the galaxy
+
+    private static var galaxy: [String: Double] { CharacterCatalog.shared.galaxy }
+    /// How far the galaxy half closes the tiger's eyes while it holds.
+    static var galaxyLid: Double { galaxy["lid"]! }
+
+    /// A point of arm `arm` (0 or 1, half a turn apart) at azimuth `angle` along the spiral, the disc turned by `spin`.
+    static func galaxyPoint(arm: Int, _ angle: Double, spin: Double, c: Double, r: Double) -> CGPoint {
+        let g = galaxy, radius = r * g["r0"]! * exp(g["pitch"]! * angle), a = angle + spin + Double(arm) * .pi
         return tilted(cos(a) * radius, sin(a) * radius * g["q"]!, g["tilt"]!, c)
     }
-    static func lensed(_ rho: Double, _ angle: Double, _ c: Double, _ r: Double) -> CGPoint {
-        let s = sin(angle), x = rho * cos(angle), flat = rho * 0.3 * s, lift = 1.28 * r * 0.5 * s
-        return CGPoint(x: c + x * (s > 0 ? 1 - 0.42 * s : 1), y: c - (s > 0 ? hypot(flat, lift) : flat))
-    }
-    struct Placed {
-        var point: CGPoint
-        var progress = 0.0, white = 0.0
-        var scale = 1.0, fade = 1.0
-        var w: Double?
-    }
-    static func place(_ index: Int, base: CGPoint, pose: CharacterPose, c: Double, r: Double) -> Placed {
-        var placed = Placed(point: base)
-        let k = envelope(pose), time = pose.milliseconds / 1000
-        guard k > 0.001, let variant = pose.variant else { return placed }
-        if let con = CharacterCatalog.shared.constellations[variant.rawValue] {
-            let rank = Double(con.order.firstIndex(of: index) ?? 0) / 15
-            let blend = easeInOut(clamp01(k * 1.6 - rank * 0.6)), si = con.slots[index], star = con.stars[si]
-            let dx = c + (star.x * con.scale + con.offset[0]) * r - base.x
-            let dy = c + (star.y * con.scale + con.offset[1]) * r - base.y
-            let bulge = sin(blend * .pi) * 0.14 * (index & 1 == 1 ? 1.0 : -1.0)
-            placed.point = CGPoint(x: base.x + dx * blend - dy * bulge, y: base.y + dy * blend + dx * bulge)
-            placed.progress = blend; placed.w = 0.7
-            placed.scale = 1 + (max(0.55, 1.5 - 0.22 * star.mag) - 1) * blend
-            placed.fade = 1 + 0.18 * twinkle(time * 5 + Double(si) * 2.3) * blend
-            placed.white = (star.white == true ? 0.85 : star.nebula == true ? 0.35 : 0) * blend
-        } else if variant == .saturn {
-            let data = CharacterCatalog.shared.saturn, ring = rings.firstIndex { $0.contains(index) }!
-            let slot = rings[ring].firstIndex(of: index)!, n = Double(rings[ring].count)
-            let radius = ring == 0 ? data.ringA : ring == 1 ? data.ringB : data.globe * 0.97
-            let speed = ring == 0 ? data.spinA : ring == 1 ? data.spinB : data.spinBelt
-            let angle = time * speed + (Double(slot) + (ring == 1 ? 0.5 : 0)) / n * 2 * .pi
-            let point = saturn(radius, angle, c, r), blend = easeInOut(clamp01(k)), near = sin(angle) < 0
-            placed.point = CGPoint(x: base.x + (point.x - base.x) * blend, y: base.y + (point.y - base.y) * blend)
-            placed.progress = blend; placed.w = near ? 0.7 : -0.5
-            if !near && (ring == 2 || hypot(point.x - c, point.y - c) < data.globe * r * 0.98) { placed.fade = 1 - blend * 0.92 }
-        } else if variant == .galaxy || variant == .blackhole {
-            let galaxy = variant == .galaxy
-            let u = galaxy ? Double(index >> 1) / 7 : Double(winding.firstIndex(of: index)!) / 15
-            let blend = easeInOut(clamp01(k * 1.6 - u * 0.6)), turn = blend * (galaxy ? 1.4 : 1.6)
-            let dx = base.x - c, dy = base.y - c
+
+    /// The points swirling out onto the two arms by the envelope `k`, inner slots first, each swinging round the middle
+    /// on its way.
+    static func place(galaxy k: Double, points: inout TigerPoints, c: Double, r: Double, time: Double) {
+        guard k > 0.001 else { return }
+        let g = galaxy, spin = time * g["spin"]!
+        for i in 0..<16 {
+            let u = Double(i >> 1) / 7, blend = easeInOut(clamp01(k * 1.6 - u * 0.6))
+            points.gone[i] = blend
+            guard blend > 0 else { continue }
+            let to = galaxyPoint(arm: i & 1, g["armStart"]! + Double(i >> 1) * g["armStep"]!, spin: spin, c: c, r: r)
+            let turn = blend * 1.4, from = points.at[i], dx = from.x - c, dy = from.y - c
             let start = CGPoint(x: c + dx * cos(turn) - dy * sin(turn), y: c + dx * sin(turn) + dy * cos(turn))
-            let target: CGPoint
-            if galaxy {
-                let g = CharacterCatalog.shared.galaxy
-                target = self.galaxy(index & 1, g["armStart"]! + Double(index >> 1) * g["armStep"]!, time, c, r)
-                placed.w = 0.6; placed.scale = 1 + 0.25 * blend * (1 - u)
-                placed.fade = 1 + 0.15 * twinkle(time * 4 + Double(index)) * blend
-            } else {
-                target = lensed(r * (0.59 + (1.62 - 0.59) * u), time * 2.2 * (1 + 0.35 * (1 - u)) + u * 2 * .pi * 1.2, c, r)
-            }
-            placed.point = CGPoint(x: start.x + (target.x - start.x) * blend, y: start.y + (target.y - start.y) * blend)
-            placed.progress = blend
+            points.at[i] = CGPoint(x: start.x + (to.x - start.x) * blend, y: start.y + (to.y - start.y) * blend)
+            points.scale[i] *= 1 + 0.25 * blend * (1 - u)
+            points.fade[i] *= 1 + 0.15 * twinkle(time * 4 + Double(i)) * blend
         }
-        return placed
     }
-    struct Eye { var point: CGPoint; var depth = 1.0, alpha = 1.0, z = 0.0 }
-    static func eye(_ side: Double, base: CGPoint, pose: CharacterPose, c: Double, r: Double) -> Eye {
-        let k = envelope(pose)
-        guard k > 0.001 else { return Eye(point: base) }
-        if pose.variant == .algol {
-            let a = CharacterCatalog.shared.algol
-            let phase = easeInOut(clamp01((pose.progress - 0.1) / 0.8)) * 2 * .pi * a["orbits"]!
-            let front = sin(phase) * side, blend = easeInOut(clamp01(k))
-            let x = c + cos(phase) * a["sep"]! * r * side
-            let y = c - a["eyeRise"]! * r + sin(phase) * a["sep"]! * r * a["flatten"]! * side
-            let align = pow(max(0, 1 - abs(cos(phase)) * 3), 2)
-            return Eye(point: CGPoint(x: base.x + (x - base.x) * blend, y: base.y + (y - base.y) * blend),
-                       depth: 1 + 0.12 * front * blend, alpha: 1 - (front < 0 ? a["cover"]! * align * blend : 0), z: front)
+
+    /// Behind the tiger: the bulge as a ring round the eyes, the two arms as thin lines, and field stars along them.
+    static func drawGalaxyUnder(k: Double, c: Double, r: Double, time: Double, ink: Ink, in context: inout ScenePen) {
+        let e = easeInOut(clamp01(k))
+        guard e > 0.01 else { return }
+        let g = galaxy, spin = time * g["spin"]!
+        context.stroke(arc(CGPoint(x: c, y: c), r * 0.3, r * 0.24, turn: g["tilt"]!, from: 0, to: 2 * .pi),
+                       with: ink.line(ink.acc, 0.45 * e), lineWidth: ink.hair)
+        for arm in 0..<2 {
+            context.stroke(polyline(60) { galaxyPoint(arm: arm, g["armFrom"]! + $0 * g["armSpan"]!, spin: spin, c: c, r: r) },
+                           with: ink.line(ink.acc, 0.6 * e), style: StrokeStyle(lineWidth: ink.hair, lineCap: .round))
+            // Field stars along the arm, each on its own fixed jitter, twinkling.
+            for d in 0..<26 {
+                let along = galaxyPoint(arm: arm, Double(d) * 0.14 + 0.1, spin: spin, c: c, r: r)
+                let x = along.x + twinkle(Double(d) * 2.1 + Double(arm) * 9) * r * 0.07
+                let y = along.y + twinkle(Double(d) * 3.3 + Double(arm) * 5) * r * 0.06
+                context.fill(circle(x, y, max(0.7, ink.size * 0.0032)), with: ink.line(ink.acc, (0.25 + 0.2 * twinkle(time * 3 + Double(d))) * e))
+            }
         }
-        if pose.variant == .blackhole {
-            let angle = pose.milliseconds / 1000 * 1.35 + (side == 1 ? 0 : .pi)
-            let target = lensed(r * 0.7, angle, c, r), blend = min(1, k * 1.25)
-            return Eye(point: CGPoint(x: base.x + (target.x - base.x) * blend, y: base.y + (target.y - base.y) * blend), depth: 1 + (sin(angle) > 0 ? -0.12 : 0.1) * k)
-        }
-        return Eye(point: base)
     }
-    static func dim(_ pose: CharacterPose) -> Double {
-        guard pose.mode == .fidget, pose.variant == .algol else { return 1 }
-        let a = CharacterCatalog.shared.algol
-        let phase = easeInOut(clamp01((pose.progress - 0.1) / 0.8)) * 2 * .pi * a["orbits"]!
-        return 1 - a["dip"]! * pow(max(0, 1 - abs(cos(phase)) * 3), 2) * easeInOut(clamp01(envelope(pose)))
+
+    // MARK: Algol
+
+    /// Algol's dark companion (algol.ts): where it is and how big, whether it is in front of the tiger, where it is a
+    /// disk, or behind it, where it is a dot the tiger hides, and how far it has come in.
+    struct Companion { var point: CGPoint; var radius = 0.0, front = false, shown = 0.0 }
+    /// The eyes through the eclipse: how lit they are on the disk, how far the right one's wink has shut it, and where
+    /// they look, which is after the companion while it is out to one side.
+    struct AlgolEyes { var lit = 0.0, wink = 0.0, look = (x: 0.0, y: 0.0) }
+
+    private static let algol = CharacterCatalog.shared.algol
+    private static func algol(_ key: String) -> Double { algol[key]! }
+
+    /// How far round its orbit the companion is, 0 to 1: behind the tiger at both ends, in front of it at one half.
+    static func algolTurn(_ et: Double) -> Double {
+        let u = clamp01((et - algol("from")) / (algol("to") - algol("from")))
+        return u + algol("linger") * sin(2 * .pi * u) / (2 * .pi)
     }
-    static func path(_ count: Int, point: (Double) -> CGPoint) -> Path {
-        Path { p in for i in 0...count { let at = point(Double(i) / Double(count)); if i == 0 { p.move(to: at) } else { p.addLine(to: at) } } }
+    /// How near the viewer the companion is: 1 at its nearest, 0 from the orbit's edge back.
+    private static func algolNearness(_ turn: Double) -> Double { clamp01((0.15 - cos(turn * 2 * .pi)) / 1.15) }
+    /// How much of the tiger the companion covers, 0 to 1.
+    static func algolCover(_ et: Double) -> Double {
+        let turn = algolTurn(et), off = abs(sin(turn * 2 * .pi)) * algol("reach")
+        return clamp01(1 - off / algol("coverSpan")) * pow(algolNearness(turn), 2)
     }
-    static func draw(_ pose: CharacterPose, over: Bool, context: inout ScenePen, c: Double, r: Double, color: PenColor, background: PenColor) {
-        let k = envelope(pose), blend = easeInOut(clamp01(k)), time = pose.milliseconds / 1000
-        guard k > 0.001, let variant = pose.variant else { return }
-        if let con = CharacterCatalog.shared.constellations[variant.rawValue], over {
-            for (index, edge) in con.lines.enumerated() {
-                let traced = clamp01((pose.progress - 0.2 - Double(index) * 0.012) / 0.1)
-                let a = con.stars[edge[0]], b = con.stars[edge[1]]
-                let start = CGPoint(x: c + (a.x * con.scale + con.offset[0]) * r, y: c + (a.y * con.scale + con.offset[1]) * r)
-                let end = CGPoint(x: start.x + (b.x - a.x) * con.scale * r * traced, y: start.y + (b.y - a.y) * con.scale * r * traced)
-                context.stroke(Path { $0.move(to: start); $0.addLine(to: end) }, with: .color(color.opacity(0.45 * blend)), lineWidth: 1)
-            }
-        } else if variant == .saturn {
-            let data = CharacterCatalog.shared.saturn
-            for line in data.streamlines {
-                context.stroke(path(40) { saturn(line[0], (over ? .pi : 0) + $0 * .pi, c, r) }, with: .color(color.opacity(line[1] * blend)), lineWidth: 1)
-            }
-            if !over {
-                let globe = Path(ellipseIn: CGRect(x: c - data.globe * r, y: c - data.globe * r, width: 2 * data.globe * r, height: 2 * data.globe * r))
-                context.fill(globe, with: .color(background.opacity(0.94 * blend)))
-                context.fill(globe, with: .radialGradient(PenGradient(colors: [color.opacity(0), color.opacity(0.16 * blend)]), center: CGPoint(x: c, y: c), startRadius: data.globe * r * 0.55, endRadius: data.globe * r))
-                context.stroke(globe, with: .color(color.opacity(0.7 * blend)), lineWidth: 1.2)
-                for y in [-0.38, 0.42] {
-                    context.stroke(path(40) { v in let a = .pi * (y < 0 ? 1.1 : 0.1) + v * .pi * 0.8; return tilted(cos(a) * data.globe * r * 0.9, (y + sin(a) * 0.16) * data.globe * r, data.tilt, c) }, with: .color(color.opacity(0.25 * blend)), lineWidth: 1)
-                }
-            }
-        } else if variant == .galaxy && !over {
-            let g = CharacterCatalog.shared.galaxy
-            for arm in 0..<2 {
-                let armPath = path(60) { galaxy(arm, g["armFrom"]! + $0 * g["armSpan"]!, time, c, r) }
-                context.stroke(armPath, with: .color(color.opacity(0.12 * blend)), lineWidth: r * 0.12)
-                context.stroke(armPath, with: .color(color.opacity(0.42 * blend)), lineWidth: 1)
-            }
-        } else if variant == .blackhole && !over {
-            let shadow = Path(ellipseIn: CGRect(x: c - r * 0.5, y: c - r * 0.5, width: r, height: r))
-            context.fill(shadow, with: .color(background.opacity(blend)))
-            for n in 0..<9 {
-                let rho = r * (0.59 + Double(n) / 8 * 1.03)
-                let ring = path(100) { lensed(rho, $0 * 2 * .pi, c, r) }
-                context.stroke(ring, with: .linearGradient(PenGradient(colors: [color.opacity(0.7 * blend), color.opacity(0.15 * blend)]), startPoint: CGPoint(x: c - rho, y: c), endPoint: CGPoint(x: c + rho, y: c)), lineWidth: n == 0 ? 1.6 : 0.7)
-            }
-        } else if variant == .algol && !over {
-            let a = CharacterCatalog.shared.algol, radius = r * a["sep"]!
-            let orbit = Path(ellipseIn: CGRect(x: c - radius, y: c - a["eyeRise"]! * r - radius * a["flatten"]!, width: radius * 2, height: radius * 2 * a["flatten"]!))
-            context.stroke(orbit, with: .color(color.opacity(0.25 * blend)), style: StrokeStyle(lineWidth: 1, dash: [2, 3]))
-        }
+    /// The tiger's light this frame, 1 at full: it drops as the companion covers it.
+    static func algolDim(_ et: Double) -> Double { 1 - algol("dip") * easeInOut(algolCover(et)) }
+
+    static func algolCompanion(_ et: Double, c: Double, r: Double) -> Companion {
+        let turn = algolTurn(et), depth = -cos(turn * 2 * .pi), shown = band(et, 0.04, 0.1, 0.9, 0.08)
+        let radius = r * shown * (algol("farRadius") + (algol("nearRadius") - algol("farRadius")) * pow(algolNearness(turn), algol("swell")))
+        return Companion(point: CGPoint(x: c + sin(turn * 2 * .pi) * algol("reach") * r, y: c - (algol("rise") + algol("sag") * depth) * r),
+                         radius: radius, front: depth > 0, shown: shown)
+    }
+
+    static func algolEyes(_ et: Double) -> AlgolEyes {
+        let cover = algolCover(et), turn = algolTurn(et), at = algol("winkAt"), close = algol("winkClose")
+        return AlgolEyes(lit: easeInOut(clamp01((cover - algol("eyesFrom")) / (algol("eyesTo") - algol("eyesFrom")))),
+                         wink: band(et, at, close, at + close + algol("winkHold"), algol("winkOpen")),
+                         look: (sin(turn * 2 * .pi) * 0.9 * (1 - cover), 0))
+    }
+
+    /// Behind the tiger: the companion on the far half of its orbit, a small dot.
+    static func drawAlgolUnder(_ et: Double, c: Double, r: Double, ink: Ink, in context: inout ScenePen) {
+        let companion = algolCompanion(et, c: c, r: r)
+        guard !companion.front, companion.shown > 0.02 else { return }
+        context.fill(circle(companion.point.x, companion.point.y, companion.radius), with: ink.line(ink.acc, companion.shown))
+    }
+
+    /// Over the tiger: the companion on the near half, a disk the colour of the page with a hairline rim. It is still a
+    /// solid dot when it is small.
+    static func drawAlgolOver(_ et: Double, c: Double, r: Double, ink: Ink, in context: inout ScenePen) {
+        let companion = algolCompanion(et, c: c, r: r)
+        guard companion.front, companion.shown > 0.02 else { return }
+        let disk = circle(companion.point.x, companion.point.y, companion.radius)
+        context.fill(disk, with: ink.line(ink.bg, 1))
+        let solid = 1 - clamp01((companion.radius / r - algol("solidRadius")) / (algol("hollowRadius") - algol("solidRadius")))
+        if solid > 0 { context.fill(disk, with: ink.line(ink.acc, solid * companion.shown)) }
+        context.stroke(disk, with: ink.line(ink.acc, companion.shown), style: StrokeStyle(lineWidth: ink.hair))
     }
 }

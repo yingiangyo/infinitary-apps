@@ -87,6 +87,13 @@
     "src/renderer/src/character/targets.ts",
     "src/renderer/src/character/flicker.ts",
     "src/renderer/src/character/crew/crewmate.ts",
+    // The cub the crew are drawn as is the first mate's tiger; the phone's scene data reads it from the one svg.
+    "src/renderer/src/character/tiger/cub.ts",
+    "src/renderer/src/character/tiger/tiger.ts",
+    "src/renderer/src/character/tiger/tigerPath.ts",
+    "src/renderer/src/character/tiger/tigerPose.ts",
+    "src/renderer/src/character/tiger/tigerShape.ts",
+    "src/renderer/src/character/tiger/svgRaw.d.ts",
     "src/renderer/src/character/crew/constellation.ts",
     "src/renderer/src/character/crew/orbit.ts",
     "src/renderer/src/character/crew/orbitPaths.ts",

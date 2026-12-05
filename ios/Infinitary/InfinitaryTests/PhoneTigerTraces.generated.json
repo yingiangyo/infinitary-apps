@@ -1,0 +1,3438 @@
+{
+  "steady": [
+    {
+      "state": "idle",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "idle",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0.7,
+      "body": [
+        0,
+        0,
+        0,
+        1.0045,
+        0.99625
+      ]
+    },
+    {
+      "state": "idle",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 1.9,
+      "body": [
+        0,
+        0,
+        0,
+        1.017600155,
+        0.985333204
+      ]
+    },
+    {
+      "state": "idle",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 3.3,
+      "body": [
+        0,
+        0,
+        0,
+        1.006997312,
+        0.994168907
+      ]
+    },
+    {
+      "state": "idle",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 7.7,
+      "body": [
+        0,
+        0,
+        0,
+        1.0045,
+        0.99625
+      ]
+    },
+    {
+      "state": "listening",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "listening",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0.7,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "listening",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 1.9,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "listening",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 3.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "listening",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 7.7,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "working",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        -0.015,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "working",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0.7,
+      "body": [
+        0.003882286,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "working",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 1.9,
+      "body": [
+        -0.003882286,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "working",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 3.3,
+      "body": [
+        0.010606602,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "working",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 7.7,
+      "body": [
+        -0.003882286,
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ],
+  "emotes": [
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1.08,
+        0.9
+      ]
+    },
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 0.05,
+      "ms": 105,
+      "seconds": 0.105,
+      "body": [
+        0,
+        -0.122765674,
+        0,
+        0.966003303,
+        1.040303627
+      ]
+    },
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 0.1,
+      "ms": 210,
+      "seconds": 0.21,
+      "body": [
+        0,
+        -0.13899031,
+        0,
+        0.950937569,
+        1.058846069
+      ]
+    },
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 0.18,
+      "ms": 378,
+      "seconds": 0.378,
+      "body": [
+        0,
+        -0.044538398,
+        0,
+        1.018186859,
+        0.978175769
+      ]
+    },
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 0.3,
+      "ms": 630,
+      "seconds": 0.63,
+      "body": [
+        0,
+        0,
+        0,
+        1.05,
+        0.94
+      ]
+    },
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 0.5,
+      "ms": 1050,
+      "seconds": 1.05,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 0.7,
+      "ms": 1470,
+      "seconds": 1.47,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 0.86,
+      "ms": 1806,
+      "seconds": 1.806,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 0.95,
+      "ms": 1995,
+      "seconds": 1.995,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "greet",
+      "variant": null,
+      "et": 1,
+      "ms": 2100,
+      "seconds": 2.1,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1.08,
+        0.9
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 0.05,
+      "ms": 115,
+      "seconds": 0.115,
+      "body": [
+        0,
+        -0.133893853,
+        -0.033603616,
+        0.955669994,
+        1.053021546
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 0.1,
+      "ms": 230,
+      "seconds": 0.23,
+      "body": [
+        0,
+        -0.139995899,
+        -0.136868762,
+        0.950003808,
+        1.059995313
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 0.18,
+      "ms": 414,
+      "seconds": 0.414,
+      "body": [
+        0,
+        -0.000781034,
+        -0.009766203,
+        1.049442119,
+        0.940669458
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 0.3,
+      "ms": 690,
+      "seconds": 0.69,
+      "body": [
+        0,
+        0,
+        0.032872664,
+        1.000000677,
+        0.999999188
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 0.5,
+      "ms": 1150,
+      "seconds": 1.15,
+      "body": [
+        0,
+        -0.000089852,
+        0.05196826,
+        1.04993582,
+        0.940077016
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 0.7,
+      "ms": 1610,
+      "seconds": 1.61,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 0.86,
+      "ms": 1978,
+      "seconds": 1.978,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 0.95,
+      "ms": 2185,
+      "seconds": 2.185,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "celebrate",
+      "variant": null,
+      "et": 1,
+      "ms": 2300,
+      "seconds": 2.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 0.05,
+      "ms": 140,
+      "seconds": 0.14,
+      "body": [
+        0,
+        0,
+        -0.056948626,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 0.1,
+      "ms": 280,
+      "seconds": 0.28,
+      "body": [
+        0,
+        0,
+        -0.068333828,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 0.18,
+      "ms": 504,
+      "seconds": 0.504,
+      "body": [
+        0,
+        0,
+        -0.06981317,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 0.3,
+      "ms": 840,
+      "seconds": 0.84,
+      "body": [
+        0,
+        0,
+        -0.06981317,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 0.5,
+      "ms": 1400,
+      "seconds": 1.4,
+      "body": [
+        0,
+        0,
+        -0.06981317,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 0.7,
+      "ms": 1960,
+      "seconds": 1.96,
+      "body": [
+        0,
+        0,
+        -0.06981317,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 0.86,
+      "ms": 2408,
+      "seconds": 2.408,
+      "body": [
+        0,
+        0,
+        -0.06981317,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 0.95,
+      "ms": 2660,
+      "seconds": 2.66,
+      "body": [
+        0,
+        0,
+        -0.062604708,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "ponder",
+      "variant": null,
+      "et": 1,
+      "ms": 2800,
+      "seconds": 2.8,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 0.05,
+      "ms": 115,
+      "seconds": 0.115,
+      "body": [
+        0,
+        0,
+        0.128134409,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 0.1,
+      "ms": 230,
+      "seconds": 0.23,
+      "body": [
+        0,
+        0,
+        0.153751113,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 0.18,
+      "ms": 414,
+      "seconds": 0.414,
+      "body": [
+        0,
+        0,
+        0.157079633,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 0.3,
+      "ms": 690,
+      "seconds": 0.69,
+      "body": [
+        0,
+        0,
+        0.157079633,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 0.5,
+      "ms": 1150,
+      "seconds": 1.15,
+      "body": [
+        0,
+        0,
+        0.157079633,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 0.7,
+      "ms": 1610,
+      "seconds": 1.61,
+      "body": [
+        0,
+        0,
+        0.157079633,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 0.86,
+      "ms": 1978,
+      "seconds": 1.978,
+      "body": [
+        0,
+        0,
+        0.157079633,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 0.95,
+      "ms": 2185,
+      "seconds": 2.185,
+      "body": [
+        0,
+        0,
+        0.140860592,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "confused",
+      "variant": null,
+      "et": 1,
+      "ms": 2300,
+      "seconds": 2.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ],
+  "fidgets": [
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 0.05,
+      "ms": 115,
+      "seconds": 0.115,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 0.1,
+      "ms": 230,
+      "seconds": 0.23,
+      "body": [
+        0,
+        0,
+        0,
+        0.999996623,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 0.18,
+      "ms": 414,
+      "seconds": 0.414,
+      "body": [
+        0,
+        0,
+        0,
+        0.997125935,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 0.3,
+      "ms": 690,
+      "seconds": 0.69,
+      "body": [
+        0,
+        0,
+        0,
+        0.873796024,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 0.5,
+      "ms": 1150,
+      "seconds": 1.15,
+      "body": [
+        0,
+        0,
+        0,
+        0.143707709,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 0.7,
+      "ms": 1610,
+      "seconds": 1.61,
+      "body": [
+        0,
+        0,
+        0,
+        0.993282826,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 0.86,
+      "ms": 1978,
+      "seconds": 1.978,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 0.95,
+      "ms": 2185,
+      "seconds": 2.185,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "roll",
+      "et": 1,
+      "ms": 2300,
+      "seconds": 2.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 0.05,
+      "ms": 125,
+      "seconds": 0.125,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 0.1,
+      "ms": 250,
+      "seconds": 0.25,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 0.18,
+      "ms": 450,
+      "seconds": 0.45,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 0.3,
+      "ms": 750,
+      "seconds": 0.75,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 0.5,
+      "ms": 1250,
+      "seconds": 1.25,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 0.7,
+      "ms": 1750,
+      "seconds": 1.75,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 0.86,
+      "ms": 2150,
+      "seconds": 2.15,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 0.95,
+      "ms": 2375,
+      "seconds": 2.375,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "yawn",
+      "et": 1,
+      "ms": 2500,
+      "seconds": 2.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 0.05,
+      "ms": 110,
+      "seconds": 0.11,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 0.1,
+      "ms": 220,
+      "seconds": 0.22,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 0.18,
+      "ms": 396,
+      "seconds": 0.396,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 0.3,
+      "ms": 660,
+      "seconds": 0.66,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 0.5,
+      "ms": 1100,
+      "seconds": 1.1,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 0.7,
+      "ms": 1540,
+      "seconds": 1.54,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 0.86,
+      "ms": 1892,
+      "seconds": 1.892,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 0.95,
+      "ms": 2090,
+      "seconds": 2.09,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orbit",
+      "et": 1,
+      "ms": 2200,
+      "seconds": 2.2,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 0.05,
+      "ms": 270,
+      "seconds": 0.27,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 0.1,
+      "ms": 540,
+      "seconds": 0.54,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 0.18,
+      "ms": 972,
+      "seconds": 0.972,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 0.3,
+      "ms": 1620,
+      "seconds": 1.62,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 0.5,
+      "ms": 2700,
+      "seconds": 2.7,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 0.7,
+      "ms": 3780,
+      "seconds": 3.78,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 0.86,
+      "ms": 4644,
+      "seconds": 4.644,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 0.95,
+      "ms": 5130,
+      "seconds": 5.13,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "orion",
+      "et": 1,
+      "ms": 5400,
+      "seconds": 5.4,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 0.05,
+      "ms": 250,
+      "seconds": 0.25,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 0.1,
+      "ms": 500,
+      "seconds": 0.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 0.18,
+      "ms": 900,
+      "seconds": 0.9,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 0.3,
+      "ms": 1500,
+      "seconds": 1.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 0.5,
+      "ms": 2500,
+      "seconds": 2.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 0.7,
+      "ms": 3500,
+      "seconds": 3.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 0.86,
+      "ms": 4300,
+      "seconds": 4.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 0.95,
+      "ms": 4750,
+      "seconds": 4.75,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "dipper",
+      "et": 1,
+      "ms": 5000,
+      "seconds": 5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 0.05,
+      "ms": 260,
+      "seconds": 0.26,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 0.1,
+      "ms": 520,
+      "seconds": 0.52,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 0.18,
+      "ms": 936,
+      "seconds": 0.936,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 0.3,
+      "ms": 1560,
+      "seconds": 1.56,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 0.5,
+      "ms": 2600,
+      "seconds": 2.6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 0.7,
+      "ms": 3640,
+      "seconds": 3.64,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 0.86,
+      "ms": 4472,
+      "seconds": 4.472,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 0.95,
+      "ms": 4940,
+      "seconds": 4.94,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "saturn",
+      "et": 1,
+      "ms": 5200,
+      "seconds": 5.2,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 0.05,
+      "ms": 290,
+      "seconds": 0.29,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 0.1,
+      "ms": 580,
+      "seconds": 0.58,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 0.18,
+      "ms": 1044,
+      "seconds": 1.044,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 0.3,
+      "ms": 1740,
+      "seconds": 1.74,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 0.5,
+      "ms": 2900,
+      "seconds": 2.9,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 0.7,
+      "ms": 4060,
+      "seconds": 4.06,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 0.86,
+      "ms": 4988,
+      "seconds": 4.988,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 0.95,
+      "ms": 5510,
+      "seconds": 5.51,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "galaxy",
+      "et": 1,
+      "ms": 5800,
+      "seconds": 5.8,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 0.05,
+      "ms": 250,
+      "seconds": 0.25,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 0.1,
+      "ms": 500,
+      "seconds": 0.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 0.18,
+      "ms": 900,
+      "seconds": 0.9,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 0.3,
+      "ms": 1500,
+      "seconds": 1.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 0.5,
+      "ms": 2500,
+      "seconds": 2.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 0.7,
+      "ms": 3500,
+      "seconds": 3.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 0.86,
+      "ms": 4300,
+      "seconds": 4.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 0.95,
+      "ms": 4750,
+      "seconds": 4.75,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "algol",
+      "et": 1,
+      "ms": 5000,
+      "seconds": 5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 0.05,
+      "ms": 300,
+      "seconds": 0.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 0.1,
+      "ms": 600,
+      "seconds": 0.6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 0.18,
+      "ms": 1080,
+      "seconds": 1.08,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 0.3,
+      "ms": 1800,
+      "seconds": 1.8,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 0.5,
+      "ms": 3000,
+      "seconds": 3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 0.7,
+      "ms": 4200,
+      "seconds": 4.2,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 0.86,
+      "ms": 5160,
+      "seconds": 5.16,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 0.95,
+      "ms": 5700,
+      "seconds": 5.7,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "tunnel",
+      "et": 1,
+      "ms": 6000,
+      "seconds": 6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 0.05,
+      "ms": 300,
+      "seconds": 0.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 0.1,
+      "ms": 600,
+      "seconds": 0.6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 0.18,
+      "ms": 1080,
+      "seconds": 1.08,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 0.3,
+      "ms": 1800,
+      "seconds": 1.8,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 0.5,
+      "ms": 3000,
+      "seconds": 3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 0.7,
+      "ms": 4200,
+      "seconds": 4.2,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 0.86,
+      "ms": 5160,
+      "seconds": 5.16,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 0.95,
+      "ms": 5700,
+      "seconds": 5.7,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "sphere",
+      "et": 1,
+      "ms": 6000,
+      "seconds": 6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 0.05,
+      "ms": 300,
+      "seconds": 0.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 0.1,
+      "ms": 600,
+      "seconds": 0.6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 0.18,
+      "ms": 1080,
+      "seconds": 1.08,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 0.3,
+      "ms": 1800,
+      "seconds": 1.8,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 0.5,
+      "ms": 3000,
+      "seconds": 3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 0.7,
+      "ms": 4200,
+      "seconds": 4.2,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 0.86,
+      "ms": 5160,
+      "seconds": 5.16,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 0.95,
+      "ms": 5700,
+      "seconds": 5.7,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "corkscrew",
+      "et": 1,
+      "ms": 6000,
+      "seconds": 6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 0.05,
+      "ms": 300,
+      "seconds": 0.3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 0.1,
+      "ms": 600,
+      "seconds": 0.6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 0.18,
+      "ms": 1080,
+      "seconds": 1.08,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 0.3,
+      "ms": 1800,
+      "seconds": 1.8,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 0.5,
+      "ms": 3000,
+      "seconds": 3,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 0.7,
+      "ms": 4200,
+      "seconds": 4.2,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 0.86,
+      "ms": 5160,
+      "seconds": 5.16,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 0.95,
+      "ms": 5700,
+      "seconds": 5.7,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "supernova",
+      "et": 1,
+      "ms": 6000,
+      "seconds": 6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 0.05,
+      "ms": 325,
+      "seconds": 0.325,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 0.1,
+      "ms": 650,
+      "seconds": 0.65,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 0.18,
+      "ms": 1170,
+      "seconds": 1.17,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 0.3,
+      "ms": 1950,
+      "seconds": 1.95,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 0.5,
+      "ms": 3250,
+      "seconds": 3.25,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 0.7,
+      "ms": 4550,
+      "seconds": 4.55,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 0.86,
+      "ms": 5590,
+      "seconds": 5.59,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 0.95,
+      "ms": 6175,
+      "seconds": 6.175,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "shower",
+      "et": 1,
+      "ms": 6500,
+      "seconds": 6.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 0.05,
+      "ms": 325,
+      "seconds": 0.325,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 0.1,
+      "ms": 650,
+      "seconds": 0.65,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 0.18,
+      "ms": 1170,
+      "seconds": 1.17,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 0.3,
+      "ms": 1950,
+      "seconds": 1.95,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 0.5,
+      "ms": 3250,
+      "seconds": 3.25,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 0.7,
+      "ms": 4550,
+      "seconds": 4.55,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 0.86,
+      "ms": 5590,
+      "seconds": 5.59,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 0.95,
+      "ms": 6175,
+      "seconds": 6.175,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "storm",
+      "et": 1,
+      "ms": 6500,
+      "seconds": 6.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 0.05,
+      "ms": 350,
+      "seconds": 0.35,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 0.1,
+      "ms": 700,
+      "seconds": 0.7,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 0.18,
+      "ms": 1260,
+      "seconds": 1.26,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 0.3,
+      "ms": 2100,
+      "seconds": 2.1,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 0.5,
+      "ms": 3500,
+      "seconds": 3.5,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 0.7,
+      "ms": 4900,
+      "seconds": 4.9,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 0.86,
+      "ms": 6020,
+      "seconds": 6.02,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 0.95,
+      "ms": 6650,
+      "seconds": 6.65,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "fireball",
+      "et": 1,
+      "ms": 7000,
+      "seconds": 7,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 0,
+      "ms": 0,
+      "seconds": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 0.05,
+      "ms": 280,
+      "seconds": 0.28,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 0.1,
+      "ms": 560,
+      "seconds": 0.56,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 0.18,
+      "ms": 1008,
+      "seconds": 1.008,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 0.3,
+      "ms": 1680,
+      "seconds": 1.68,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 0.5,
+      "ms": 2800,
+      "seconds": 2.8,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 0.7,
+      "ms": 3920,
+      "seconds": 3.92,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 0.86,
+      "ms": 4816,
+      "seconds": 4.816,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 0.95,
+      "ms": 5320,
+      "seconds": 5.32,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "fidget",
+      "variant": "blackhole",
+      "et": 1,
+      "ms": 5600,
+      "seconds": 5.6,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ],
+  "blends": [
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        0.02,
+        -0.1,
+        0.1,
+        1.08,
+        0.9
+      ],
+      "progress": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        -0.04,
+        0,
+        -0.05,
+        0.95,
+        1.06
+      ],
+      "progress": 0,
+      "body": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        0.02,
+        -0.1,
+        0.1,
+        1.08,
+        0.9
+      ],
+      "progress": 0.1,
+      "body": [
+        0.007962479,
+        -0.039812393,
+        0.039812393,
+        1.031849914,
+        0.960187607
+      ]
+    },
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        -0.04,
+        0,
+        -0.05,
+        0.95,
+        1.06
+      ],
+      "progress": 0.1,
+      "body": [
+        -0.015924957,
+        0,
+        -0.019906196,
+        0.980093804,
+        1.023887436
+      ]
+    },
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        0.02,
+        -0.1,
+        0.1,
+        1.08,
+        0.9
+      ],
+      "progress": 0.4,
+      "body": [
+        0.018503035,
+        -0.092515173,
+        0.092515173,
+        1.074012138,
+        0.907484827
+      ]
+    },
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        -0.04,
+        0,
+        -0.05,
+        0.95,
+        1.06
+      ],
+      "progress": 0.4,
+      "body": [
+        -0.037006069,
+        0,
+        -0.046257586,
+        0.953742414,
+        1.055509104
+      ]
+    },
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        0.02,
+        -0.1,
+        0.1,
+        1.08,
+        0.9
+      ],
+      "progress": 0.8,
+      "body": [
+        0.019975052,
+        -0.09987526,
+        0.09987526,
+        1.079900208,
+        0.90012474
+      ]
+    },
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        -0.04,
+        0,
+        -0.05,
+        0.95,
+        1.06
+      ],
+      "progress": 0.8,
+      "body": [
+        -0.039950104,
+        0,
+        -0.04993763,
+        0.95006237,
+        1.059925156
+      ]
+    },
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        0.02,
+        -0.1,
+        0.1,
+        1.08,
+        0.9
+      ],
+      "progress": 1,
+      "body": [
+        0.02,
+        -0.1,
+        0.1,
+        1.08,
+        0.9
+      ]
+    },
+    {
+      "from": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "to": [
+        -0.04,
+        0,
+        -0.05,
+        0.95,
+        1.06
+      ],
+      "progress": 1,
+      "body": [
+        -0.04,
+        0,
+        -0.05,
+        0.95,
+        1.06
+      ]
+    }
+  ],
+  "eyes": [
+    {
+      "input": {
+        "lid": 0,
+        "happy": 0,
+        "wink": 0,
+        "wide": 1,
+        "askew": 0,
+        "lookX": 0,
+        "lookY": 0
+      },
+      "right": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "left": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "input": {
+        "lid": 0.32,
+        "happy": 0,
+        "wink": 0,
+        "wide": 0.95,
+        "askew": 0,
+        "lookX": 0.4,
+        "lookY": -0.2
+      },
+      "right": [
+        0.95,
+        0.494,
+        0.00896861,
+        -0.003587444
+      ],
+      "left": [
+        0.95,
+        0.494,
+        0.00896861,
+        -0.003587444
+      ]
+    },
+    {
+      "input": {
+        "lid": 1,
+        "happy": 0,
+        "wink": 0,
+        "wide": 1,
+        "askew": 0,
+        "lookX": 0,
+        "lookY": 0
+      },
+      "right": [
+        1,
+        0.12,
+        0,
+        0
+      ],
+      "left": [
+        1,
+        0.12,
+        0,
+        0
+      ]
+    },
+    {
+      "input": {
+        "lid": 0,
+        "happy": 1,
+        "wink": 0,
+        "wide": 1.1,
+        "askew": 0,
+        "lookX": -0.3,
+        "lookY": 0.5
+      },
+      "right": [
+        1.1,
+        0.44,
+        -0.006726457,
+        0.00896861
+      ],
+      "left": [
+        1.1,
+        0.44,
+        -0.006726457,
+        0.00896861
+      ]
+    },
+    {
+      "input": {
+        "lid": 0.1,
+        "happy": 0,
+        "wink": 1,
+        "wide": 1.22,
+        "askew": 0,
+        "lookX": 0,
+        "lookY": 0.9
+      },
+      "right": [
+        1.15,
+        0.9775,
+        0,
+        0.016143498
+      ],
+      "left": [
+        1.15,
+        0.138,
+        0,
+        0.016143498
+      ]
+    },
+    {
+      "input": {
+        "lid": 0.1,
+        "happy": 0,
+        "wink": 0,
+        "wide": 1,
+        "askew": 1,
+        "lookX": 0.7,
+        "lookY": -0.8
+      },
+      "right": [
+        0.7,
+        0.595,
+        0.015695067,
+        -0.014349776
+      ],
+      "left": [
+        1,
+        0.85,
+        0.015695067,
+        -0.014349776
+      ]
+    }
+  ],
+  "leans": [
+    {
+      "lookX": 0,
+      "lookY": 0,
+      "lean": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "lookX": 1,
+      "lookY": 0,
+      "lean": [
+        0.046977578,
+        0,
+        0.073303829
+      ]
+    },
+    {
+      "lookX": -1,
+      "lookY": 0.5,
+      "lean": [
+        -0.046977578,
+        0.016607623,
+        -0.073303829
+      ]
+    },
+    {
+      "lookX": 0.3,
+      "lookY": -0.9,
+      "lean": [
+        0.014093274,
+        -0.029893722,
+        0.021991149
+      ]
+    }
+  ]
+}

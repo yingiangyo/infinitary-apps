@@ -1,33 +1,38 @@
-A crewmate — a 3D wireframe solid, clearly simpler than the 4D first mate (dimensional hierarchy = org hierarchy).
-The tetrahedron, the simplest solid, is the base crewmate; a stronger model is a richer solid.
+A crewmate, a cub: the first mate's own tiger redrawn for a small face and still, with its eyes cut out in the page color.
+At that size the tiger's notches, nose and eyes close up into a blot, so the cub keeps the tiger's outline with the brow closed between the inner ear tips, leaves out the nose, and draws the tiger's own eyes 1.55 times larger (`src/renderer/src/character/tiger/cub.ts`).
+Every crewmate is the same face, so the crew is plainly the first mate's own.
 ```jsx
-<Crewmate status="working" size={24}/>
+<Crewmate status="working" tier="high" size={24}/>
 ```
-Solid by intelligence slot (captain's board verdict, 2026-09-23): the slot the crewmate is served on picks its solid, every one inscribed in the same sphere and still 3D - **tetrahedron** (low, 4 corners), **octahedron** (medium, 6), **icosahedron** (high, 12), **geodesic sphere** (premium: the icosahedron with each face split in four, 42 corners and 120 wires, a node only on its 12 original corners).
-A crewmate whose slot is unknown is the tetrahedron - it claims no more than the app knows.
-Denser solids draw finer (lower alpha, thinner lines, smaller nodes) so the ring stays calm.
-The slot is never a hue, a label, a mark, a size or a motion: status keeps the only color, and a still frame (reduced motion) carries the solid.
-This JSX mock paints only the tetrahedron; the app's `src/renderer/src/character/crew/crewmate.ts` is the reference.
+Slot by size and bars (captain's board verdict, 2026-09-23): the slot the crewmate is served on reads at a glance in two cues, each stronger slot one step bigger with one more bar across its brow mark - **low** 0.86 of the glyph with one bar, **medium** 1 with two, **high** 1.14 with three, **premium** 1.3 with four.
+The bars are the count a person reads; the size backs it up across the room.
+The brow mark is the tiger's own, traced from its brushwork and cut out in the page color at full strength, as the eyes are: the tiger's stroke from just under the closed brow, crossed by the bars, and running a little past the slot's last bar to a tapered point.
+Each bar is one of the tiger's two real crossbars at its own length, thickness and lean, thick at the stroke and thin at the tips; the top bar is the longest and each one under it shorter and thinner, and a slot shows the bars from the top, so each slot's mark is the start of the next one's.
+Each bar sits on a whole device pixel, at least a pixel thick at the stroke, with at least 1.25 px of face between two bars, so the count holds at 30 px and on a 1x screen (`cubMark` in `src/renderer/src/character/tiger/cub.ts`).
+A crewmate whose slot is unknown draws as a low one - it claims no more than the app knows.
+The slot is never a hue, a label or a motion: status keeps the only color, and a still frame (reduced motion) carries the cub.
+A cub is ringed in the page color (1.4 px per 30 px of glyph), so one passing in front of the first mate, or of another cub, stays its own shape.
+This JSX mock paints a still cub for each slot through `tier` (default `low`): the canvas is `size` px, the cub stands in its middle, the premium cub fills 0.9 of it and each lower slot is one step smaller; the app's `src/renderer/src/character/crew/crewmate.ts` is the reference.
 In the home view and Tasks panel, status means host-evidenced continuing work (`docs/crew-orbits.md`), not only a running model turn.
 Paused or unobserved work stays cool with an honest reason on the Tasks dot; the card-thread Working badge remains turn-only.
-Status is color: `working` heats the wires to ember (`--wire-hot`) and spins faster; `idle` is ice cyan (`--wire-accent`), recessive by alpha and a slow drift, never a second hue.
+Status is color and eyes: `working` heats the cub to ember (`--wire-hot`) and narrows its eyes to half; `idle` is ice cyan (`--wire-accent`) at 0.55 strength with its eyes open, recessive by strength, never a second hue.
 Never paint an idle crewmate grey or `--wire-dim` — that reads as dormant, and it contradicts the row it sits beside.
 A background wait is still `working`, banked (captain's INF-676 direction A and INF-1777 plan): idle strength and pace with no tick or halo, inside a thin dashed `--wire-accent` ring whose arc travels round like the fact strip's running checks, whole and still under reduced motion.
 The dashes keep it apart from the Waiting on you beacon's full ring.
-The wires say where the wait is: `--wire-hot` (ember) while it waits on local work it left running, such as a background command, `--wire-accent` (ice cyan) while it waits on checks outside; no new hue (`docs/crew-orbits.md`, "Continuing-work posture").
+The cub's color says where the wait is: `--wire-hot` (ember) while it waits on local work it left running, such as a background command, `--wire-accent` (ice cyan) while it waits on checks outside; no new hue (`docs/crew-orbits.md`, "Continuing-work posture").
 Waiting on the captain (its task under Waiting on you) keeps its working or idle look and wears the beacon (captain's INF-1543 direction A): the Tasks row's Waiting on you ring, a thin `--wire-accent` circle at 0.9 of the glyph under a soft accent halo, breathing slowly (3.2 s) between 0.25 and 0.85 with a 6% swell, whole and still at mid light under reduced motion; the same on the phone, and no new hue.
-A pinned task's crewmate (listed under Pinned) hangs as a fixed star (captain's INF-3634 plan): it leaves its orbit for a place in a loose constellation in the upper-left sky, clear of the orbit, joined to its pinned neighbours by a faint hairline, and wears the glint - a soft glow and four thin tapered rays behind its solid in its own light lifted toward white, twinkling slowly and steady under reduced motion; its summary shows the filled pin beside the key, no new hue, and the same on the phone (`docs/crew-orbits.md`, "Fixed stars").
+A pinned task's crewmate (listed under Pinned) hangs as a fixed star (captain's INF-3634 plan): it leaves its orbit for a place in a loose constellation in the upper-left sky, clear of the orbit, joined to its pinned neighbours by a faint hairline, and wears the glint - a soft glow and four thin tapered rays behind its cub in its own light lifted toward white, twinkling slowly and steady under reduced motion; its summary shows the filled pin beside the key, no new hue, and the same on the phone (`docs/crew-orbits.md`, "Fixed stars").
 
-In orbit (home view, captain-approved 2026-09-14; the app's `src/renderer/src/character/crew/` is the reference): each live crewmate is one solid on an inclined ring around the first mate (radius 190px, tilt 0.58, glyph 30px, one revolution per 64s), sent out as a spark that swirls 1.1rad out of the inner cell and unfolds on its slot over 720ms.
-Color follows the first mate's own heat ramp: a working crewmate blends ice cyan to ember (`--wire-hot`) with a white-hot filament and a halo in its own heat; an idle one stays a dim ice cyan.
-Color is never the only cue - working is a fast double spin and pulsing nodes ON the ring, idle a slow tumble and bob 6% farther out.
-Reports and steers are packets on the crewmate's line, a finished crewmate folds home into the first mate, a dropped one dims and drifts off, and each of its finished model requests is a token flicker on its own wires - the first mate's filament rule (readme), same curve.
-Model names sit immediately above their own solids: normal-case `--text-xs` (11px), `--fg-2`, 4px gap and 128px maximum width, with an ellipsis rather than smaller type.
+In orbit (home view, captain-approved 2026-09-14; the app's `src/renderer/src/character/crew/` is the reference): each live crewmate is one cub on an inclined ring around the first mate (radius 190px, tilt 0.58, glyph 30px, one revolution per 64s), sent out as a spark that swirls 1.1rad out of the first mate and unfolds on its slot over 720ms.
+A working crewmate blends its color from ice cyan to ember (`--wire-hot`); an idle one stays a dim ice cyan.
+Color is never the only cue - working is narrowed eyes ON the ring, idle open eyes and a slow bob across the ring plane 6% farther out.
+Reports and steers are packets on the crewmate's line, a finished crewmate folds home into the first mate, a dropped one dims and drifts off, and each of its finished model requests is a token flicker on its own face - the first mate's flicker rule (readme), same curve.
+Model names sit immediately above their own cubs: normal-case `--text-xs` (11px), `--fg-2`, 4px gap and 128px maximum width, with an ellipsis rather than smaller type.
 Pointing at a name, or focusing it from the keyboard, points at its crewmate and opens that crewmate's summary, which carries the full display name (below).
 Crowded formation fitting scales positions and glyphs, not label text.
 Known OpenRouter maker prefixes are omitted using the model’s namespace and an exact prefix map, never by splitting arbitrary names at a colon.
 Unknown/custom names retain their wording.
-Settings → Appearance → Crew model names defaults on and persists through restart; it affects only these labels, never the first mate or tier solids.
+Settings → Appearance → Crew model names defaults on and persists through restart; it affects only these labels, never the first mate or the cubs.
 Show these names only while exactly one orbit is active and it holds eight crew or fewer; hide all names past that, then restore them if the switch is still on.
 A name fades in by opacity alone over `--dur-med` (`--ease-out`) whenever it shows, a reroute's new name included, and over an even `--dur-fade` under reduced motion; hiding is immediate.
 Automatic hiding never writes the stored choice.
@@ -36,15 +41,15 @@ Reduced motion: every crewmate appears settled on its slot, one still frame.
 
 The black hole's rush (captain, 2026-10-01, tuned on the playable preview): while the first mate plays its pretend black hole, every crewmate races its orbit at up to 36 times its travel speed - ramping up over 1.6s from the wind-up, holding, and settling back over 2s from the unwind (or from the moment the black hole is cut short), smoothstep both ways, never a cut.
 Each orbit keeps its direction, so the two orbits race in opposite directions, and the crew stay evenly spaced on their slots.
-A crewmate's own spin takes a quarter of the boost, so its solid still reads.
+A crewmate's own spin takes a quarter of the boost.
 While racing, an orbiting crewmate trails a speed streak along its own path: its own light lifted a quarter toward white-hot, thinning and fading over the arc swept in the last 0.06s (at most 1.5rad).
 Arrivals, departures, packets and every other cue keep their pace; the pointer's slowdown and pause apply to the rush; reduced motion plays none of it.
 
-During a live adversarial review the reviewer crewmate circles the builder on the waiting crewmate's circle, 64 px at 24° per second; the builder's own solid is unchanged.
+During a live adversarial review the reviewer crewmate circles the builder on the waiting crewmate's circle, 64 px at 24° per second; the builder's own cub is unchanged.
 This cue does not resize the crew's orbital planes or change the other shape states.
 
 Naming the colors (captain, FI3-436, 2026-10-01; docs/first-launch.md "The crewmate's state words"): for someone new, a crewmate on the home stage says what its color means once.
-"Working" sits 4px under the solid while it is ember and "Idle" once it is cyan: `--text-xs`, `--fg-2`, normal case, never the state's color (the color stays on the solid alone).
+"Working" sits 4px under the cub while it is ember and "Idle" once it is cyan: `--text-xs`, `--fg-2`, normal case, never the state's color (the color stays on the cub alone).
 Each word is taught once per profile, only on a profile that has never had a crewmate, and counts only when it has been seen in full: 6s at full strength (fade in `--dur-med`, out `--dur-slow`) with the home stage uncovered and the window not hidden.
 A showing needs a crewmate settled on its orbit (never spawning or leaving) that has held its state for 1s, hides while that crewmate's summary is open, and the earliest crewmate in the state carries it.
 Any interruption (the crewmate closes or leaves, its color changes, a card covers the stage, the summary opens on it, the window is hidden) cancels the showing and teaches nothing, so a crewmate idle for an instant before closing shows no word.
@@ -52,7 +57,7 @@ No tour, legend, setting or dismiss control; colors, motion, the summary and the
 Under reduced motion the fade is opacity only.
 
 While the window is focused on one project, a rest lights a project's pill in the top bar's row, or a crewmate's summary is open (its project, on every computer, in place of the focus), every crewmate of another project keeps a quarter of its light, its name and state word with it (`components/core/ProjectFocus`).
-It keeps its slot, speed, colour and solid; nothing hides or moves for it, and the light eases over `--dur-med` each way, a cut under reduced motion.
+It keeps its slot, speed, colour and cub; nothing hides or moves for it, and the light eases over `--dur-med` each way, a cut under reduced motion.
 
 Reading a crewmate (captain, FI3-398, 2026-10-01; replaces "inspecting never pauses or changes the animation"): the character and its crew read ONE stage clock, so they slow and stop together and stay one coherent picture.
 While the pointer is over the formation - on or inside an occupied orbit as painted, or within 28px of one or of a crewmate - the whole stage eases to a tenth of its speed; while the pointer is on a crewmate it pauses completely; away from the formation, with nobody out, under a card, or with the window out of focus it runs at full speed.
@@ -117,7 +122,7 @@ A wait or a review between crewmates on different computers is a solid arrow acr
 As two related glyphs close in on screen the arrow's clearance gives way, so a short arrow still shows.
 Crew cross and pass close to one another freely; nothing moves a crewmate aside to keep it clear of another.
 A missing blocker, or one with no crewmate yet, is a named link in the summary, never an invented crewmate and never a move.
-Continuing, paused and unknown work keep their slots, colors, solids, labels and review cues.
+Continuing, paused and unknown work keep their slots, colors, cubs, labels and review cues.
 Only visible main-orbit occupants take angular seats (INF-1375, approved A), including visible program rings but excluding crew on relationship circles and program rings.
 Logical orbit membership still controls allocation and growth; a fallback crew member counts wherever it is drawn.
 Clearing the wait opens a seat in the widest visible gap on the same orbit and the offset glides home on the existing springs.
@@ -131,7 +136,7 @@ The ring line is faint, the quiet color at 0.3 in front of the mark and 0.13 beh
 Crewmates keep their full size and at least 30 px of arc each; the rings keep their full size wherever the mark rides, even past the window's edge.
 Inside the mark a 10 px icosahedron gem turns slowly in the accent, gaining a wire for each thirtieth of the program finished, at least one, and whole when the program is done.
 With parts running on several computers, each computer's group draws its own copy of the mark with the crewmates running there, each gem showing the whole program.
-A working or idle part keeps its own solid, heat, label, spark and wait arrows, circling without reserving an invisible main-orbit seat.
+A working or idle part keeps its own cub, heat, label, spark and wait arrows, circling without reserving an invisible main-orbit seat.
 A part's report flies straight to the mark, which lights as it lands, its newest wire white-hot for a moment.
 Pointing at the ring opens its summary with the program's parts under its head: a PARTS row with the counts ("20 finished, 5 running, 0 waiting"), under it a 3 px bar of each state's share (finished `--fg-3`, running `--accent`, waiting a `--line-2` outline, 2 px apart), and a RUNNING row with each running part's key (mono, `--text-xs`, opens its record) and, in `--fg-3`, the computer it runs on.
 When the parent closes done its rings fold into the mark, the gem whole, and the mark falls home into the first mate as the one result home; a dropped parent fades where it stands.

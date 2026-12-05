@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"InfinitaryDesignSystem_94f559","components":[{"name":"CardStack","sourcePath":"components/cards/CardStack.jsx"},{"name":"ResponseCard","sourcePath":"components/cards/ResponseCard.jsx"},{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"KeyCap","sourcePath":"components/core/KeyCap.jsx"},{"name":"Switch","sourcePath":"components/core/Switch.jsx"},{"name":"MachineRow","sourcePath":"components/machines/MachineRow.jsx"},{"name":"ActivityFeed","sourcePath":"components/mate/ActivityFeed.jsx"},{"name":"CrewStrip","sourcePath":"components/mate/CrewStrip.jsx"},{"name":"Crewmate","sourcePath":"components/mate/Crewmate.jsx"},{"name":"Firstmate","sourcePath":"components/mate/Firstmate.jsx"},{"name":"BucketBadge","sourcePath":"components/quota/SlotBadge.jsx"},{"name":"QuotaMeter","sourcePath":"components/quota/QuotaMeter.jsx"},{"name":"SubscriptionCard","sourcePath":"components/quota/SubscriptionCard.jsx"},{"name":"VoiceInput","sourcePath":"components/voice/VoiceInput.jsx"}],"sourceHashes":{"components/cards/CardStack.jsx":"727ee6d5d3e9","components/cards/ResponseCard.jsx":"b724ccbcf2d3","components/core/Badge.jsx":"94770091e424","components/core/Button.jsx":"f38e7435ddd5","components/core/IconButton.jsx":"ff6e8ae11d30","components/core/Input.jsx":"b5c30fb16a0f","components/core/KeyCap.jsx":"2feb5a4a7469","components/core/Switch.jsx":"46f714a47c9f","components/machines/MachineRow.jsx":"e4e936a9ae66","components/mate/ActivityFeed.jsx":"8c9d561c1e37","components/mate/CrewStrip.jsx":"8a08a70bc112","components/mate/Crewmate.jsx":"f22f55d976b6","components/mate/Firstmate.jsx":"cc986532e821","components/quota/SlotBadge.jsx":"d523e6f2d1e2","components/quota/QuotaMeter.jsx":"4e8091644caa","components/quota/SubscriptionCard.jsx":"55d96204ab45","components/voice/VoiceInput.jsx":"cb756e541bb8","ui_kits/firstmate/AppShell.jsx":"ff7e376bfe0a","ui_kits/firstmate/SettingsScreen.jsx":"7eb235ce1808"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"InfinitaryDesignSystem_94f559","components":[{"name":"CardStack","sourcePath":"components/cards/CardStack.jsx"},{"name":"ResponseCard","sourcePath":"components/cards/ResponseCard.jsx"},{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"KeyCap","sourcePath":"components/core/KeyCap.jsx"},{"name":"Switch","sourcePath":"components/core/Switch.jsx"},{"name":"MachineRow","sourcePath":"components/machines/MachineRow.jsx"},{"name":"ActivityFeed","sourcePath":"components/mate/ActivityFeed.jsx"},{"name":"CrewStrip","sourcePath":"components/mate/CrewStrip.jsx"},{"name":"Crewmate","sourcePath":"components/mate/Crewmate.jsx"},{"name":"Firstmate","sourcePath":"components/mate/Firstmate.jsx"},{"name":"BucketBadge","sourcePath":"components/quota/SlotBadge.jsx"},{"name":"QuotaMeter","sourcePath":"components/quota/QuotaMeter.jsx"},{"name":"SubscriptionCard","sourcePath":"components/quota/SubscriptionCard.jsx"},{"name":"VoiceInput","sourcePath":"components/voice/VoiceInput.jsx"}],"sourceHashes":{"components/cards/CardStack.jsx":"727ee6d5d3e9","components/cards/ResponseCard.jsx":"b724ccbcf2d3","components/core/Badge.jsx":"94770091e424","components/core/Button.jsx":"f38e7435ddd5","components/core/IconButton.jsx":"ff6e8ae11d30","components/core/Input.jsx":"b5c30fb16a0f","components/core/KeyCap.jsx":"2feb5a4a7469","components/core/Switch.jsx":"46f714a47c9f","components/machines/MachineRow.jsx":"e4e936a9ae66","components/mate/ActivityFeed.jsx":"8c9d561c1e37","components/mate/CrewStrip.jsx":"8a08a70bc112","components/mate/Crewmate.jsx":"54edd859594a","components/mate/Firstmate.jsx":"e087b0b27bb2","components/quota/SlotBadge.jsx":"d523e6f2d1e2","components/quota/QuotaMeter.jsx":"4e8091644caa","components/quota/SubscriptionCard.jsx":"55d96204ab45","components/voice/VoiceInput.jsx":"cb756e541bb8","ui_kits/firstmate/AppShell.jsx":"ff7e376bfe0a","ui_kits/firstmate/SettingsScreen.jsx":"7eb235ce1808"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -676,89 +676,196 @@ Object.assign(__ds_scope, { ActivityFeed });
 
 // components/mate/Crewmate.jsx
 try { (() => {
-// A crewmate: 3D wireframe tetrahedron — the simplest solid, clearly subordinate to the 4D Firstmate.
-// Color says the same thing the Firstmate and the now panel say: ember (--wire-hot) while working, ice cyan (--wire-accent) while idle.
-// Idle recedes by alpha and a slower spin, never by a second hue.
-const s3 = 1 / Math.sqrt(3);
-const CM_V = [[s3, s3, s3], [s3, -s3, -s3], [-s3, s3, -s3], [-s3, -s3, s3]];
-const CM_E = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+// A crewmate: a cub, the first mate's tiger redrawn for a small face and still: its outline with the brow closed between the ears, no nose, and its own eyes 1.55 times larger, cut out in the page color. Always the same face, so the crew is clearly the first mate's.
+// The slot it runs on reads at a glance: each stronger slot is one step bigger and carries one more bar across the tiger's own brow mark (low 0.86, medium 1, high 1.14, premium 1.3 of the glyph, one to four bars from the top), the mark traced from the tiger's brushwork and cut out in the page color.
+// Color says the same thing the now panel says: ember (--wire-hot) with its eyes half closed while working, blue (--wire-accent) at 0.55 strength while idle. Idle recedes by strength, never by a second hue.
+// A cub is ringed in the page color, so one passing in front of the first mate stays its own shape.
+const CUB_FACE = "M460.1,220.5L458.7,228.5L455.2,241.2C454.7,243.2,455.6,244.7,457,245.8C458.4,246.9,460.3,247,462.2,246.2C469.3,243.2,476.7,241,484.4,241C492.2,241,490.5,241.5,493.2,242.9C495.9,244.3,496.9,244.7,498.4,246.2C501.3,248.9,502.4,252.9,502.3,256.7C502.3,260.5,502.3,262.3,501.6,265.2C501,267.7,500.4,270.2,499.4,272.5L495.6,281.3C494.1,284.8,487.6,296.4,485.3,299.4C483,302.4,482.9,302.6,481.7,304.3L479.8,307C479.1,308,478.3,309,477.5,309.9C476.7,310.8,475.7,311.2,475.2,312.2C474.4,313.6,473.2,314.7,472.1,315.9L466.1,322.6C465,323.8,464.1,324.8,462.8,325.9C460,328.3,457.9,331.3,455.3,334.1C452.7,336.9,449.6,339.5,452.4,343.6C455.2,347.7,457.4,347.1,460.4,348L465.8,349.5C473.8,351.7,486.2,352.8,492.9,362.4C494,363.9,494.4,365.7,495.1,367.4C498.5,376.2,497,384.9,491.6,392.7C486.2,400.5,488.9,395.8,487.5,397.4C482.9,402.7,478.4,407.9,473.1,412.6C467.8,417.3,466.2,417.7,463.6,419.5L456.9,424.2L451.2,427.7C442.7,432.9,427.8,434.6,417.9,435.9C414.6,436.3,411.6,436.2,408.2,436.4L395.8,436.7L388.7,437.4C384.3,437.8,380.1,438.3,375.8,438.8L371.4,439.4C367.7,439.9,364.1,440.3,360.2,440.5L344.9,441.5L334.8,442L324.3,442.4C322.2,442.4,320.3,442.5,318.1,442.6L299.9,442.9C298.7,442.9,297.5,442.3,296.4,442.5C294.4,442.8,292.5,442.4,290.5,442.4L276.9,442.4C271.9,442.3,267,442.7,261.9,442.9L256.9,443.1C249.6,443.4,242.4,443.8,235.1,444L227,444.2L208.6,444.2C203.8,444.3,199.1,444.2,194.3,443.9C189.5,443.6,186.5,442.9,182.5,442.5L173.7,441.5L167.9,440.8L162.9,440C151.5,438.2,144.3,438.5,131.9,433.5C125.4,430.9,119.3,427.9,113.7,423.6C108.5,419.7,106.5,417.1,103.5,411.3C100.5,405.5,98.1,397.7,96.7,390.4C95.3,383.1,96.7,387.7,96.7,386.5C96.5,382.4,97.4,378.8,98.8,375.1C101.7,367.1,107.5,360.8,115.6,357.9C123.7,355,123.8,355.4,128,354.4C132.2,353.4,133.2,353,136,352.6C140.6,351.9,143.6,353.9,145.7,351.8C147.8,349.7,146.9,349.6,146.8,348.1C146.5,343.2,141.7,344.8,136.5,339.6C134.2,337.3,132.1,335.1,130.3,332.4L125.7,325.3L123.3,321.2C120.9,317.1,116.2,308.1,114.5,303.8L112,297.2C109.2,289.9,107.3,282.9,109.8,275.2C110.3,273.5,111,271.6,112.7,270.7C116.3,268.9,120,267.4,123.9,266.5C127.8,265.6,130.9,265.9,134.4,266C137.9,266.1,139.8,265.8,142.4,266.2L154.4,268.2C156.8,268.6,159.1,269.3,161.3,270.2C162.1,269.7,163.5,269.3,164,268.4C166.2,264.3,163.7,260.9,161.8,257.7L155.5,247.1C154.6,245.7,154,244.2,153.1,242.9C151.5,240.6,150.5,238,149.6,235.4C148.7,232.8,148.2,232.3,147.6,230.5C144,218.5,143.2,213,143.1,200.3C143,187.6,144.1,183.8,147.3,176C150.5,168.2,149.2,172.3,150.8,171.4C152.4,170.5,155.6,169.6,158.1,169.6C171.8,169.6,185,171,196.7,178.2C208.5,185.4,200.8,180.7,202.9,182.3L214.5,191.3C216.9,193.1,219,194.9,221.4,196.6C223.8,198.3,227.7,202.3,230.1,204.1L236.7,209.2C238.1,210.3,240,210.8,241.3,212C242.6,213.2,242.9,213.6,244.2,212.8C248.4,210.5,256.2,203.2,261.1,199.9L265.2,197.1C268.3,195,271.5,193.1,274.8,191.3C278.1,189.5,284,186.5,285.9,187.6L333.7,185.6C338.9,188.3,344,191.2,348.5,195L352.9,198.7L359.4,204.9C360.7,206.1,361.5,207.8,362.7,209.2C366.7,214.2,368,219.5,371.6,225C372.6,226.4,373.9,226.9,375.5,227C377.1,227.1,379.1,226.7,379.6,224.9L380.6,221.8C380.9,220.7,389,211.3,390.2,209.6C395.4,203.1,400.8,197.2,406.9,191.4L410.8,187.7C414.5,184.2,419.4,181.1,423.9,178.6C428.4,176.1,430.4,175.7,434,175.5C437.6,175.3,436.5,175.1,437.9,175C444.1,174.9,449.9,177,455.2,179.8C457,180.8,458.6,181.8,459.6,183.7C461.2,187,461.8,190.8,461.7,194.5L461.7,198.4C461.5,206.5,461.1,212.5,459.7,220.8L460.2,220.8Z"; // CUB_FACE in the app's tiger/cub.ts
+const CUB_EYE_RIGHT = "M416.1,345.1c-.5-3.7-2.1-7.3-3.9-10.6-1.8-3.3-6.7-6.5-10.4-7.2-4.2-.8-8.6-1.2-10.9,3s-1.8,1.1-2.7,2c-6.7,6.5-9.2,17.2-4.7,25.7,2.6,4.8,8.5,6.8,13.5,7.3,5,.5,3.8-.3,5.8-.4s4.7-1,6.9-2.4c6.7-4,7.4-10.2,6.3-17.4h0Z";
+const CUB_EYE_LEFT = "M238.5,372.2c1.4-1.8,2.7-4.3,3-6.7,1.2-10.9-3.6-18.7-13.3-23.5-3.5-1.8-8-2-11.1.6s-2,1.9-3.3,2.8c-3.3,2.4-5.5,6.1-6.5,10.1-1.9,8.2-.9,16.8,7,21.2,7.8,4.4,18.5,2.9,24-4.4h0Z";
+// tiger.svg is 446 units square. FACE is the face's own box; EYE_AT is where each eye sits.
+const BOX = 446,
+  FACE = {
+    x: 96.08,
+    y: 169.6,
+    w: 406.225,
+    h: 274.638
+  };
+const EYE_AT = {
+  right: {
+    x: 398.833,
+    y: 346.126
+  },
+  left: {
+    x: 224.076,
+    y: 359.908
+  }
+};
+const CUB_TIERS = {
+  low: {
+    size: 0.86,
+    stripes: 1
+  },
+  medium: {
+    size: 1,
+    stripes: 2
+  },
+  high: {
+    size: 1.14,
+    stripes: 3
+  },
+  premium: {
+    size: 1.3,
+    stripes: 4
+  }
+};
+// The brow mark in tiger.svg's units, traced from the tiger's own (CUB.mark in the app's tiger/cub.ts): the stroke's points as [off the axis, share of its length], and four bars, top to bottom, each one of the tiger's two crossbars at its own length, thickness and lean.
+const CUB = {
+  eye: 1.55,
+  mark: {
+    "x": 310,
+    "brow": 188,
+    "top": 198,
+    "tail": 34,
+    "room": 1.25,
+    "stroke": {
+      "width": 29.63,
+      "points": [[-14.94, 0.0131], [-14.53, 0.0158], [-14.19, 0.0185], [-13.9, 0.0213], [-13.66, 0.0242], [-13.45, 0.0272], [-13.29, 0.0303], [-13.14, 0.0337], [-13.02, 0.0372], [-12.01, 0.0676], [-11.36, 0.0929], [-11, 0.1145], [-10.87, 0.1341], [-10.89, 0.1532], [-11, 0.1734], [-11.13, 0.1962], [-11.22, 0.2232], [-11.22, 0.2637], [-11.4, 0.2644], [-11.57, 0.2645], [-11.74, 0.2642], [-11.9, 0.2636], [-12.05, 0.2629], [-12.21, 0.2621], [-12.36, 0.2615], [-8.73, 0.4557], [-9, 0.4555], [-8.93, 0.4563], [-9.1, 0.4644], [-9.2, 0.4756], [-9.25, 0.4888], [-9.26, 0.5026], [-9.26, 0.5158], [-9.27, 0.5271], [-9.3, 0.5353], [-9.36, 0.5392], [-9.44, 0.5402], [-9.51, 0.5408], [-9.56, 0.5412], [-9.61, 0.5414], [-9.66, 0.5414], [-9.71, 0.5413], [-6.56, 0.7616], [-6.61, 0.7647], [-6.64, 0.7678], [-6.63, 0.7709], [-6.54, 0.7809], [-6.39, 0.7907], [-6.21, 0.8005], [-6.01, 0.8103], [-5.79, 0.82], [-5.56, 0.8297], [-5.34, 0.8395], [-5.15, 0.8492], [-3.78, 0.9223], [-3.7, 0.927], [-3.64, 0.9316], [-3.6, 0.9362], [-3.56, 0.9408], [-3.51, 0.9454], [-3.46, 0.95], [-3.39, 0.9544], [-3.29, 0.9589], [-3.18, 0.964], [-3.09, 0.9701], [-2.97, 0.9767], [-2.78, 0.9834], [-2.5, 0.9895], [-2.09, 0.9947], [-1.52, 0.9983], [-0.74, 1], [-0.04, 0.9996], [0.6, 0.9981], [1.18, 0.9955], [1.71, 0.9921], [2.18, 0.9879], [2.62, 0.983], [3.03, 0.9777], [3.41, 0.9719], [3.9, 0.9641], [4.36, 0.9563], [4.78, 0.9485], [5.17, 0.9406], [5.53, 0.9326], [5.88, 0.9244], [6.2, 0.916], [6.51, 0.9073], [9.42, 0.8251], [11.84, 0.7611], [12.03, 0.7563], [12.2, 0.7515], [12.67, 0.4929], [12.64, 0.4843], [12.63, 0.4759], [12.96, 0.2311], [12.83, 0.2296], [12.75, 0.2277], [12.72, 0.2255], [12.73, 0.2231], [12.74, 0.2206], [12.77, 0.2182], [12.78, 0.216], [12.77, 0.2141], [12.76, 0.2051], [12.78, 0.1962], [12.82, 0.1873], [12.87, 0.1785], [12.93, 0.1697], [12.97, 0.1609], [13.01, 0.152], [13.02, 0.143], [13.03, 0.1307], [13.05, 0.1131], [13.12, 0.0921], [13.25, 0.0695], [13.46, 0.0472], [13.75, 0.0269], [14.16, 0.0106], [14.69, 0]]
+    },
+    "bars": [{
+      "y": 242,
+      "thick": 21.9,
+      "points": [[325.62, 236.09], [325.72, 236.09], [325.85, 236.09], [327.5, 236.14], [329.13, 236.21], [330.76, 236.29], [332.38, 236.39], [334, 236.5], [335.64, 236.61], [337.29, 236.71], [338.97, 236.81], [340.83, 236.95], [342.96, 237.15], [345.26, 237.42], [347.65, 237.73], [350, 238.07], [352.24, 238.43], [354.25, 238.8], [355.93, 239.15], [357.26, 239.49], [358.29, 239.81], [359.09, 240.13], [359.69, 240.46], [360.16, 240.8], [360.55, 241.17], [360.91, 241.58], [361.3, 242.04], [361.63, 242.57], [361.77, 243.15], [361.72, 243.76], [361.47, 244.38], [361, 244.98], [360.32, 245.53], [359.41, 246.02], [358.27, 246.41], [354.49, 247.45], [352.09, 248], [349.18, 248.51], [345.89, 248.99], [342.4, 249.42], [338.86, 249.82], [335.43, 250.18], [332.27, 250.49], [329.53, 250.76], [328.31, 250.9], [327.1, 251.03], [325.89, 251.16], [324.67, 251.26], [323.43, 251.35], [322.18, 251.4], [320.9, 251.41], [319.6, 251.38], [319.61, 251.69], [319.66, 251.97], [319.74, 252.24], [319.83, 252.49], [319.92, 252.74], [290.32, 250.67], [290.09, 250.29], [289.91, 249.9], [289.8, 249.51], [289.77, 249.11], [289.83, 248.68], [290.01, 248.24], [286.65, 247.54], [283.27, 246.89], [279.87, 246.3], [276.45, 245.75], [273.01, 245.25], [269.57, 244.8], [266.1, 244.4], [262.63, 244.04], [261.47, 243.92], [260.33, 243.78], [259.22, 243.62], [258.11, 243.44], [257, 243.26], [255.9, 243.07], [254.79, 242.88], [253.66, 242.7], [252.7, 242.53], [252.03, 242.39], [251.58, 242.27], [251.3, 242.16], [251.11, 242.04], [250.95, 241.92], [250.76, 241.78], [250.47, 241.61], [249.69, 241.19], [249.08, 240.73], [248.64, 240.24], [248.4, 239.73], [248.36, 239.23], [248.53, 238.73], [248.93, 238.25], [249.56, 237.81], [251.58, 236.79], [253.77, 235.93], [256.13, 235.22], [258.61, 234.62], [261.22, 234.13], [263.93, 233.7], [266.73, 233.33], [269.59, 232.98], [271, 232.84], [272.41, 232.72], [273.83, 232.63], [275.26, 232.57], [276.69, 232.51], [278.12, 232.47], [279.56, 232.43], [280.99, 232.38], [282.36, 232.33], [283.6, 232.27], [284.74, 232.22], [285.83, 232.18], [286.89, 232.15], [287.96, 232.13], [289.05, 232.14], [290.22, 232.18], [290.35, 231.5], [290.45, 230.84]]
+    }, {
+      "y": 268,
+      "thick": 17.67,
+      "points": [[292.69, 260.77], [292.47, 260.73], [285.72, 259.88], [284.73, 259.77], [283.73, 259.66], [282.72, 259.58], [281.71, 259.5], [280.7, 259.44], [279.68, 259.4], [278.66, 259.37], [277.63, 259.37], [275.42, 259.4], [272.78, 259.56], [269.88, 259.83], [266.88, 260.2], [263.96, 260.66], [261.27, 261.19], [258.99, 261.78], [257.27, 262.42], [256.05, 263.05], [255.12, 263.64], [254.45, 264.2], [254.01, 264.74], [253.79, 265.27], [253.75, 265.81], [253.87, 266.37], [254.12, 266.96], [254.55, 267.57], [255.19, 268.16], [256.01, 268.72], [256.97, 269.26], [258.04, 269.76], [259.18, 270.22], [260.37, 270.63], [261.55, 270.98], [262.63, 271.27], [263.51, 271.48], [264.26, 271.63], [264.91, 271.75], [265.5, 271.84], [266.09, 271.92], [266.71, 272.01], [267.41, 272.13], [271.33, 272.67], [274.77, 273.06], [277.87, 273.33], [280.77, 273.53], [283.62, 273.7], [286.55, 273.9], [289.7, 274.16], [293.22, 274.54], [296.2, 274.88], [297.87, 275.06], [298.51, 275.11], [298.44, 275.07], [297.96, 274.99], [297.36, 274.92], [327.61, 277.44], [327.64, 276.83], [327.7, 276.23], [327.79, 275.62], [327.89, 274.99], [338.44, 273.2], [344.81, 272.34], [345.39, 272.27], [345.96, 272.19], [346.52, 272.11], [347.07, 272.03], [347.63, 271.94], [348.2, 271.87], [348.79, 271.8], [349.41, 271.75], [350.64, 271.59], [351.97, 271.38], [353.31, 271.11], [354.59, 270.78], [355.72, 270.37], [356.63, 269.87], [357.23, 269.28], [357.44, 268.6], [357.17, 267.85], [356.41, 267.14], [355.27, 266.46], [353.89, 265.83], [352.4, 265.26], [350.92, 264.75], [349.59, 264.31], [348.53, 263.96], [347.72, 263.68], [347.04, 263.47], [346.45, 263.31], [345.93, 263.19], [345.44, 263.09], [344.96, 262.99], [344.46, 262.89], [343.91, 262.76], [342.11, 262.3], [340.26, 261.86], [338.36, 261.43], [336.44, 261.04], [334.5, 260.67], [332.55, 260.35], [330.61, 260.07], [328.69, 259.83]]
+    }, {
+      "y": 291,
+      "thick": 17.87,
+      "points": [[298.58, 285.77], [298.51, 285.76], [298.41, 285.76], [297.2, 285.77], [296, 285.8], [294.81, 285.85], [293.62, 285.9], [292.42, 285.96], [291.22, 286.03], [290, 286.09], [288.77, 286.14], [287.4, 286.22], [285.83, 286.36], [284.14, 286.54], [282.38, 286.76], [280.65, 287.01], [279, 287.27], [277.52, 287.54], [276.28, 287.81], [275.3, 288.07], [274.54, 288.32], [273.96, 288.58], [273.51, 288.84], [273.16, 289.12], [272.87, 289.42], [272.6, 289.76], [272.31, 290.14], [272.06, 290.58], [271.95, 291.06], [271.98, 291.58], [272.16, 292.1], [272.5, 292.61], [272.99, 293.09], [273.66, 293.51], [274.49, 293.87], [277.26, 294.8], [279.01, 295.3], [281.15, 295.79], [283.56, 296.24], [286.12, 296.67], [288.72, 297.07], [291.23, 297.43], [293.55, 297.74], [295.56, 298.02], [296.45, 298.15], [297.34, 298.29], [298.24, 298.41], [299.13, 298.52], [300.04, 298.62], [300.96, 298.68], [301.9, 298.72], [302.86, 298.71], [302.84, 298.97], [302.8, 299.21], [302.74, 299.43], [302.67, 299.64], [302.61, 299.84], [324.37, 298.62], [324.54, 298.31], [324.68, 297.99], [324.77, 297.66], [324.79, 297.32], [324.75, 296.96], [324.62, 296.59], [327.1, 296.06], [329.59, 295.57], [332.1, 295.13], [334.61, 294.73], [337.14, 294.38], [339.68, 294.06], [342.23, 293.78], [344.78, 293.54], [345.64, 293.46], [346.47, 293.36], [347.3, 293.24], [348.11, 293.11], [348.92, 292.98], [349.74, 292.84], [350.56, 292.7], [351.38, 292.57], [352.09, 292.44], [352.59, 292.34], [352.92, 292.24], [353.13, 292.15], [353.27, 292.06], [353.38, 291.96], [353.52, 291.84], [353.74, 291.71], [354.32, 291.37], [354.77, 290.99], [355.1, 290.59], [355.28, 290.17], [355.32, 289.74], [355.19, 289.32], [354.91, 288.92], [354.45, 288.54], [352.97, 287.64], [351.37, 286.88], [349.65, 286.24], [347.83, 285.7], [345.92, 285.24], [343.93, 284.84], [341.88, 284.47], [339.78, 284.13], [338.75, 283.98], [337.71, 283.86], [336.67, 283.77], [335.62, 283.68], [334.57, 283.61], [333.52, 283.55], [332.46, 283.49], [331.41, 283.43], [330.41, 283.36], [329.5, 283.29], [328.65, 283.23], [327.86, 283.17], [327.08, 283.13], [326.3, 283.1], [325.49, 283.09], [324.63, 283.1], [324.54, 282.53], [324.48, 281.97]]
+    }, {
+      "y": 311,
+      "thick": 15,
+      "points": [[321.45, 305.95], [321.59, 305.94], [325.93, 305.64], [326.56, 305.61], [327.2, 305.58], [327.84, 305.57], [328.49, 305.57], [329.14, 305.59], [329.78, 305.61], [330.43, 305.66], [331.08, 305.71], [332.48, 305.88], [334.14, 306.18], [335.96, 306.6], [337.84, 307.1], [339.66, 307.67], [341.32, 308.29], [342.73, 308.93], [343.78, 309.58], [344.51, 310.2], [345.06, 310.75], [345.45, 311.27], [345.69, 311.76], [345.79, 312.22], [345.78, 312.69], [345.67, 313.15], [345.47, 313.64], [345.16, 314.12], [344.71, 314.58], [344.16, 315.01], [343.51, 315.41], [342.8, 315.77], [342.05, 316.08], [341.27, 316.36], [340.49, 316.58], [339.8, 316.75], [339.22, 316.88], [338.74, 316.96], [338.32, 317.02], [337.93, 317.06], [337.56, 317.09], [337.16, 317.13], [336.7, 317.18], [334.19, 317.4], [331.98, 317.51], [330, 317.54], [328.15, 317.53], [326.34, 317.5], [324.47, 317.48], [322.45, 317.5], [320.2, 317.6], [318.28, 317.71], [317.22, 317.75], [316.81, 317.75], [316.85, 317.73], [317.16, 317.69], [317.54, 317.66], [298.21, 317.9], [298.23, 317.38], [298.24, 316.87], [298.22, 316.34], [298.2, 315.81], [291.64, 313.62], [287.66, 312.49], [287.29, 312.39], [286.94, 312.29], [286.59, 312.19], [286.24, 312.08], [285.89, 311.98], [285.54, 311.88], [285.17, 311.78], [284.78, 311.7], [284.01, 311.49], [283.19, 311.23], [282.35, 310.91], [281.56, 310.55], [280.87, 310.13], [280.33, 309.65], [279.99, 309.12], [279.9, 308.52], [280.12, 307.9], [280.66, 307.35], [281.42, 306.84], [282.34, 306.4], [283.32, 306.01], [284.29, 305.67], [285.16, 305.38], [285.86, 305.15], [286.39, 304.96], [286.84, 304.83], [287.22, 304.73], [287.56, 304.66], [287.87, 304.6], [288.18, 304.55], [288.51, 304.5], [288.87, 304.42], [290.04, 304.14], [291.24, 303.88], [292.47, 303.64], [293.71, 303.43], [294.97, 303.24], [296.22, 303.09], [297.47, 302.97], [298.7, 302.9]]
+    }]
+  }
+};
+const SPAN = 0.9 / 1.3; // the premium cub fills 0.9 of the canvas, each lower slot one step smaller
+const RING = 1.4 / 30; // px per px of canvas, in the page color
+const EYE = {
+  lidGain: 1.5,
+  slit: 0.12
+};
+const STRENGTH = {
+  working: 1,
+  idle: 0.55
+};
+let cubPaths = null;
+const paths = () => cubPaths || (cubPaths = {
+  face: new Path2D(CUB_FACE),
+  right: new Path2D(CUB_EYE_RIGHT),
+  left: new Path2D(CUB_EYE_LEFT)
+});
+// The brow mark for a face `unit` px to the svg's unit centered on (x, y): the stroke's outline, then one outline for each bar from the top. Each bar sits on a whole device pixel, is at least a pixel thick where it crosses the stroke and keeps `room` px of face above it; the stroke is at least a pixel wide and runs `tail` past the last bar to its point.
+function cubMark(count, x, y, unit, pixel) {
+  const mark = CUB.mark,
+    shown = mark.bars.slice(0, Math.max(0, Math.floor(count)));
+  if (shown.length === 0 || mark.stroke.width * unit * 5 < 3 * pixel) return {
+    stem: [],
+    bars: []
+  };
+  const snap = value => Math.round(value / pixel) * pixel;
+  const across = at => x + (at - (FACE.x + FACE.w / 2)) * unit,
+    down = at => y + (at - (FACE.y + FACE.h / 2)) * unit;
+  const top = Math.max(snap(down(mark.top)), (Math.ceil(down(mark.brow) / pixel) + 1) * pixel); // a pixel under the brow, so the outline and its ring stay whole
+  const rows = [];
+  for (const bar of shown) {
+    const at = snap(top + (bar.y - mark.top) * unit),
+      above = rows[rows.length - 1],
+      tall = Math.max(pixel, bar.thick * unit);
+    rows.push(above === undefined ? Math.max(at, top + pixel) : Math.max(at, above + Math.ceil((tall + mark.room) / pixel) * pixel));
+  }
+  const foot = rows[rows.length - 1] + Math.max(2 * pixel, mark.tail * unit),
+    wide = Math.max(1, pixel / (mark.stroke.width * unit));
+  return {
+    stem: mark.stroke.points.map(([off, along]) => [across(mark.x) + off * unit * wide, top + along * (foot - top)]),
+    bars: shown.map((bar, index) => {
+      const thick = Math.max(1, pixel / (bar.thick * unit));
+      return bar.points.map(([px, py]) => [across(px), rows[index] + (py - bar.y) * unit * thick]);
+    })
+  };
+}
 function Crewmate({
   status = "idle",
+  tier = "low",
   size = 28,
   style
 }) {
   const ref = React.useRef(null);
-  const statusRef = React.useRef(status);
-  statusRef.current = status;
   React.useEffect(() => {
     const canvas = ref.current,
-      ctx = canvas.getContext("2d");
-    const dpr = window.devicePixelRatio || 1;
+      ctx = canvas.getContext("2d"),
+      dpr = window.devicePixelRatio || 1;
     canvas.width = size * dpr;
     canvas.height = size * dpr;
-    let hot = "#ffa257",
-      accent = "#7fdcff",
-      boost = 1,
-      lastRead = 0;
-    let raf,
-      a = Math.random() * 6,
-      last = performance.now(),
-      speed = 0.1;
-    function frame(now) {
-      if (now - lastRead > 400) {
-        // live theme switches re-paint
-        const cs = getComputedStyle(canvas);
-        hot = (cs.getPropertyValue("--wire-hot") || cs.getPropertyValue("--hot") || hot).trim();
-        accent = (cs.getPropertyValue("--wire-accent") || cs.getPropertyValue("--accent") || accent).trim();
-        boost = parseFloat(cs.getPropertyValue("--wire-boost")) || 1;
-        lastRead = now;
-      }
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      const working = statusRef.current === "working";
-      speed += ((working ? 1.3 : 0.3) - speed) * Math.min(dt * 3, 1); // idle keeps a slow visible spin
-      a += speed * dt;
-      const c = size / 2,
-        R = size * 0.4,
-        color = working ? hot : accent; // ember while working, cyan while idle
-      const ca = Math.cos(a),
-        sa = Math.sin(a),
-        cb = Math.cos(a * 0.6),
-        sb = Math.sin(a * 0.6);
+    function paint() {
+      const cs = getComputedStyle(canvas),
+        get = name => cs.getPropertyValue(name).trim();
+      const working = status === "working",
+        slot = CUB_TIERS[tier] || CUB_TIERS.low,
+        shape = paths();
+      const face = working ? get("--wire-hot") || get("--hot") || "#fb923c" : get("--wire-accent") || get("--accent") || "#8798ec";
+      const cut = get("--bg-0") || "#0a0a0a";
+      const width = size * SPAN * slot.size,
+        unit = width / FACE.w,
+        faceHeight = FACE.h * unit;
+      const cx = size / 2,
+        cy = size / 2;
+      const open = working ? Math.max(EYE.slit, 1 - EYE.lidGain * 0.32) : 1; // working narrows the eyes to half
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
-      const pts = CM_V.map(([x, y, z]) => {
-        const x1 = x * ca - z * sa,
-          z1 = x * sa + z * ca;
-        const y1 = y * cb - z1 * sb,
-          z2 = y * sb + z1 * cb;
-        const k = 3 / (3 - z2);
-        return [c + x1 * k * R, c + y1 * k * R, k];
-      });
-      ctx.lineWidth = 1.4;
-      for (const [p, q] of CM_E) {
-        const P = pts[p],
-          Q = pts[q];
-        ctx.strokeStyle = color;
-        ctx.globalAlpha = Math.min(1, Math.max(0.35, Math.min(0.9, 0.4 + ((P[2] + Q[2]) / 2 - 0.85) * 0.9)) * (working ? 1 : 0.6) * boost);
-        ctx.beginPath();
-        ctx.moveTo(P[0], P[1]);
-        ctx.lineTo(Q[0], Q[1]);
-        ctx.stroke();
+      ctx.save();
+      ctx.translate(cx, cy + faceHeight / 2);
+      ctx.scale(unit, unit);
+      ctx.translate(-(FACE.x + FACE.w / 2), -(FACE.y + FACE.h));
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = cut;
+      ctx.lineWidth = 2 * RING * size / unit;
+      ctx.stroke(shape.face);
+      ctx.globalAlpha = working ? STRENGTH.working : STRENGTH.idle;
+      ctx.fillStyle = face;
+      ctx.fill(shape.face, "nonzero");
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = cut; // the eyes are holes in the face: the page color at full strength
+      for (const side of ["right", "left"]) {
+        const at = EYE_AT[side];
+        ctx.save();
+        ctx.translate(at.x, at.y);
+        ctx.scale(CUB.eye, CUB.eye * open);
+        ctx.translate(-at.x, -at.y);
+        ctx.fill(shape[side], "nonzero");
+        ctx.restore();
       }
-      ctx.fillStyle = color;
-      for (const P of pts) {
-        ctx.globalAlpha = Math.min(1, Math.max(0.5, Math.min(1, 0.5 + (P[2] - 0.85) * 0.8)) * (working ? 1 : 0.6) * boost);
+      ctx.restore();
+      const mark = cubMark(slot.stripes, cx, cy, unit, 1 / dpr);
+      ctx.fillStyle = cut; // the mark is cut out like the eyes: the page color at full strength
+      for (const outline of [mark.stem, ...mark.bars]) {
         ctx.beginPath();
-        ctx.arc(P[0], P[1], 1.2 * (size / 28), 0, Math.PI * 2);
+        outline.forEach(([px, py], k) => ctx[k ? "lineTo" : "moveTo"](px, py));
+        ctx.closePath();
         ctx.fill();
       }
-      ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(frame);
     }
-    raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
-  }, [size]);
+    paint();
+    const watch = new MutationObserver(paint); // a live theme switch re-paints
+    watch.observe(document.documentElement, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ["data-theme"]
+    });
+    return () => watch.disconnect();
+  }, [size, status, tier]);
   return /*#__PURE__*/React.createElement("canvas", {
     ref: ref,
     "aria-label": "Crewmate — " + status,
@@ -835,277 +942,335 @@ Object.assign(__ds_scope, { CrewStrip });
 
 // components/mate/Firstmate.jsx
 try { (() => {
-// The Firstmate: a 4D tesseract projection of lines and dots. Animation reflects state.
-// idle = near-still drift · listening = rotation freezes, structure breathes with the voice · working = fast double rotation + shimmer + pulsing nodes
-const FM_STATES = {
-  idle: {
-    sa: 0.05,
-    sb: 0.03,
-    pulse: 0.05,
-    glow: 0.35,
-    shimmer: 0,
-    breath: 0,
-    flat: 0,
-    heat: 0
+// The Firstmate: the captain's tiger. One flat face filled in the accent, its two eyes cut out in the page color, nothing behind it but the listening frame.
+// idle = breathes on a 4.2 s cosine · listening = stands 4% larger with its eyes wide, an open hexagon frame holds still behind it and only its light breathes slowly, the corners first and the sides after · working = scans side to side on a 2.4 s cosine, eyes half closed
+// Every effect is a hairline (1.3 px at 280 px) or a flat fill in the page color or the accent: no gradient, blur, shadow or glow, so it reads the same on a light page and a dark one.
+// The outline is tiger.svg's own path data, filled with Path2D. The app's src/renderer/src/character/ is the reference; it also follows the pointer and plays the emotes and fidgets, which this mock leaves out.
+const TIGER_FACE = "M460.1,220.5l-1.4,8-3.5,12.7c-.5,2,.4,3.5,1.8,4.6s3.3,1.2,5.2.4c7.1-3,14.5-5.2,22.2-5.2,7.8,0,6.1.5,8.8,1.9s3.7,1.8,5.2,3.3c2.9,2.7,4,6.7,3.9,10.5,0,3.8,0,5.6-.7,8.5-.6,2.5-1.2,5-2.2,7.3l-3.8,8.8c-1.5,3.5-8,15.1-10.3,18.1s-2.4,3.2-3.6,4.9l-1.9,2.7c-.7,1-1.5,2-2.3,2.9s-1.8,1.3-2.3,2.3c-.8,1.4-2,2.5-3.1,3.7l-6,6.7c-1.1,1.2-2,2.2-3.3,3.3-2.8,2.4-4.9,5.4-7.5,8.2s-5.7,5.4-2.9,9.5,5,3.5,8,4.4l5.4,1.5c8,2.2,20.4,3.3,27.1,12.9,1.1,1.5,1.5,3.3,2.2,5,3.4,8.8,1.9,17.5-3.5,25.3s-2.7,3.1-4.1,4.7c-4.6,5.3-9.1,10.5-14.4,15.2s-6.9,5.1-9.5,6.9l-6.7,4.7-5.7,3.5c-8.5,5.2-23.4,6.9-33.3,8.2-3.3.4-6.3.3-9.7.5l-12.4.3-7.1.7c-4.4.4-8.6.9-12.9,1.4l-4.4.6c-3.7.5-7.3.9-11.2,1.1l-15.3,1-10.1.5-10.5.4c-2.1,0-4,.1-6.2.2l-18.2.3c-1.2,0-2.4-.6-3.5-.4-2,.3-3.9-.1-5.9-.1h-13.6c-5-.1-9.9.3-15,.5l-5,.2c-7.3.3-14.5.7-21.8.9l-8.1.2h-18.4c-4.8.1-9.5,0-14.3-.3s-7.8-1-11.8-1.4l-8.8-1-5.8-.7-5-.8c-11.4-1.8-18.6-1.5-31-6.5-6.5-2.6-12.6-5.6-18.2-9.9-5.2-3.9-7.2-6.5-10.2-12.3s-5.4-13.6-6.8-20.9c-1.4-7.3,0-2.7,0-3.9-.2-4.1.7-7.7,2.1-11.4,2.9-8,8.7-14.3,16.8-17.2,8.1-2.9,8.2-2.5,12.4-3.5s5.2-1.4,8-1.8c4.6-.7,7.6,1.3,9.7-.8s1.2-2.2,1.1-3.7c-.3-4.9-5.1-3.3-10.3-8.5-2.3-2.3-4.4-4.5-6.2-7.2l-4.6-7.1-2.4-4.1c-2.4-4.1-7.1-13.1-8.8-17.4l-2.5-6.6c-2.8-7.3-4.7-14.3-2.2-22,.5-1.7,1.2-3.6,2.9-4.5,3.6-1.8,7.3-3.3,11.2-4.2s7-.6,10.5-.5,5.4-.2,8,.2l12,2c2.4.4,4.7,1.1,6.9,2,.8-.5,2.2-.9,2.7-1.8,2.2-4.1-.3-7.5-2.2-10.7l-6.3-10.6c-.9-1.4-1.5-2.9-2.4-4.2-1.6-2.3-2.6-4.9-3.5-7.5s-1.4-3.1-2-4.9c-3.6-12-4.4-17.5-4.5-30.2s1-16.5,4.2-24.3,1.9-3.7,3.5-4.6,4.8-1.8,7.3-1.8c13.7,0,26.9,1.4,38.6,8.6,11.8,7.2,4.1,2.5,6.2,4.1l11.6,9c2.4,1.8,4.5,3.6,6.9,5.3s6.3,5.7,8.7,7.5l6.6,5.1c1.4,1.1,3.3,1.6,4.6,2.8s1.6,1.6,2.9.8c4.2-2.3,12-9.6,16.9-12.9l4.1-2.8c3.1-2.1,6.3-4,9.6-5.8s9.2-4.8,11.1-3.7,2.6,2.2,3.1,3.7c5.2,13.7,3.1,16.4,2.9,28.5v6.2c-.8.4-1.4-.3-2.1-.4l-7.7-1.3c-3-.5-6.1-.7-9.2-.5-5.9.2-18.9,4-23,8s-4.4,6.5-3.4,9.9,5,6.4,8.6,8,4.4,1.4,6.7,2c12.8,2.8,18,1.4,29.4,3.2s3,0,4.4.6c-.9,2.5-.3,12.2-.7,12.7s-.4.3-.8.3c-4.5-.2-8.8.2-13.4.3s-13.3,1.7-17.4,3.2c-4.1,1.5-4.4,2.8-5.6,5.3s-.5,6.9,2.9,9l3.8,2.4c5.6,3.5,18.6,6.9,25.3,8.8,3.3,1,6.5,2.1,10.1,2.1,0,1.7-.6,2.8-.5,4.1.3,4.1,1.6,8,2.4,12l2.2,11.2c.4,1.9.3,3.8.8,5.6s.3,6.1,4.1,6.3c3.2.1,5.1-1.9,6.7-4.3,2.2-3.2,3.7-6.3,5-9.9l4.7-12.6,3.9-9.8c.8-2,1.6-3.8,1-6.3,9.2-3.1,18.6-5,28.1-6,3.2-.3,6.1-1.2,9.2-1.9s2.3-1,3.3-1.9c2.4-1.9,3.1-5.1,1.1-7.5-5.1-6.4-12.4-8.9-20.2-11.4-3.8-1.2-7.7-1.6-11.6-2.2s-6.1-1.2-9.4-1.2c-.3-3.7-.3-6.9,0-10.5l11.9-4.6,7.2-2.3c1.8-.5,3.3-1.2,5.2-1.6,3.5-1,9.1-3.1,9-7.3,0-4.3-7.6-7.6-10.3-9.2s-3.5-1.5-5.3-2.2c-5.4-2.3-11.6-4.3-17.4-5.1-.7-.5-.2-1.9-.3-2.6-.1-3.7.4-7.2.4-10.9s.1-19,2.7-21.9c5.2,2.7,10.3,5.6,14.8,9.4l4.4,3.7,6.5,6.2c1.3,1.2,2.1,2.9,3.3,4.3,4,5,5.3,10.3,8.9,15.8,1,1.4,2.3,1.9,3.9,2s3.6-.3,4.1-2.1l1-3.1c.3-1.1,8.4-10.5,9.6-12.2,5.2-6.5,10.6-12.4,16.7-18.2l3.9-3.7c3.7-3.5,8.6-6.6,13.1-9.1,4.5-2.5,6.5-2.9,10.1-3.1s2.5-.4,3.9-.5c6.2-.1,12,2,17.3,4.8,1.8,1,3.4,2,4.4,3.9,1.6,3.3,2.2,7.1,2.1,10.8v3.9c-.2,8.1-.6,14.1-2,22.4h.5ZM306.1,381.5c3.2,1.6,8.8,5.2,11.4,1.8l6.5-8.2c2.1-2.7,4.1-5.3,5.7-8.2,1.6-2.9-2.4-6.5-4.6-7.1s-5.4-.7-8.2-.5l-7.8.5c-3,.2-5.7.8-7.8,2.9l-5.8.3c-1.8,0-3.7.6-5.2,1.8s-1.9,3.1-1.4,4.6c1.5,4.4,12.8,9.9,17.3,12h0Z";
+const TIGER_EYE_RIGHT = "M416.1,345.1c-.5-3.7-2.1-7.3-3.9-10.6-1.8-3.3-6.7-6.5-10.4-7.2-4.2-.8-8.6-1.2-10.9,3s-1.8,1.1-2.7,2c-6.7,6.5-9.2,17.2-4.7,25.7,2.6,4.8,8.5,6.8,13.5,7.3,5,.5,3.8-.3,5.8-.4s4.7-1,6.9-2.4c6.7-4,7.4-10.2,6.3-17.4h0Z";
+const TIGER_EYE_LEFT = "M238.5,372.2c1.4-1.8,2.7-4.3,3-6.7,1.2-10.9-3.6-18.7-13.3-23.5-3.5-1.8-8-2-11.1.6s-2,1.9-3.3,2.8c-3.3,2.4-5.5,6.1-6.5,10.1-1.9,8.2-.9,16.8,7,21.2,7.8,4.4,18.5,2.9,24-4.4h0Z";
+// tiger.svg is 446 units square. FACE is the face's own box; EYE_AT is where each eye blinks and looks about.
+const BOX = 446,
+  FACE = {
+    x: 96.08,
+    y: 169.6,
+    w: 406.225,
+    h: 274.638
+  };
+const EYE_AT = {
+  right: {
+    x: 398.833,
+    y: 346.126
   },
-  listening: {
-    sa: 0.015,
-    sb: 0.01,
-    pulse: 0.5,
-    glow: 1,
-    shimmer: 0,
-    breath: 0.09,
-    flat: 1,
-    heat: 0
-  },
-  working: {
-    sa: 1.15,
-    sb: 0.78,
-    pulse: 0.9,
-    glow: 1,
-    shimmer: 0.5,
-    breath: 0,
-    flat: 0,
-    heat: 1
+  left: {
+    x: 224.076,
+    y: 359.908
   }
 };
-FM_STATES.thinking = FM_STATES.working; // legacy alias — thinking and working are one state
-function fmRgba(c, a) {
-  c = c.trim();
-  if (c[0] === "#") {
-    const n = parseInt(c.slice(1), 16);
-    return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+const FACE_SHARE = 0.62; // the face's width, as a share of the canvas
+const MOVE = {
+  breatheS: 4.2,
+  breathe: {
+    sx: 0.018,
+    sy: 0.015
+  },
+  scanS: 2.4,
+  sway: 0.015,
+  listeningScale: 1.04,
+  blinkS: 4.6,
+  blinkMs: 160
+};
+const LOOK = {
+  gain: 0.6,
+  slideY: 0.015 + 18 / 446,
+  eyeY: 8 / 446
+};
+const EYE = {
+  lidGain: 1.5,
+  slit: 0.12,
+  wideMin: 0.9,
+  wideMax: 1.15
+};
+const TARGETS = {
+  idle: {
+    scale: 1,
+    lid: 0,
+    wide: 1,
+    gaze: 0
+  },
+  listening: {
+    scale: MOVE.listeningScale,
+    lid: 0,
+    wide: 1.22,
+    gaze: 0.9
+  },
+  working: {
+    scale: 1,
+    lid: 0.32,
+    wide: 0.95,
+    gaze: 0
   }
-  if (c.indexOf("rgb(") === 0) return c.replace("rgb(", "rgba(").replace(")", "," + a + ")");
-  return c;
-}
-function fmRgb(c) {
-  c = c.trim();
-  if (c[0] === "#") {
-    const n = parseInt(c.slice(1), 16);
-    return [n >> 16 & 255, n >> 8 & 255, n & 255];
+};
+TARGETS.thinking = TARGETS.working; // legacy alias: thinking and working are one state
+const CALM = {
+  rise: 1.2,
+  fall: 2.4,
+  breathS: 6,
+  breathMax: 0.35,
+  lagS: 0.9,
+  levelLift: 0.07,
+  gain: 2.4,
+  still: 0.2
+};
+// The listening frame, as shares of the canvas: corner brackets and side middles about the middle of the face's filled area (calmCenter() in the app's calm.ts), at rest for the still frame.
+const FRAME = {
+  corners: 0.405,
+  sides: 0.455,
+  arm: 0.18,
+  span: 0.6,
+  sideShare: 0.55,
+  center: {
+    listening: [-0.0022, 0.0396],
+    still: [-0.0021, 0.0265]
   }
-  const m = c.match(/[\d.]+/g);
-  return m ? [+m[0], +m[1], +m[2]] : [127, 220, 255];
-}
-function fmMix(A, B, t) {
-  return "rgb(" + Math.round(A[0] + (B[0] - A[0]) * t) + "," + Math.round(A[1] + (B[1] - A[1]) * t) + "," + Math.round(A[2] + (B[2] - A[2]) * t) + ")";
-}
-function tesseract() {
-  const v = [];
-  for (let i = 0; i < 16; i++) v.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
-  const e = [];
-  for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) {
-    let d = 0;
-    for (let k = 0; k < 4; k++) if (v[i][k] !== v[j][k]) d++;
-    if (d === 1) e.push([i, j]);
-  }
+};
+const HAIRLINE = 1.3 / 280; // of the canvas
+let tigerPaths = null;
+const paths = () => tigerPaths || (tigerPaths = {
+  face: new Path2D(TIGER_FACE),
+  right: new Path2D(TIGER_EYE_RIGHT),
+  left: new Path2D(TIGER_EYE_LEFT)
+});
+function eyeShape(lid, wide) {
+  const open = Math.max(EYE.slit, 1 - EYE.lidGain * lid),
+    w = Math.min(EYE.wideMax, Math.max(EYE.wideMin, wide));
   return {
-    v,
-    e
+    sx: w,
+    sy: Math.max(EYE.slit, open * w)
   };
 }
-const {
-  v: FM_V,
-  e: FM_E
-} = tesseract();
-// Listening form (TARS-style shapeshift): the 16 vertices reassemble into two concentric hexagons + an inner square — all three are true cycles of the tesseract graph, so the wires simply glide into rings.
-const FM_RINGS = [[0, 1, 5, 4, 12, 8], [9, 11, 10, 14, 15, 13], [2, 3, 7, 6]];
-const FM_FLAT = new Array(16);
-FM_RINGS.forEach((cyc, ri) => cyc.forEach((v, k) => FM_FLAT[v] = {
-  ri,
-  k,
-  n: cyc.length
-}));
-const FM_RING_R = [1, 0.62, 0.3],
-  FM_RING_DIR = [1, -1, 1.6]; // radius + spin direction per ring (counter-rotating)
-const FM_RINGEDGE = FM_E.map(([p, q]) => {
-  const A = FM_FLAT[p],
-    B = FM_FLAT[q];
-  return A.ri === B.ri && ((A.k + 1) % A.n === B.k || (B.k + 1) % B.n === A.k);
-});
+function drawTiger(ctx, {
+  cx,
+  cy,
+  width,
+  body,
+  eye,
+  lookY,
+  face,
+  cut
+}) {
+  const shape = paths(),
+    unit = width / FACE.w,
+    square = BOX * unit;
+  ctx.save();
+  ctx.translate(cx + body.x * square, cy + FACE.h * unit / 2 + body.y * square);
+  ctx.scale(body.sx * unit, body.sy * unit);
+  ctx.translate(-(FACE.x + FACE.w / 2), -(FACE.y + FACE.h));
+  ctx.fillStyle = face;
+  ctx.fill(shape.face, "nonzero");
+  ctx.fillStyle = cut; // the eyes are holes in the face: the page color at full strength
+  for (const side of ["right", "left"]) {
+    const at = EYE_AT[side];
+    ctx.save();
+    ctx.translate(at.x, at.y + lookY * LOOK.eyeY * BOX);
+    ctx.scale(eye.sx, eye.sy);
+    ctx.translate(-at.x, -at.y);
+    ctx.fill(shape[side], "nonzero");
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function drawFrame(ctx, size, dpr, center, corner, side, color) {
+  const pixel = 1 / dpr,
+    width = Math.max(1, Math.round(HAIRLINE * size / pixel)) * pixel;
+  const half = Math.round(width / pixel) % 2 === 1 ? 0.5 : 0; // an odd hairline stands on a pixel's middle, an even one on its edge
+  const snap = value => (Math.round(value / pixel - half) + half) * pixel;
+  const cx = size / 2 + center[0] * size,
+    cy = size / 2 + center[1] * size;
+  const hexagon = radius => Array.from({
+    length: 6
+  }, (_, k) => [cx + Math.cos(k * Math.PI / 3) * radius, cy + Math.sin(k * Math.PI / 3) * radius]);
+  const along = (from, to, share) => [snap(from[0] + (to[0] - from[0]) * share), snap(from[1] + (to[1] - from[1]) * share)];
+  const inner = hexagon(FRAME.corners * size),
+    outer = hexagon(FRAME.sides * size),
+    trim = (1 - FRAME.span) / 2;
+  const corners = inner.map((point, k) => [along(point, inner[(k + 5) % 6], FRAME.arm), along(point, point, 0), along(point, inner[(k + 1) % 6], FRAME.arm)]);
+  const sides = outer.map((point, k) => [along(point, outer[(k + 1) % 6], trim), along(point, outer[(k + 1) % 6], 1 - trim)]);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineJoin = "miter";
+  ctx.lineCap = "butt";
+  ctx.lineWidth = width;
+  for (const [lines, light] of [[corners, corner], [sides, side * FRAME.sideShare]]) {
+    if (light < 0.02) continue;
+    ctx.globalAlpha = light;
+    ctx.beginPath();
+    for (const line of lines) line.forEach(([x, y], k) => ctx[k ? "lineTo" : "moveTo"](x, y));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function readColors(canvas) {
+  const cs = getComputedStyle(canvas),
+    get = name => cs.getPropertyValue(name).trim();
+  return {
+    face: get("--wire-accent") || get("--accent") || "#8798ec",
+    cut: get("--bg-0") || "#0a0a0a"
+  };
+}
 function Firstmate({
   state = "idle",
   size = 280,
   level = 0,
-  kick = 0,
   style
 }) {
   const ref = React.useRef(null);
-  const stateRef = React.useRef(state);
-  stateRef.current = state;
-  const levelRef = React.useRef(level);
-  levelRef.current = level;
-  const kickRef = React.useRef(kick);
-  kickRef.current = kick;
+  const live = React.useRef({
+    state,
+    level
+  });
+  live.current = {
+    state,
+    level
+  };
+  const redraw = React.useRef(null);
+  const [still, setStill] = React.useState(() => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  React.useEffect(() => {
+    const query = matchMedia("(prefers-reduced-motion: reduce)"),
+      on = () => setStill(query.matches);
+    query.addEventListener("change", on);
+    return () => query.removeEventListener("change", on);
+  }, []);
   React.useEffect(() => {
     const canvas = ref.current,
-      ctx = canvas.getContext("2d");
-    const dpr = window.devicePixelRatio || 1;
+      ctx = canvas.getContext("2d"),
+      dpr = window.devicePixelRatio || 1;
     canvas.width = size * dpr;
     canvas.height = size * dpr;
-    let accent = "#7fdcff",
-      dim = "#5d6884",
-      hot = "#ffa257",
-      accRgb = fmRgb(accent),
-      dimRgb = fmRgb(dim),
-      hotRgb = fmRgb(hot),
-      boost = 1,
-      lastRead = 0;
-    let raf,
-      a = 0.4,
-      b = 0.9,
-      hs = 0,
-      vel = 0.5,
-      lastKick = kickRef.current,
-      last = performance.now();
+    let colors = readColors(canvas),
+      lastRead = 0,
+      last = performance.now(),
+      raf = 0;
     const cur = {
-      sa: 0.05,
-      sb: 0.03,
-      pulse: 0.05,
-      glow: 0.35,
-      shimmer: 0,
-      breath: 0,
-      flat: 0,
-      heat: 0
-    };
-    function frame(now) {
-      if (now - lastRead > 400) {
-        // re-read theme colors so a live theme switch re-paints the character
-        const cs = getComputedStyle(canvas);
-        accent = (cs.getPropertyValue("--wire-accent") || cs.getPropertyValue("--accent") || accent).trim();
-        dim = (cs.getPropertyValue("--wire-dim") || cs.getPropertyValue("--fg-3") || dim).trim();
-        hot = (cs.getPropertyValue("--wire-hot") || hot).trim();
-        boost = parseFloat(cs.getPropertyValue("--wire-boost")) || 1;
-        accRgb = fmRgb(accent);
-        dimRgb = fmRgb(dim);
-        hotRgb = fmRgb(hot);
+        scale: 1,
+        lid: 0,
+        wide: 1,
+        gaze: 0
+      },
+      shown = {
+        x: 0,
+        sx: 1,
+        sy: 1
+      },
+      calm = {
+        corner: 0,
+        side: 0,
+        gate: 0,
+        since: 0,
+        was: false
+      };
+    function paint(now, frozen) {
+      if (frozen || now - lastRead > 400) {
+        colors = readColors(canvas);
         lastRead = now;
-      }
+      } // re-read the theme so a live switch re-paints
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      const t = FM_STATES[stateRef.current] || FM_STATES.idle;
-      for (const k in cur) cur[k] += (t[k] - cur[k]) * Math.min(dt * 4, 1); // ease between states — the shapeshift is this same continuous blend
-      // listening spin: default velocity, accelerated by voice level and keystroke kicks, decaying smoothly back
-      if (kickRef.current !== lastKick) {
-        vel = Math.min(vel + (kickRef.current - lastKick) * 1.4, 30);
-        lastKick = kickRef.current;
+      const {
+          state: mode,
+          level: voice
+        } = live.current,
+        listening = mode === "listening",
+        goal = TARGETS[mode] || TARGETS.idle;
+      const ease = frozen ? 1 : Math.min(dt * 10, 1),
+        settle = frozen ? 1 : Math.min(dt / 0.14, 1);
+      cur.scale += ((frozen ? 1 : goal.scale) - cur.scale) * ease;
+      cur.lid += (goal.lid - cur.lid) * ease;
+      cur.wide += (goal.wide - cur.wide) * ease;
+      cur.gaze += (goal.gaze - cur.gaze) * ease;
+      // The move: idle breathes, working scans, and a still frame stands at rest.
+      const seconds = now / 1000,
+        cycle = period => Math.cos(2 * Math.PI * seconds / period);
+      let x = 0,
+        sx = 1,
+        sy = 1;
+      if (!frozen && mode === "idle") {
+        const breath = 0.5 - 0.5 * cycle(MOVE.breatheS);
+        sx = 1 + MOVE.breathe.sx * breath;
+        sy = 1 - MOVE.breathe.sy * breath;
       }
-      vel += (0.5 + (levelRef.current || 0) * 6 - vel) * Math.min(dt * 1.5, 1);
-      a += cur.sa * dt;
-      b += cur.sb * dt;
-      hs += dt * vel * cur.flat;
-      const c = size / 2;
-      // working runs hot: bright wires blend from ice cyan to ember, glow follows; the far side heats too (darker ember) so both ends stay one family
-      const briRgb = [accRgb[0] + (hotRgb[0] - accRgb[0]) * cur.heat, accRgb[1] + (hotRgb[1] - accRgb[1]) * cur.heat, accRgb[2] + (hotRgb[2] - accRgb[2]) * cur.heat];
-      const dimRgbUse = [dimRgb[0] + (hotRgb[0] * 0.55 - dimRgb[0]) * cur.heat, dimRgb[1] + (hotRgb[1] * 0.5 - dimRgb[1]) * cur.heat, dimRgb[2] + (hotRgb[2] * 0.45 - dimRgb[2]) * cur.heat];
-      const glowCol = fmMix(accRgb, hotRgb, cur.heat);
-      // listening: slow deep breath + live voice level; other states stay dimensionally steady
-      const breathe = 1 + cur.breath * Math.sin(now / 650) + (levelRef.current || 0) * cur.breath * 1.6;
-      const R = size * 0.27 * breathe;
+      if (!frozen && (mode === "working" || mode === "thinking")) x = -MOVE.sway * cycle(MOVE.scanS);
+      shown.x += (x - shown.x) * settle;
+      shown.sx += (sx - shown.sx) * settle;
+      shown.sy += (sy - shown.sy) * settle;
+      // A blink every few seconds, never while listening.
+      const into = seconds % MOVE.blinkS * 1000 / MOVE.blinkMs,
+        blink = frozen || listening || into > 1 ? 0 : Math.sin(Math.PI * into);
+      const eye = eyeShape(Math.max(cur.lid, blink), cur.wide);
+      // The frame holds still; only its light moves. It rises and falls at bounded rates, so nothing flashes, and breathes once every six seconds, the sides after the corners.
+      calm.gate += ((listening ? 1 : 0) - calm.gate) * (frozen ? 1 : Math.min(dt * 4, 1));
+      if (listening && !calm.was) calm.since = now;
+      calm.was = listening;
+      const ceiling = CALM.breathMax + CALM.levelLift * Math.max(0, Math.min(1, voice || 0)),
+        since = (now - calm.since) / 1000;
+      const breath = seconds => listening ? ceiling * (0.5 - 0.5 * Math.cos(seconds / CALM.breathS * 2 * Math.PI)) : 0;
+      const fade = (from, to) => from + Math.max(-dt / CALM.fall, Math.min(dt / CALM.rise, to - from));
+      if (frozen) {
+        calm.corner = calm.side = listening ? CALM.still : 0;
+      } else {
+        calm.corner = fade(calm.corner, breath(since));
+        calm.side = fade(calm.side, breath(Math.max(0, since - CALM.lagS)));
+      }
+      const lit = light => Math.min(1, light * calm.gate * CALM.gain);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
-      // ambient glow — pulses gently while listening
-      const glowA = cur.glow * (0.10 + cur.heat * 0.16 + cur.breath * 0.6 * (0.5 + 0.5 * Math.sin(now / 650)));
-      const g = ctx.createRadialGradient(c, c, 0, c, c, size / 2);
-      g.addColorStop(0, fmRgba(glowCol, glowA));
-      g.addColorStop(1, fmRgba(glowCol, 0));
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, size, size);
-      // rotate xw & yz, project 4D->3D->2D
-      const ca = Math.cos(a),
-        sa2 = Math.sin(a),
-        cb = Math.cos(b),
-        sb2 = Math.sin(b);
-      const pts = FM_V.map(([x, y, z, w]) => {
-        const x1 = x * ca - w * sa2,
-          w1 = x * sa2 + w * ca;
-        const y1 = y * cb - z * sb2,
-          z1 = y * sb2 + z * cb;
-        const k4 = 2.6 / (2.6 - w1 * 0.55);
-        const X = x1 * k4,
-          Y = y1 * k4,
-          Z = z1 * k4;
-        const k3 = 3.4 / (3.4 - Z * 0.5);
-        return [c + X * k3 * R * 0.5, c + Y * k3 * R * 0.5, (k4 + k3) / 2, w1];
+      if (lit(calm.corner) >= 0.02 || lit(calm.side) >= 0.02) drawFrame(ctx, size, dpr, frozen ? FRAME.center.still : FRAME.center.listening, lit(calm.corner), lit(calm.side), colors.face); // behind the tiger, never over its face
+      const body = {
+        x: shown.x,
+        y: cur.gaze * LOOK.slideY * LOOK.gain,
+        sx: shown.sx * cur.scale,
+        sy: shown.sy * cur.scale
+      };
+      drawTiger(ctx, {
+        cx: size / 2,
+        cy: size / 2,
+        width: size * FACE_SHARE,
+        body,
+        eye,
+        lookY: cur.gaze,
+        face: colors.face,
+        cut: colors.cut
       });
-      // morph toward the flat listening form: lerp every projected vertex to its ring slot
-      const f = cur.flat * cur.flat * (3 - 2 * cur.flat);
-      if (f > 0.001) {
-        const Rf = size * 0.40 * breathe;
-        for (let i = 0; i < 16; i++) {
-          const F = FM_FLAT[i],
-            ang = FM_RING_DIR[F.ri] * hs + F.k / F.n * Math.PI * 2 - Math.PI / 2;
-          const P = pts[i];
-          P[0] += (c + Math.cos(ang) * FM_RING_R[F.ri] * Rf - P[0]) * f;
-          P[1] += (c + Math.sin(ang) * FM_RING_R[F.ri] * Rf - P[1]) * f;
-        }
-      }
-      ctx.lineWidth = 1.4;
-      // neon pass: hot wires cast a real glow (canvas shadow) and get a white-hot core
-      const neon = cur.heat;
-      if (neon > 0.02) {
-        ctx.shadowColor = fmRgba(fmMix(hotRgb, [255, 236, 200], 0.3), Math.min(1, 0.9 * neon));
-        ctx.shadowBlur = 14 * neon * (size / 280);
-      }
-      for (let i = 0; i < FM_E.length; i++) {
-        const [p, q] = FM_E[i],
-          P = pts[p],
-          Q = pts[q];
-        const depth = (P[2] + Q[2]) / 2 - 0.9;
-        let alpha = Math.max(0.3, Math.min(0.9, 0.35 + depth * 0.5)) * boost;
-        if (cur.shimmer > 0) alpha *= 1 - cur.shimmer * 0.3 * (0.5 + 0.5 * Math.sin(now / 240 + i * 2.7)); // gentle, low-frequency shimmer — fast alpha strobing flickers badly under acrylic blur
-        // in the flat form only ring edges remain; cross edges (spokes) fade out with the morph
-        if (!FM_RINGEDGE[i]) {
-          alpha *= 1 - f;
-          if (alpha < 0.02) continue;
-        } else alpha += (Math.min(1, 0.85 * boost) - alpha) * f;
-        // smooth inner/outer blend on w — no discrete color/alpha pop as edges cross w=0
-        const m = Math.max(Math.max(0, Math.min(1, 0.5 + (P[3] + Q[3]) * 0.35)), f * 0.9);
-        ctx.strokeStyle = fmMix(dimRgbUse, briRgb, m);
-        ctx.globalAlpha = Math.min(1, alpha * (0.85 + 0.15 * m));
-        ctx.beginPath();
-        ctx.moveTo(P[0], P[1]);
-        ctx.lineTo(Q[0], Q[1]);
-        ctx.stroke();
-        if (neon > 0.02 && m > 0.5) {
-          // white-hot filament core on the bright edges
-          ctx.globalAlpha = Math.min(1, alpha) * neon * 0.85;
-          ctx.strokeStyle = fmMix(briRgb, [255, 244, 224], 0.75);
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(P[0], P[1]);
-          ctx.lineTo(Q[0], Q[1]);
-          ctx.stroke();
-          ctx.lineWidth = 1.4;
-        }
-      }
-      for (let i = 0; i < pts.length; i++) {
-        const P = pts[i];
-        const pulse = 1 + cur.pulse * 0.6 * Math.max(0, Math.sin(now / 300 + i * 0.8));
-        const m = Math.max(Math.max(0, Math.min(1, 0.5 + P[3] * 0.6)), f);
-        const r = (2.1 + 0.7 * m) * pulse * (size / 280);
-        ctx.globalAlpha = Math.min(1, Math.max(0.65, Math.min(1, 0.6 + (P[2] - 0.9) * 0.5)) * boost);
-        ctx.fillStyle = fmMix(dimRgbUse, briRgb, Math.max(m, 0.35)); // keep far-side dots from dimming into bright foreground lines
-        ctx.beginPath();
-        ctx.arc(P[0], P[1], r, 0, Math.PI * 2);
-        ctx.fill();
-        if (neon > 0.02 && m > 0.4) {
-          // incandescent dot cores
-          ctx.globalAlpha = neon;
-          ctx.fillStyle = fmMix(briRgb, [255, 248, 235], 0.8);
-          ctx.beginPath();
-          ctx.arc(P[0], P[1], r * 0.45, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.shadowBlur = 0;
-      ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(frame);
     }
-    raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
-  }, [size]);
+    let stop;
+    if (still) {
+      // reduced motion: one still frame, drawn again when the state, the size or the theme changes
+      const again = () => paint(performance.now(), true);
+      again();
+      redraw.current = again;
+      const watch = new MutationObserver(again);
+      watch.observe(document.documentElement, {
+        attributes: true,
+        subtree: true,
+        attributeFilter: ["data-theme"]
+      });
+      stop = () => watch.disconnect();
+    } else {
+      const tick = now => {
+        paint(now, false);
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      stop = () => cancelAnimationFrame(raf);
+    }
+    return () => {
+      redraw.current = null;
+      stop();
+    };
+  }, [size, still]);
+  React.useEffect(() => {
+    if (redraw.current) redraw.current();
+  }, [state, level, size, still]);
   return /*#__PURE__*/React.createElement("canvas", {
     ref: ref,
     "aria-label": "First mate — " + state,

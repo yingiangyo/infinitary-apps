@@ -55,7 +55,7 @@ for (const theme of themes) {
       );
       await expect(page.getByRole("img", { name: "First mate - listening" })).toBeVisible();
       await expect(page.getByRole("img", { name: "Live voice level" })).toBeVisible();
-      // The tesseract has morphed into the listening rings before the shot.
+      // The tiger has eased into its listening pose before the shot.
       await firstmateClipDrawn(page, "attend");
       await page.screenshot({ path: test.info().outputPath(`${theme.name}-listening.png`) });
       await page.keyboard.up(DICTATION_KEY);
@@ -101,7 +101,7 @@ for (const theme of themes) {
       await expect(page.getByRole("img", { name: "First mate - working" })).toBeVisible();
       const key = await taskKey(page, "refactor the auth middleware");
       await expect(startedLine(page, key)).toBeVisible({ timeout: 20_000 });
-      // Crew work is not a task card and does not animate the tesseract.
+      // Crew work is not a task card and does not animate the first mate.
       await expect(page.locator("[data-screen-label]")).toHaveAttribute(
         "data-screen-label",
         "Null state",

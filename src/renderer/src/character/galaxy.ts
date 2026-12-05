@@ -1,5 +1,5 @@
 import { clamp01, easeInOut, noise1, TAU } from "./face";
-import { mixRgb, rgba, type SkyColors, type SkyDots, type SkyPt, WHITE } from "./sky";
+import { rgba, type SkyColors, type SkyDots, type SkyPt } from "./sky";
 
 // A spiral galaxy seen almost face on: the vertices swirl out along two
 // logarithmic arms while the eyes keep the bulge, the whole disc turns
@@ -119,9 +119,8 @@ export type GalaxyEnv = {
 };
 
 /**
- * Painted BEFORE the crisp geometry: the bulge's glow behind the eyes, the
- * two arms as a soft wide stroke under a thin bright one, and the field
- * stars scattered along them.
+ * Painted BEFORE the crisp geometry: the bulge's ring behind the eyes, the
+ * two arms as a thin line, and the field stars scattered along them.
  */
 export function drawGalaxyUnder(env: GalaxyEnv): void {
   const { ctx, k, c, R, tSec, colors } = env;
@@ -130,41 +129,30 @@ export function drawGalaxyUnder(env: GalaxyEnv): void {
   const spin = galaxySpin(tSec);
   const tmp: [number, number] = [0, 0];
   ctx.save();
-  const bulge = ctx.createRadialGradient(c, c, 0, c, c, R * 0.62);
-  bulge.addColorStop(0, rgba(mixRgb(colors.acc, WHITE, 0.6), 0.45 * e));
-  bulge.addColorStop(0.5, rgba(colors.acc, 0.14 * e));
-  bulge.addColorStop(1, rgba(colors.acc, 0));
-  ctx.fillStyle = bulge;
+  ctx.strokeStyle = rgba(colors.acc, 0.45 * e * colors.boost);
+  ctx.lineWidth = (1.3 * env.size) / 280;
   ctx.beginPath();
-  ctx.ellipse(c, c, R * 0.62, R * 0.5, GALAXY.tilt, 0, TAU);
-  ctx.fill();
+  ctx.ellipse(c, c, R * 0.3, R * 0.24, GALAXY.tilt, 0, TAU);
+  ctx.stroke();
   ctx.lineCap = "round";
   const SEG = 60;
   for (const arm of [0, 1] as const) {
-    for (const pass of [0, 1] as const) {
-      ctx.lineWidth = pass ? Math.max(1, env.size * 0.004) : Math.max(3, env.size * 0.018);
-      ctx.strokeStyle = rgba(
-        pass ? mixRgb(colors.acc, WHITE, 0.3) : colors.acc,
-        (pass ? 0.55 : 0.12) * e * colors.boost,
-      );
-      ctx.beginPath();
-      for (let s = 0; s <= SEG; s++) {
-        galaxyArmPoint(arm, GALAXY.armFrom + (s / SEG) * GALAXY.armSpan, spin, c, R, tmp);
-        if (s === 0) ctx.moveTo(tmp[0], tmp[1]);
-        else ctx.lineTo(tmp[0], tmp[1]);
-      }
-      ctx.stroke();
+    ctx.lineWidth = (1.3 * env.size) / 280;
+    ctx.strokeStyle = rgba(colors.acc, 0.6 * e * colors.boost);
+    ctx.beginPath();
+    for (let s = 0; s <= SEG; s++) {
+      galaxyArmPoint(arm, GALAXY.armFrom + (s / SEG) * GALAXY.armSpan, spin, c, R, tmp);
+      if (s === 0) ctx.moveTo(tmp[0], tmp[1]);
+      else ctx.lineTo(tmp[0], tmp[1]);
     }
+    ctx.stroke();
     // Field stars along the arm, each on its own fixed jitter, twinkling.
     const dotR = Math.max(0.7, env.size * 0.0032);
     for (let d = 0; d < 26; d++) {
       galaxyArmPoint(arm, d * 0.14 + 0.1, spin, c, R, tmp);
       const jx = noise1(d * 2.1 + arm * 9) * R * 0.07;
       const jy = noise1(d * 3.3 + arm * 5) * R * 0.06;
-      ctx.fillStyle = rgba(
-        mixRgb(colors.acc, WHITE, 0.4),
-        (0.25 + 0.2 * noise1(tSec * 3 + d)) * e * colors.boost,
-      );
+      ctx.fillStyle = rgba(colors.acc, (0.25 + 0.2 * noise1(tSec * 3 + d)) * e * colors.boost);
       ctx.beginPath();
       ctx.arc(tmp[0] + jx, tmp[1] + jy, dotR, 0, TAU);
       ctx.fill();

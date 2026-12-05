@@ -272,9 +272,7 @@ export type CinchEnv = {
   colors: { dim: Rgb; bright: Rgb; boost: number };
 };
 
-const WARM: Rgb = [255, 246, 230];
-
-/** The centre's fill and the ring, with its glint while it holds: under the wires. */
+/** The centre's ring and the ring itself, with its glint while it holds: under the wires. */
 export function drawCinchUnder(env: CinchEnv, arrival: number): void {
   const { ctx, frame, c, R0, colors } = env;
   const kz = clamp01(env.k);
@@ -285,14 +283,11 @@ export function drawCinchUnder(env: CinchEnv, arrival: number): void {
   ctx.save();
   if (kz > 0.01) {
     const fill = env.still ? 0.6 : 0.35 + 0.65 * arrival;
-    const cy = c - 0.04 * R;
-    const g = ctx.createRadialGradient(c, cy, 0, c, cy, R * 0.5);
-    g.addColorStop(0, rgbaOf(mixRgb(colors.bright, WARM, 0.3), 0.26 * kz * fill));
-    g.addColorStop(1, rgbaOf(colors.bright, 0));
-    ctx.fillStyle = g;
+    ctx.strokeStyle = rgbaOf(colors.bright, 0.45 * kz * fill * colors.boost);
+    ctx.lineWidth = 1.3 * (env.size / 280);
     ctx.beginPath();
-    ctx.arc(c, cy, R * 0.5, 0, TAU);
-    ctx.fill();
+    ctx.arc(c, c - 0.04 * R, R * 0.5, 0, TAU);
+    ctx.stroke();
   }
   const grow = frame.phase === "out" ? easeInOut(frame.u) * R0 * CINCH.ringGrow : 0;
   const rr = R0 * (CINCH.ringFrom * (1 - kz) + CINCH.ringTight * CINCH.tightness * kz) + grow;
@@ -310,13 +305,7 @@ export function drawCinchUnder(env: CinchEnv, arrival: number): void {
   ctx.stroke();
   if (frame.phase === "hold" && !env.still) {
     const th = -Math.PI / 2 + (TAU * frame.holdS) / CINCH.rhythmS;
-    const glint = mixRgb(colors.bright, WARM, 0.5);
-    ctx.strokeStyle = rgbaOf(glint, Math.min(1, 0.12 * colors.boost * gate));
-    ctx.lineWidth = 6 * s;
-    ctx.beginPath();
-    ctx.arc(c, c, rr, th - 0.35, th + 0.35);
-    ctx.stroke();
-    ctx.strokeStyle = rgbaOf(glint, Math.min(1, 0.95 * colors.boost * gate));
+    ctx.strokeStyle = rgbaOf(colors.bright, Math.min(1, 0.95 * colors.boost * gate));
     ctx.lineWidth = 2 * s;
     ctx.beginPath();
     ctx.arc(c, c, rr, th - 0.3, th + 0.3);
@@ -333,7 +322,7 @@ export function drawCinchOver(env: CinchEnv, motes: readonly Mote[]): void {
   const R = env.R0 * cinchBody(env.k).scale;
   const tx = c;
   const ty = c - 0.04 * R;
-  const col = mixRgb(colors.bright, WARM, 0.3);
+  const col = colors.bright;
   const s = env.size / 280;
   ctx.save();
   ctx.lineCap = "round";

@@ -1,14 +1,14 @@
 /**
- * @startingPoint section="Character" subtitle="The 4D tesseract character; animation reflects state" viewport="700x320"
+ * @startingPoint section="Character" subtitle="The captain's tiger; its move reflects state" viewport="700x320"
  */
 export interface FirstmateProps {
-  /** idle = near-still 4D drift; listening = shapeshifts flat into counter-rotating concentric hexagons + inner square (pass level 0–1; the app's listening rings stand still in the app icon's pose instead, which this mock predates); working = fast double rotation + shimmer + pulsing nodes. Transitions are continuous morphs. "thinking" is a legacy alias of working. */
+  /** idle = the tiger breathes; listening = it stands a little larger with its eyes wide and an open hexagon frame holds still behind it while its light breathes slowly, the corners first and the sides after (pass level 0–1 to lift that light); working = it scans side to side with its eyes half closed. Moves ease from one to the next. "thinking" is a legacy alias of working. */
   state?: "idle" | "listening" | "working" | "thinking";
   /** Canvas size in px. Null state ≈ 280–320; docked ≈ 56–72. */
   size?: number;
-  /** 0–1 live voice level; in this mock it scales the structure and accelerates the hexagon spin while listening (the app's rings stand still). */
+  /** 0–1 live voice level; in this mock it only lifts how bright the listening frame's light breathes, slowly, and never moves anything (the app's frame ignores it). */
   level?: number;
-  /** Monotonic counter; in this mock each increment (e.g. per keystroke) kicks the listening spin (the app's rings stand still). */
+  /** Accepted so existing callers keep working; the tiger and its frame hold still for a keystroke, so it does nothing. */
   kick?: number;
   style?: React.CSSProperties;
 }

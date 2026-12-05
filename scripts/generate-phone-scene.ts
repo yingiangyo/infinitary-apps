@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { blendBody, REST_BODY, TIGER_MOVES, tigerEyes, tigerLean, tigerMove } from "../src/renderer/src/character/tiger/tigerPose.ts";
+import { parseTigerSvg } from "../src/renderer/src/character/tiger/tigerShape.ts";
 import type { ForgeCheckState } from "../src/shared/checkSnapshot.ts";
 import type { TaskFactsInput } from "../src/shared/taskFacts.ts";
 import type { TaskPlanItem } from "../src/shared/taskPlan.ts";
@@ -40,7 +42,7 @@ try {
   const character = join(REPO_ROOT, "src/renderer/src/character");
   const { FM_STATES } = await runner.import<typeof import("../src/renderer/src/character/targets.ts")>(join(character, "targets.ts"));
   const { EMOTE_DURATION_MS, FIDGET_DURATION_MS } = await runner.import<typeof import("../src/renderer/src/character/machine.ts")>(join(character, "machine.ts"));
-  const { CAPTAIN_LIGHT, GEM_WIRES, TIER_SOLIDS, WAIT_LIGHT } = await runner.import<typeof import("../src/renderer/src/character/crew/crewmate.ts")>(join(character, "crew/crewmate.ts"));
+  const { CAPTAIN_LIGHT, CUB_TIERS, GEM_WIRES, WAIT_LIGHT } = await runner.import<typeof import("../src/renderer/src/character/crew/crewmate.ts")>(join(character, "crew/crewmate.ts"));
   const { CROWDED_PLANES, GROWING_RING, outerPlaneRadius, planeRadius } = await runner.import<typeof import("../src/renderer/src/character/crew/orbitalPlanes.ts")>(join(character, "crew/orbitalPlanes.ts"));
   const { CLUSTER_LAYOUT } = await runner.import<typeof import("../src/renderer/src/character/crew/computers.ts")>(join(character, "crew/computers.ts"));
   const { OUT_OF_FOCUS_LIGHT, lightFrame, restedLight } = await runner.import<typeof import("../src/renderer/src/character/crew/focusLight.ts")>(join(character, "crew/focusLight.ts"));
@@ -48,7 +50,8 @@ try {
   const { ORION, BIG_DIPPER } = await runner.import<typeof import("../src/renderer/src/character/constellations.ts")>(join(character, "constellations.ts"));
   const { SATURN } = await runner.import<typeof import("../src/renderer/src/character/saturn.ts")>(join(character, "saturn.ts"));
   const { GALAXY } = await runner.import<typeof import("../src/renderer/src/character/galaxy.ts")>(join(character, "galaxy.ts"));
-  const { ALGOL } = await runner.import<typeof import("../src/renderer/src/character/algol.ts")>(join(character, "algol.ts"));
+  const algol = await runner.import<typeof import("../src/renderer/src/character/algol.ts")>(join(character, "algol.ts"));
+  const { ALGOL } = algol;
   const { TRAVEL_PER_SECOND, WARP, WARP_LEAD, WARP_SCHEDULE, WARP_STARS, WARP_TRAVEL } = await runner.import<typeof import("../src/renderer/src/character/warp.ts")>(join(character, "warp.ts"));
   const { WARP_RELEASE_MS } = await runner.import<typeof import("../src/renderer/src/character/crew/warp.ts")>(join(character, "crew/warp.ts"));
   const supernova = await runner.import<typeof import("../src/renderer/src/character/supernova.ts")>(join(character, "supernova.ts"));
@@ -56,7 +59,8 @@ try {
   const meteors = await runner.import<typeof import("../src/renderer/src/character/meteors.ts")>(join(character, "meteors.ts"));
   const { CINCH, cinchFrame, cinchMotes } = await runner.import<typeof import("../src/renderer/src/character/cinch.ts")>(join(character, "cinch.ts"));
   const { FLICKER_TUNING } = await runner.import<typeof import("../src/renderer/src/character/flicker.ts")>(join(character, "flicker.ts"));
-  const { CALM, CALM_REST } = await runner.import<typeof import("../src/renderer/src/character/calm.ts")>(join(character, "calm.ts"));
+  const { CUB, CUB_FACE } = await runner.import<typeof import("../src/renderer/src/character/tiger/cub.ts")>(join(character, "tiger/cub.ts"));
+  const { CALM, CALM_FRAME, RING_GAIN, calmCenter } = await runner.import<typeof import("../src/renderer/src/character/calm.ts")>(join(character, "calm.ts"));
   const { REPLY_EMOTES, replyFrame } = await runner.import<typeof import("../src/renderer/src/character/replies.ts")>(join(character, "replies.ts"));
   const { CAPTAIN_BREATH_MS, CrewOrbit, DEFAULT_ORBIT, PLANES_GLYPH_PX, REMOTE_TRIP, WAIT_ARC_RATE } = await runner.import<typeof import("../src/renderer/src/character/crew/orbit.ts")>(join(character, "crew/orbit.ts"));
   const { CORNERS, FIXED_STARS, JITTER, NARROW_STEP_DEG, REACH_DEG, RHO, ROOM_PX, STEP_DEG, skyPlaces } = await runner.import<typeof import("../src/renderer/src/character/crew/fixedStars.ts")>(join(character, "crew/fixedStars.ts"));
@@ -110,11 +114,12 @@ try {
       orbit: DEFAULT_ORBIT, remoteTrip: REMOTE_TRIP, program: Object.fromEntries(Object.entries(CONSTELLATION).filter(([, value]) => typeof value === "number")),
       firstmateID: FIRSTMATE_SESSION_ID, dependency: { ...DEPENDENCY_VISUAL, phase: satellitePhase(0, 1, 0, true) },
       targets: FM_STATES, durations: EMOTE_DURATION_MS, fidgets: FIDGET_DURATION_MS,
-      solids: TIER_SOLIDS, gemWires: GEM_WIRES, planes: CROWDED_PLANES,
+      cubTiers: CUB_TIERS, cub: { face: CUB_FACE, eye: CUB.eye, mark: CUB.mark }, gemWires: GEM_WIRES, planes: CROWDED_PLANES,
       ring: { startRadiusPx: GROWING_RING.startRadiusPx, remoteShare: CLUSTER_LAYOUT.sizeShare, glyphPx: PLANES_GLYPH_PX,
         remoteGlyphPx: CLUSTER_LAYOUT.crewGlyphPx, crowdedGlyphPx: CLUSTER_LAYOUT.crowdedGlyphPx, crowdedCrew: CLUSTER_LAYOUT.crowdedCrew }, constellations: { orion: ORION, dipper: BIG_DIPPER },
-      saturn: SATURN, galaxy: GALAXY, algol: ALGOL, flicker: FLICKER_TUNING, calm: { ...CALM, restOuter: CALM_REST[0], restInner: CALM_REST[1] }, cinch: CINCH, warp: warpData(), supernova: supernovaData(),
+      saturn: SATURN, galaxy: GALAXY, algol: ALGOL, flicker: FLICKER_TUNING, calm: { ...CALM, ...CALM_FRAME, ringGain: RING_GAIN, centerX: calmCenter()[0], centerY: calmCenter()[1], stillX: calmCenter(true)[0], stillY: calmCenter(true)[1] }, cinch: CINCH, warp: warpData(), supernova: supernovaData(),
       meteors: meteorsData(),
+      tiger: parseTigerSvg(readFileSync(join(character, "tiger/tiger.svg"), "utf8")), tigerMoves: TIGER_MOVES,
       captain: { ...CAPTAIN_LIGHT, breathMs: CAPTAIN_BREATH_MS },
       wait: { ...WAIT_LIGHT, arcRate: WAIT_ARC_RATE },
       batch: BATCH_GATE,
@@ -124,9 +129,12 @@ try {
     "ios/Infinitary/InfinitaryTests/PhoneSceneTraces.generated.json": REPLY_EMOTES.flatMap((emote) =>
       [0, 0.05, 0.15, 0.25, 0.4, 0.55, 0.7, 0.85, 1].map((progress) => ({ emote, progress, frame: replyFrame(emote, progress) }))),
     "ios/Infinitary/InfinitaryTests/PhoneCinchTraces.generated.json": cinchTraces(),
+    "ios/Infinitary/InfinitaryTests/PhoneTigerTraces.generated.json": tigerTraces(),
+    "ios/Infinitary/InfinitaryWidget/GlanceTiger.generated.swift": glanceTigerSource(),
     "ios/Infinitary/InfinitaryTests/PhoneFocusLight.generated.json": focusLightTraces(),
     "ios/Infinitary/InfinitaryTests/PhoneCrewGroups.generated.json": crewGroupReadings(),
     "ios/Infinitary/InfinitaryTests/PhoneSupernovaTraces.generated.json": supernovaTraces(),
+    "ios/Infinitary/InfinitaryTests/PhoneAlgolTraces.generated.json": algolTraces(),
     "ios/Infinitary/InfinitaryTests/PhoneMeteorsTraces.generated.json": meteorsTraces(),
     "ios/Infinitary/InfinitaryTests/PhoneOrbitSeats.generated.json": orbitSeats(),
     "ios/Infinitary/InfinitaryTests/PhoneFixedStars.generated.json": fixedStarReadings(),
@@ -284,6 +292,68 @@ try {
       };
     }));
   }
+  /**
+   * The widget cannot read the app's scene data, so the tiger's outline rides in a Swift file of its own: each
+   * outline is its segments as numbers, a code (0 move, 1 line, 2 cubic, 3 close) and then its coordinates.
+   */
+  function glanceTigerSource() {
+    const shape = parseTigerSvg(readFileSync(join(character, "tiger/tiger.svg"), "utf8"));
+    const numbers = (segments: ReadonlyArray<readonly [string, ...number[]]>) => segments.flatMap(([kind, ...points]) =>
+      [{ M: 0, L: 1, C: 2, Z: 3 }[kind] ?? 3, ...points]).join(", ");
+    return [
+      "// Generated by scripts/generate-phone-scene.ts from src/renderer/src/character/tiger/tiger.svg; never edit by hand.",
+      "// Each outline is its segments as numbers: a code (0 move, 1 line, 2 cubic, 3 close), then its coordinates.",
+      "",
+      "enum GlanceTigerData {",
+      `    static let bounds: [Double] = [${shape.bounds.x}, ${shape.bounds.y}, ${shape.bounds.width}, ${shape.bounds.height}]`,
+      `    static let face: [Double] = [${numbers(shape.face)}]`,
+      `    static let cubFace: [Double] = [${numbers(CUB_FACE)}]`,
+      `    static let cubEye: Double = ${CUB.eye}`,
+      `    static let rightEye: [Double] = [${numbers(shape.right.segments)}]`,
+      `    static let leftEye: [Double] = [${numbers(shape.left.segments)}]`,
+      "}",
+      "",
+    ].join("\n");
+  }
+  /**
+   * The tiger's moves, read by the phone's twin of tigerMove: each state at the moments its move changes, the
+   * retarget between two poses, the eyes for a lid and a gaze, and the lean a gaze gives the whole tiger.
+   */
+  function tigerTraces() {
+    const fixed = (n: number) => Math.round(n * 1e9) / 1e9;
+    const body = (b: typeof REST_BODY) => [b.x, b.y, b.rot, b.sx, b.sy].map(fixed);
+    const fractions = [0, 0.05, 0.1, 0.18, 0.3, 0.5, 0.7, 0.86, 0.95, 1];
+    const seconds = [0, 0.7, 1.9, 3.3, 7.7];
+    const steady = (["idle", "listening", "working"] as const).flatMap((state) =>
+      seconds.map((at) => ({ state, variant: null, et: 0, ms: 0, seconds: at, body: body(tigerMove({ state, variant: null, et: 0, ms: 0, seconds: at })) })));
+    const emote = (state: string, variant: string | null, length: number) => fractions.map((et) => {
+      const ms = et * length;
+      const move = { state: state as Parameters<typeof tigerMove>[0]["state"], variant: variant as Parameters<typeof tigerMove>[0]["variant"], et, ms, seconds: ms / 1000 };
+      return { state, variant, et, ms: fixed(ms), seconds: fixed(ms / 1000), body: body(tigerMove(move)) };
+    });
+    const emotes = (["greet", "celebrate", "ponder", "confused"] as const).flatMap((state) => emote(state, null, EMOTE_DURATION_MS[state]));
+    const fidgets = (Object.keys(FIDGET_DURATION_MS) as Array<keyof typeof FIDGET_DURATION_MS>).flatMap((variant) => emote("fidget", variant, FIDGET_DURATION_MS[variant]));
+    const poses = [REST_BODY, { x: 0.02, y: -0.1, rot: 0.1, sx: 1.08, sy: 0.9 }, { x: -0.04, y: 0, rot: -0.05, sx: 0.95, sy: 1.06 }];
+    const blends = [0, 0.1, 0.4, 0.8, 1].flatMap((progress) => poses.slice(1).map((to) => ({ from: body(poses[0] ?? REST_BODY), to: body(to), progress, body: body(blendBody(poses[0] ?? REST_BODY, to, progress)) })));
+    const eyeInputs = [
+      { lid: 0, happy: 0, wink: 0, wide: 1, askew: 0, lookX: 0, lookY: 0 },
+      { lid: 0.32, happy: 0, wink: 0, wide: 0.95, askew: 0, lookX: 0.4, lookY: -0.2 },
+      { lid: 1, happy: 0, wink: 0, wide: 1, askew: 0, lookX: 0, lookY: 0 },
+      { lid: 0, happy: 1, wink: 0, wide: 1.1, askew: 0, lookX: -0.3, lookY: 0.5 },
+      { lid: 0.1, happy: 0, wink: 1, wide: 1.22, askew: 0, lookX: 0, lookY: 0.9 },
+      { lid: 0.1, happy: 0, wink: 0, wide: 1, askew: 1, lookX: 0.7, lookY: -0.8 },
+    ];
+    const eyes = eyeInputs.map((input) => {
+      const shape = tigerEyes(input);
+      const flat = (e: typeof shape.right) => [e.sx, e.sy, e.dx, e.dy].map(fixed);
+      return { input, right: flat(shape.right), left: flat(shape.left) };
+    });
+    const leans = [[0, 0], [1, 0], [-1, 0.5], [0.3, -0.9]].map(([lookX, lookY]) => {
+      const lean = tigerLean(lookX ?? 0, lookY ?? 0);
+      return { lookX, lookY, lean: [lean.x, lean.y, lean.rot].map(fixed) };
+    });
+    return { steady, emotes, fidgets, blends, eyes, leans };
+  }
   /** INF-1755: the warps' settings, schedule, travel and the very stars the desktop draws, only the ones it reads. */
   function warpData() {
     const fixed = (n: number) => Math.round(n * 1e6) / 1e6;
@@ -292,37 +362,44 @@ try {
       travel: Array.from(WARP_TRAVEL, fixed), head: stars(WARP_STARS.head, WARP.stars), side: stars(WARP_STARS.side, Math.ceil(WARP.stars * 0.6)),
       inner: stars(WARP_STARS.inner, WARP_STARS.inner.length) };
   }
-  /** The supernova fidget's settings, schedule and tables: every spark, ray, shard and flight the desktop draws. */
+  /** The supernova fidget's settings, schedule and tables: every spark, ray, falling line and piece the desktop draws. */
   function supernovaData() {
     const fixed = (n: number) => Math.round(n * 1e6) / 1e6;
-    const { SUPERNOVA, SN_SCHEDULE, SN_SPARKS, SN_RAYS, SN_SHARDS, SN_FLING } = supernova;
-    return { ...SUPERNOVA, releaseMs: WARP_RELEASE_MS, schedule: SN_SCHEDULE,
+    const { SUPERNOVA, SN_SCHEDULE, SN_TIGER, SN_HOME_AT, SN_SPARKS, SN_RAYS, SN_INFALL, SN_PIECES } = supernova;
+    return { ...SUPERNOVA, releaseMs: WARP_RELEASE_MS, schedule: SN_SCHEDULE, tiger: SN_TIGER, homeAt: SN_HOME_AT,
       sparks: SN_SPARKS.map((k) => [k.a, k.f, k.near, k.size, k.alpha, k.big ? 1 : 0, k.glint ? 1 : 0].map(fixed)),
-      rays: SN_RAYS.map((r) => [r.a, r.len, r.alpha, r.width].map(fixed)),
-      shards: SN_SHARDS.map((h) => [h.a, h.r, h.spin, h.turn, h.half, h.alpha].map(fixed)),
-      // The flights stay whole: the phone replays the vertices to the desktop's own digits.
-      fling: SN_FLING.map((v) => [v.far, v.delay]) };
+      rays: SN_RAYS.map((r) => [r.a, r.len, r.alpha].map(fixed)),
+      infall: SN_INFALL.map((l) => [l.a, l.start, l.speed]),
+      // The pieces stay whole: the phone cuts and flies them to the desktop's own digits.
+      pieces: SN_PIECES.map((h) => [h.from, h.to, h.mid, h.far, h.spin, h.lag, h.rank]) };
   }
-  /** The desktop supernova's curves, eyes, vertices and crew kick through one fidget, for the phone's to replay. */
+  /** The desktop supernova's curves, tiger, eyes, pieces, falling lines and crew kick through one fidget, for the phone's to replay. */
   function supernovaTraces() {
     const fixed = (n: number) => Math.round(n * 1e9) / 1e9;
-    const { snCollapse, snFront, snFade, snFlash, snPulsar, supernovaBody, supernovaEyes, placeSupernovaVertices } = supernova;
-    const rank = [3, 4, 0, 1, 7, 5, 15, 2, 9, 11, 13, 12, 8, 10, 14, 6];
-    const c = 100, R = 27;
+    const { SN_PIECES, SN_INFALL, snCollapse, snFront, snFade, snFlash, snHush, snInfall, snInfallAt, snLight, snPieceAt, snScale, snShattered, snTremble,
+      supernovaEyes } = supernova;
     return [0, 0.04, 0.1, 0.18, 0.2, 0.21, 0.22, 0.24, 0.3, 0.4, 0.55, 0.7, 0.76, 0.85, 0.93, 0.97, 1].map((et) => {
-      const pts = Array.from({ length: 16 }, (_, i) => [c + Math.cos(i * 0.4) * R, c + Math.sin(i * 0.7) * R, 1, 0] as [number, number, number, number]);
-      const progress = new Float64Array(16);
-      const dots = { scale: new Float64Array(16).fill(1), white: new Float64Array(16) };
-      const trails = placeSupernovaVertices(et, rank, pts, c, R, 3.5, progress, dots);
       const frame = { et, t: 3.5, release: 1, coreR: 81, heat: 0 };
-      const body = supernovaBody(et), eyes = supernovaEyes(et);
+      const eyes = supernovaEyes(et);
       return {
-        et, collapse: fixed(snCollapse(et)), front: fixed(snFront(et)), fade: fixed(snFade(et)), flash: fixed(snFlash(et)), pulsar: fixed(snPulsar(et)),
-        body: [body.squeeze, body.spin, body.glow].map(fixed), eyes: [eyes.look[0], eyes.look[1], eyes.lid, eyes.wide, eyes.gather].map(fixed),
-        rank, points: pts.map((p) => [p[0], p[1]].map(fixed)), progress: Array.from(progress, fixed),
-        scale: Array.from(dots.scale, fixed), white: Array.from(dots.white, fixed), trails: trails.length,
+        et, collapse: fixed(snCollapse(et)), front: fixed(snFront(et)), fade: fixed(snFade(et)), flash: fixed(snFlash(et)), hush: fixed(snHush(et)),
+        infall: fixed(snInfall(et)), light: fixed(snLight(et)), tigerScale: fixed(snScale(et)), shattered: snShattered(et),
+        tremble: snTremble(et, 3.5).map(fixed), eyes: [eyes.look[0], eyes.look[1], eyes.lid, eyes.wide].map(fixed),
+        pieces: SN_PIECES.map((piece) => { const at = snPieceAt(piece, et); return [at.out, at.turn].map(fixed); }),
+        lines: SN_INFALL.map((line) => { const at = snInfallAt(line, et); return [at.r, at.len, at.alpha].map(fixed); }),
         kick: [0, 60, 120, 180, 240].map((d) => fixed(supernovaKick(d, frame))),
       };
+    });
+  }
+  /** The desktop Algol's turn, cover, light, companion and eyes through one fidget, for the phone's to replay. */
+  function algolTraces() {
+    const fixed = (n: number) => Math.round(n * 1e9) / 1e9;
+    const { algolTurn, algolCover, algolDim, algolCompanion, algolEyes } = algol;
+    const c = 140, R = 75.6;
+    return [0, 0.03, 0.08, 0.15, 0.25, 0.33, 0.4, 0.47, 0.5, 0.52, 0.55, 0.6, 0.7, 0.8, 0.88, 0.95, 1].map((et) => {
+      const at = algolCompanion(et, c, R), eyes = algolEyes(et);
+      return { et, turn: fixed(algolTurn(et)), cover: fixed(algolCover(et)), dim: fixed(algolDim(et)),
+        companion: [at.x, at.y, at.radius, at.shown].map(fixed), front: at.front, eyes: [eyes.lit, eyes.wink, eyes.look[0], eyes.look[1]].map(fixed) };
     });
   }
   /** The meteor fidgets' settings, schedule and tables: every meteor, piece, star and grain of dust the desktop draws. */
@@ -1033,7 +1110,7 @@ try {
   }
   for (const [file, data] of Object.entries(outputs)) {
     const path = join(REPO_ROOT, file);
-    const text = `${JSON.stringify(data, null, 2)}\n`;
+    const text = typeof data === "string" ? data : `${JSON.stringify(data, null, 2)}\n`;
     if (process.argv.includes("--check")) {
       if (readFileSync(path, "utf8") !== text) throw staleGeneratedFile(file, "node scripts/generate-phone-scene.ts");
     } else writeFileSync(path, text);

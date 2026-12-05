@@ -63,10 +63,12 @@ struct CharacterMachine {
         if request(.fidget, now: now) { return true }
         heldClearFidget = true; return true
     }
-    private var duration: Double? {
+    /// How long an emote plays, seconds: a fidget's own length, or nil for a state that has none.
+    static func length(_ mode: Mode, variant: Fidget?) -> Double? {
         if mode == .fidget { return (CharacterCatalog.shared.fidgets[(variant ?? .roll).rawValue] ?? 2300) / 1000 }
-        return Self.seconds(mode)
+        return seconds(mode)
     }
+    private var duration: Double? { Self.length(mode, variant: variant) }
     mutating func update(now: Double) -> (mode: Mode, progress: Double) {
         if let duration, now - enteredAt >= duration {
             go(busy ? .working : .idle, now)

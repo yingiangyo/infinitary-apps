@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "tiger-first-mate",
+      "kind": "improvement",
+      "title": "Your first mate is now a tiger",
+      "body": "The first mate in the middle of the window is a tiger, and each crewmate circling it is a small tiger cub. The tiger breathes while it waits, watches your pointer, blinks, hops when it greets you and tilts its head when it thinks. A cub wears the tiger's brow mark, and each level the crewmate runs at adds a bar across it and a step of size, so you can tell a quick job from a heavy one. The first mate's longer tricks, like the black hole and the supernova, are drawn in thin lines with the tiger in the middle. With reduced motion on, the tiger holds still. iPhone and iPad draw the same.",
+      "area": "firstmate",
+      "picture": {
+        "dark": "tiger-first-mate-dark.webp",
+        "light": "tiger-first-mate-light.webp",
+        "alt": "The first mate as a large tiger face in the middle of the window, with nine small tiger cubs circling it"
+      },
+      "noDocsSite": "No page describes how the first mate or a crewmate looks; the first mate page only says it is drawn in the middle of the window.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

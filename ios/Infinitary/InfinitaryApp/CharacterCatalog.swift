@@ -2,7 +2,6 @@ import Foundation
 
 /// Geometry and timing generated from the desktop owners. Decoded once, never in a drawing callback.
 struct CharacterCatalog: Decodable, Sendable {
-    struct Solid: Decodable, Sendable { let v: [[Double]]; let e: [[Int]]; let ink: [Double]; let nodes: Int? }
     struct Plane: Decodable, Sendable { let radius: Double; let capacity: Int; let inclination: Double; let node: Double; let speedDegPerSec: Double; let phase: Double }
     struct Star: Decodable, Sendable { let x: Double; let y: Double; let mag: Double; let white: Bool?; let nebula: Bool? }
     struct Constellation: Decodable, Sendable { let scale: Double; let offset: [Double]; let stars: [Star]; let slots: [Int]; let order: [Int]; let lines: [[Int]]; let gaze: [Double] }
@@ -14,8 +13,7 @@ struct CharacterCatalog: Decodable, Sendable {
     let targets: [String: CharacterTargets]
     let durations: [String: Double]
     let fidgets: [String: Double]
-    let solids: [String: Solid]
-    /// The high solid's edges in the order a program's gem gains them as its parts finish.
+    /// The program gem's edges in the order it gains them as its parts finish.
     let gemWires: [[Int]]
     let planes: [Plane]
     /// The growing ring's lone-crewmate radius and a remote computer's share of home's size.
@@ -24,11 +22,11 @@ struct CharacterCatalog: Decodable, Sendable {
     let galaxy: [String: Double]
     let algol: [String: Double]
     let flicker: [String: Double]
-    /// The calm listening (calm.ts): its fade rates, slow breath and the rings' rest angles.
+    /// The calm listening (calm.ts): its fade rates, slow breath, and the frame's reach, cuts and middle.
     let calm: [String: Double]
     /// The cinch while the first mate shortens its conversation (INF-3011): the captain's settings and the look's constants.
     let cinch: [String: Double]
-    /// The waiting-on-you beacon (INF-1543): ring share, breath light, swell, halo, wire strength and breath period.
+    /// The waiting-on-you beacon (INF-1543): ring share, breath light, swell, line and wire strength and breath period.
     let captain: [String: Double]
     /// The background-wait ring (INF-676, INF-1777): banked strength, ring share, arc sweep and rate, and its dashes.
     let wait: [String: Double]
@@ -50,7 +48,7 @@ struct CharacterCatalog: Decodable, Sendable {
     /// The fixed stars (INF-3634): the captain's staged look and the constellation's tables, from the desktop owner
     /// (fixedStars.ts); PhoneFixedStars places them.
     struct FixedStars: Decodable, Sendable {
-        let clearOfOrbitPx, edgePx, rays, sideRay, rayWidth, glow, light: Double
+        let clearOfOrbitPx, edgePx, rays, sideRay, light: Double
         let twinkle, twinkleLight, twinkleLength, twinkleRate, lift: Double
         let joined: Bool
         let joinLight, joinGap, depth, placeRate, blendRate: Double
@@ -58,6 +56,14 @@ struct CharacterCatalog: Decodable, Sendable {
         let stepDeg, narrowStepDeg, roomPx, reachDeg: Double
     }
     let fixedStars: FixedStars
+    /// The tiger the first mate becomes: its outline, eyes and box, read from the desktop's one svg.
+    let tiger: TigerGeometry
+    /// The tiger's moves, eyes and landings (tigerPose.ts), which `TigerPose` plays.
+    let tigerMoves: TigerMoves
+    /// What a cub shows of its crewmate's slot (CUB_TIERS in crewmate.ts).
+    let cubTiers: CubTiers
+    /// The cub's own drawing (tiger/cub.ts): the outline with its brow closed, its larger eyes and its brow mark.
+    let cub: CubShape
     static let shared: CharacterCatalog = {
         // A generated app resource, checked alongside the theme and contract at the phone gate.
         let url = Bundle.main.url(forResource: "PhoneSceneData.generated", withExtension: "json")!

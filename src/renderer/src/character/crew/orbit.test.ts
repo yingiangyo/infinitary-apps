@@ -29,7 +29,7 @@ function run(model: CrewOrbit, from: number, until: number, settled = false): Or
 const dist = (f: { x: number; y: number }) => Math.hypot(f.x, f.y);
 
 describe("CrewOrbit", () => {
-  it("spawns from the core and arrives on the ring as a whole tetrahedron", () => {
+  it("spawns from the core and arrives on the ring as a whole cub", () => {
     const m = orbit();
     m.spawn("a", "working", 0);
     const early = m.update(40);

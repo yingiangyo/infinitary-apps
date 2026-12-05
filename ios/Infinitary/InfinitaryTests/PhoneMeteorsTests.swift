@@ -58,7 +58,44 @@ import XCTest
                 if v.glint != nil { glints += 1 }
             }
             XCTAssertEqual(glints, reading.glints, label)
+            // The tiger is as much there as the points that have not left it: the desktop fades it by their mean.
+            XCTAssertEqual(CharacterMeteors.presence(et, rank: reading.rank), 1 - reading.progress.reduce(0, +) / 16, accuracy: close, label)
         }
+    }
+
+    /// meteors.test.ts: the storm fades the tiger where it stands from 4% to 16%, and it is whole again by 90%, its last
+    /// glint gone by 92%.
+    func testTheStormFadesTheTigerWhereItStandsAndKnitsItAgain() {
+        let rank = Array(0..<16)
+        func points(_ et: Double) -> [CharacterMeteors.Vertex] { rank.map { CharacterMeteors.stormVertex(rank: $0, et: et) } }
+        XCTAssertEqual(points(0.04).map(\.progress), Array(repeating: 0, count: 16))
+        XCTAssertEqual(points(0.16).map(\.progress), Array(repeating: 1, count: 16))
+        XCTAssertEqual(points(0.16).map(\.fade), Array(repeating: 0, count: 16))
+        for et in [0.9, 0.95, 1.0] { XCTAssertEqual(points(et).map(\.progress), Array(repeating: 0, count: 16), "at \(et)") }
+        for et in [0.92, 0.96, 1.0] {
+            XCTAssertEqual(points(et).map(\.fade), Array(repeating: 1, count: 16), "at \(et)")
+            XCTAssertEqual(points(et).map(\.white), Array(repeating: 0, count: 16), "at \(et)")
+            XCTAssertEqual(points(et).map(\.scale), Array(repeating: 1, count: 16), "at \(et)")
+        }
+    }
+
+    /// The desktop turns the tiger's head toward the fireball as it crosses, by at most `FIREBALL_TURN` (the tiger's moves carry it), and back.
+    func testTheFireballTurnsTheTigersHeadToFollowIt() {
+        var widest = 0.0
+        let most = TigerPose.moves.fireballTurn
+        for step in 0...100 {
+            let et = Double(step) / 100
+            for variant in [CharacterMachine.Fidget.shower, .storm, .fireball] {
+                let turn = CharacterMeteors.turn(of: CharacterPose(mode: .fidget, progress: et, variant: variant))
+                if variant == .fireball {
+                    XCTAssertEqual(turn, CharacterMeteors.body(.fireball, et).follow * most, accuracy: 0.000001, "at \(et)")
+                    widest = max(widest, abs(turn))
+                } else { XCTAssertEqual(turn, 0, "\(variant) at \(et)") }
+            }
+        }
+        XCTAssertLessThanOrEqual(widest, most)
+        XCTAssertGreaterThan(widest, most / 2)
+        XCTAssertEqual(CharacterMeteors.turn(of: CharacterPose(mode: .idle, progress: 0.5)), 0)
     }
 
     private func roster(home: Int, remote: Int) throws -> PhoneSceneRoster {

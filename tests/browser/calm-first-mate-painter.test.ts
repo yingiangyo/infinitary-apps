@@ -1,4 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
+import { CALM_FRAME, calmCenter } from "../../src/renderer/src/character/calm";
 import {
   createSim,
   drawFrame,
@@ -6,12 +7,14 @@ import {
   type Sim,
 } from "../../src/renderer/src/character/firstmatePainter";
 import type { MachineSnapshot } from "../../src/renderer/src/character/machine";
+import type { TigerBody } from "../../src/renderer/src/character/tiger/tigerPose";
 
 /**
  * The first mate's calm listening (INF-8768's approved plan: "nothing turns,
  * tilts or changes size while listening", "a single keystroke or spoken word
- * changes nothing", the rings resting as on the app icon; the captain then
- * made it how the first mate always listens), drawn by the real painter on a
+ * changes nothing"; the captain then made it how the first mate always
+ * listens, and the frame round the tiger was redrawn clear of its face with a
+ * flat side up), drawn by the real painter on a
  * real canvas at a fixed frame clock and a fixed random source.
  */
 
@@ -44,13 +47,13 @@ function seeded(seed: number): () => number {
 
 type Typing = { keysAt: readonly number[]; voice: (frame: number) => number };
 
-/** Every vertex the painter's paths went through on the last frame, in order. */
-type Drawn = { pixels: Uint8ClampedArray; points: number[][]; turn: [number, number] };
+/** Every vertex the painter's paths went through on the last frame, in order, and the pose the tiger stood in. */
+type Drawn = { pixels: Uint8ClampedArray; points: number[][]; shown: TigerBody };
 
 /**
  * Draws `frames` listening frames from a fresh character, with keystrokes at
  * the frames `keysAt` names and the voice level `voice` gives, and returns the
- * last frame's pixels and path points, and the frame's turn behind the rings.
+ * last frame's pixels and path points, and the pose of the tiger inside the frame.
  */
 function drawListening(frames: number, typing: Typing): Drawn {
   vi.spyOn(Math, "random").mockImplementation(seeded(8768));
@@ -87,7 +90,7 @@ function drawListening(frames: number, typing: Typing): Drawn {
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
   canvas.remove();
   vi.restoreAllMocks();
-  return { pixels, points: points.map(([x = 0, y = 0]) => [x, y]), turn: [sim.a, sim.b] };
+  return { pixels, points: points.map(([x = 0, y = 0]) => [x, y]), shown: sim.shown };
 }
 
 const QUIET: Typing = { keysAt: [], voice: () => 0 };
@@ -98,6 +101,25 @@ const TYPED: Typing = {
 };
 
 const differs = (a: Uint8ClampedArray, b: Uint8ClampedArray) => a.some((v, i) => v !== b[i]);
+
+/** The box the painted pixels cover, in canvas pixels. */
+function inked(pixels: Uint8ClampedArray, width: number) {
+  let left = width;
+  let right = 0;
+  let top = width;
+  let bottom = 0;
+  for (let i = 3; i < pixels.length; i += 4) {
+    if ((pixels[i] ?? 0) < 32) continue;
+    const at = (i - 3) / 4;
+    const x = at % width;
+    const y = Math.floor(at / width);
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
+  return { left, right, top, bottom };
+}
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -111,7 +133,7 @@ test("a keystroke or a spoken word changes nothing the first mate draws while li
   expect(differs(quiet.pixels, drawListening(420, QUIET).pixels)).toBe(true);
 });
 
-test("the rings hold the app icon's pose through listening", () => {
+test("the frame holds its place round the tiger through listening", () => {
   // Two seconds in and eight seconds in, whatever was typed between.
   const early = drawListening(120, TYPED);
   const late = drawListening(480, TYPED);
@@ -121,16 +143,33 @@ test("the rings hold the app icon's pose through listening", () => {
     const [ex = 0, ey = 0] = early.points[i] ?? [];
     expect(Math.abs(x - ex) + Math.abs(y - ey)).toBeLessThan(0.01);
   });
-  // The outer ring stands point up: one vertex straight above the middle,
-  // at the outer ring's radius (0.4 of the size).
-  const top = late.points.find(
-    ([x = 0, y = 0]) =>
-      Math.abs(x - SIZE / 2) < 0.01 && Math.abs(y - (SIZE / 2 - 0.4 * SIZE)) < 0.01,
+  // The frame stands a flat side up about the middle of the tiger's face: one corner straight to the right of that
+  // middle, at the corners' reach, on the pixel grid (so within a pixel of where the numbers put it).
+  const [dx, dy] = calmCenter();
+  const corner = [SIZE / 2 + (dx + CALM_FRAME.corners) * SIZE, SIZE / 2 + dy * SIZE] as const;
+  const right = late.points.find(
+    ([x = 0, y = 0]) => Math.abs(x - corner[0]) <= 1 && Math.abs(y - corner[1]) <= 1,
   );
-  expect(top).toBeDefined();
-  // The frame behind the flat rings holds its turn too: in six seconds it
-  // moves less than a ten-thousandth of a turn, where on the earlier listening
-  // it turned 0.015 and 0.01 radians a second.
-  expect(Math.abs(late.turn[0] - early.turn[0])).toBeLessThan(1e-4);
-  expect(Math.abs(late.turn[1] - early.turn[1])).toBeLessThan(1e-4);
+  expect(right).toBeDefined();
+  // Its six corners of three points and six sides of two all stand clear of the tiger: none comes nearer the
+  // face's middle than a third of the canvas, and the face is 0.62 of it across.
+  const middle = [corner[0] - CALM_FRAME.corners * SIZE, corner[1]] as const;
+  expect(late.points).toHaveLength(6 * 3 + 6 * 2);
+  for (const [x = 0, y = 0] of late.points) {
+    expect(Math.hypot(x - middle[0], y - middle[1])).toBeGreaterThan(SIZE / 3);
+  }
+  // The tiger inside the frame holds its pose too: in six seconds it moves less than a ten-thousandth of its square.
+  for (const key of ["x", "y", "rot", "sx", "sy"] as const) {
+    expect(Math.abs(late.shown[key] - early.shown[key]), key).toBeLessThan(1e-4);
+  }
+});
+
+test("the tiger stands in the middle of its canvas, face wider than tall", () => {
+  // The first frames, before the rings' light has risen to where it shows: only the tiger is inked.
+  const box = inked(drawListening(10, QUIET).pixels, SIZE * (window.devicePixelRatio || 1));
+  const dpr = window.devicePixelRatio || 1;
+  const middle = (box.left + box.right) / 2 / dpr;
+  expect(Math.abs(middle - SIZE / 2)).toBeLessThan(3);
+  expect((box.right - box.left) / dpr).toBeGreaterThan(SIZE * 0.5);
+  expect(box.right - box.left).toBeGreaterThan(box.bottom - box.top);
 });

@@ -14,7 +14,7 @@
 //                            squeezed into happy arcs.
 // - salute "On it."         revs up: a wind-up squash with narrowed,
 //                            determined eyes, then a snapped quarter turn
-//                            (the tesseract maps onto itself) with two
+//                            (`spin`, which the tiger does not paint) with two
 //                            motion arcs, landing tall and wide-eyed.
 // - tick   "All set."       a light leaves the inner cell and draws a
 //                            check beside the structure; the eyes watch it,
@@ -99,7 +99,7 @@ function snapEase(t: number): number {
   return 1 + (k + 1) * u * u * u + k * u * u;
 }
 
-/** The salute's snap, 0..1 of a quarter turn (the tesseract maps onto itself). */
+/** The salute's snap, 0..1 of a quarter turn. */
 export function saluteSnap(et: number): number {
   return snapEase((et - 0.2) / 0.24);
 }
@@ -425,16 +425,7 @@ export function drawReplyGarnish(env: ReplyGarnishEnv): void {
           ctx.fill();
         }
       }
-      // The kept thing is a small light, so it carries a soft halo like the
-      // eyes do; the core is a dot like every loose dot.
-      const hr = 9 * dot.r * px;
-      const halo = ctx.createRadialGradient(x, y, 0, x, y, hr);
-      halo.addColorStop(0, rgba(col, 0.45 * dot.alpha));
-      halo.addColorStop(1, rgba(col, 0));
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(x, y, hr, 0, TAU);
-      ctx.fill();
+      // The kept thing is a small light: a dot like every loose dot.
       ctx.fillStyle = rgba(col, 0.95 * dot.alpha);
       ctx.beginPath();
       ctx.arc(x, y, 3 * dot.r * px, 0, TAU);

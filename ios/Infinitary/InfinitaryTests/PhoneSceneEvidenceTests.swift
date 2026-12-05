@@ -20,6 +20,7 @@ import XCTest
                 pose.lid = pose.cur.lidBase
                 let reply = CharacterReply.frame(mode, pose.progress)
                 pose.happy = reply.happy; pose.lid = max(pose.lid, reply.lid)
+                if mode == .listening { pose.calm = CharacterCalm(ring: CharacterCalm.breathMax, side: CharacterCalm.breathMax); pose.calmGate = 1 }
                 let frame = pose
                 let renderer = ImageRenderer(content: Canvas { context, size in CharacterPainter.draw(frame, in: &context, size: size) }
                     .frame(width: 280, height: 280).padding(16).background(PhoneTheme.background).environment(\.colorScheme, theme))
@@ -34,13 +35,44 @@ import XCTest
         }
     }
 
+    /// The cinch (the first mate shortening its conversation): the tiger is drawn tight inside a ring with its motes
+    /// streaming in from beyond its points. Held as tight as ever, the drawing still changes as the motes stream and the
+    /// ring's glint turns, so what differs is the figure round the tiger and not the tiger's size.
+    func testTheCinchHasAVisibleDrawing() throws {
+        let inMs = CharacterCinch.settings["inMs"]!
+        for theme in [ColorScheme.dark, .light] {
+            func drawing(_ pose: CharacterPose, named name: String? = nil) throws -> Data {
+                let renderer = ImageRenderer(content: Canvas { context, size in CharacterPainter.draw(pose, in: &context, size: size) }
+                    .frame(width: 280, height: 280).padding(16).background(PhoneTheme.background).environment(\.colorScheme, theme))
+                renderer.scale = 2
+                let image = try XCTUnwrap(renderer.uiImage)
+                if let name {
+                    let picture = XCTAttachment(image: image)
+                    picture.name = "\(name)-\(theme == .dark ? "dark" : "light")"; picture.lifetime = .keepAlways; add(picture)
+                }
+                return try XCTUnwrap(image.pngData())
+            }
+            var working = CharacterPose(mode: .working, cur: .of(.working), heat: 1, milliseconds: 2200)
+            working.lid = working.cur.lidBase
+            func held(_ seconds: Double) -> CharacterPose {
+                var pose = working
+                pose.cinch = CharacterCinch.Frame(phase: .hold, k: 1, t: inMs + seconds * 1000, holdS: seconds, u: 0, vis: 1, lift: 0, holdEnd: .infinity)
+                pose.cinchGate = 1
+                return pose
+            }
+            let tight = try drawing(held(1.5), named: "native-scene-cinch")
+            XCTAssertNotEqual(try drawing(working), tight, "A first mate that is shortening its conversation draws differently from one that is not")
+            XCTAssertNotEqual(try drawing(held(1.8)), tight, "Held as tight, the motes stream and the glint turns")
+        }
+    }
+
     /// INF-1066: a full-scene timing sample must not count its nested first-mate draw twice.
     func testFrameSamplesKeepTheirDrawingScopeAndSource() {
         let metrics = CharacterFrameMetrics()
         let pose = CharacterPose.still(.idle, at: 0)
         func record(_ drawing: CharacterFrameMetrics.Drawing, source: String = "visible-scene") {
             metrics.record(start: ProcessInfo.processInfo.systemUptime, source: source,
-                           mode: pose.mode.rawValue, heat: pose.heat, rotation: pose.a, drawing: drawing)
+                           mode: pose.mode.rawValue, heat: pose.heat, clock: pose.milliseconds, drawing: drawing)
         }
         metrics.start(source: "visible-scene", drawing: .scene)
         record(.character); record(.scene); record(.scene, source: "another-window")
@@ -131,7 +163,7 @@ import XCTest
         metrics.start(source: "idle")
         for pose in [before, after] {
             metrics.record(start: ProcessInfo.processInfo.systemUptime, source: "idle",
-                           mode: pose.mode.rawValue, heat: pose.heat, rotation: pose.a)
+                           mode: pose.mode.rawValue, heat: pose.heat, clock: pose.milliseconds)
         }
         let frames = metrics.finish()
         let diagnostic = nativeSceneFrameDiagnostic(frames, expectedModes: [PhoneCharacter.State.idle.rawValue])
@@ -222,7 +254,7 @@ import XCTest
             XCTAssertTrue(frames.contains { $0.mode == emote.rawValue }, "The native drawing must actually play the requested emote; \(sampleDiagnostic)")
         }
         if state == .working { XCTAssertTrue(frames.allSatisfy { $0.heat > 0.8 }, "Working proof includes its warmed ember, not another window's idle drawing; \(sampleDiagnostic)") }
-        XCTAssertNotEqual(frames.first?.rotation, frames.last?.rotation, "The sampled target actually advances its pose; \(sampleDiagnostic)")
+        XCTAssertNotEqual(frames.first?.clock, frames.last?.clock, "The sampled target actually advances its pose; \(sampleDiagnostic)")
         let intervals = zip(frames.dropFirst(), frames).map { $0.timestamp - $1.timestamp }.sorted()
         let displayIntervals = zip(sample.timestamps.dropFirst(), sample.timestamps).map { $0 - $1 }.sorted()
         let work = frames.map(\.work).sorted()
@@ -245,7 +277,7 @@ import XCTest
         let displayProof = XCTAttachment(string: sampleDiagnostic + "\ntimestamp\n" + sample.timestamps.map { String($0) }.joined(separator: "\n"))
         displayProof.name = "native-scene-\(source)-display"; displayProof.lifetime = .keepAlways; add(displayProof)
         print("NATIVE_SCENE_TIMING \(summary)")
-        let csv = summary + "\ntimestamp,draw_seconds,mode,heat,rotation\n" + frames.map { "\($0.timestamp),\($0.work),\($0.mode),\($0.heat),\($0.rotation)" }.joined(separator: "\n")
+        let csv = summary + "\ntimestamp,draw_seconds,mode,heat,clock\n" + frames.map { "\($0.timestamp),\($0.work),\($0.mode),\($0.heat),\($0.clock)" }.joined(separator: "\n")
         let attachment = XCTAttachment(string: csv)
         attachment.name = "native-scene-\(source)-timing"; attachment.lifetime = .keepAlways; add(attachment)
         let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
@@ -333,6 +365,6 @@ private func nativeSceneFrameDiagnostic(_ frames: [CharacterFrameMetrics.Frame],
     let unexpected = frames.filter { !expectedModes.contains($0.mode) }
     let firstUnexpected = unexpected.first.map { "\($0.mode) at_offset_s=\($0.timestamp - (frames.first?.timestamp ?? $0.timestamp))" } ?? "none"
     let heat = frames.map(\.heat).min().map { String($0) } ?? "unknown"
-    let rotation = "\(frames.first.map { String($0.rotation) } ?? "unknown")..\(frames.last.map { String($0.rotation) } ?? "unknown")"
-    return "frames=\(frames.count) expected=\(expectedModes.sorted().joined(separator: ",")) modes=\(counts(frames)) unexpected=\(unexpected.isEmpty ? "none" : counts(unexpected)) first_unexpected=\(firstUnexpected) minimum_heat=\(heat) rotation=\(rotation)"
+    let clock = "\(frames.first.map { String($0.clock) } ?? "unknown")..\(frames.last.map { String($0.clock) } ?? "unknown")"
+    return "frames=\(frames.count) expected=\(expectedModes.sorted().joined(separator: ",")) modes=\(counts(frames)) unexpected=\(unexpected.isEmpty ? "none" : counts(unexpected)) first_unexpected=\(firstUnexpected) minimum_heat=\(heat) clock=\(clock)"
 }

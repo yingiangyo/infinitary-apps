@@ -5,7 +5,7 @@ import simd
 /// One shape for the graphics chip (`ScenePenShaders`' `PenInstance`, float for float): a quad bounding it in target
 /// pixels, its exact geometry and its paint.
 struct PenInstance {
-    enum Kind: Float { case ellipse = 0, ring = 1, segment = 2, polygon = 3, layer = 4 }
+    enum Kind: Float { case ellipse = 0, ring = 1, segment = 2, polygon = 3, layer = 4, mask = 5 }
     var quad = SIMD4<Float>.zero
     var quadV = SIMD4<Float>.zero
     var geo0 = SIMD4<Float>.zero
@@ -43,6 +43,8 @@ final class PenBatch {
     private(set) var targetCount = 1
     /// The corners of every polygon, which its instance names by first index and count.
     private(set) var points: [SIMD2<Float>] = []
+    /// The masks the frame fills, which an instance of kind `mask` names by index in `geo0.x`.
+    private(set) var masks: [PenMask] = []
 
     /// Device pixels per point of the frame.
     private(set) var scale: CGFloat = 1
@@ -56,6 +58,7 @@ final class PenBatch {
         targetCount = 1
         targets[0].width = width; targets[0].height = height; targets[0].blurHalf = 0
         points.removeAll(keepingCapacity: true)
+        masks.removeAll(keepingCapacity: true)
         self.scale = scale
     }
 
@@ -69,7 +72,9 @@ final class PenBatch {
     }
 
     private func append(_ instance: PenInstance, to target: Int, blend: Blend) {
-        if targets[target].runs.last?.blend != blend || instance.kind == .layer || targets[target].instances.last?.kind == .layer {
+        // A layer and a mask each bring a texture of their own, so each is a run of one.
+        func ownsRun(_ kind: PenInstance.Kind) -> Bool { kind == .layer || kind == .mask }
+        if targets[target].runs.last?.blend != blend || ownsRun(instance.kind) || targets[target].instances.last.map({ ownsRun($0.kind) }) == true {
             targets[target].runs.append((targets[target].instances.count, blend))
         }
         targets[target].instances.append(instance)
@@ -153,13 +158,29 @@ final class PenBatch {
     func lay(_ layer: Int, over rect: CGRect, opacity: Double, blend: Blend, transform m: CGAffineTransform, target: Int) {
         guard opacity > 0 else { return }
         var instance = PenInstance()
-        let origin = CGPoint(x: rect.minX, y: rect.minY).applying(m)
-        let right = CGPoint(x: rect.maxX, y: rect.minY).applying(m), down = CGPoint(x: rect.minX, y: rect.maxY).applying(m)
-        instance.quad = SIMD4(Float(origin.x), Float(origin.y), Float(right.x - origin.x), Float(right.y - origin.y))
-        instance.quadV = SIMD4(Float(down.x - origin.x), Float(down.y - origin.y), PenInstance.Kind.layer.rawValue, 0)
+        Self.quad(&instance, over: rect, kind: .layer, transform: m)
         instance.geo0 = SIMD4(1, 1, Float(layer), 0)
         instance.paint = SIMD4(0, 1, Float(opacity), 0)
         append(instance, to: target, blend: blend)
+    }
+
+    /// Fills `mask`'s rectangle, its coverage tinted by `color`; masks draw with the normal blend only.
+    func fill(_ mask: PenMask, with color: PenColor, opacity: Double, transform m: CGAffineTransform, target: Int) {
+        let paint = Paint(.color(color), opacity: opacity, transform: m)
+        guard paint.visible else { return }
+        var instance = paint.instance(kind: .mask)
+        Self.quad(&instance, over: mask.bounds, kind: .mask, transform: m)
+        instance.geo0 = SIMD4(Float(masks.count), 0, 0, 0)
+        masks.append(mask)
+        append(instance, to: target, blend: .normal)
+    }
+
+    /// The rectangle `rect` under `m` as a quad whose `st` runs from its top left across and down.
+    private static func quad(_ instance: inout PenInstance, over rect: CGRect, kind: PenInstance.Kind, transform m: CGAffineTransform) {
+        let origin = CGPoint(x: rect.minX, y: rect.minY).applying(m)
+        let right = CGPoint(x: rect.maxX, y: rect.minY).applying(m), down = CGPoint(x: rect.minX, y: rect.maxY).applying(m)
+        instance.quad = SIMD4(Float(origin.x), Float(origin.y), Float(right.x - origin.x), Float(right.y - origin.y))
+        instance.quadV = SIMD4(Float(down.x - origin.x), Float(down.y - origin.y), kind.rawValue, 0)
     }
 
     /// The flattening tolerance, in target pixels: a tenth of a pixel's error at most, which no reading separates.
