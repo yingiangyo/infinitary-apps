@@ -18,8 +18,9 @@ struct TigerPoints {
 }
 
 /// The sky fidgets, Orion, the Big Dipper, Saturn, a spiral galaxy and Algol (sky.ts, constellations.ts, saturn.ts,
-/// galaxy.ts and algol.ts), drawn round the tiger. Each takes the tiger's points onto its figure by the one envelope,
-/// leaves the face as it is, and draws its lines and solids behind or in front of it in the face's colour and no other.
+/// galaxy.ts and algol.ts), drawn round the tiger. Each but Algol takes the tiger's points onto its figure by the one
+/// envelope, leaves the face as it is, and draws its lines and solids behind or in front of it in the face's colour and
+/// no other. Algol passes a dark disk in front of the tiger, whose eyes stay lit on it.
 /// All motion runs on the scene's elapsed time, never frame counts.
 enum CharacterSky {
     typealias RGB = CharacterPainter.RGB
@@ -210,36 +211,61 @@ enum CharacterSky {
 
     // MARK: Algol
 
-    /// Where Algol's pair of eyes stand: moved off their places onto the orbit by the envelope, and how big, how lit and
-    /// how near each is (the one behind fades while it is covered).
-    struct Eye { var point: CGPoint; var depth = 1.0, alpha = 1.0, z = 0.0 }
+    /// Algol's dark companion (algol.ts): where it is and how big, whether it is in front of the tiger, where it is a
+    /// disk, or behind it, where it is a dot the tiger hides, and how far it has come in.
+    struct Companion { var point: CGPoint; var radius = 0.0, front = false, shown = 0.0 }
+    /// The eyes through the eclipse: how lit they are on the disk, how far the right one's wink has shut it, and where
+    /// they look, which is after the companion while it is out to one side.
+    struct AlgolEyes { var lit = 0.0, wink = 0.0, look = (x: 0.0, y: 0.0) }
 
-    private static var algol: [String: Double] { CharacterCatalog.shared.algol }
-    /// The orbit's phase at emote progress `et`: eased in and out, two turns over the hold.
-    private static func algolPhase(_ et: Double) -> Double { easeInOut(clamp01((et - 0.1) / 0.8)) * 2 * .pi * algol["orbits"]! }
-    /// How aligned the pair is along the line of sight: 1 at mid-eclipse, 0 at quadrature.
-    private static func algolAlignment(_ phase: Double) -> Double { pow(max(0, 1 - abs(cos(phase)) * 3), 2) }
+    private static let algol = CharacterCatalog.shared.algol
+    private static func algol(_ key: String) -> Double { algol[key]! }
 
-    /// The whole character's light this frame, 1 at full, for the envelope `k`: it dips at each eclipse.
-    static func algolDim(_ k: Double, _ et: Double) -> Double {
-        1 - algol["dip"]! * algolAlignment(algolPhase(et)) * easeInOut(clamp01(k))
+    /// How far round its orbit the companion is, 0 to 1: behind the tiger at both ends, in front of it at one half.
+    static func algolTurn(_ et: Double) -> Double {
+        let u = clamp01((et - algol("from")) / (algol("to") - algol("from")))
+        return u + algol("linger") * sin(2 * .pi * u) / (2 * .pi)
+    }
+    /// How near the viewer the companion is: 1 at its nearest, 0 from the orbit's edge back.
+    private static func algolNearness(_ turn: Double) -> Double { clamp01((0.15 - cos(turn * 2 * .pi)) / 1.15) }
+    /// How much of the tiger the companion covers, 0 to 1.
+    static func algolCover(_ et: Double) -> Double {
+        let turn = algolTurn(et), off = abs(sin(turn * 2 * .pi)) * algol("reach")
+        return clamp01(1 - off / algol("coverSpan")) * pow(algolNearness(turn), 2)
+    }
+    /// The tiger's light this frame, 1 at full: it drops as the companion covers it.
+    static func algolDim(_ et: Double) -> Double { 1 - algol("dip") * easeInOut(algolCover(et)) }
+
+    static func algolCompanion(_ et: Double, c: Double, r: Double) -> Companion {
+        let turn = algolTurn(et), depth = -cos(turn * 2 * .pi), shown = band(et, 0.04, 0.1, 0.9, 0.08)
+        let radius = r * shown * (algol("farRadius") + (algol("nearRadius") - algol("farRadius")) * pow(algolNearness(turn), algol("swell")))
+        return Companion(point: CGPoint(x: c + sin(turn * 2 * .pi) * algol("reach") * r, y: c - (algol("rise") + algol("sag") * depth) * r),
+                         radius: radius, front: depth > 0, shown: shown)
     }
 
-    /// `side` is -1 for the left eye and 1 for the right, half a turn apart.
-    static func algolEye(_ k: Double, side: Double, base: CGPoint, c: Double, r: Double, et: Double) -> Eye {
-        guard k > 0.001 else { return Eye(point: base) }
-        let a = algol, e = easeInOut(clamp01(k)), phase = algolPhase(et), front = sin(phase) * side
-        let x = c + cos(phase) * a["sep"]! * r * side, y = c - a["eyeRise"]! * r + sin(phase) * a["sep"]! * r * a["flatten"]! * side
-        return Eye(point: CGPoint(x: base.x + (x - base.x) * e, y: base.y + (y - base.y) * e),
-                   depth: 1 + 0.12 * front * e, alpha: 1 - (front < 0 ? a["cover"]! * algolAlignment(phase) * e : 0), z: front * e)
+    static func algolEyes(_ et: Double) -> AlgolEyes {
+        let cover = algolCover(et), turn = algolTurn(et), at = algol("winkAt"), close = algol("winkClose")
+        return AlgolEyes(lit: easeInOut(clamp01((cover - algol("eyesFrom")) / (algol("eyesTo") - algol("eyesFrom")))),
+                         wink: band(et, at, close, at + close + algol("winkHold"), algol("winkOpen")),
+                         look: (sin(turn * 2 * .pi) * 0.9 * (1 - cover), 0))
     }
 
-    /// Behind the tiger: the pair's orbit, a faint dashed ellipse.
-    static func drawAlgolUnder(k: Double, c: Double, r: Double, ink: Ink, in context: inout ScenePen) {
-        let e = easeInOut(clamp01(k))
-        guard e > 0.02 else { return }
-        let a = algol, radius = r * a["sep"]!
-        context.stroke(arc(CGPoint(x: c, y: c - a["eyeRise"]! * r), radius, radius * a["flatten"]!, turn: 0, from: 0, to: 2 * .pi),
-                       with: ink.line(ink.dim, 0.4 * e), style: StrokeStyle(lineWidth: ink.hair, dash: [2, 4]))
+    /// Behind the tiger: the companion on the far half of its orbit, a small dot.
+    static func drawAlgolUnder(_ et: Double, c: Double, r: Double, ink: Ink, in context: inout ScenePen) {
+        let companion = algolCompanion(et, c: c, r: r)
+        guard !companion.front, companion.shown > 0.02 else { return }
+        context.fill(circle(companion.point.x, companion.point.y, companion.radius), with: ink.line(ink.acc, companion.shown))
+    }
+
+    /// Over the tiger: the companion on the near half, a disk the colour of the page with a hairline rim. It is still a
+    /// solid dot when it is small.
+    static func drawAlgolOver(_ et: Double, c: Double, r: Double, ink: Ink, in context: inout ScenePen) {
+        let companion = algolCompanion(et, c: c, r: r)
+        guard companion.front, companion.shown > 0.02 else { return }
+        let disk = circle(companion.point.x, companion.point.y, companion.radius)
+        context.fill(disk, with: ink.line(ink.bg, 1))
+        let solid = 1 - clamp01((companion.radius / r - algol("solidRadius")) / (algol("hollowRadius") - algol("solidRadius")))
+        if solid > 0 { context.fill(disk, with: ink.line(ink.acc, solid * companion.shown)) }
+        context.stroke(disk, with: ink.line(ink.acc, companion.shown), style: StrokeStyle(lineWidth: ink.hair))
     }
 }

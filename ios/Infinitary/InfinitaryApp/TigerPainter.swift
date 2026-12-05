@@ -52,17 +52,66 @@ enum TigerPainter {
 
     /// The face in one colour and the eyes cut out of it in another, through the pen as it stands.
     static func draw(_ look: Look, masks: TigerGeometry.Masks, in pen: ScenePen) {
+        var body = entered(look, pen)
+        body.fill(masks.face, with: look.face)
+        // The eyes are holes in the face, so they are the background at full strength however faded the face is.
+        body.opacity = 1
+        cut(masks.rightEye, geometry.rightEyeCenter, look.eyes.right, look.cut, in: body)
+        cut(masks.leftEye, geometry.leftEyeCenter, look.eyes.left, look.cut, in: body)
+    }
+
+    /// The pen moved into the svg's own units for a look: its place, its body's turn and its size.
+    private static func entered(_ look: Look, _ pen: ScenePen) -> ScenePen {
         let unit = unit(look.width), square = square(look.width)
         var body = pen
         body.translateBy(x: look.cx + look.body.x * square, y: look.cy + faceBounds.height * unit / 2 + look.body.y * square)
         body.rotate(by: look.body.rot)
         body.scaleBy(x: look.body.sx * unit, y: look.body.sy * unit)
         body.translateBy(x: -base.x, y: -base.y)
-        body.fill(masks.face, with: look.face)
-        // The eyes are holes in the face, so they are the background at full strength however faded the face is.
-        body.opacity = 1
-        cut(masks.rightEye, geometry.rightEyeCenter, look.eyes.right, look.cut, in: body)
-        cut(masks.leftEye, geometry.leftEyeCenter, look.eyes.left, look.cut, in: body)
+        return body
+    }
+
+    /// The two eyes alone in `color`, where the look has them: the eyes lit with no face round them.
+    static func drawEyes(_ look: Look, color: PenColor, masks: TigerGeometry.Masks, in pen: ScenePen) {
+        let body = entered(look, pen)
+        cut(masks.rightEye, geometry.rightEyeCenter, look.eyes.right, color, in: body)
+        cut(masks.leftEye, geometry.leftEyeCenter, look.eyes.left, color, in: body)
+    }
+
+    /// One piece of the face a supernova breaks it into (`drawTigerPiece` in tigerPath.ts): the wedge between the cuts
+    /// at `from` and `to`, radians about the middle of the face, with no eyes.
+    struct Piece: Sendable {
+        let mask: PenMask
+        /// The direction between its cuts, which it flies along.
+        let mid: Double
+
+        init(from: Double, to: Double, mid: Double) {
+            let center = CGPoint(x: faceBounds.midX, y: faceBounds.midY), far = 2 * boxSize
+            var wedge = Path()
+            wedge.move(to: center)
+            for angle in [from, mid, to] { wedge.addLine(to: CGPoint(x: center.x + cos(angle) * far, y: center.y + sin(angle) * far)) }
+            wedge.closeSubpath()
+            let cut = Path(geometry.facePath.cgPath.intersection(wedge.cgPath, using: .winding))
+            let bounds = cut.boundingRect.insetBy(dx: -2, dy: -2)
+            mask = PenMask(cut, bounds: bounds, longSide: max(8, Int((640 * max(bounds.width, bounds.height) / boxSize).rounded(.up))))
+            self.mid = mid
+        }
+    }
+
+    /// The first mate's pieces, cut once.
+    static let pieces = CharacterSupernova.data.pieces.map { Piece(from: $0[0], to: $0[1], mid: $0[2]) }
+
+    /// Paints a piece in the look's face colour, moved `out` points along its direction and turned by `turn` about a
+    /// point `pivot` points along it.
+    static func draw(_ piece: Piece, of look: Look, out: Double, turn: Double, pivot: Double, in pen: ScenePen) {
+        let middle = movePoint(cx: look.cx, cy: look.cy, width: look.width, body: look.body, x: look.cx, y: look.cy)
+        let ux = cos(piece.mid), uy = sin(piece.mid)
+        let px = middle.x + ux * (out + pivot), py = middle.y + uy * (out + pivot)
+        var moved = pen
+        moved.translateBy(x: px, y: py)
+        moved.rotate(by: turn)
+        moved.translateBy(x: ux * out - px, y: uy * out - py)
+        entered(look, moved).fill(piece.mask, with: look.face)
     }
 
     private static func cut(_ mask: PenMask, _ at: CGPoint, _ eye: TigerEyeShape, _ color: PenColor, in body: ScenePen) {

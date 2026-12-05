@@ -1,4 +1,4 @@
-import { algolDim, algolEye, drawAlgolUnder } from "./algol";
+import { algolDim, algolEyes, drawAlgolOver, drawAlgolUnder } from "./algol";
 import {
   type BhEnv,
   type BhLayout,
@@ -69,18 +69,28 @@ import { drawSaturnOver, drawSaturnUnder, placeSaturnVertices, type SaturnLayout
 import { type SkyDots, skyEnvelope } from "./sky";
 import { stageNow } from "./stageClock";
 import {
-  drawSupernovaRemnant,
-  drawSupernovaTrails,
-  placeSupernovaVertices,
-  SN_SCHEDULE,
-  type SnTrail,
+  SN_PIECES,
+  SN_TIGER,
+  snCollapse,
+  snFlash,
+  snHush,
+  snLight,
+  snPieceAt,
   snScale,
-  supernovaBody,
+  snShattered,
+  snTremble,
   supernovaEyes,
 } from "./supernova";
 import { FM_STATES, type StateTargets } from "./targets";
 import { TIGER } from "./tiger/tiger";
-import { drawTiger, eyeSpots, movePoint, squareFor } from "./tiger/tigerPath";
+import {
+  drawTiger,
+  drawTigerEyes,
+  drawTigerPiece,
+  eyeSpots,
+  movePoint,
+  squareFor,
+} from "./tiger/tigerPath";
 import {
   blendBody,
   CINCH_RING_SHARE,
@@ -91,7 +101,6 @@ import {
   RETARGET_MS,
   TIGER_LANDINGS,
   type TigerBody,
-  type TigerEyeShape,
   tigerEyes,
   tigerLean,
   tigerMove,
@@ -117,10 +126,11 @@ import {
 // The tiger carries sixteen points, TIGER_LANDINGS on its face, which move with its body. Every picture the first
 // mate draws is those points taken somewhere: the pretend black hole winds them into its disk, the sky fidgets
 // (./constellations, ./saturn, ./galaxy) settle them on a figure, the sphere warp rims the wormhole with them, the
-// supernova flings them out and calls them home, the storm rains them down the stream, and the crystal stands them in
-// a bipyramid. While they are away the tiger fades toward a ghost by how many have left it, and each is drawn as a
+// storm rains them down the stream, and the crystal stands them in a bipyramid. While they are away the tiger fades toward a ghost by how many have left it, and each is drawn as a
 // dot where it is; the figure's own lines are drawn behind or in front (./blackhole, ./saturn, ...), in the tiger's
-// color and no other. Algol (./algol) moves only the eyes. The calm listening (./calm) draws two thin rings that
+// color and no other. Two fidgets leave the points on the face: Algol (./algol) passes a dark disk in front of the
+// tiger, whose eyes stay lit on it, and the supernova (./supernova) breaks the tiger itself into pieces that fly apart
+// and fall home round its eyes. The calm listening (./calm) draws two thin rings that
 // breathe round the tiger, and the cinch (./cinch) a ring drawn tight with its motes.
 //
 // A move changes from the pose the tiger is in (`blendBody`), never from the start of the next one, so a state that
@@ -416,24 +426,6 @@ const mean = (values: Float64Array): number => {
   return total / 16;
 };
 
-/** An eye moved off its place by `dx`, `dy` (px) and sized by a depth and a light, as Algol's pair are. */
-function moveEye(
-  eye: TigerEyeShape,
-  dx: number,
-  dy: number,
-  square: number,
-  depth: number,
-  light: number,
-): TigerEyeShape {
-  const size = depth * (0.35 + 0.65 * light);
-  return {
-    sx: eye.sx * size,
-    sy: eye.sy * size,
-    dx: eye.dx + dx / square,
-    dy: eye.dy + dy / square,
-  };
-}
-
 export function drawFrame(
   sim: Sim,
   canvas: HTMLCanvasElement,
@@ -472,19 +464,18 @@ export function drawFrame(
   const reply: ReplyFrame | null = isReplyEmote(state) ? replyFrame(state, et) : null;
   // The sky fidgets (./sky): one envelope, the variant picking the figure.
   const skyK =
-    fv === "orion" || fv === "dipper" || fv === "saturn" || fv === "galaxy" || fv === "algol"
-      ? skyEnvelope(et)
-      : 0;
+    fv === "orion" || fv === "dipper" || fv === "saturn" || fv === "galaxy" ? skyEnvelope(et) : 0;
   const con: Constellation | null = fv === "orion" ? ORION : fv === "dipper" ? BIG_DIPPER : null;
   // The warps (./warp): the first mate's own carriage through the wormhole.
   const warpV: WarpVariant | null = isWarp(fv) ? fv : null;
   const wp = warpV ? warpPose(warpV, et) : null;
   const sat = fv === "saturn" ? skyK : 0;
   const gal = fv === "galaxy" ? skyK : 0;
-  const alg = fv === "algol" ? skyK : 0;
-  // The supernova (./supernova): the collapse, the bounce and the eyes.
-  const snB = fv === "supernova" ? supernovaBody(et) : null;
-  const snEyes = fv === "supernova" ? supernovaEyes(et) : null;
+  const reduced = prefersReducedMotion();
+  // Algol (./algol) and the supernova (./supernova) are the tiger's own; a reduced-motion still stands whole.
+  const algEyes = fv === "algol" && !reduced ? algolEyes(et) : null;
+  const nova = fv === "supernova" && !reduced;
+  const snEyes = nova ? supernovaEyes(et) : null;
   // A meteor fidget (./meteors): the hush, the meteors' light on the tiger and the eyes on the sky. The storm's points
   // falling home light it from where they were last drawn.
   const mv = isMeteor(fv) ? fv : null;
@@ -504,9 +495,8 @@ export function drawFrame(
           size * BODY_RADIUS_SHARE,
         )
       : null;
-  // Algol's eclipse dims the whole character's light (./algol).
-  const dim = alg > 0.001 ? algolDim(alg, et) : 1;
-  const reduced = prefersReducedMotion();
+  // Algol's eclipse dims the tiger's light, and so does the dark beat before the supernova breaks it.
+  const dim = algEyes ? algolDim(et) : nova ? snLight(et) : 1;
   // Crystal activation is a parameter over working: it eases in only while the character is working, so attention and
   // emotes unfold the crystal and it refolds when they end with the crystal still running. Its edges stamp the
   // climbing band's cadence and the answer. A reduced-motion still snaps to the pose.
@@ -568,6 +558,7 @@ export function drawFrame(
     else if (fv === "saturn") sim.gaze.look(0, 0.1);
     else if (wp) sim.gaze.look(wp.look[0], wp.look[1]);
     else if (snEyes) sim.gaze.look(snEyes.look[0], snEyes.look[1]);
+    else if (algEyes) sim.gaze.look(algEyes.look[0], algEyes.look[1]);
     else if (mtEyes) sim.gaze.look(mtEyes.look[0], mtEyes.look[1]);
     else sim.gaze.look(0, 0);
   } else if (reply?.gaze) sim.gaze.look(reply.gaze.x, reply.gaze.y);
@@ -678,17 +669,20 @@ export function drawFrame(
       cur.scale *
       cinchB.scale *
       (1 + 0.035 * sendoff.exhale);
-  // The supernova's fall: the tiger shrinks to a point about the middle of its face, not its base.
-  const bodyAt = (fall: number): TigerBody => ({
-    x: moved.x + lean.x,
-    y: moved.y + lean.y + (fall - 1) * FACE_HALF_HEIGHT * moved.sy * sizeK,
+  // The supernova's brace: the tiger shrinks about the middle of its face, not its base, and trembles.
+  const fall = nova ? snScale(et) : 1;
+  const tremble = nova ? snTremble(et, tSec) : [0, 0];
+  const body: TigerBody = {
+    x: moved.x + lean.x + ((tremble[0] as number) * R) / square,
+    y:
+      moved.y +
+      lean.y +
+      (fall - 1) * FACE_HALF_HEIGHT * moved.sy * sizeK +
+      ((tremble[1] as number) * R) / square,
     rot: moved.rot + lean.rot,
     sx: moved.sx * sizeK * fall,
     sy: moved.sy * sizeK * fall,
-  });
-  const body = bodyAt(snB ? snScale(et) : 1);
-  // The points follow the tiger, except through the collapse, where the supernova draws them in itself.
-  const homeBody = snB && et < SN_SCHEDULE.bounceAt ? bodyAt(1) : body;
+  };
 
   const wide = cur.eyeScale * (snEyes?.wide ?? 1) * (mtEyes?.wide ?? 1);
   const eyeBlackhole = bh > 0.001 ? Math.min(1, bh * 1.25) : 0;
@@ -716,7 +710,7 @@ export function drawFrame(
           receive.glow * 0.3 +
           (reply?.glow ?? 0) * 0.25 +
           mtLit * 0.4 +
-          (snB ? Math.min(1, snB.glow - 1) * 0.15 : 0),
+          (nova ? Math.max(snCollapse(et) * (1 - snHush(et)), snFlash(et)) * 0.15 : 0),
       );
   const faceRgb = fmMixRgb(sim.accRgb, WHITE_HOT, Math.max(0, lift));
   const glowRgb = fmMixRgb(sim.accRgb, WHITE_HOT, 0.2);
@@ -724,7 +718,7 @@ export function drawFrame(
 
   // The tiger's sixteen points, where its body has them, and then where each figure takes them.
   const pts: Pt[] = TIGER_LANDINGS.map(([fx, fy]) => {
-    const [x, y] = movePoint(c, c, faceWidth, homeBody, c + fx * faceWidth, c + fy * faceWidth);
+    const [x, y] = movePoint(c, c, faceWidth, body, c + fx * faceWidth, c + fy * faceWidth);
     return [x, y, 1, 0];
   });
   skyDots.scale.fill(1);
@@ -735,9 +729,6 @@ export function drawFrame(
   placeSaturnVertices(sat, SAT_LAYOUT, pts, c, R, tSec, windProgress, skyDots);
   placeGalaxyVertices(gal, pts, c, R, tSec, windProgress, skyDots);
   if (warpV === "sphere") placeSphereVertices(et, BH_LAYOUT.rank, pts, c, R, tSec, windProgress);
-  const snTrails: SnTrail[] = snB
-    ? placeSupernovaVertices(et, BH_LAYOUT.rank, pts, c, R, tSec, windProgress, skyDots)
-    : [];
   stormProgress.fill(0);
   const stormGlints: StormGlint[] =
     mv === "storm"
@@ -781,16 +772,12 @@ export function drawFrame(
         }
       : null;
   if (bhEnv) drawBlackholeUnder(bhEnv);
-  if (snB) {
-    const snCol = { wire: faceRgb, bg: sim.bgRgb, boost: 1 };
-    drawSupernovaRemnant(ctx, et, c, R, snCol);
-    drawSupernovaTrails(ctx, snTrails, R, snCol);
-  }
   if (warpV === "sphere")
     drawWarpSphere(ctx, et, c, R, tSec, { bright: faceRgb, bg: sim.bgRgb, boost: 1 });
   if (sat > 0.001) drawSaturnUnder({ ctx, k: sat, c, R, size, colors: figureColors });
   if (gal > 0.001) drawGalaxyUnder({ ctx, k: gal, c, R, size, tSec, colors: figureColors });
-  if (alg > 0.001) drawAlgolUnder({ ctx, k: alg, c, R, size, colors: figureColors });
+  const algEnv = algEyes ? { ctx, et, c, R, size, colors: figureColors } : null;
+  if (algEnv) drawAlgolUnder(algEnv);
   drawCrystalUnder({
     ctx,
     k: ck,
@@ -840,21 +827,14 @@ export function drawFrame(
     face: fmRgbaOf(faceRgb, faceShown),
     cut: fmRgbaOf(sim.bgRgb, 1),
   };
-  // Algol's pair are the tiger's own eyes, moved onto the orbit; the covered one shrinks as it fades (./algol).
-  if (alg > 0.001) {
-    const spots = eyeSpots(look);
-    const moved = spots.map((spot) => ({
-      spot,
-      to: algolEye(alg, spot.side, [spot.x, spot.y], c, R, et),
-    }));
-    for (const { spot, to } of moved) {
-      const shape = spot.side === 1 ? look.eyes.right : look.eyes.left;
-      const next = moveEye(shape, to.x - spot.x, to.y - spot.y, square, to.depthMul, to.alpha);
-      if (spot.side === 1) look.eyes.right = next;
-      else look.eyes.left = next;
+  if (nova && snShattered(et)) {
+    // The tiger in pieces (./supernova): its eyes left lit behind, and each wedge of its face flown out and turned.
+    drawTigerEyes(ctx, look, fmRgbaOf(faceRgb, 1));
+    for (const piece of SN_PIECES) {
+      const at = snPieceAt(piece, et);
+      drawTigerPiece(ctx, look, piece, at.out * R, at.turn, SN_TIGER.pivot * R);
     }
-  }
-  drawTiger(ctx, look);
+  } else drawTiger(ctx, look);
 
   // The points that are away: each a dot where it is, lit while it is a lit star.
   const dotScale = size / 280;
@@ -883,6 +863,22 @@ export function drawFrame(
   if (con && skyK > 0.001)
     drawConstellationOver({ ctx, k: skyK, et, con, c, R, size, colors: figureColors });
   if (sat > 0.001) drawSaturnOver({ ctx, k: sat, c, R, size, colors: figureColors });
+  if (algEnv && algEyes) {
+    // Algol's companion crosses in front, and the tiger's eyes stay lit on it, one of them winking (./algol).
+    drawAlgolOver(algEnv);
+    if (algEyes.lit > 0.01) {
+      const lit = tigerEyes({
+        lid: 0,
+        happy: 0,
+        wink: algEyes.wink,
+        wide: 1,
+        askew: 0,
+        lookX: 0,
+        lookY: 0,
+      });
+      drawTigerEyes(ctx, { ...look, eyes: lit }, fmRgbaOf(faceRgb, algEyes.lit));
+    }
+  }
   if (cinchEnv) drawCinchOver(cinchEnv, cinchFlight.motes);
   if (bhEnv) {
     // The black hole's two eye lights, caught in the disk: the far one rides up the lensed arc (./blackhole).

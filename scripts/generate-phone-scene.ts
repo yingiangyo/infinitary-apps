@@ -50,7 +50,8 @@ try {
   const { ORION, BIG_DIPPER } = await runner.import<typeof import("../src/renderer/src/character/constellations.ts")>(join(character, "constellations.ts"));
   const { SATURN } = await runner.import<typeof import("../src/renderer/src/character/saturn.ts")>(join(character, "saturn.ts"));
   const { GALAXY } = await runner.import<typeof import("../src/renderer/src/character/galaxy.ts")>(join(character, "galaxy.ts"));
-  const { ALGOL } = await runner.import<typeof import("../src/renderer/src/character/algol.ts")>(join(character, "algol.ts"));
+  const algol = await runner.import<typeof import("../src/renderer/src/character/algol.ts")>(join(character, "algol.ts"));
+  const { ALGOL } = algol;
   const { TRAVEL_PER_SECOND, WARP, WARP_LEAD, WARP_SCHEDULE, WARP_STARS, WARP_TRAVEL } = await runner.import<typeof import("../src/renderer/src/character/warp.ts")>(join(character, "warp.ts"));
   const { WARP_RELEASE_MS } = await runner.import<typeof import("../src/renderer/src/character/crew/warp.ts")>(join(character, "crew/warp.ts"));
   const supernova = await runner.import<typeof import("../src/renderer/src/character/supernova.ts")>(join(character, "supernova.ts"));
@@ -132,6 +133,7 @@ try {
     "ios/Infinitary/InfinitaryTests/PhoneFocusLight.generated.json": focusLightTraces(),
     "ios/Infinitary/InfinitaryTests/PhoneCrewGroups.generated.json": crewGroupReadings(),
     "ios/Infinitary/InfinitaryTests/PhoneSupernovaTraces.generated.json": supernovaTraces(),
+    "ios/Infinitary/InfinitaryTests/PhoneAlgolTraces.generated.json": algolTraces(),
     "ios/Infinitary/InfinitaryTests/PhoneMeteorsTraces.generated.json": meteorsTraces(),
     "ios/Infinitary/InfinitaryTests/PhoneOrbitSeats.generated.json": orbitSeats(),
     "ios/Infinitary/InfinitaryTests/PhoneFixedStars.generated.json": fixedStarReadings(),
@@ -357,37 +359,44 @@ try {
       travel: Array.from(WARP_TRAVEL, fixed), head: stars(WARP_STARS.head, WARP.stars), side: stars(WARP_STARS.side, Math.ceil(WARP.stars * 0.6)),
       inner: stars(WARP_STARS.inner, WARP_STARS.inner.length) };
   }
-  /** The supernova fidget's settings, schedule and tables: every spark, ray, shard and flight the desktop draws. */
+  /** The supernova fidget's settings, schedule and tables: every spark, ray, falling line and piece the desktop draws. */
   function supernovaData() {
     const fixed = (n: number) => Math.round(n * 1e6) / 1e6;
-    const { SUPERNOVA, SN_POINT, SN_SCHEDULE, SN_SPARKS, SN_RAYS, SN_SHARDS, SN_FLING } = supernova;
-    return { ...SUPERNOVA, releaseMs: WARP_RELEASE_MS, schedule: SN_SCHEDULE,
+    const { SUPERNOVA, SN_SCHEDULE, SN_TIGER, SN_HOME_AT, SN_SPARKS, SN_RAYS, SN_INFALL, SN_PIECES } = supernova;
+    return { ...SUPERNOVA, releaseMs: WARP_RELEASE_MS, schedule: SN_SCHEDULE, tiger: SN_TIGER, homeAt: SN_HOME_AT,
       sparks: SN_SPARKS.map((k) => [k.a, k.f, k.near, k.size, k.alpha, k.big ? 1 : 0, k.glint ? 1 : 0].map(fixed)),
-      rays: SN_RAYS.map((r) => [r.a, r.len, r.alpha, r.width].map(fixed)),
-      shards: SN_SHARDS.map((h) => [h.a, h.r, h.spin, h.turn, h.half, h.alpha].map(fixed)),
-      // The flights stay whole: the phone replays the vertices to the desktop's own digits.
-      fling: SN_FLING.map((v) => [v.far, v.delay]), point: SN_POINT };
+      rays: SN_RAYS.map((r) => [r.a, r.len, r.alpha].map(fixed)),
+      infall: SN_INFALL.map((l) => [l.a, l.start, l.speed]),
+      // The pieces stay whole: the phone cuts and flies them to the desktop's own digits.
+      pieces: SN_PIECES.map((h) => [h.from, h.to, h.mid, h.far, h.spin, h.lag, h.rank]) };
   }
-  /** The desktop supernova's curves, eyes, vertices and crew kick through one fidget, for the phone's to replay. */
+  /** The desktop supernova's curves, tiger, eyes, pieces, falling lines and crew kick through one fidget, for the phone's to replay. */
   function supernovaTraces() {
     const fixed = (n: number) => Math.round(n * 1e9) / 1e9;
-    const { snCollapse, snFront, snFade, snFlash, snPulsar, snScale, supernovaBody, supernovaEyes, placeSupernovaVertices } = supernova;
-    const rank = [3, 4, 0, 1, 7, 5, 15, 2, 9, 11, 13, 12, 8, 10, 14, 6];
-    const c = 100, R = 27;
+    const { SN_PIECES, SN_INFALL, snCollapse, snFront, snFade, snFlash, snHush, snInfall, snInfallAt, snLight, snPieceAt, snScale, snShattered, snTremble,
+      supernovaEyes } = supernova;
     return [0, 0.04, 0.1, 0.18, 0.2, 0.21, 0.22, 0.24, 0.3, 0.4, 0.55, 0.7, 0.76, 0.85, 0.93, 0.97, 1].map((et) => {
-      const pts = Array.from({ length: 16 }, (_, i) => [c + Math.cos(i * 0.4) * R, c + Math.sin(i * 0.7) * R, 1, 0] as [number, number, number, number]);
-      const progress = new Float64Array(16);
-      const dots = { scale: new Float64Array(16).fill(1), white: new Float64Array(16) };
-      const trails = placeSupernovaVertices(et, rank, pts, c, R, 3.5, progress, dots);
       const frame = { et, t: 3.5, release: 1, coreR: 81, heat: 0 };
-      const body = supernovaBody(et), eyes = supernovaEyes(et);
+      const eyes = supernovaEyes(et);
       return {
-        et, collapse: fixed(snCollapse(et)), front: fixed(snFront(et)), fade: fixed(snFade(et)), flash: fixed(snFlash(et)), pulsar: fixed(snPulsar(et)),
-        tigerScale: fixed(snScale(et)), body: [body.squeeze, body.spin, body.glow].map(fixed), eyes: [eyes.look[0], eyes.look[1], eyes.lid, eyes.wide, eyes.gather].map(fixed),
-        rank, points: pts.map((p) => [p[0], p[1]].map(fixed)), progress: Array.from(progress, fixed),
-        scale: Array.from(dots.scale, fixed), white: Array.from(dots.white, fixed), trails: trails.length,
+        et, collapse: fixed(snCollapse(et)), front: fixed(snFront(et)), fade: fixed(snFade(et)), flash: fixed(snFlash(et)), hush: fixed(snHush(et)),
+        infall: fixed(snInfall(et)), light: fixed(snLight(et)), tigerScale: fixed(snScale(et)), shattered: snShattered(et),
+        tremble: snTremble(et, 3.5).map(fixed), eyes: [eyes.look[0], eyes.look[1], eyes.lid, eyes.wide].map(fixed),
+        pieces: SN_PIECES.map((piece) => { const at = snPieceAt(piece, et); return [at.out, at.turn].map(fixed); }),
+        lines: SN_INFALL.map((line) => { const at = snInfallAt(line, et); return [at.r, at.len, at.alpha].map(fixed); }),
         kick: [0, 60, 120, 180, 240].map((d) => fixed(supernovaKick(d, frame))),
       };
+    });
+  }
+  /** The desktop Algol's turn, cover, light, companion and eyes through one fidget, for the phone's to replay. */
+  function algolTraces() {
+    const fixed = (n: number) => Math.round(n * 1e9) / 1e9;
+    const { algolTurn, algolCover, algolDim, algolCompanion, algolEyes } = algol;
+    const c = 140, R = 75.6;
+    return [0, 0.03, 0.08, 0.15, 0.25, 0.33, 0.4, 0.47, 0.5, 0.52, 0.55, 0.6, 0.7, 0.8, 0.88, 0.95, 1].map((et) => {
+      const at = algolCompanion(et, c, R), eyes = algolEyes(et);
+      return { et, turn: fixed(algolTurn(et)), cover: fixed(algolCover(et)), dim: fixed(algolDim(et)),
+        companion: [at.x, at.y, at.radius, at.shown].map(fixed), front: at.front, eyes: [eyes.lit, eyes.wink, eyes.look[0], eyes.look[1]].map(fixed) };
     });
   }
   /** The meteor fidgets' settings, schedule and tables: every meteor, piece, star and grain of dust the desktop draws. */

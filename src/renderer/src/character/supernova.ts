@@ -1,45 +1,49 @@
 import { band, clamp01, easeInOut, noise1, pulse, TAU } from "./face";
 
-// The supernova fidget: the first mate collapses, goes dark for a beat, then
-// bursts into a flash of straight rays, a shell of separate sparks and the
-// broken pieces of its own frame, and falls back together. The captain's
-// ask: "one more fidget animation added to the pool for the first mate
-// character that's somewhat like a supernova explosion"; after the first
-// preview, "the outer border doesn't look great. it makes it feel liquidy,
-// not something celestial and space-y" and "the explosion can be a bit more
-// explosive" - so the blast has no outline, ring or filled edge anywhere.
-// The settings are the ones the captain left on the playable preview
-// (Approve and build): six seconds, full flash, 80 sparks, the pulsar on,
-// a 40 px kick on the crew, and the blast reaching through the crew.
+// The supernova fidget: the first mate braces, goes dark for a beat, and
+// breaks. The captain's ask: "one more fidget animation added to the pool for
+// the first mate character that's somewhat like a supernova explosion"; after
+// the first preview, "the outer border doesn't look great. it makes it feel
+// liquidy, not something celestial and space-y" and "the explosion can be a
+// bit more explosive" - so the blast has no outline, ring or filled edge
+// anywhere.
 //
-// The first mate's own part - the collapse, the 16 vertices flung out and
-// falling home, the eyes, the remnant's light - is drawn by
-// firstmatePainter.ts from the helpers here. The blast itself (the flash,
-// the rays, the afterglow, the pulsar's beams, the shards and the sparks) is
-// painted on the crew's far canvas (./crew/CrewOrbit.tsx), so it reaches
-// through the crew's orbits and passes behind every crewmate and the
-// character; the crew's kick is ./crew/supernova.ts.
+// It is told in four beats. Build-up: the tiger shrinks and trembles with its
+// eyes shut while thin lines fall in toward it. A dark, still beat. Release:
+// it breaks along straight cuts into pieces of itself, which fly apart and
+// tumble, in a flash of straight rays and a shell of sparks that reaches
+// through the crew. Aftermath: the pieces hang and drift, and the tiger's two
+// eyes stay where they were, lit, looking left, right and down at what
+// happened. Then the pieces fall home, the tiger lands with a small bump, and
+// it blinks.
+//
+// The tiger's own part - the brace, its pieces and its eyes - is drawn by
+// firstmatePainter.ts from the helpers here, inside the character's own
+// canvas, so it plays wherever the first mate stands. The rest (the lines
+// falling in, the flash, the rays and the sparks) is painted on the crew's
+// far canvas (./crew/CrewOrbit.tsx), so it reaches through the crew's orbits
+// and passes behind every crewmate and the character; the crew's kick is
+// ./crew/supernova.ts.
 //
 // Everything is DOM-free apart from the CanvasRenderingContext2D it paints.
 
-/** The captain's settings from the preview card. */
 export const SUPERNOVA = {
-  /** One supernova, collapse to settle, ms. */
+  /** One supernova, brace to settle, ms. */
   durationMs: 6000,
   /** The flash's strength, 0..1. */
   flash: 1,
   /** Separate sparks in the shell. */
   sparks: 80,
-  /** Two beams turn from the remnant after the blast. */
-  pulsar: true,
   /** How far the passing front kicks a crewmate outward at its peak, px. */
   crewKickPx: 40,
   /** How far the front runs from the first mate's center, px: inside the crew's 560 px square. */
   reachPx: 264,
   /** Straight rays in the flash, beside its four spikes. */
   rays: 44,
-  /** Pieces of the frame flung out: one for each of its 32 wires. */
-  shards: 32,
+  /** Pieces the tiger breaks into. */
+  pieces: 9,
+  /** Thin lines that fall in toward the tiger as it braces. */
+  infall: 28,
   /** A spark's streak covers its travel over this long, ms. */
   streakMs: 90,
   /** A crewmate's kick swings out and settles over this long, ms. */
@@ -47,12 +51,12 @@ export const SUPERNOVA = {
 } as const;
 
 /**
- * The schedule, as fractions of the fidget. The frame falls in from
- * `collapseAt` to `holdAt` and holds there, dark and still, until the
- * bounce at `bounceAt`: the flash lasts `flashFor`, the vertices fly out
- * over `outFor`, the front runs out over `frontFor`, the sparks fade from
- * `fadeAt` over `fadeFor`, and the vertices return from `returnAt` over
- * `returnFor`. The pulsar turns from `pulsarAt` until just before the return.
+ * The schedule, as fractions of the fidget. The tiger braces from
+ * `collapseAt` to `holdAt` and holds there, dark and still, until it breaks
+ * at `bounceAt`: the flash lasts `flashFor`, the pieces fly out over
+ * `outFor`, the front runs out over `frontFor`, the sparks fade from
+ * `fadeAt` over `fadeFor`, and the pieces come home from `returnAt` over
+ * `returnFor`, after which the tiger is whole and settles.
  */
 export const SN_SCHEDULE = {
   collapseAt: 0.05,
@@ -65,21 +69,38 @@ export const SN_SCHEDULE = {
   fadeFor: 0.26,
   returnAt: 0.74,
   returnFor: 0.21,
-  pulsarAt: 0.36,
-  /** The pulsar's turns a second. */
-  pulsarTurns: 0.8,
 } as const;
 
 const S = SN_SCHEDULE;
 
-const easeOut3 = (t: number): number => 1 - (1 - t) ** 3;
+/** How the tiger is sized and lit, and how its pieces fly. */
+export const SN_TIGER = {
+  /** How much smaller the tiger is when it has braced. */
+  brace: 0.3,
+  /** Its small swell before it braces. */
+  swell: 0.06,
+  /** How far it trembles as it braces, in units of R. */
+  tremble: 0.02,
+  /** How much of its light the dark beat takes. */
+  hush: 0.65,
+  /** How far its pieces drift on after their flight, as a share of the flight. */
+  drift: 0.1,
+  /** Each piece starts home this much later than the one before it in rank, as a share of the fidget. */
+  stagger: 0.05,
+  /** The bump as the tiger lands whole. */
+  land: 0.035,
+  /** Each piece turns about a point this far from the middle of the face, in units of R. */
+  pivot: 0.5,
+} as const;
+
+const easeOut4 = (t: number): number => 1 - (1 - t) ** 4;
 const frac = (v: number): number => v - Math.floor(v);
 /** A fixed pseudo-random number in 0..1 for item `i`, stream `k`; the phone reads the tables built from it. */
 const hash = (i: number, k: number): number => frac(Math.sin(i * 127.1 + k * 311.7) * 43758.5453);
 /** The golden angle, so neighbours in a table spread round the circle. */
 const GOLDEN = 2.399963;
 
-/** How far the frame has fallen in, 0..1, on a cubic curve. */
+/** How far the tiger has braced, 0..1, on a cubic curve. */
 export const snCollapse = (et: number): number =>
   clamp01((et - S.collapseAt) / (S.holdAt - S.collapseAt)) ** 3;
 
@@ -146,7 +167,7 @@ export const SN_SPARKS: readonly SnSpark[] = Array.from({ length: SUPERNOVA.spar
 });
 
 /** One ray of the flash: four long spikes first, then the thin rays. */
-export type SnRay = { a: number; len: number; alpha: number; width: number };
+export type SnRay = { a: number; len: number; alpha: number };
 
 export const SN_RAYS: readonly SnRay[] = Array.from({ length: SUPERNOVA.rays + 4 }, (_, k) => {
   const spike = k < 4;
@@ -154,185 +175,138 @@ export const SN_RAYS: readonly SnRay[] = Array.from({ length: SUPERNOVA.rays + 4
     a: spike ? (k / 4) * TAU + 0.12 : k * GOLDEN + hash(k, 30) * 0.6,
     len: spike ? (k % 2 ? 0.84 : 1) : 0.34 + 0.6 * hash(k, 31),
     alpha: spike ? 1 : 0.4 + 0.5 * hash(k, 32),
-    width: spike ? 2 : 0.7 + 1.1 * hash(k, 33),
   };
 });
 
-/** One piece of the frame, flung out and tumbling. */
-export type SnShard = {
-  a: number;
-  /** Where it flies, as a share of the front. */
-  r: number;
-  /** How fast it tumbles, rad/s at the start, slowing. */
-  spin: number;
-  /** Its angle as it breaks off, rad. */
-  turn: number;
-  /** Half its length, in character radii, before it shrinks with the front. */
-  half: number;
-  alpha: number;
-};
+/** One line of the build-up, falling in along its own ray. */
+export type SnInfall = { a: number; start: number; speed: number };
 
-export const SN_SHARDS: readonly SnShard[] = Array.from({ length: SUPERNOVA.shards }, (_, j) => ({
-  a: j * GOLDEN + hash(j, 40) * 1.1,
-  r: 0.2 + 0.42 * hash(j, 41),
-  spin: (hash(j, 42) - 0.5) * 9,
-  turn: hash(j, 43) * TAU,
-  half: 0.6 + 0.6 * hash(j, 44),
-  alpha: 0.5 + 0.4 * hash(j, 45),
+export const SN_INFALL: readonly SnInfall[] = Array.from({ length: SUPERNOVA.infall }, (_, k) => ({
+  a: k * GOLDEN,
+  start: hash(k, 2),
+  speed: 5 + 3 * hash(k, 4),
 }));
 
-/** Each vertex's flight: how far out it flies in character radii, and its small head start. */
-export const SN_FLING: readonly { far: number; delay: number }[] = Array.from(
-  { length: 16 },
-  (_, i) => ({ far: 0.9 + 0.6 * hash(i, 11), delay: 0.006 * hash(i, 1) }),
-);
+/** The character's canvas is this many character radii from its middle to its edge, and the face this far each way. */
+const CANVAS_HALF = 0.5 / 0.27;
+const FACE_HALF = { x: 0.31 / 0.27, y: 0.23 / 0.27 } as const;
 
-/** The direction a vertex flies, from its winding rank (inner cell first). */
-export const snFlingAngle = (i: number, rank: number): number =>
-  (rank / 16) * TAU + 0.5 + 0.3 * Math.sin(i * 2.4);
-
-/** Projected vertex: screen x, screen y, depth scale, 4D w. */
-export type SnPt = [number, number, number, number];
-
-/** A flying vertex's tail of light: where it is, its direction, and its strength. */
-export type SnTrail = { x: number; y: number; a: number; k: number };
-
-/** What the placer leaves for the painter's dots: a size and a white-hot core per vertex. */
-export type SnDots = { scale: Float64Array; white: Float64Array };
-
-/** The body's size through the collapse: a small swell, then a fall to under a tenth. */
-export function snBody(et: number): number {
-  if (et >= S.bounceAt) return 1;
-  return 1 + 0.08 * pulse(et, 0.03, 0.12) - 0.92 * snCollapse(et);
+/** How far a piece may fly along `angle` before the face's edge would reach the canvas's, in units of R. */
+function roomAlong(angle: number): number {
+  const cos = Math.abs(Math.cos(angle));
+  const sin = Math.abs(Math.sin(angle));
+  const edge = CANVAS_HALF / Math.max(cos, sin);
+  const face = 1 / Math.hypot(cos / FACE_HALF.x, sin / FACE_HALF.y);
+  return edge - face;
 }
 
-/** How small the tiger is through the blast. */
-export const SN_POINT = 0.08;
+/** One piece of the tiger: the wedge of its face between two straight cuts from the middle. */
+export type SnPiece = {
+  /** The two cuts, rad, and the direction between them, which it flies along. */
+  from: number;
+  to: number;
+  mid: number;
+  /** How far it flies, in units of R: inside the character's own canvas. */
+  far: number;
+  /** How far it turns as it tumbles, rad. */
+  spin: number;
+  /** Its head start after the break, as a share of the fidget. */
+  lag: number;
+  /** When it starts home among the pieces, 0 first to 1 last. */
+  rank: number;
+};
+
+export const SN_PIECES: readonly SnPiece[] = (() => {
+  const count = SUPERNOVA.pieces;
+  const cuts = Array.from(
+    { length: count },
+    (_, i) => (i / count) * TAU + (hash(i, 3) - 0.5) * 0.36 - 1.2,
+  );
+  return cuts.map((from, i) => {
+    const to = i === count - 1 ? (cuts[0] as number) + TAU : (cuts[i + 1] as number);
+    const mid = (from + to) / 2;
+    return {
+      from,
+      to,
+      mid,
+      far: roomAlong(mid) * (0.5 + 0.4 * hash(i, 5)),
+      spin: (hash(i, 6) - 0.5) * 1.1,
+      lag: hash(i, 7) * 0.012,
+      rank: hash(i, 8),
+    };
+  });
+})();
+
+/** The dark, still beat before the break, 0..1. */
+export const snHush = (et: number): number =>
+  et >= S.bounceAt ? 0 : clamp01((et - S.holdAt + 0.012) / 0.014);
+
+/** The tiger is whole again from here on. */
+export const SN_HOME_AT = S.returnAt + S.returnFor;
+
+/** The tiger is in pieces: from the break until the last piece is home. */
+export const snShattered = (et: number): boolean => et >= S.bounceAt && et < SN_HOME_AT;
 
 /**
- * The tiger's size through the fidget: it falls in with the collapse, is a
- * point while the blast runs, and grows back as its pieces come home.
+ * The whole tiger's size: a small swell, the brace, and, once its pieces
+ * are home, the bump of its landing. Through the break it is the size its
+ * pieces have grown back to.
  */
 export function snScale(et: number): number {
-  if (et < S.bounceAt) return Math.max(SN_POINT, snBody(et));
-  return SN_POINT + (1 - SN_POINT) * easeInOut(clamp01((et - S.returnAt) / S.returnFor));
+  if (et < S.bounceAt)
+    return 1 + SN_TIGER.swell * pulse(et, 0.03, 0.12) - SN_TIGER.brace * snCollapse(et);
+  if (et < SN_HOME_AT)
+    return 1 - SN_TIGER.brace * (1 - easeOut4(clamp01((et - S.bounceAt) / S.outFor)));
+  return 1 + SN_TIGER.land * pulse(et, SN_HOME_AT, 1 - SN_HOME_AT);
 }
 
-/**
- * Move the 16 vertices for the supernova. `pts` arrive at their normal
- * projected positions. Through the collapse they fall in toward the center,
- * trembling; after the bounce each is a piece of ejecta, out along its own
- * ray and slowing, then back home, inner cell first, with a small swing
- * round the center. `progress[i]` says how far vertex i has left the frame
- * (the caller fades its wires by it); `dots` sizes and lights the dots.
- * Returns the tails of light the flying vertices drag.
- */
-export function placeSupernovaVertices(
-  et: number,
-  rank: readonly number[],
-  pts: SnPt[],
-  c: number,
-  R: number,
-  tSec: number,
-  progress: Float64Array,
-  dots: SnDots,
-): SnTrail[] {
-  const trails: SnTrail[] = [];
-  if (et < S.bounceAt) {
-    const ck = snCollapse(et);
-    const body = snBody(et);
-    for (let i = 0; i < 16; i++) {
-      const p = pts[i] as SnPt;
-      p[0] = c + (p[0] - c) * body;
-      p[1] = c + (p[1] - c) * body;
-      if (ck > 0.01) {
-        p[0] += noise1(tSec * 19 + i * 3.1) * ck * R * 0.025;
-        p[1] += noise1(tSec * 17 + i * 5.7) * ck * R * 0.025;
-      }
-      dots.scale[i] = (dots.scale[i] as number) * (0.55 + 0.45 * body);
-      dots.white[i] = Math.max(dots.white[i] as number, 0.7 * ck);
-    }
-    return trails;
-  }
-  const gone = clamp01((et - S.bounceAt) / 0.02);
-  for (let i = 0; i < 16; i++) {
-    const fling = SN_FLING[i] as { far: number; delay: number };
-    const r = rank[i] ?? 0;
-    const o = easeOut3(clamp01((et - S.bounceAt - fling.delay) / S.outFor));
-    const b = easeInOut(clamp01((et - S.returnAt - (r / 15) * 0.05) / (S.returnFor - 0.05)));
-    const p = pts[i] as SnPt;
-    const a = snFlingAngle(i, r);
-    const far = R * (fling.far + 0.08 * clamp01((et - S.bounceAt) / 0.5));
-    const ex = c + Math.cos(a) * far * o;
-    const ey = c + Math.sin(a) * far * o;
-    // The fall home swings round the center a little, as the black hole's unwind does.
-    const sw = (1 - b) * b * 0.6;
-    const dx = ex - c;
-    const dy = ey - c;
-    const fx = c + dx * Math.cos(sw) - dy * Math.sin(sw);
-    const fy = c + dx * Math.sin(sw) + dy * Math.cos(sw);
-    p[0] = fx + (p[0] - fx) * b;
-    p[1] = fy + (p[1] - fy) * b;
-    progress[i] = gone * Math.sqrt(1 - b);
-    const blown = gone * (1 - b) * (0.4 + 0.6 * (1 - o));
-    dots.scale[i] = (dots.scale[i] as number) * (1 + 0.7 * blown);
-    dots.white[i] = Math.max(dots.white[i] as number, blown);
-    if (o < 0.98 && b <= 0) trails.push({ x: p[0], y: p[1], a, k: (1 - o) ** 1.2 });
-  }
-  return trails;
+/** How far the braced tiger trembles this frame, in units of R, each way. */
+export function snTremble(et: number, tSec: number): [number, number] {
+  const k = et < S.bounceAt ? snCollapse(et) * (1 - snHush(et)) * SN_TIGER.tremble : 0;
+  return [noise1(tSec * 19) * k, noise1(tSec * 17 + 5.7) * k];
 }
 
-/**
- * How the frame looks through the collapse: `squeeze` runs its wires white
- * as it falls in, `spin` is the extra turn rate of its fall (rad/s), and
- * `glow` multiplies the ambient light - rising with the collapse, nearly
- * out for the dark beat, jumping at the flash and decaying.
- */
-export function supernovaBody(et: number): { squeeze: number; spin: number; glow: number } {
-  const ck = snCollapse(et);
-  const after = et >= S.bounceAt;
-  const hush = after ? 0 : clamp01((et - S.holdAt + 0.012) / 0.014);
-  const curve = 0.9 * ck * (after ? 0 : 1) + (after ? 3 * Math.exp(-(et - S.bounceAt) * 10) : 0);
+/** The tiger's light: full, but for the dark beat before the break. */
+export const snLight = (et: number): number => 1 - SN_TIGER.hush * snHush(et);
+
+/** Where a piece is: how far along its own direction, in units of R, and how far it has turned, rad. */
+export function snPieceAt(piece: SnPiece, et: number): { out: number; turn: number } {
+  if (!snShattered(et)) return { out: 0, turn: 0 };
+  const flown = easeOut4(clamp01((et - S.bounceAt - piece.lag) / S.outFor));
+  const drift = SN_TIGER.drift * clamp01((et - S.bounceAt) / (S.returnAt - S.bounceAt));
+  const homeFrom = S.returnAt + SN_TIGER.stagger * piece.rank;
+  const away = 1 - easeInOut(clamp01((et - homeFrom) / (S.returnFor - SN_TIGER.stagger)));
+  const secs = ((et - S.bounceAt) * SUPERNOVA.durationMs) / 1000;
   return {
-    squeeze: after ? 0 : ck,
-    spin: after ? 0 : 2.4 * ck,
-    glow: (1 + curve * SUPERNOVA.flash) * (1 - 0.9 * hush),
+    out: piece.far * (flown + drift) * away,
+    turn: piece.spin * (1 - Math.exp(-secs * 1.2)) * away,
   };
 }
 
 /**
- * The eyes: braced shut for the collapse and drawn in toward the center
- * (`gather`), then wide open in the afterglow (`wide`), looking left, right
- * and down, and a blink as the frame comes home.
+ * The eyes: shut for the brace, then left behind, lit and wide (`wide`),
+ * looking left, right and down. They shut as the last pieces cover them, so
+ * the whole tiger lands with its eyes closed and opens them.
  */
-export function supernovaEyes(et: number): {
-  look: [number, number];
-  lid: number;
-  wide: number;
-  gather: number;
-} {
+export function supernovaEyes(et: number): { look: [number, number]; lid: number; wide: number } {
   let lid: number;
   let wide = 1;
-  let gather: number;
   let look: [number, number] = [0, 0.1];
   if (et < S.bounceAt) {
     lid = easeInOut(clamp01((et - 0.07) / 0.1));
-    gather = 1 - 0.8 * snCollapse(et);
   } else {
-    const open = easeOut3(clamp01((et - S.bounceAt - 0.05) / 0.05));
-    lid = 1 - open;
-    gather = 0.2 + 0.8 * open;
+    lid = 1 - easeOut4(clamp01((et - S.bounceAt - 0.05) / 0.05));
     wide = 1 + 0.3 * band(et, S.bounceAt + 0.05, 0.04, 0.62, 0.12);
     look =
       et < 0.46 ? [-0.85, -0.35] : et < 0.62 ? [0.85, 0.1] : et < S.returnAt ? [0, 0.55] : [0, 0];
   }
-  return { look, lid: Math.max(lid, pulse(et, 0.925, 0.05)), wide, gather };
+  return { look, lid: Math.max(lid, pulse(et, 0.925, 0.06)), wide };
 }
 
 export type Rgb = [number, number, number];
 
 export type SnColors = {
-  /** The wires' own light this frame: ice cyan, ember during a turn. */
+  /** The tiger's own color this frame. */
   wire: Rgb;
   /** The app background: white light keeps its own ink on a light one. */
   bg: Rgb;
@@ -353,53 +327,8 @@ const rgba = (c: Rgb, a: number): string =>
 export const snBlaze = (col: SnColors, k: number): Rgb =>
   col.bg[0] + col.bg[1] + col.bg[2] > 380 ? col.wire : mixRgb(col.wire, WHITE, k);
 
-/** One hairline: the weight every line of the blast and the remnant is drawn with, from the first mate's radius. */
+/** One hairline: the weight every line of the blast is drawn with, from the first mate's radius. */
 const hairline = (R: number): number => R * 0.0172;
-
-/** The remnant: a small light where the tiger shrank to a point, drawn under the tiger. */
-export function drawSupernovaRemnant(
-  ctx: CanvasRenderingContext2D,
-  et: number,
-  c: number,
-  R: number,
-  col: SnColors,
-): void {
-  const k = band(et, S.bounceAt + 0.04, 0.08, S.returnAt, 0.14);
-  if (k <= 0.01) return;
-  ctx.fillStyle = rgba(snBlaze(col, 0.5), 0.8 * k * col.boost);
-  ctx.beginPath();
-  ctx.arc(c, c, R * (0.03 + 0.03 * k), 0, TAU);
-  ctx.fill();
-}
-
-/** Each flying vertex's tail, back toward the center, under the wires: a line that fades in two steps. */
-export function drawSupernovaTrails(
-  ctx: CanvasRenderingContext2D,
-  trails: readonly SnTrail[],
-  R: number,
-  col: SnColors,
-): void {
-  ctx.lineCap = "round";
-  ctx.lineWidth = hairline(R);
-  const ink = snBlaze(col, 0.5);
-  for (const t of trails) {
-    const len = R * 0.9 * t.k;
-    const ex = t.x - Math.cos(t.a) * len;
-    const ey = t.y - Math.sin(t.a) * len;
-    const mx = (t.x + ex) / 2;
-    const my = (t.y + ey) / 2;
-    ctx.strokeStyle = rgba(ink, 0.7 * t.k * col.boost);
-    ctx.beginPath();
-    ctx.moveTo(t.x, t.y);
-    ctx.lineTo(mx, my);
-    ctx.stroke();
-    ctx.strokeStyle = rgba(ink, 0.3 * t.k * col.boost);
-    ctx.beginPath();
-    ctx.moveTo(mx, my);
-    ctx.lineTo(ex, ey);
-    ctx.stroke();
-  }
-}
 
 /** One supernova on the crew's canvas this frame (./crew/supernova.ts). */
 export type SupernovaFrame = {
@@ -422,10 +351,19 @@ export function snSparkAt(spark: SnSpark, et: number, reach: number): { r: numbe
   return { r: front * spark.f, tail: (front - before) * spark.f };
 }
 
+/** How strongly the build-up's lines show, 0..1: they rise with the brace and stop for the dark beat. */
+export const snInfall = (et: number): number => band(et, 0.03, 0.05, S.holdAt - 0.005, 0.02);
+
+/** One line of the build-up this frame: how far from the center its inner end is and how long it is, in units of R, and its light. */
+export function snInfallAt(line: SnInfall, et: number): { r: number; len: number; alpha: number } {
+  const u = frac(line.start + (et - 0.03) * line.speed);
+  return { r: 2.6 - 1.7 * u * u, len: 0.3 * (0.3 + u), alpha: Math.sin(Math.PI * u) };
+}
+
 /**
  * The blast, painted on the crew's far canvas behind every crewmate and the
- * first mate, in thin lines and no outline or ring anywhere: the flash's disk,
- * its rays and spikes; the pulsar's two beams; the frame's shards; and the
+ * first mate, in thin lines and no outline or ring anywhere: the lines that
+ * fall in as the tiger braces; the flash's disk, its rays and spikes; and the
  * shell of sparks, each on its own straight line with a streak while it is
  * fast and, for the brightest, a glint once it slows.
  */
@@ -437,16 +375,29 @@ export function drawSupernovaBlast(
   col: SnColors,
 ): void {
   const { et, t, coreR: R } = f;
+  const hair = hairline(R);
+  ctx.lineCap = "round";
+  ctx.lineWidth = hair;
+  const falling = snInfall(et) * col.boost * f.release;
+  if (falling > 0.01) {
+    for (const line of SN_INFALL) {
+      const at = snInfallAt(line, et);
+      const cos = Math.cos(line.a);
+      const sin = Math.sin(line.a);
+      ctx.strokeStyle = rgba(col.wire, 0.9 * falling * at.alpha);
+      ctx.beginPath();
+      ctx.moveTo(cx + cos * at.r * R, cy + sin * at.r * R);
+      ctx.lineTo(cx + cos * (at.r + at.len) * R, cy + sin * (at.r + at.len) * R);
+      ctx.stroke();
+    }
+  }
   if (et < S.bounceAt) return;
   const reach = SUPERNOVA.reachPx;
-  const front = reach * snFront(et);
   const fade = snFade(et) * col.boost * f.release;
   if (fade <= 0.004) return;
   const wire = col.wire;
   const bright = snBlaze(col, 0.6);
   const soft = snBlaze(col, 0.25);
-  const hair = hairline(R);
-  ctx.lineCap = "round";
   const fa = snFlash(et) * f.release;
   if (fa > 0.01) {
     const fu = (et - S.bounceAt) / S.flashFor;
@@ -460,7 +411,6 @@ export function drawSupernovaBlast(
       const cos = Math.cos(ray.a);
       const sin = Math.sin(ray.a);
       const alpha = Math.min(1, fa * ray.alpha * col.boost);
-      ctx.lineWidth = hair;
       ctx.strokeStyle = rgba(hot, alpha);
       ctx.beginPath();
       ctx.moveTo(cx, cy);
@@ -470,26 +420,6 @@ export function drawSupernovaBlast(
       ctx.beginPath();
       ctx.moveTo(cx + cos * rayMax * ray.len * 0.5, cy + sin * rayMax * ray.len * 0.5);
       ctx.lineTo(cx + cos * rayMax * ray.len, cy + sin * rayMax * ray.len);
-      ctx.stroke();
-    }
-  }
-  const secs = (et - S.bounceAt) * (SUPERNOVA.durationMs / 1000);
-  if (SUPERNOVA.pulsar) drawPulsar(ctx, f, cx, cy, front, bright, wire, col.boost);
-  // The shards: the frame's 32 wires, broken off and tumbling outward.
-  const shardA = fade * clamp01(1 - (et - S.fadeAt + 0.1) / 0.2);
-  if (shardA > 0.01) {
-    ctx.lineWidth = hair;
-    const shardCol = snBlaze(col, 0.5 * (1 - clamp01(secs / 0.5)));
-    for (const s of SN_SHARDS) {
-      const r = front * s.r;
-      const turn = s.turn + s.spin * (1 - Math.exp(-secs * 1.4));
-      const half = R * (0.2 - 0.07 * snFront(et)) * s.half;
-      const x = cx + Math.cos(s.a) * r;
-      const y = cy + Math.sin(s.a) * r;
-      ctx.strokeStyle = rgba(shardCol, shardA * s.alpha);
-      ctx.beginPath();
-      ctx.moveTo(x - Math.cos(turn) * half, y - Math.sin(turn) * half);
-      ctx.lineTo(x + Math.cos(turn) * half, y + Math.sin(turn) * half);
       ctx.stroke();
     }
   }
@@ -503,7 +433,6 @@ export function drawSupernovaBlast(
     const ink = spark.big ? bright : soft;
     if (tail > 1.5) {
       ctx.strokeStyle = rgba(ink, al * 0.45);
-      ctx.lineWidth = hair;
       ctx.beginPath();
       ctx.moveTo(x, y);
       ctx.lineTo(x - ux * tail, y - uy * tail);
@@ -516,7 +445,6 @@ export function drawSupernovaBlast(
     if (spark.glint && tail < 2.5) {
       const arm = spark.size * (2.4 + 1.6 * noise1(t * 4 + k));
       ctx.strokeStyle = rgba(bright, al * 0.6);
-      ctx.lineWidth = hair;
       ctx.beginPath();
       ctx.moveTo(x - arm, y);
       ctx.lineTo(x + arm, y);
@@ -524,47 +452,5 @@ export function drawSupernovaBlast(
       ctx.lineTo(x, y + arm);
       ctx.stroke();
     }
-  }
-}
-
-/** The pulsar's strength, 0..1: it rises after the blast and is gone before the vertices return. */
-export const snPulsar = (et: number): number =>
-  SUPERNOVA.pulsar ? band(et, S.pulsarAt, 0.06, S.returnAt - 0.05, 0.08) : 0;
-
-/** The pulsar: two beams from what is left of the star, turning with it, the near one brighter. */
-function drawPulsar(
-  ctx: CanvasRenderingContext2D,
-  f: SupernovaFrame,
-  cx: number,
-  cy: number,
-  front: number,
-  bright: Rgb,
-  wire: Rgb,
-  boost: number,
-): void {
-  const k = snPulsar(f.et) * f.release;
-  if (k <= 0.01) return;
-  const a = (f.et - S.pulsarAt) * (SUPERNOVA.durationMs / 1000) * TAU * S.pulsarTurns;
-  const bx = Math.cos(a);
-  const by = Math.sin(a) * 0.36;
-  const len = Math.min(front * 0.9, f.coreR * 2.5) * Math.hypot(bx, by);
-  const ang = Math.atan2(by, bx) - 0.38;
-  ctx.lineWidth = hairline(f.coreR) * 1.5;
-  for (const s of [1, -1]) {
-    const near = s * Math.sin(a) > 0;
-    const d = ang + (s < 0 ? Math.PI : 0);
-    const alpha = (near ? 0.7 : 0.4) * k * boost;
-    const mx = cx + Math.cos(d) * len * 0.5;
-    const my = cy + Math.sin(d) * len * 0.5;
-    ctx.strokeStyle = rgba(bright, alpha);
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(mx, my);
-    ctx.stroke();
-    ctx.strokeStyle = rgba(wire, alpha * 0.5);
-    ctx.beginPath();
-    ctx.moveTo(mx, my);
-    ctx.lineTo(cx + Math.cos(d) * len, cy + Math.sin(d) * len);
-    ctx.stroke();
   }
 }
