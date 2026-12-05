@@ -82,13 +82,14 @@ export function Switch({
           style={{
             position: "absolute",
             top: 2,
-            left: checked ? 17 : 2,
+            left: 2,
             width: 14,
             height: 14,
             borderRadius: "50%",
             background: checked ? "var(--on-accent)" : "var(--fg-2)",
+            transform: checked ? "translateX(16px)" : "none",
             transition:
-              "left var(--dur-med) var(--ease-out),background var(--dur-med) var(--ease-out)",
+              "transform var(--dur-med) var(--ease-out),background var(--dur-med) var(--ease-out)",
           }}
         />
       </button>
