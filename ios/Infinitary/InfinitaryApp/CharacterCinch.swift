@@ -111,32 +111,25 @@ enum CharacterCinch {
     }
     static let rest = Body(scale: 1, spin: 1, lid: 0, outer: 1, look: (0.12, 0.4))
 
-    private static let warm = CharacterPainter.RGB(255, 246, 230)
-
-    /// The centre's fill and the ring, with its glint while it holds: under the tiger. `arrival` is how bright the centre
-    /// is from the motes just arrived (`motes`).
+    /// The centre's ring and the ring itself, with its glint while it holds: under the tiger. `arrival` is how bright
+    /// the centre is from the motes just arrived (`motes`).
     static func drawUnder(_ frame: Frame, k: Double, gate: Double, arrival: Double = 0, still: Bool, c: Double, r0: Double, size: Double,
                           dim: CharacterPainter.RGB, bright: CharacterPainter.RGB, boost: Double, in context: inout ScenePen) {
         let kz = clamp01(k), vis = frame.vis * gate
         if vis <= 0.01 && kz <= 0.01 { return }
-        let R = r0 * body(k).scale
+        let R = r0 * body(k).scale, s = size / 280
         if kz > 0.01 {
-            let fill = still ? 0.6 : 0.35 + 0.65 * arrival, cy = c - 0.04 * R
-            context.fill(circle(c, cy, R * 0.5), with: .radialGradient(
-                PenGradient(colors: [bright.mix(warm, 0.3).color(0.26 * kz * fill), bright.color(0)]),
-                center: CGPoint(x: c, y: cy), startRadius: 0, endRadius: R * 0.5))
+            let fill = still ? 0.6 : 0.35 + 0.65 * arrival
+            context.stroke(circle(c, c - 0.04 * R, R * 0.5), with: .color(bright.color(min(1, 0.45 * kz * fill * boost))), lineWidth: 1.3 * s)
         }
         let grow = frame.phase == .out ? easeInOut(frame.u) * r0 * n("ringGrow") : 0
         let rr = r0 * (n("ringFrom") * (1 - kz) + n("ringTight") * n("tightness") * kz) + grow
         let sweep = frame.phase == .in ? clamp01(frame.t / (n("inMs") * n("throwShare"))) * 2 * .pi : 2 * .pi
-        let s = size / 280
         context.stroke(arc(c, rr, -.pi / 2, -.pi / 2 + sweep), with: .color(dim.mix(bright, 0.6).color(min(1, 0.5 * vis * boost))),
                        style: StrokeStyle(lineWidth: 1.3 * s, lineCap: .round))
         if frame.phase == .hold && !still {
-            let th = -.pi / 2 + 2 * .pi * frame.holdS / n("rhythmS"), glint = bright.mix(warm, 0.5)
-            context.stroke(arc(c, rr, th - 0.35, th + 0.35), with: .color(glint.color(min(1, 0.12 * boost * gate))),
-                           style: StrokeStyle(lineWidth: 6 * s, lineCap: .round))
-            context.stroke(arc(c, rr, th - 0.3, th + 0.3), with: .color(glint.color(min(1, 0.95 * boost * gate))),
+            let th = -.pi / 2 + 2 * .pi * frame.holdS / n("rhythmS")
+            context.stroke(arc(c, rr, th - 0.3, th + 0.3), with: .color(bright.color(min(1, 0.95 * boost * gate))),
                            style: StrokeStyle(lineWidth: 2 * s, lineCap: .round))
         }
     }
@@ -146,7 +139,7 @@ enum CharacterCinch {
     static func drawOver(_ frame: Frame, motes: [Mote], k: Double, gate: Double, c: Double, r0: Double, size: Double,
                          corners: [CGPoint], bright: CharacterPainter.RGB, in context: inout ScenePen) {
         guard !motes.isEmpty, !corners.isEmpty else { return }
-        let R = r0 * body(k).scale, ty = c - 0.04 * R, col = bright.mix(warm, 0.3), s = size / 280
+        let R = r0 * body(k).scale, ty = c - 0.04 * R, s = size / 280
         for m in motes {
             let P = corners[Int(floor(hash(Double(m.slot)) * Double(corners.count))) % corners.count]
             let dx = P.x - c, dy = P.y - c, d = max(hypot(dx, dy), 0.000001)
@@ -157,8 +150,8 @@ enum CharacterCinch {
             let x = x0 + (c - x0) * u, y = y0 + (ty - y0) * u
             var trail = Path()
             trail.move(to: CGPoint(x: x0 + (c - x0) * u2, y: y0 + (ty - y0) * u2)); trail.addLine(to: CGPoint(x: x, y: y))
-            context.stroke(trail, with: .color(col.color(0.45 * fade)), style: StrokeStyle(lineWidth: 1 * s, lineCap: .round))
-            context.fill(circle(x, y, 1.8 * s * (1 - 0.5 * u)), with: .color(col.color(0.9 * fade)))
+            context.stroke(trail, with: .color(bright.color(0.45 * fade)), style: StrokeStyle(lineWidth: 1 * s, lineCap: .round))
+            context.fill(circle(x, y, 1.8 * s * (1 - 0.5 * u)), with: .color(bright.color(0.9 * fade)))
         }
     }
 
