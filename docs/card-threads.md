@@ -51,8 +51,8 @@ Every choice still closes the card immediately; nothing keeps its page running w
 The card's body and scroll stay the same elements as the thread opens: only the surface's columns change.
 Its field moves from above the card's buttons to the thread's foot and keeps the focus through the send and the move, so a second reply is typed straight away (`docs/composer.md`, "The card reply row").
 The card's buttons move with it, under the field: `StackedCard` draws them into the thread column's reply slot (`choicesIn`), so a button plainly carries the field's words, and its keys and Go to the card's buttons still find them there.
-Chat comes with them and ends their row after the default, as on a card alone, and the field's row keeps only the field, with Add files inside it at its left end (the captain, INF-9039: "i wonder why the chat button is not on the right side of the close button?").
-The slot is narrower than the card, so its buttons wrap as one row, the default and Chat together on the last line at the trailing edge.
+Chat comes with them at the left of the quiet row under them, as on a card alone, and the field's row keeps only the field, with Add files inside it at its left end (the captain, INF-9039: "i wonder why the chat button is not on the right side of the close button?").
+The slot is narrower than the card, so each choice wraps its words inside its own full-width row.
 A card with a secret's masked fields keeps its buttons under them instead (`EntryView.chatFirst`), so Save sits with the fields it sends and never under the thread's plain field; words left in the thread's field still go with a press.
 With no buttons under the thread's field, Chat sits alone at the right edge of a row under it, as on a card with no buttons, and so it does in a request docked beside a task's browser page.
 The field is the card's one place to write (`docs/card-authoring.md`, "The card's one field"): Enter or Chat sends its words as the reply, and words left in it when the captain clicks a button go with that choice instead.
@@ -416,7 +416,7 @@ It is branch 0, above the open-card branch, deliberately - the captain has spoke
 
 The design skill owns every visual rule (`.claude/skills/infinitary-design/components/cards/CardThread.prompt.md`); `src/renderer/src/cards/CardThread.tsx` implements it and `threadGeometry.ts` holds the ladder's arithmetic.
 
-While a card has no thread open beside it, its one field, reading "anything to add?", sits above the button row under one hairline, and Chat sits at the right edge of that row (INF-924; `docs/card-authoring.md`, "The card's one field").
+While a card has no thread open beside it, its one field, reading "anything to add?", sits above the button row under one hairline, and Chat sits at the left of the quiet row under the choices (INF-924; `docs/card-authoring.md`, "The card's one field").
 A card marked as taking no reply - the welcome - has no field and no Chat at all; every other card has both ("Who answers a card", above).
 A card whose own field is masked - a secret's field - draws no reply field under it, so a reply is never typed beside a secret: Chat (or its key) opens the thread beside the card at once, even with no message yet, and the thread's field takes the caret (`EntryView.chatFirst`, the captain's choice on INF-6265).
 On the phone, such a card's face draws no reply field either: Chat at the leading edge of its choices turns the card to its thread, even with no message yet, with the caret in the thread's field, and the thread's foot leaves Save secret off, so it stays with its fields on the face.

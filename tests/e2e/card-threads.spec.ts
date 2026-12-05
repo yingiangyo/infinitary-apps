@@ -321,22 +321,18 @@ test("the thread collapses into its card and opens again, by keys, its controls 
   const field = await reply.boundingBox();
   const under = await choice.boundingBox();
   expect(under && field && under.y >= field.y + field.height).toBe(true);
-  // The captain, on a user's picture of Chat above Close: "i wonder why the chat button is
-  // not on the right side of the close button?" Chat ends the choices under the field, right
-  // of the default on the same line, and the field's own row holds no Chat.
-  const buttons = slot.locator("[data-card-actions] button");
-  const last = buttons.last();
-  await expect(last).toHaveAccessibleName(new RegExp(`^${CARD_CHAT_LABEL}`));
+  // Chat leads the quiet row under the choices, below the default, and the field's own
+  // row holds no Chat.
+  const chatButton = slot.locator("[data-card-actions] [data-card-chat]");
+  await expect(chatButton).toHaveAccessibleName(new RegExp(`^${CARD_CHAT_LABEL}`));
   await expect(slot.locator("[data-card-reply] [data-card-chat]")).toHaveCount(0);
-  const chat = await last.boundingBox();
+  const chat = await chatButton.boundingBox();
   const chosen = await slot
     .locator("[data-card-actions] button[data-card-action-default]")
     .boundingBox();
   if (!chat || !chosen) throw new Error("Chat or the default is not on screen");
-  expect(chat.x).toBeGreaterThanOrEqual(chosen.x + chosen.width);
-  const middle = chat.y + chat.height / 2;
-  expect(middle).toBeGreaterThan(chosen.y);
-  expect(middle).toBeLessThan(chosen.y + chosen.height);
+  expect(chat.y).toBeGreaterThanOrEqual(chosen.y + chosen.height);
+  expect(chat.x).toBeLessThan(chosen.x + chosen.width / 2);
 
   // The head's own collapse, pressed with Enter, hands focus to the latest
   // line, and Enter there opens the thread with focus back on the collapse.

@@ -290,7 +290,7 @@ test("each registered corner puts away without ending work; only Done receipts t
       await pressKey(leave(), "Enter");
     });
     /** INF-3108 approved plan: a crewmate's decision with no way to say no of its own takes the
-     * app's Decline at the footer's left; command search presses it, and on an answer task it
+     * app's Decline at the quiet row's right; command search presses it, and on an answer task it
      * closes the task as answered.
      */
     await test.step("Decline answers no to every choice and closes an answer task", async () => {

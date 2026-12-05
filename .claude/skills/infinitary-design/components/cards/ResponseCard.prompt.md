@@ -70,13 +70,15 @@ Embedded body actions use the same request guard.
 Acceptance closes the card before background work settles; the durable feed carries the outcome, including refusal reasons.
 A close is a receipt for the choice, not proof of success.
 See `../core/Button.prompt.md` for pending and inline request-error treatment.
-A decision's footer reads left to right: the other choices (secondary; a destructive one such as Discard in `danger`), and the emitter's one default (primary) - the only primary on the card, unless the default is itself destructive, in which case danger wins.
-The footer draws the default at the right edge whatever order a card lists its actions in, so a card the app writes itself, such as the stall card's Back to backlog, Discard and Nudge, reads the same as an agent's.
-A decision whose author declared no way to say no carries the app's Decline, a quiet (ghost) button first in the footer, to the left of the choices; it answers no to every choice and closes the card like any other choice (INF-3108; merge cards and the app's own cards never carry it).
+A decision's footer reads top to bottom: the emitter's one default first (primary, ink: `--fg-1` fill with `--bg-0` text) - the only primary on the card, unless the default is itself destructive, in which case danger wins - then the other choices (secondary; a destructive one such as Discard in `danger`).
+The footer draws the default first whatever order a card lists its actions in, so a card the app writes itself, such as the stall card's Back to backlog, Discard and Nudge, reads the same as an agent's.
+A decision whose author declared no way to say no carries the app's Decline, a quiet (ghost) button at the right of the quiet row under the choices; it answers no to every choice and closes the card like any other choice (INF-3108; merge cards and the app's own cards never carry it).
 Every action closes the card: the captain asks for a revision by replying, so there is no Revise or Explain more button, no automatic Later and no Keep button - closing the card is keep.
 Keep `--space-3` above the action row so the body and buttons stay distinct.
-The choices are one non-wrapping group in a right-aligned wrapping row: when the card is too narrow for one row they move down together, and the default never sits alone on a row.
-Each live footer choice shows its direct key inside the button, after its label on the same line, the button six pixels wider than its label alone. ⌘1 is always the default, so a person learns one key for the recommended step; ⌘2 through ⌘4 take the other buttons from the right edge leftward, quiet actions included, and a footer with no default starts ⌘1 at its rightmost button.
+Each choice is a full-width row with its words at the left, wrapping inside it, and its key inside at the right edge.
+Under the choices sits one quiet row: Chat at the left, and the quiet actions (Decline) at the right.
+A card with no choices and no quiet action keeps Chat alone at the right edge.
+Each live footer choice shows its direct key inside the button, after its label on the same line, the button six pixels wider than its label alone. ⌘1 is always the default, so a person learns one key for the recommended step; ⌘2 through ⌘4 take the other choices in the order they are drawn, then the quiet actions, and a footer with no default starts ⌘1 at the last choice listed.
 The key is quiet mono at `--text-sm` in the button's own text color, set on the label's baseline near the button's right edge; the label moves left to make most of the room, the button widens by six pixels, and its height does not change (`Button.prompt.md`).
 A key too long for that room, such as Ctrl+1 on Linux, widens the button only by what it still needs.
 A fifth choice has no key.

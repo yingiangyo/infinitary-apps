@@ -3,14 +3,14 @@ import { deviceSetupActions } from "@shared/deviceSetup";
 import { deviceUpdateActions } from "@shared/deviceUpdateNudge";
 import { signInPlace } from "@shared/signIns";
 import { describe, expect, it } from "vitest";
-import { choiceOrder, footerGroups, footerVariant } from "./footerGroups";
+import { choiceOrder, footerGroups, footerRows, footerVariant } from "./footerGroups";
 
 const labels = (actions: readonly CardAction[]) => choiceOrder(actions).map((a) => a.label);
 
-// The captain's words: "the default should always be cmd+1, and the number
-// should grow from the right to the left", so ⌘1 is always the recommended step.
+// The captain's words: "the default should always be cmd+1", so ⌘1 is always
+// the recommended step; the rest follow in the order the footer draws them.
 describe("the order the choice keys press a card's buttons", () => {
-  it("starts at the default on the right edge and counts leftward", () => {
+  it("starts at the default and counts through the rest", () => {
     // A planner's card as the host sorts it, the default last.
     expect(
       labels([
@@ -49,6 +49,39 @@ describe("the order the choice keys press a card's buttons", () => {
         { id: "drop", label: "Drop it", variant: "secondary" },
       ]),
     ).toEqual(["Drop it", "Keep it"]);
+  });
+});
+
+const rows = (actions: readonly CardAction[]) => {
+  const { choices, quiet } = footerRows(actions);
+  return { choices: choices.map((a) => a.label), quiet: quiet.map((a) => a.label) };
+};
+
+// A live card's footer: the default first, the other choices under it in the order
+// their keys press them, then one quiet row (Decline) under the choices.
+describe("the rows a live card's footer draws", () => {
+  it("draws the default first and the quiet actions apart", () => {
+    expect(
+      rows([
+        { id: "abandon", label: "Abandon", variant: "secondary" },
+        { id: "defer", label: "Save and defer", variant: "secondary" },
+        { id: "build", label: "Approve and build", variant: "primary", default: true },
+        { id: "decline", label: "Decline", variant: "ghost" },
+      ]),
+    ).toEqual({
+      choices: ["Approve and build", "Save and defer", "Abandon"],
+      quiet: ["Decline"],
+    });
+  });
+
+  it("draws every row in key order, so the keys count down the card", () => {
+    const actions: CardAction[] = [
+      { id: "keep", label: "Keep it", variant: "secondary" },
+      { id: "drop", label: "Drop it", variant: "secondary" },
+      { id: "no", label: "Decline", variant: "ghost" },
+    ];
+    const { choices, quiet } = footerRows(actions);
+    expect([...choices, ...quiet].map((a) => a.label)).toEqual(labels(actions));
   });
 });
 

@@ -52,3 +52,18 @@ export function choiceOrder<A extends Pick<CardAction, "variant" | "default">>(
     ? [recommended, ...leftward.filter((action) => action !== recommended)]
     : leftward;
 }
+
+/**
+ * A live card's footer as it is drawn: the choices as rows, the default
+ * first, each in the order its key presses it, then the quiet actions
+ * (Decline, explain more) in one row under them (design skill ResponseCard).
+ */
+export function footerRows<A extends Pick<CardAction, "variant" | "default">>(
+  actions: readonly A[],
+) {
+  const pressed = choiceOrder(actions);
+  return {
+    choices: pressed.filter((action) => action.variant !== "ghost"),
+    quiet: pressed.filter((action) => action.variant === "ghost"),
+  };
+}

@@ -291,7 +291,7 @@ Putting a decision away retains its picks and typed words without a warning ques
 The corner's hint carries those same rest words.
 The words a phone card shows come from the Mac's owners through `PhoneCardWords.generated.swift`, written by `scripts/generate-phone-contract.ts`.
 The footer choices are the Mac's row (`PhoneChoiceStyle` in `PhoneChoiceRow`): rounded rectangles with 16-point words, drawn about 37 points tall inside a 44-point touch area, each keeping its own width at the trailing edge and wrapping onto another line when they do not fit.
-As on the Mac (`footerGroups`), the default is drawn last, filled with the accent; a danger choice has a red outline and the rest a hairline outline.
+The default is drawn last, filled with the accent; a danger choice has a red outline and the rest a hairline outline.
 The answers line (`answersLine.ts`) sits in mono at the start of the first line, and a hairline sits above the row while the body runs on beneath it.
 When the frame reports reachable questions, the answers line is the Mac's stepper through them, including on a playable preview (`docs/keyboard.md`, "Moving between a card's questions"): a tap on it goes to the next question with no answer, and from two questions on a chevron before it goes to the previous question and one after it to the next, each going round past either end.
 A step brings the question into the card's view with the revision highlight for a moment and leaves the keyboard where it was; ⌘J and ⇧⌘J from a keyboard step too and give the question focus, so Enter, Shift+Enter and the number keys answer it, and the scroller follows a body's own Enter or Shift+Enter to the question it reached.

@@ -404,9 +404,9 @@ test("a card is read, answered and chosen from the keyboard, through the click's
   );
 });
 
-// The captain's words: "the default should always be cmd+1, and the number
-// should grow from the right to the left", so ⌘1 always takes the recommended step.
-test("⌘1 presses the recommended choice, and the other keys count leftward from it", async () => {
+// The captain's words: "the default should always be cmd+1", so ⌘1 always takes the
+// recommended step.
+test("⌘1 presses the recommended choice, and the other keys count down from it", async () => {
   test.setTimeout(120_000);
   const userDataDir = scratchDir("infinitary-card-keyboard-");
   seed(userDataDir, () => [planCard()]);
@@ -417,16 +417,16 @@ test("⌘1 presses the recommended choice, and the other keys count leftward fro
     await showCard(page, PLAN);
     await typeDraft(page);
 
-    await test.step("the default shows ⌘1, and the keys grow from the right edge leftward", async () => {
-      // Drawn left to right: the app's Decline (INF-3108), Abandon, Save and
-      // defer, Approve and build.
+    await test.step("the default shows ⌘1, and the keys count down the rows", async () => {
+      // Drawn top to bottom: Approve and build, Save and defer, Abandon, then
+      // the app's Decline (INF-3108) in the quiet row under them.
       await expect(
         shownEntry(page).locator("[data-card-actions] [data-card-choice] [data-button-key]"),
       ).toHaveText([
-        hintOf(CARD_CHOICE_COMMANDS[3]),
-        hintOf(CARD_CHOICE_COMMANDS[2]),
-        hintOf(CARD_CHOICE_COMMANDS[1]),
         hintOf(CARD_CHOICE_COMMANDS[0]),
+        hintOf(CARD_CHOICE_COMMANDS[1]),
+        hintOf(CARD_CHOICE_COMMANDS[2]),
+        hintOf(CARD_CHOICE_COMMANDS[3]),
       ]);
     });
 
