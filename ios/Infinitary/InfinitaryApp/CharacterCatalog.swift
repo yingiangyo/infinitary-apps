@@ -58,6 +58,8 @@ struct CharacterCatalog: Decodable, Sendable {
         let stepDeg, narrowStepDeg, roomPx, reachDeg: Double
     }
     let fixedStars: FixedStars
+    /// The tiger the first mate becomes: its outline, eyes and box, read from the desktop's one svg.
+    let tiger: TigerGeometry
     static let shared: CharacterCatalog = {
         // A generated app resource, checked alongside the theme and contract at the phone gate.
         let url = Bundle.main.url(forResource: "PhoneSceneData.generated", withExtension: "json")!

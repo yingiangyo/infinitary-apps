@@ -103,6 +103,47 @@ import XCTest
         }
     }
 
+    /// A star with a curved notch and a hole in a 100 by 100 box: non-convex, with a hole wound against the outline, so the
+    /// non-zero rule leaves it open.
+    private static let notchedStar: Path = {
+        var path = Path()
+        for point in 0..<10 {
+            let angle = Double(point) / 10 * 2 * Double.pi - Double.pi / 2, radius = point % 2 == 0 ? 48.0 : 20.0
+            let at = CGPoint(x: 50 + cos(angle) * radius, y: 52 + sin(angle) * radius)
+            if point == 0 { path.move(to: at) } else { path.addLine(to: at) }
+        }
+        path.closeSubpath()
+        path.move(to: CGPoint(x: 42, y: 42)); path.addLine(to: CGPoint(x: 42, y: 62)); path.addLine(to: CGPoint(x: 58, y: 62))
+        path.addQuadCurve(to: CGPoint(x: 58, y: 42), control: CGPoint(x: 66, y: 52))
+        path.closeSubpath()
+        return path
+    }()
+
+    /// A mask of a non-convex shape with a hole, filled large, small, turned, tinted and faint, each at the resolution its
+    /// use picks (512 pixels for the first mate, 128 for a cub). The first mate's frame is the one its own test draws; a
+    /// cub's is a few times its size, where a crew's neighbours would be.
+    func testAMaskDrawsTheSameThroughBothPens() throws {
+        let bounds = CGRect(x: 0, y: 0, width: 100, height: 100)
+        let first = PenMask(Self.notchedStar, bounds: bounds, longSide: 512), cub = PenMask(Self.notchedStar, bounds: bounds, longSide: 128)
+        let black = PenColor(red: 0, green: 0, blue: 0), amber = PenColor(red: 0.95, green: 0.55, blue: 0.1)
+        let cases: [(name: String, side: CGFloat, frame: CGFloat, mask: PenMask, color: PenColor, opacity: Double, angle: Double)] = [
+            ("large", 280, 312, first, black, 1, 0), ("rotated", 280, 312, first, black, 1, 0.6),
+            ("tinted", 280, 312, first, amber, 1, 0), ("faint", 280, 312, first, amber, 0.4, 0),
+            ("small", 36, 120, cub, black, 1, 0), ("smallest", 12, 120, cub, black, 1, 0),
+            ("small-rotated-tinted", 36, 120, cub, amber, 0.7, -1.1),
+        ]
+        for item in cases {
+            try agree("mask-\(item.name)", size: CGSize(width: item.frame, height: item.frame)) { pen in
+                pen.translateBy(x: item.frame / 2, y: item.frame / 2)
+                pen.rotate(by: item.angle)
+                pen.scaleBy(item.side / 100)
+                pen.translateBy(x: -50, y: -50)
+                pen.opacity = item.opacity
+                pen.fill(item.mask, with: item.color)
+            }
+        }
+    }
+
     /// The storm's points where a first mate at rest draws them, near enough for the falling ones to cross the crew.
     private static let stormHome: [Double] = (0..<32).map { k in
         let angle = Double(k / 2) / 16 * 2 * Double.pi

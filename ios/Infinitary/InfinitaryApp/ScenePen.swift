@@ -47,6 +47,9 @@ struct ScenePen {
     private var blend: PenBatch.Blend { blendMode == .plusLighter ? .additive : .normal }
 
     mutating func translateBy(x: CGFloat, y: CGFloat) { transform = transform.translatedBy(x: x, y: y) }
+    /// Only an even scale, as the graphics chip draws no other.
+    mutating func scaleBy(_ factor: CGFloat) { transform = transform.scaledBy(x: factor, y: factor) }
+    mutating func rotate(by angle: CGFloat) { transform = transform.rotated(by: angle) }
 
     func fill(_ path: Path, with shading: Shading) {
         guard opacity > 0 else { return }
@@ -67,6 +70,23 @@ struct ScenePen {
                 cg.addPath(path.cgPath); cg.clip()
                 cg.drawLinearGradient(gradient.cg, start: from, end: to, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
             }
+        }
+    }
+
+    /// A mask's rectangle tinted by `color`: only the normal blend reaches the graphics chip.
+    func fill(_ mask: PenMask, with color: PenColor) {
+        guard opacity > 0, color.alpha > 0 else { return }
+        if case .batch(let batch, let target, let device) = surface {
+            batch.fill(mask, with: color, opacity: opacity, transform: transform.concatenating(device), target: target)
+            return
+        }
+        apply { cg in
+            // Drawn in device space, one mask pixel to a device pixel, so Core Graphics resamples nothing.
+            let toDevice = cg.userSpaceToDeviceSpaceTransform
+            guard let (image, rect) = mask.resampled(under: toDevice, within: cg.boundingBoxOfClipPath.applying(toDevice)) else { return }
+            cg.concatenate(toDevice.inverted())
+            cg.setFillColor(color.cg)
+            cg.draw(image, in: rect)
         }
     }
 
