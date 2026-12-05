@@ -5,11 +5,11 @@ import XCTest
 
 /// The supernova fidget plays on the phone as on the Mac (the captain's ask: "one more fidget animation added to the
 /// pool for the first mate character that's somewhat like a supernova explosion", approved reaching through the crew):
-/// its curves, eyes, vertices and crew kick replay the desktop's own readings, only the crew circling the first mate
-/// are kicked, and every one of them ends on its own seat.
+/// its curves, the tiger's size, eyes, points and crew kick replay the desktop's own readings, only the crew circling the
+/// first mate are kicked, and every one of them ends on its own seat.
 @MainActor final class PhoneSupernovaTests: XCTestCase {
     private struct Reading: Decodable {
-        let et, collapse, front, fade, flash, pulsar: Double
+        let et, collapse, front, fade, flash, pulsar, tigerScale: Double
         let body, eyes: [Double]
         let rank: [Int]
         let points: [[Double]]
@@ -30,6 +30,7 @@ import XCTest
             XCTAssertEqual(CharacterSupernova.fade(et), reading.fade, accuracy: close, label)
             XCTAssertEqual(CharacterSupernova.flash(et), reading.flash, accuracy: close, label)
             XCTAssertEqual(CharacterSupernova.pulsar(et), reading.pulsar, accuracy: close, label)
+            XCTAssertEqual(CharacterSupernova.scale(et), reading.tigerScale, accuracy: close, "\(label) the tiger's size")
             let body = CharacterSupernova.body(et), eyes = CharacterSupernova.eyes(et)
             for (mine, theirs) in zip([body.squeeze, body.spin, body.glow], reading.body) { XCTAssertEqual(mine, theirs, accuracy: close, label) }
             for (mine, theirs) in zip([eyes.look.x, eyes.look.y, eyes.lid, eyes.wide, eyes.gather], reading.eyes) {
@@ -51,6 +52,28 @@ import XCTest
             for (d, theirs) in zip([0.0, 60, 120, 180, 240], reading.kick) {
                 XCTAssertEqual(CharacterSupernova.kick(d, frame), theirs, accuracy: close, "\(label) \(d) px out")
             }
+        }
+    }
+
+    /// supernova.test.ts: every point sits on its own place at the start and the end, and flies out of the tiger in
+    /// the middle of the blast.
+    func testTheTigersPointsLeaveAndComeBackToTheirPlaces() {
+        let c = 140.0, r = 280 * 0.27
+        func home(_ i: Int) -> CGPoint { CGPoint(x: c + cos(Double(i) / 16 * 2 * .pi) * r * 0.8, y: c + sin(Double(i) / 16 * 2 * .pi) * r * 0.8) }
+        func place(_ i: Int, _ et: Double) -> CharacterSupernova.Vertex {
+            CharacterSupernova.vertex(i, rank: Double(i), base: home(i), et: et, c: c, r: r, time: et * 6)
+        }
+        for et in [0.0, 1.0] {
+            for i in 0..<16 {
+                let v = place(i, et)
+                XCTAssertEqual(v.point.x, home(i).x, accuracy: 0.000000001, "point \(i) at \(et)")
+                XCTAssertEqual(v.point.y, home(i).y, accuracy: 0.000000001, "point \(i) at \(et)")
+                XCTAssertEqual(v.progress, 0, "point \(i) at \(et)")
+            }
+        }
+        for i in 0..<16 {
+            let out = hypot(place(i, 0.5).point.x - c, place(i, 0.5).point.y - c) / hypot(home(i).x - c, home(i).y - c)
+            XCTAssertGreaterThan(out, 1, "point \(i) flies out of the tiger in the blast")
         }
     }
 
