@@ -229,13 +229,6 @@ const COMMENT_BODY_FLOOR = "var(--space-4)";
 
 /** The room between the head's parts: its chips, its meta line, its corner. */
 const HEAD_GAP = 10;
-/**
- * The meta line's last part before the model chip widens its gap from the
- * line's own (one mono space) to the head's, at its end, so a chip that
- * moves under the key starts at the line's edge.
- */
-const beforeChip: React.CSSProperties = { marginInlineEnd: `calc(${HEAD_GAP}px - 1ch)` };
-
 export function ResponseCard({
   kind = "note",
   chrome,
@@ -347,23 +340,13 @@ export function ResponseCard({
                 <Badge tone={k.tone} dot style={{ flexShrink: 0 }}>
                   {k.label}
                 </Badge>
-                {reviewFinding && (
-                  <Badge tone="warn" style={{ flexShrink: 0 }}>
-                    {m.cardReviewFinding()}
-                  </Badge>
-                )}
-                {quick && (
-                  <span data-card-quick="" style={{ display: "inline-flex", flexShrink: 0 }}>
-                    <Badge tone="outline">{m.cardQuickAnswer()}</Badge>
-                  </span>
-                )}
                 {headExtra}
                 {findField ? (
                   <span style={{ display: "flex", alignItems: "center", minWidth: 0, flex: 1 }}>
                     {findField}
                   </span>
                 ) : (
-                  (taskKey || meta || place || model) && (
+                  (taskKey || meta || place || model || quick || reviewFinding) && (
                     // The meta line and the model chip share the room after the
                     // chips. The line asks for the key, the place and the chip
                     // whole; the meta words ask for nothing and take what is left,
@@ -386,6 +369,28 @@ export function ResponseCard({
                         flex: "1 1 auto",
                       }}
                     >
+                      {(reviewFinding || quick) && (
+                        <span
+                          style={{
+                            display: "contents",
+                            color: "var(--fg-3)",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {reviewFinding && (
+                            <span data-card-review="" style={{ flexShrink: 0 }}>
+                              {m.cardReviewFinding()}
+                            </span>
+                          )}
+                          {reviewFinding && quick && <span aria-hidden="true">·</span>}
+                          {quick && (
+                            <span data-card-quick="" style={{ flexShrink: 0 }}>
+                              {m.cardQuickAnswer()}
+                            </span>
+                          )}
+                          {(taskKey || meta || place || model) && <span aria-hidden="true">·</span>}
+                        </span>
+                      )}
                       {(taskKey || meta || place) && (
                         // The task's key leads the line and keeps its whole width;
                         // where the task runs reads right after the meta line, in
@@ -407,7 +412,6 @@ export function ResponseCard({
                               style={{
                                 flexShrink: 0,
                                 display: "inline-flex",
-                                ...(model && !meta && !place ? beforeChip : {}),
                               }}
                             >
                               {taskKey}
@@ -426,7 +430,6 @@ export function ResponseCard({
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
                                 minWidth: 0,
-                                ...(model && !place ? beforeChip : {}),
                               }}
                             >
                               {meta}
@@ -440,7 +443,6 @@ export function ResponseCard({
                                 textOverflow: "ellipsis",
                                 flexShrink: 0,
                                 maxWidth: "100%",
-                                ...(model ? beforeChip : {}),
                               }}
                             >
                               {meta ? `· ${place}` : place}
@@ -448,7 +450,9 @@ export function ResponseCard({
                           )}
                         </span>
                       )}
-                      {model && <ModelChip label={model} />}
+                      {model && (
+                        <ModelChip label={model} lead={Boolean(taskKey || meta || place)} />
+                      )}
                     </span>
                   )
                 )}

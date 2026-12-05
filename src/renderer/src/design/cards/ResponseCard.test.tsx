@@ -76,8 +76,9 @@ describe("ResponseCard chrome", () => {
   });
 
   // INF-4344 (the captain's direction C of INF-4341): a quick answer's card
-  // says it is quick right after its kind, and a card that is not says nothing.
-  it("draws the Quick answer mark after the kind chip only on a quick answer's card", () => {
+  // says it is quick in the head's one quiet meta line, ahead of the key, the
+  // meta words and the model, and a card that is not says nothing.
+  it("draws the Quick answer mark in the meta line only on a quick answer's card", () => {
     const quick = renderToStaticMarkup(
       <ResponseCard
         kind="decision"
@@ -89,12 +90,11 @@ describe("ResponseCard chrome", () => {
         Our own file-size check failed.
       </ResponseCard>,
     );
-    const head = quick.match(
-      /Decision<\/span><span data-card-quick="" style="[^"]*"><span style="([^"]*)">([^<]*)<\/span><\/span>/,
-    );
-    expect(head?.[2]).toBe(m.cardQuickAnswer());
-    // The outline chip, not a control: no button and no Tab stop.
-    expect(head?.[1]).toContain("background:transparent");
+    const head = quick.match(/<span data-card-quick="" style="[^"]*">([^<]*)<\/span>/);
+    expect(head?.[1]).toBe(m.cardQuickAnswer());
+    // Words in the line, not a badge: the kind's chip is the head's only one.
+    expect(quick.match(/data-chip=/g)).toHaveLength(1);
+    expect(quick.indexOf("data-card-quick")).toBeLessThan(quick.indexOf("data-card-meta"));
     expect(quick.indexOf("data-card-quick")).toBeLessThan(quick.indexOf("data-model-chip"));
     const research = renderToStaticMarkup(
       <ResponseCard kind="decision" title="Our project caused it" meta="INF-4305" model="GPT-6 Sol">
