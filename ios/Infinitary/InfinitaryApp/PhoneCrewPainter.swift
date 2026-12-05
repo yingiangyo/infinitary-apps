@@ -27,10 +27,7 @@ enum PhoneCrewPainter {
             streak(glyph, in: &context, palette: palette)
             draw(glyph, now: now, still: still, in: &context, palette: palette)
         }
-        for (point, strength) in frame.packets {
-            context.fill(circle(point, 5), with: .radialGradient(PenGradient(colors: [palette.acc.color(0.6 * strength), palette.acc.color(0)]), center: point, startRadius: 0, endRadius: 5))
-            context.fill(circle(point, 2), with: .color(palette.acc.color(strength)))
-        }
+        for (point, strength) in frame.packets { context.fill(circle(point, 2), with: .color(palette.acc.color(strength))) }
     }
     /// The gem's twelve corners on the unit sphere, in the order `gemWires` names them: the cyclic permutations of (0, ±1, ±φ).
     private static let icosahedron: [(x: Double, y: Double, z: Double)] = {
@@ -109,27 +106,20 @@ enum PhoneCrewPainter {
         context.stroke(path, with: .color(starColor(to, palette: palette).color(min(1, stars.joinLight * k * palette.boost))),
                        style: StrokeStyle(lineWidth: 1, lineCap: .round))
     }
-    /// The glint of a fixed star (INF-3634), as the desktop's drawGlint: a glow one glyph across and four tapered rays,
-    /// the long ones up and down, breathing with its twinkle, under the solid.
+    /// The glint of a fixed star (INF-3634), as the desktop's drawGlint: four hairline rays, the long ones up and down,
+    /// bright for their first two fifths and a step fainter beyond, breathing with its twinkle, under the solid.
     private static func glint(_ glyph: PhoneSceneMotion.Glyph, at: CGPoint, in context: inout ScenePen, palette: CharacterPainter.Palette) {
         let on = glyph.star * glyph.alpha * glyph.unfold
         guard on > 0.01 else { return }
         let stars = CharacterCatalog.shared.fixedStars, tw = glyph.twinkle, color = starColor(glyph, palette: palette)
         let a = on * (stars.light + stars.twinkleLight * tw) * palette.boost
-        let s = glyph.size, long = stars.rays * s * (1 + stars.twinkleLength * tw)
-        context.fill(circle(at, s), with: .radialGradient(PenGradient(colors: [color.color(stars.glow * a), color.color(0)]), center: at, startRadius: 0, endRadius: s))
-        let w = stars.rayWidth
+        let long = stars.rays * glyph.size * (1 + stars.twinkleLength * tw)
+        let style = StrokeStyle(lineWidth: 1.3, lineCap: .round)
         for (dx, dy, share) in [(0.0, -1.0, 1.0), (0, 1, 1), (-1, 0, stars.sideRay), (1, 0, stars.sideRay)] {
+            let elbow = CGPoint(x: at.x + dx * long * share * 0.4, y: at.y + dy * long * share * 0.4)
             let tip = CGPoint(x: at.x + dx * long * share, y: at.y + dy * long * share)
-            let ray = PenGradient(stops: [.init(color: color.color(a), location: 0), .init(color: color.color(a * 0.5), location: 0.4),
-                                          .init(color: color.color(0), location: 1)])
-            let path = Path {
-                $0.move(to: CGPoint(x: at.x - dy * w, y: at.y + dx * w))
-                $0.addLine(to: tip)
-                $0.addLine(to: CGPoint(x: at.x + dy * w, y: at.y - dx * w))
-                $0.closeSubpath()
-            }
-            context.fill(path, with: .linearGradient(ray, startPoint: at, endPoint: tip))
+            context.stroke(Path { $0.move(to: at); $0.addLine(to: elbow) }, with: .color(color.color(a)), style: style)
+            context.stroke(Path { $0.move(to: elbow); $0.addLine(to: tip) }, with: .color(color.color(a * 0.4)), style: style)
         }
     }
     /// A warp rider's light trail (CharacterWarp.ride), in its own light lifted toward white, thinning and fading away from it.
@@ -148,30 +138,22 @@ enum PhoneCrewPainter {
         let work = glyph.unknown ? 0 : glyph.work
         // A background wait banks to idle strength; its wires stay ember only for local work, ice cyan for checks (INF-1777).
         let waits = CharacterCatalog.shared.wait, wait = glyph.unknown ? 0 : glyph.wait
-        // A supernova's flash and kick or a passing meteor light it toward white, as the desktop's flash does.
         let light = palette.acc.mix(palette.hot, max(work, wait * glyph.job))
-        let color = light.mix(CharacterPainter.RGB(255, 246, 230), min(1, glyph.flash * 0.5))
         let beacon = CharacterCatalog.shared.captain
         let working = 0.55 + 0.45 * work, banked = working + (waits["strength"]! - working) * wait
         let strength = (banked + (beacon["wire"]! - banked) * glyph.captain) * glyph.alpha * (glyph.unknown ? 0.45 : 1) * palette.boost
         let jitter = glyph.nudge * 3
         let at = CGPoint(x: glyph.point.x + twinkle(now * 14) * jitter, y: glyph.point.y + twinkle(now * 13) * jitter)
         glint(glyph, at: at, in: &context, palette: palette)
-        // The beacon (INF-1543): the Waiting on you ring under a soft halo, breathing; a still frame holds mid light.
+        // The beacon (INF-1543): the Waiting on you ring, breathing; a still frame holds mid light.
         let waiting = glyph.captain * glyph.alpha * glyph.unfold
         if waiting > 0.01 {
             let breath = still ? 0.5 : 0.5 - 0.5 * cos(2 * .pi * (now - glyph.captainSince) / (beacon["breathMs"]! / 1000))
-            let haloR = glyph.size * beacon["haloReach"]!, haloA = beacon["halo"]! * (0.4 + 0.6 * breath) * waiting
-            context.fill(circle(at, haloR), with: .radialGradient(PenGradient(colors: [palette.acc.color(haloA), palette.acc.color(0)]), center: at, startRadius: 0, endRadius: haloR))
             let ringR = glyph.size * beacon["ring"]! * (1 + beacon["swell"]! * (breath - 0.5))
             let light = (beacon["lo"]! + (beacon["hi"]! - beacon["lo"]!) * breath) * waiting * palette.boost
             context.stroke(circle(at, ringR), with: .color(palette.acc.color(min(1, light))), lineWidth: beacon["line"]!)
         }
         let spill = glyph.flicker * CharacterCatalog.shared.flicker["glowSpill"]!
-        if work > 0 || spill > 0 {
-            let halo = glyph.size * (0.95 + 0.2 * spill), alpha = (0.14 * work + 0.5 * spill) * glyph.alpha * glyph.unfold
-            context.fill(circle(at, halo), with: .radialGradient(PenGradient(colors: [color.color(alpha), color.color(0)]), center: at, startRadius: 0, endRadius: halo))
-        }
         if glyph.unfold < 1 { context.fill(circle(at, 2.8 * (1 - glyph.unfold)), with: .color(palette.acc.color(glyph.alpha))) }
         // The wait ring: dashed, never the beacon's full ring, with a brighter arc travelling round it; a still frame holds it whole.
         let ringK = wait * glyph.alpha * glyph.unfold
@@ -199,7 +181,8 @@ enum PhoneCrewPainter {
             }
         }
         // The cub is the first mate's face, still: its strength and the depth cue fade the face, and a crewmate that is
-        // working narrows its eyes the way the first mate does (a banked wait is idle, so its eyes stay open).
+        // working narrows its eyes the way the first mate does (a banked wait is idle, so its eyes stay open). A
+        // supernova's flash and kick, a passing meteor or a flicker light it toward white.
         guard glyph.unfold > 0.01 else { return }
         var pen = context
         pen.opacity *= min(1, strength)

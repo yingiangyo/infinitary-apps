@@ -48,7 +48,7 @@ struct CharacterCatalog: Decodable, Sendable {
     /// The fixed stars (INF-3634): the captain's staged look and the constellation's tables, from the desktop owner
     /// (fixedStars.ts); PhoneFixedStars places them.
     struct FixedStars: Decodable, Sendable {
-        let clearOfOrbitPx, edgePx, rays, sideRay, rayWidth, glow, light: Double
+        let clearOfOrbitPx, edgePx, rays, sideRay, light: Double
         let twinkle, twinkleLight, twinkleLength, twinkleRate, lift: Double
         let joined: Bool
         let joinLight, joinGap, depth, placeRate, blendRate: Double
