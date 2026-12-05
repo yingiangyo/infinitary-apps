@@ -24,7 +24,7 @@ import { useShellStore } from "../app/store";
 import { KeyedText } from "../cards/TaskKey";
 import { Button, Empty, GroupedPills } from "../design";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
-import { SectionLabel, SettingError } from "./settingRows";
+import { SettingError } from "./settingRows";
 import { CostPerTask } from "./UsageCostPerTask";
 import "./usage.css";
 import {
@@ -144,7 +144,6 @@ export function UsageTab() {
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape from anywhere in the tab closes a model's details.
     <div ref={root} className="fm-usage" data-usage="" onKeyDown={onKeyDown}>
-      <SectionLabel>{m.settingsUsageTitle()}</SectionLabel>
       <div className="fm-usage-head">
         <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
           {m.settingsUsageLead()}

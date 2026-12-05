@@ -75,14 +75,7 @@ import { ActionPlaces, TaskYeses } from "./IntegrationPlaces";
 import { McpCommandEditor } from "./McpCommandEditor";
 import { OutsideDataRow } from "./OutsideDataRow";
 import { PrivateSitesSection } from "./PrivateSitesSection";
-import {
-  LABEL_GAP,
-  ROW_GAP,
-  SECTION_GAP,
-  SectionLabel,
-  SettingError,
-  SettingRow,
-} from "./settingRows";
+import { ROW_GAP, SECTION_GAP, SectionLabel, SettingError, SettingRow } from "./settingRows";
 import "../accounts/connectChips.css";
 import "./forges.css";
 
@@ -557,10 +550,7 @@ export function IntegrationsTab() {
       style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}
     >
       <div>
-        <div style={{ fontSize: "var(--text-md)", color: "var(--fg-1)", fontWeight: 500 }}>
-          {INTEGRATIONS_WORDS.title}
-        </div>
-        <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)", marginTop: LABEL_GAP }}>
+        <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
           {INTEGRATIONS_WORDS.intro}
         </div>
       </div>

@@ -95,7 +95,7 @@
 }
 
 .fm-gate-choice:hover {
-  background: var(--bg-2);
+  background: var(--hover-bg);
   border-color: var(--line-2);
 }
 

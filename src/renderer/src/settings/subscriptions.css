@@ -14,8 +14,7 @@
   grid-template-columns: 6px 112px minmax(150px, 0.8fr) minmax(0, 1.7fr) 28px;
   gap: 14px;
   align-items: center;
-  padding: 9px var(--space-4);
-  min-height: 50px;
+  padding: var(--row-pad-block) var(--row-pad-inline);
   border-top: 1px solid var(--line-1);
   min-width: 0;
 }
@@ -25,7 +24,7 @@
 }
 
 .fm-subs-row:hover {
-  background: var(--bg-2);
+  background: var(--hover-bg);
 }
 
 .fm-subs-row[data-paused] {
@@ -203,7 +202,7 @@
 
 /* The Models disclosure. */
 .fm-subs-disclose {
-  background: var(--bg-1);
+  background: var(--bg-2);
   border: 1px solid var(--line-1);
   border-radius: var(--radius-m);
   overflow: hidden;
@@ -224,7 +223,7 @@
 }
 
 .fm-subs-disclose-head:hover {
-  background: var(--bg-2);
+  background: var(--hover-bg);
 }
 
 /* The disclosure clips what lies outside it, so its heading draws the

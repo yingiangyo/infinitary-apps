@@ -13,7 +13,7 @@ import { orderSettingsSections, pluginHost, useContributions } from "../plugins/
 import { HomeUpdateRow } from "./HomeUpdateRow";
 import { SharingAsk } from "./SharingSection";
 import "./settingsScreen.css";
-import { SETTINGS_TOP_PAD_PX } from "./settingRows";
+import { PageHeading, SETTINGS_TOP_PAD_PX } from "./settingRows";
 
 /**
  * Settings as a shell state (not a route). The tabs are the
@@ -197,6 +197,7 @@ export function SettingsScreen() {
               data-in-place-reveal={changed.current ? "fade" : undefined}
               style={{ flex: "1 1 0", minWidth: 0, maxWidth: sectionMaxWidth(tab.width) }}
             >
+              <PageHeading>{tab.label}</PageHeading>
               {tab.frame ? (
                 <FrameSection key={tab.id} section={tab} />
               ) : sectionWaitsForUpdate(thisMac, tab) ? (

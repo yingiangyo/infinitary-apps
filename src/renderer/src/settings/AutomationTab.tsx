@@ -136,9 +136,6 @@ export function AutomationTab() {
     <div data-automation style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: "var(--text-md)", color: "var(--fg-1)", fontWeight: 500 }}>
-            {m.settingsAutomationTitle()}
-          </div>
           <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
             {m.settingsAutomationDescription()}
           </div>

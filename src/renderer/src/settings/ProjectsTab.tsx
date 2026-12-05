@@ -4,7 +4,7 @@ import type { ProjectView } from "@shared/tasks";
 import type { KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
-import { Button, Input, MicroLabel } from "../design";
+import { Button, Input } from "../design";
 import { useCutWords } from "../design/core/overflowTitle";
 import { isView } from "../devices/viewWords";
 import { AddProject } from "./AddProject";
@@ -13,7 +13,7 @@ import { ProjectPage, type ProjectPageActions } from "./ProjectPage";
 import { type GroupProject, type ProjectEntry, projectEntries } from "./projectGroups";
 import { PROJECT_ROW_WORDS, projectRowWords } from "./projectsWords";
 import { runsOnWhere, useWorkComputers } from "./RunsOn";
-import { LABEL_GAP, ROW_GAP, SettingError } from "./settingRows";
+import { ROW_GAP, SettingError } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 
 /**
@@ -416,9 +416,6 @@ export function ProjectsTab() {
 
   return (
     <div>
-      <MicroLabel as="div" style={{ marginBottom: LABEL_GAP }}>
-        {m.settingsProjectsLabel()}
-      </MicroLabel>
       <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)", marginBottom: ROW_GAP }}>
         {m.settingsProjectsIntro()}
       </div>

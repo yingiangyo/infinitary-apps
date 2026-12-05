@@ -6,7 +6,7 @@
    live here. */
 
 .fm-forges-box {
-  background: var(--bg-1);
+  background: var(--bg-2);
   border: 1px solid var(--line-1);
   border-radius: var(--radius-m);
   overflow: hidden;
@@ -24,8 +24,7 @@
   grid-template-columns: 6px max-content minmax(0, 1fr) auto 28px;
   gap: 14px;
   align-items: center;
-  padding: 9px var(--space-4);
-  min-height: 50px;
+  padding: var(--row-pad-block) var(--row-pad-inline);
   border-top: 1px solid var(--line-1);
   min-width: 0;
 }
@@ -36,7 +35,7 @@
 }
 
 .fm-forges-row:hover {
-  background: var(--bg-2);
+  background: var(--hover-bg);
 }
 
 .fm-forges-dot {

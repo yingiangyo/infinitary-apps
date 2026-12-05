@@ -113,7 +113,7 @@
   transition: background var(--dur-fast) var(--ease-out);
 }
 [data-thread-cue]:hover {
-  background: var(--bg-3);
+  background: var(--hover-bg);
 }
 [data-thread-cue-who] {
   flex: 0 0 34px;

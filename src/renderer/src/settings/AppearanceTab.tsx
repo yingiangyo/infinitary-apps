@@ -170,7 +170,6 @@ export function AppearanceTab() {
   }, []);
   return (
     <div>
-      <SectionLabel>{m.settingsAppearanceHeading()}</SectionLabel>
       {isView(thisMac) && (
         <p
           data-own-look=""

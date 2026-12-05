@@ -23,7 +23,7 @@ import { KeptFilesRow } from "./KeptFilesRow";
 import { LocalSeatSection } from "./LocalSeatSection";
 import { ResetRow } from "./ResetRow";
 import { SharingSection } from "./SharingSection";
-import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
+import { ROW_GAP, SECTION_GAP, SettingRow } from "./settingRows";
 import { UpdateChannelRow } from "./UpdateChannelRow";
 import { useSettingSave } from "./useSettingSave";
 import { VersionRow } from "./VersionRow";
@@ -591,7 +591,6 @@ export function GeneralTab() {
 
   return (
     <div>
-      <SectionLabel>{m.settingsGeneralHeading()}</SectionLabel>
       <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
         {byCommand && <StopCommandRow />}
         {!remote && (

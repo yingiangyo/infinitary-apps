@@ -253,7 +253,7 @@
   cursor: pointer;
 }
 .fm-record-parts .part:hover {
-  background: var(--bg-2);
+  background: var(--hover-bg);
 }
 .fm-record-parts .part:focus-visible {
   outline: none;

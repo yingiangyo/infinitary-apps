@@ -116,7 +116,7 @@
   font: inherit;
 }
 .fm-topology-node:hover {
-  background: var(--bg-2);
+  background: var(--hover-bg);
   border-color: var(--line-2);
 }
 .fm-topology-stage[data-layout="map"] .fm-topology-node {

@@ -74,7 +74,7 @@ const variants: Record<ButtonVariant, React.CSSProperties> = {
 
 const sizes: Record<ButtonSize, { padY: number; padX: number; fontSize?: string }> = {
   sm: { padY: 6, padX: 12, fontSize: "var(--text-sm)" },
-  md: { padY: 9, padX: 16 },
+  md: { padY: 8, padX: 16 },
   lg: { padY: 12, padX: 22, fontSize: "var(--text-md)" },
 };
 
@@ -153,6 +153,9 @@ export function Button({
   const { padY, padX, fontSize } = sizes[size];
   const sized: React.CSSProperties = {
     ...(fontSize ? { fontSize } : {}),
+    ...(size === "md"
+      ? { minHeight: "var(--control-h-md)", boxSizing: "border-box" as const }
+      : {}),
     ...(keys
       ? { position: "relative", ...keyPadding(size, keys) }
       : { padding: `${padY}px ${padX}px` }),

@@ -57,7 +57,7 @@ import {
   savedAfterRecording,
   takesSecondKey,
 } from "./keyRecorder";
-import { ROW_GAP, SectionLabel, SettingError, SettingRow } from "./settingRows";
+import { ROW_GAP, SettingError, SettingRow } from "./settingRows";
 
 /**
  * Settings → Keyboard (docs/keyboard.md, "Changing keys"; design
@@ -289,7 +289,6 @@ export function KeyboardTab() {
 
   return (
     <div data-keyboard-settings="">
-      <SectionLabel>{m.settingsKeyboardHeading()}</SectionLabel>
       <div style={{ marginBottom: ROW_GAP }}>
         <SettingRow
           id="keyboard-preset"

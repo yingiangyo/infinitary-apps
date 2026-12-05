@@ -213,7 +213,7 @@
 }
 .conversation-tile:hover {
   border-color: var(--line-2);
-  background: var(--bg-3);
+  background: var(--hover-bg);
 }
 .conversation-tile-title {
   min-width: 0;

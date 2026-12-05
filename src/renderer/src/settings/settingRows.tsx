@@ -35,6 +35,29 @@ export function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * The one heading every Settings tab opens with: the tab's own name, one
+ * size and weight on every tab (the shell draws it, SettingsScreen.tsx), so
+ * a tab never names itself again in a label of its own.
+ */
+export function PageHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2
+      data-settings-page-heading=""
+      style={{
+        margin: `0 0 ${ROW_GAP}`,
+        fontSize: "var(--text-lg)",
+        fontWeight: "var(--weight-medium)",
+        letterSpacing: "var(--tracking-display)",
+        lineHeight: "var(--leading-snug)",
+        color: "var(--fg-1)",
+      }}
+    >
+      {children}
+    </h2>
+  );
+}
+
 export function SettingRow({
   id,
   title,
@@ -75,7 +98,7 @@ export function SettingRow({
         alignItems: "center",
         justifyContent: "space-between",
         gap: "var(--space-4)",
-        padding: "14px 18px",
+        padding: "var(--row-pad-block) var(--row-pad-inline)",
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>

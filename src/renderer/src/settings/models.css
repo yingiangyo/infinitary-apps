@@ -283,7 +283,7 @@
 }
 
 .fm-models-check:hover {
-  background: var(--bg-3);
+  background: var(--hover-bg);
 }
 
 .fm-models-box {
@@ -366,7 +366,7 @@
   max-width: 100%;
 }
 .fm-models-reasoning select:hover {
-  background: var(--bg-3);
+  background: var(--hover-bg);
 }
 .fm-models-reasoning select:focus-visible {
   outline: none;

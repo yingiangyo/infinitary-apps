@@ -337,7 +337,7 @@ html[data-card-maximized] [data-prompt-notices] {
     border-color var(--dur-fast) var(--ease-out);
 }
 [data-create-panel-slot-ask]:hover {
-  background: var(--bg-2);
+  background: var(--hover-bg);
   border-style: solid;
 }
 [data-create-panel-slot-hide] {

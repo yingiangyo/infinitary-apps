@@ -271,7 +271,7 @@
   text-align: start;
 }
 .fm-integration-rule:hover {
-  background: var(--bg-3);
+  background: var(--hover-bg);
 }
 .fm-integration-rule:focus-visible {
   outline: none;
@@ -370,8 +370,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 46px;
-  padding: 9px var(--space-4);
+  padding: var(--row-pad-block) var(--row-pad-inline);
   border-top: 1px solid var(--line-1);
   min-width: 0;
 }

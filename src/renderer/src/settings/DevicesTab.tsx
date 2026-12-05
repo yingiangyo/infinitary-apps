@@ -69,7 +69,7 @@ import {
   useSetups,
 } from "./devicesState";
 import type { DevicePanelMake } from "./devicesWords";
-import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
+import { SECTION_GAP, SettingError } from "./settingRows";
 
 /**
  * Settings -> Devices (design skill components/devices/DevicesTab and
@@ -1209,7 +1209,6 @@ export function DevicesTabView(
         </div>
       )}
       {!fromAView && standbyViews.twoHomes && <KeepHomeQuestion other={standbyViews.twoHomes} />}
-      <SectionLabel>{m.settingsDevicesLabel()}</SectionLabel>
       <div className="fm-devices-say" data-devices-intro="">
         {here(devicesIntro(fromAView))}
       </div>

@@ -722,7 +722,7 @@ export function AccountRow({
             gap: 10,
             flexWrap: "wrap",
             padding: "8px 18px 12px",
-            background: "var(--bg-1)",
+            background: "var(--bg-2)",
           }}
         >
           <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)", flex: 1, minWidth: 0 }}>
@@ -1311,7 +1311,7 @@ export function SubscriptionsTab() {
       <div
         data-subscriptions-list
         style={{
-          background: "var(--bg-1)",
+          background: "var(--bg-2)",
           border: "1px solid var(--line-1)",
           borderRadius: "var(--radius-m)",
           overflow: "hidden",

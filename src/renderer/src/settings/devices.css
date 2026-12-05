@@ -11,7 +11,7 @@
 }
 
 .fm-devices-box {
-  background: var(--bg-1);
+  background: var(--bg-2);
   border: 1px solid var(--line-1);
   border-radius: var(--radius-m);
   overflow: hidden;
@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 18px;
+  padding: var(--row-pad-block) var(--row-pad-inline);
   border-top: 1px solid var(--line-1);
   min-width: 0;
 }
@@ -230,7 +230,7 @@
 }
 
 .fm-devices-nearby-row:hover {
-  background: var(--bg-2);
+  background: var(--hover-bg);
 }
 
 /* A column wide enough for a Mac's usual name, so the addresses line up. */
@@ -262,10 +262,10 @@
 }
 
 .fm-devices-panel {
-  background: var(--bg-1);
+  background: var(--bg-2);
   border: 1px solid var(--accent);
   border-radius: var(--radius-m);
-  padding: 14px 18px;
+  padding: var(--row-pad-block) var(--row-pad-inline);
   margin-bottom: 32px;
 }
 

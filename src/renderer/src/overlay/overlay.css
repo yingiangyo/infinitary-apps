@@ -174,7 +174,7 @@ html:not([data-card-maximized]) [data-card-overlay-hide] {
 }
 [data-card-overlay-hide]:hover {
   color: var(--fg-1);
-  background: var(--bg-2);
+  background: var(--hover-bg);
 }
 
 /* The word that no card waits, at the card's own edge, gone on its own. */
