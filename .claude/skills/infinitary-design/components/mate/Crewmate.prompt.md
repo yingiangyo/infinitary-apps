@@ -1,14 +1,16 @@
-A crewmate, a cub: the first mate's own tiger drawn small and still, the same face with its eyes cut out in the page color.
+A crewmate, a cub: the first mate's own tiger redrawn for a small face and still, with its eyes cut out in the page color.
+At that size the tiger's notches, nose and eyes close up into a blot, so the cub keeps the tiger's outline with the brow closed between the inner ear tips, leaves out the nose, and draws the tiger's own eyes 1.55 times larger (`src/renderer/src/character/tiger/cub.ts`).
 Every crewmate is the same face, so the crew is plainly the first mate's own.
 ```jsx
 <Crewmate status="working" tier="high" size={24}/>
 ```
-Slot by size and pips (captain's board verdict, 2026-09-23): the slot the crewmate is served on reads at a glance in two cues, each stronger slot one step bigger and one pip stronger - **low** 0.86 of the glyph with one pip under the face, **medium** 1 with two, **high** 1.14 with three, **premium** 1.3 with four.
-The pips are the count a person reads; the size backs it up across the room.
+Slot by size and stripes (captain's board verdict, 2026-09-23): the slot the crewmate is served on reads at a glance in two cues, each stronger slot one step bigger with one more stripe across its brow - **low** 0.86 of the glyph with one stripe, **medium** 1 with two, **high** 1.14 with three, **premium** 1.3 with four.
+The stripes are the count a person reads; the size backs it up across the room.
+A stripe is a straight bar cut out of the brow in the page color at full strength, as the eyes are; each bar's width, height and gap is a whole number of device pixels, so the bars keep hard edges at 30 px.
 A crewmate whose slot is unknown draws as a low one - it claims no more than the app knows.
 The slot is never a hue, a label or a motion: status keeps the only color, and a still frame (reduced motion) carries the cub.
 A cub is ringed in the page color (1.4 px per 30 px of glyph), so one passing in front of the first mate, or of another cub, stays its own shape.
-This JSX mock paints a still cub for each slot through `tier` (default `low`): the canvas is `size` px, the premium cub fills 0.9 of it and each lower slot is one step smaller; the app's `src/renderer/src/character/crew/crewmate.ts` is the reference.
+This JSX mock paints a still cub for each slot through `tier` (default `low`): the canvas is `size` px, the cub stands in its middle, the premium cub fills 0.9 of it and each lower slot is one step smaller; the app's `src/renderer/src/character/crew/crewmate.ts` is the reference.
 In the home view and Tasks panel, status means host-evidenced continuing work (`docs/crew-orbits.md`), not only a running model turn.
 Paused or unobserved work stays cool with an honest reason on the Tasks dot; the card-thread Working badge remains turn-only.
 Status is color and eyes: `working` heats the cub to ember (`--wire-hot`) and narrows its eyes to half; `idle` is ice cyan (`--wire-accent`) at 0.55 strength with its eyes open, recessive by strength, never a second hue.

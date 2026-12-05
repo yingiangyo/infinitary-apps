@@ -1,22 +1,31 @@
 import React from "react";
-// A crewmate: a cub, the first mate's tiger drawn small and still with its two eyes cut out in the page color. Always the same face, so the crew is clearly the first mate's.
-// The slot it runs on reads at a glance: each stronger slot is one step bigger and carries one more pip under the face (low 0.86, medium 1, high 1.14, premium 1.3 of the glyph, one to four pips).
+// A crewmate: a cub, the first mate's tiger redrawn for a small face and still: its outline with the brow closed between the ears, no nose, and its own eyes 1.55 times larger, cut out in the page color. Always the same face, so the crew is clearly the first mate's.
+// The slot it runs on reads at a glance: each stronger slot is one step bigger and carries one more stripe across its brow (low 0.86, medium 1, high 1.14, premium 1.3 of the glyph, one to four stripes), straight bars cut out in the page color.
 // Color says the same thing the now panel says: ember (--wire-hot) with its eyes half closed while working, ice cyan (--wire-accent) at 0.55 strength while idle. Idle recedes by strength, never by a second hue.
 // A cub is ringed in the page color, so one passing in front of the first mate stays its own shape.
-const CUB_FACE="M460.1,220.5l-1.4,8-3.5,12.7c-.5,2,.4,3.5,1.8,4.6s3.3,1.2,5.2.4c7.1-3,14.5-5.2,22.2-5.2,7.8,0,6.1.5,8.8,1.9s3.7,1.8,5.2,3.3c2.9,2.7,4,6.7,3.9,10.5,0,3.8,0,5.6-.7,8.5-.6,2.5-1.2,5-2.2,7.3l-3.8,8.8c-1.5,3.5-8,15.1-10.3,18.1s-2.4,3.2-3.6,4.9l-1.9,2.7c-.7,1-1.5,2-2.3,2.9s-1.8,1.3-2.3,2.3c-.8,1.4-2,2.5-3.1,3.7l-6,6.7c-1.1,1.2-2,2.2-3.3,3.3-2.8,2.4-4.9,5.4-7.5,8.2s-5.7,5.4-2.9,9.5,5,3.5,8,4.4l5.4,1.5c8,2.2,20.4,3.3,27.1,12.9,1.1,1.5,1.5,3.3,2.2,5,3.4,8.8,1.9,17.5-3.5,25.3s-2.7,3.1-4.1,4.7c-4.6,5.3-9.1,10.5-14.4,15.2s-6.9,5.1-9.5,6.9l-6.7,4.7-5.7,3.5c-8.5,5.2-23.4,6.9-33.3,8.2-3.3.4-6.3.3-9.7.5l-12.4.3-7.1.7c-4.4.4-8.6.9-12.9,1.4l-4.4.6c-3.7.5-7.3.9-11.2,1.1l-15.3,1-10.1.5-10.5.4c-2.1,0-4,.1-6.2.2l-18.2.3c-1.2,0-2.4-.6-3.5-.4-2,.3-3.9-.1-5.9-.1h-13.6c-5-.1-9.9.3-15,.5l-5,.2c-7.3.3-14.5.7-21.8.9l-8.1.2h-18.4c-4.8.1-9.5,0-14.3-.3s-7.8-1-11.8-1.4l-8.8-1-5.8-.7-5-.8c-11.4-1.8-18.6-1.5-31-6.5-6.5-2.6-12.6-5.6-18.2-9.9-5.2-3.9-7.2-6.5-10.2-12.3s-5.4-13.6-6.8-20.9c-1.4-7.3,0-2.7,0-3.9-.2-4.1.7-7.7,2.1-11.4,2.9-8,8.7-14.3,16.8-17.2,8.1-2.9,8.2-2.5,12.4-3.5s5.2-1.4,8-1.8c4.6-.7,7.6,1.3,9.7-.8s1.2-2.2,1.1-3.7c-.3-4.9-5.1-3.3-10.3-8.5-2.3-2.3-4.4-4.5-6.2-7.2l-4.6-7.1-2.4-4.1c-2.4-4.1-7.1-13.1-8.8-17.4l-2.5-6.6c-2.8-7.3-4.7-14.3-2.2-22,.5-1.7,1.2-3.6,2.9-4.5,3.6-1.8,7.3-3.3,11.2-4.2s7-.6,10.5-.5,5.4-.2,8,.2l12,2c2.4.4,4.7,1.1,6.9,2,.8-.5,2.2-.9,2.7-1.8,2.2-4.1-.3-7.5-2.2-10.7l-6.3-10.6c-.9-1.4-1.5-2.9-2.4-4.2-1.6-2.3-2.6-4.9-3.5-7.5s-1.4-3.1-2-4.9c-3.6-12-4.4-17.5-4.5-30.2s1-16.5,4.2-24.3,1.9-3.7,3.5-4.6,4.8-1.8,7.3-1.8c13.7,0,26.9,1.4,38.6,8.6,11.8,7.2,4.1,2.5,6.2,4.1l11.6,9c2.4,1.8,4.5,3.6,6.9,5.3s6.3,5.7,8.7,7.5l6.6,5.1c1.4,1.1,3.3,1.6,4.6,2.8s1.6,1.6,2.9.8c4.2-2.3,12-9.6,16.9-12.9l4.1-2.8c3.1-2.1,6.3-4,9.6-5.8s9.2-4.8,11.1-3.7,2.6,2.2,3.1,3.7c5.2,13.7,3.1,16.4,2.9,28.5v6.2c-.8.4-1.4-.3-2.1-.4l-7.7-1.3c-3-.5-6.1-.7-9.2-.5-5.9.2-18.9,4-23,8s-4.4,6.5-3.4,9.9,5,6.4,8.6,8,4.4,1.4,6.7,2c12.8,2.8,18,1.4,29.4,3.2s3,0,4.4.6c-.9,2.5-.3,12.2-.7,12.7s-.4.3-.8.3c-4.5-.2-8.8.2-13.4.3s-13.3,1.7-17.4,3.2c-4.1,1.5-4.4,2.8-5.6,5.3s-.5,6.9,2.9,9l3.8,2.4c5.6,3.5,18.6,6.9,25.3,8.8,3.3,1,6.5,2.1,10.1,2.1,0,1.7-.6,2.8-.5,4.1.3,4.1,1.6,8,2.4,12l2.2,11.2c.4,1.9.3,3.8.8,5.6s.3,6.1,4.1,6.3c3.2.1,5.1-1.9,6.7-4.3,2.2-3.2,3.7-6.3,5-9.9l4.7-12.6,3.9-9.8c.8-2,1.6-3.8,1-6.3,9.2-3.1,18.6-5,28.1-6,3.2-.3,6.1-1.2,9.2-1.9s2.3-1,3.3-1.9c2.4-1.9,3.1-5.1,1.1-7.5-5.1-6.4-12.4-8.9-20.2-11.4-3.8-1.2-7.7-1.6-11.6-2.2s-6.1-1.2-9.4-1.2c-.3-3.7-.3-6.9,0-10.5l11.9-4.6,7.2-2.3c1.8-.5,3.3-1.2,5.2-1.6,3.5-1,9.1-3.1,9-7.3,0-4.3-7.6-7.6-10.3-9.2s-3.5-1.5-5.3-2.2c-5.4-2.3-11.6-4.3-17.4-5.1-.7-.5-.2-1.9-.3-2.6-.1-3.7.4-7.2.4-10.9s.1-19,2.7-21.9c5.2,2.7,10.3,5.6,14.8,9.4l4.4,3.7,6.5,6.2c1.3,1.2,2.1,2.9,3.3,4.3,4,5,5.3,10.3,8.9,15.8,1,1.4,2.3,1.9,3.9,2s3.6-.3,4.1-2.1l1-3.1c.3-1.1,8.4-10.5,9.6-12.2,5.2-6.5,10.6-12.4,16.7-18.2l3.9-3.7c3.7-3.5,8.6-6.6,13.1-9.1,4.5-2.5,6.5-2.9,10.1-3.1s2.5-.4,3.9-.5c6.2-.1,12,2,17.3,4.8,1.8,1,3.4,2,4.4,3.9,1.6,3.3,2.2,7.1,2.1,10.8v3.9c-.2,8.1-.6,14.1-2,22.4h.5ZM306.1,381.5c3.2,1.6,8.8,5.2,11.4,1.8l6.5-8.2c2.1-2.7,4.1-5.3,5.7-8.2,1.6-2.9-2.4-6.5-4.6-7.1s-5.4-.7-8.2-.5l-7.8.5c-3,.2-5.7.8-7.8,2.9l-5.8.3c-1.8,0-3.7.6-5.2,1.8s-1.9,3.1-1.4,4.6c1.5,4.4,12.8,9.9,17.3,12h0Z";
+const CUB_FACE="M460.1,220.5L458.7,228.5L455.2,241.2C454.7,243.2,455.6,244.7,457,245.8C458.4,246.9,460.3,247,462.2,246.2C469.3,243.2,476.7,241,484.4,241C492.2,241,490.5,241.5,493.2,242.9C495.9,244.3,496.9,244.7,498.4,246.2C501.3,248.9,502.4,252.9,502.3,256.7C502.3,260.5,502.3,262.3,501.6,265.2C501,267.7,500.4,270.2,499.4,272.5L495.6,281.3C494.1,284.8,487.6,296.4,485.3,299.4C483,302.4,482.9,302.6,481.7,304.3L479.8,307C479.1,308,478.3,309,477.5,309.9C476.7,310.8,475.7,311.2,475.2,312.2C474.4,313.6,473.2,314.7,472.1,315.9L466.1,322.6C465,323.8,464.1,324.8,462.8,325.9C460,328.3,457.9,331.3,455.3,334.1C452.7,336.9,449.6,339.5,452.4,343.6C455.2,347.7,457.4,347.1,460.4,348L465.8,349.5C473.8,351.7,486.2,352.8,492.9,362.4C494,363.9,494.4,365.7,495.1,367.4C498.5,376.2,497,384.9,491.6,392.7C486.2,400.5,488.9,395.8,487.5,397.4C482.9,402.7,478.4,407.9,473.1,412.6C467.8,417.3,466.2,417.7,463.6,419.5L456.9,424.2L451.2,427.7C442.7,432.9,427.8,434.6,417.9,435.9C414.6,436.3,411.6,436.2,408.2,436.4L395.8,436.7L388.7,437.4C384.3,437.8,380.1,438.3,375.8,438.8L371.4,439.4C367.7,439.9,364.1,440.3,360.2,440.5L344.9,441.5L334.8,442L324.3,442.4C322.2,442.4,320.3,442.5,318.1,442.6L299.9,442.9C298.7,442.9,297.5,442.3,296.4,442.5C294.4,442.8,292.5,442.4,290.5,442.4L276.9,442.4C271.9,442.3,267,442.7,261.9,442.9L256.9,443.1C249.6,443.4,242.4,443.8,235.1,444L227,444.2L208.6,444.2C203.8,444.3,199.1,444.2,194.3,443.9C189.5,443.6,186.5,442.9,182.5,442.5L173.7,441.5L167.9,440.8L162.9,440C151.5,438.2,144.3,438.5,131.9,433.5C125.4,430.9,119.3,427.9,113.7,423.6C108.5,419.7,106.5,417.1,103.5,411.3C100.5,405.5,98.1,397.7,96.7,390.4C95.3,383.1,96.7,387.7,96.7,386.5C96.5,382.4,97.4,378.8,98.8,375.1C101.7,367.1,107.5,360.8,115.6,357.9C123.7,355,123.8,355.4,128,354.4C132.2,353.4,133.2,353,136,352.6C140.6,351.9,143.6,353.9,145.7,351.8C147.8,349.7,146.9,349.6,146.8,348.1C146.5,343.2,141.7,344.8,136.5,339.6C134.2,337.3,132.1,335.1,130.3,332.4L125.7,325.3L123.3,321.2C120.9,317.1,116.2,308.1,114.5,303.8L112,297.2C109.2,289.9,107.3,282.9,109.8,275.2C110.3,273.5,111,271.6,112.7,270.7C116.3,268.9,120,267.4,123.9,266.5C127.8,265.6,130.9,265.9,134.4,266C137.9,266.1,139.8,265.8,142.4,266.2L154.4,268.2C156.8,268.6,159.1,269.3,161.3,270.2C162.1,269.7,163.5,269.3,164,268.4C166.2,264.3,163.7,260.9,161.8,257.7L155.5,247.1C154.6,245.7,154,244.2,153.1,242.9C151.5,240.6,150.5,238,149.6,235.4C148.7,232.8,148.2,232.3,147.6,230.5C144,218.5,143.2,213,143.1,200.3C143,187.6,144.1,183.8,147.3,176C150.5,168.2,149.2,172.3,150.8,171.4C152.4,170.5,155.6,169.6,158.1,169.6C171.8,169.6,185,171,196.7,178.2C208.5,185.4,200.8,180.7,202.9,182.3L214.5,191.3C216.9,193.1,219,194.9,221.4,196.6C223.8,198.3,227.7,202.3,230.1,204.1L236.7,209.2C238.1,210.3,240,210.8,241.3,212C242.6,213.2,242.9,213.6,244.2,212.8C248.4,210.5,256.2,203.2,261.1,199.9L265.2,197.1C268.3,195,271.5,193.1,274.8,191.3C278.1,189.5,284,186.5,285.9,187.6L333.7,185.6C338.9,188.3,344,191.2,348.5,195L352.9,198.7L359.4,204.9C360.7,206.1,361.5,207.8,362.7,209.2C366.7,214.2,368,219.5,371.6,225C372.6,226.4,373.9,226.9,375.5,227C377.1,227.1,379.1,226.7,379.6,224.9L380.6,221.8C380.9,220.7,389,211.3,390.2,209.6C395.4,203.1,400.8,197.2,406.9,191.4L410.8,187.7C414.5,184.2,419.4,181.1,423.9,178.6C428.4,176.1,430.4,175.7,434,175.5C437.6,175.3,436.5,175.1,437.9,175C444.1,174.9,449.9,177,455.2,179.8C457,180.8,458.6,181.8,459.6,183.7C461.2,187,461.8,190.8,461.7,194.5L461.7,198.4C461.5,206.5,461.1,212.5,459.7,220.8L460.2,220.8Z"; // CUB_FACE in the app's tiger/cub.ts
 const CUB_EYE_RIGHT="M416.1,345.1c-.5-3.7-2.1-7.3-3.9-10.6-1.8-3.3-6.7-6.5-10.4-7.2-4.2-.8-8.6-1.2-10.9,3s-1.8,1.1-2.7,2c-6.7,6.5-9.2,17.2-4.7,25.7,2.6,4.8,8.5,6.8,13.5,7.3,5,.5,3.8-.3,5.8-.4s4.7-1,6.9-2.4c6.7-4,7.4-10.2,6.3-17.4h0Z";
 const CUB_EYE_LEFT="M238.5,372.2c1.4-1.8,2.7-4.3,3-6.7,1.2-10.9-3.6-18.7-13.3-23.5-3.5-1.8-8-2-11.1.6s-2,1.9-3.3,2.8c-3.3,2.4-5.5,6.1-6.5,10.1-1.9,8.2-.9,16.8,7,21.2,7.8,4.4,18.5,2.9,24-4.4h0Z";
 // tiger.svg is 446 units square. FACE is the face's own box; EYE_AT is where each eye sits.
 const BOX=446,FACE={x:96.08,y:169.6,w:406.225,h:274.638};
 const EYE_AT={right:{x:398.833,y:346.126},left:{x:224.076,y:359.908}};
-const CUB_TIERS={low:{size:0.86,pips:1},medium:{size:1,pips:2},high:{size:1.14,pips:3},premium:{size:1.3,pips:4}};
-const PIP={radius:0.06,gap:0.2,below:0.16}; // shares of the cub's face width
+const CUB_TIERS={low:{size:0.86,stripes:1},medium:{size:1,stripes:2},high:{size:1.14,stripes:3},premium:{size:1.3,stripes:4}};
+const CUB={eye:1.55,stripe:{x:300,y:263,width:96,height:16,gap:15}}; // the stripes in tiger.svg's units, stacked about (x, y)
 const SPAN=0.9/1.3; // the premium cub fills 0.9 of the canvas, each lower slot one step smaller
 const RING=1.4/30; // px per px of canvas, in the page color
 const EYE={lidGain:1.5,slit:0.12};
 const STRENGTH={working:1,idle:0.55};
 let cubPaths=null;
 const paths=()=>cubPaths||(cubPaths={face:new Path2D(CUB_FACE),right:new Path2D(CUB_EYE_RIGHT),left:new Path2D(CUB_EYE_LEFT)});
+// The stripes' bars for a face `unit` px to the svg's unit centered on (x, y): each measure a whole number of device pixels, so a bar has hard edges.
+function cubStripes(count,x,y,unit,pixel){
+  const whole=(value,least)=>Math.max(least,Math.round(value/pixel))*pixel,snap=(value)=>Math.round(value/pixel)*pixel,bar=CUB.stripe;
+  if(count<1||bar.width*unit<3*pixel)return[];
+  const width=whole(bar.width*unit,2),height=whole(bar.height*unit,1),gap=whole(bar.gap*unit,1);
+  const left=snap(x+(bar.x-(FACE.x+FACE.w/2))*unit-width/2);
+  const top=snap(y+(bar.y-(FACE.y+FACE.h/2))*unit-(count*height+(count-1)*gap)/2);
+  return Array.from({length:count},(_,index)=>({x:left,y:top+index*(height+gap),width,height}));
+}
 export function Crewmate({status="idle",tier="low",size=28,style}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -28,7 +37,7 @@ export function Crewmate({status="idle",tier="low",size=28,style}){
       const face=working?(get("--wire-hot")||get("--hot")||"#ffa257"):(get("--wire-accent")||get("--accent")||"#7fdcff");
       const cut=get("--bg-0")||"#05070d";
       const width=size*SPAN*slot.size,unit=width/FACE.w,faceHeight=FACE.h*unit;
-      const cx=size/2,cy=size/2-width*(PIP.below+PIP.radius)/2; // the face and its pips stand centered together
+      const cx=size/2,cy=size/2;
       const open=working?Math.max(EYE.slit,1-EYE.lidGain*0.32):1; // working narrows the eyes to half
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size,size);
       ctx.save();
@@ -38,16 +47,11 @@ export function Crewmate({status="idle",tier="low",size=28,style}){
       ctx.globalAlpha=1;ctx.fillStyle=cut; // the eyes are holes in the face: the page color at full strength
       for(const side of ["right","left"]){
         const at=EYE_AT[side];
-        ctx.save();ctx.translate(at.x,at.y);ctx.scale(1,open);ctx.translate(-at.x,-at.y);ctx.fill(shape[side],"nonzero");ctx.restore();
+        ctx.save();ctx.translate(at.x,at.y);ctx.scale(CUB.eye,CUB.eye*open);ctx.translate(-at.x,-at.y);ctx.fill(shape[side],"nonzero");ctx.restore();
       }
       ctx.restore();
-      ctx.globalAlpha=working?STRENGTH.working:STRENGTH.idle;ctx.fillStyle=face;
-      for(let i=0;i<slot.pips;i++){
-        ctx.beginPath();
-        ctx.arc(cx+(i-(slot.pips-1)/2)*PIP.gap*width,cy+faceHeight/2+PIP.below*width,PIP.radius*width,0,Math.PI*2);
-        ctx.fill();
-      }
-      ctx.globalAlpha=1;
+      ctx.fillStyle=cut; // the stripes are cut out like the eyes: the page color at full strength
+      for(const bar of cubStripes(slot.stripes,cx,cy,unit,1/dpr))ctx.fillRect(bar.x,bar.y,bar.width,bar.height);
     }
     paint();
     const watch=new MutationObserver(paint); // a live theme switch re-paints

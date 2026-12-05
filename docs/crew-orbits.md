@@ -258,13 +258,15 @@ The phone's `PhoneSceneRosterTests` compares each running part's place on the ri
 
 ## The cub
 
-Each crewmate is a small tiger cub: the first mate's own tiger (`tiger/tigerPath.ts`, `drawCub`) drawn small and still, with its eyes cut out in the stage's background.
+Each crewmate is a small tiger cub: the first mate's own tiger redrawn for a face a dozen to forty pixels across (`tiger/cub.ts`, drawn by `drawCub` in `tiger/tigerPath.ts`), small and still, with its eyes cut out in the stage's background.
+At that size the tiger's notches, nose and eyes close up into a blot, so the cub keeps the tiger's outer outline with the brow closed between the inner ear tips (`cubFace`), leaves out the nose, and draws the tiger's own eyes `CUB.eye` (1.55) times larger.
 The face takes the crewmate's color, the working and idle colors the stage already uses, fades while the crewmate is idle and dims toward the far side of the orbit; its eyes narrow to half as it works (a lid of `0.32` of the working share, on the same blend as its color), and a banked wait keeps them open.
 It unfolds from a point when it arrives and folds back when it leaves, so every orbit number is unchanged: the glyph size, the ring, the planes and every motion.
-The captain's board verdict of 2026-09-23 gave each crewmate the solid of its intelligence slot, from a tetrahedron to a geodesic sphere; the cub keeps that verdict's reading at a glance with one face and two cues, both from `CUB_TIERS` in `crew/crewmate.ts`: each stronger slot is one step bigger (low 0.86, medium 1, high 1.14, premium 1.3 of the glyph) and carries one more pip under the face (one to four), so the count is what a person reads and the size backs it up across the room.
+The captain's board verdict of 2026-09-23 gave each crewmate the solid of its intelligence slot, from a tetrahedron to a geodesic sphere; the cub keeps that verdict's reading at a glance with one face and two cues, both from `CUB_TIERS` in `crew/crewmate.ts`: each stronger slot is one step bigger (low 0.86, medium 1, high 1.14, premium 1.3 of the glyph) and carries one more stripe across its brow (one to four), so the count is what a person reads and the size backs it up across the room.
+The stripes are straight bars cut out of the brow in the stage's background at full strength, as the eyes are (`cubStripes`, `CUB.stripe`); each bar's width, height and gap is a whole number of device pixels, never less than one, so a bar keeps hard edges, and a face too small to hold a bar, still unfolding from a point, carries none.
 The slot is still `TaskView.tier`, the newest routing decision's `served` slot, and rides `task_changed`; a crewmate whose slot is unknown draws as a low one, and the slot also shows as the task's difficulty fact (`design/core/TaskFacts`).
 A cub's face is ringed in the stage's background color (`CUB_TIERS.ring`, 1.4 px per 30 px of glyph): a cub in the near layer passes in front of the first mate, which is the same color as the cub, and without the ring its cut-out eyes read as stray dots on the tiger and a cub over the tiger's ear as a mark on it, worst with about thirty crew in the light theme.
-The phone reads the same sizes, pips and ring from the generated scene data (`cubTiers`).
+The phone draws the same cub from the generated scene data (`cub` for the outline, the eyes and the stripes, `cubTiers` for the sizes, the stripe counts and the ring), and the Home Screen widget draws its outline and eyes from `GlanceTiger.generated.swift`.
 The flicker and reduced motion apply to the cub's light; `crewmate.ts` owns the drawing.
 
 ## Waiting on another crewmate
