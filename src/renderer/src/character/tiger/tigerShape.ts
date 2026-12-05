@@ -9,6 +9,8 @@ export type TigerSegment =
   | readonly ["C", number, number, number, number, number, number]
   | readonly ["Z"];
 
+export type TigerBounds = { x: number; y: number; width: number; height: number };
+
 export type TigerEye = {
   segments: readonly TigerSegment[];
   /** The middle of the eye's own box, the point it blinks and looks about, in the svg's units. */
@@ -20,6 +22,8 @@ export type TigerShape = {
   box: { x: number; y: number; size: number };
   /** The head and its holes (the forehead's notches and the nose), drawn with the non-zero rule. */
   face: readonly TigerSegment[];
+  /** The face's own box inside `box`, which the tiger is centered and sized by. */
+  bounds: TigerBounds;
   right: TigerEye;
   left: TigerEye;
 };
@@ -133,8 +137,8 @@ export function parsePathData(data: string): TigerSegment[] {
   return segments;
 }
 
-/** The middle of a drawn segment list's box, the curves sampled. */
-function centerOf(segments: readonly TigerSegment[]): { x: number; y: number } {
+/** The box a drawn segment list covers, its curves sampled. */
+function boundsOf(segments: readonly TigerSegment[]): TigerBounds {
   let low = { x: Number.POSITIVE_INFINITY, y: Number.POSITIVE_INFINITY };
   let high = { x: Number.NEGATIVE_INFINITY, y: Number.NEGATIVE_INFINITY };
   let x = 0;
@@ -162,7 +166,12 @@ function centerOf(segments: readonly TigerSegment[]): { x: number; y: number } {
       y = ey;
     }
   }
-  return { x: round((low.x + high.x) / 2), y: round((low.y + high.y) / 2) };
+  return {
+    x: round(low.x),
+    y: round(low.y),
+    width: round(high.x - low.x),
+    height: round(high.y - low.y),
+  };
 }
 
 function dataOf(svg: string, id: string): string {
@@ -178,11 +187,17 @@ export function parseTigerSvg(svg: string): TigerShape {
   if (!box || box[3] !== box[4]) throw new Error("tiger.svg needs a square viewBox");
   const eye = (id: string): TigerEye => {
     const segments = parsePathData(dataOf(svg, id));
-    return { segments, center: centerOf(segments) };
+    const around = boundsOf(segments);
+    return {
+      segments,
+      center: { x: round(around.x + around.width / 2), y: round(around.y + around.height / 2) },
+    };
   };
+  const face = parsePathData(dataOf(svg, "face"));
   return {
     box: { x: Number(box[1]), y: Number(box[2]), size: Number(box[3]) },
-    face: parsePathData(dataOf(svg, "face")),
+    face,
+    bounds: boundsOf(face),
     right: eye("eye-right"),
     left: eye("eye-left"),
   };

@@ -64,6 +64,12 @@ test("tiger.svg reads as one face with its nose, and two eyes on it", () => {
   expect(
     Math.hypot((last?.[0] ?? 0) - (first?.[0] ?? 0), (last?.[1] ?? 0) - (first?.[1] ?? 0)),
   ).toBeLessThan(1);
+  // The face's own box sits inside the square and is centered in it, so the tiger can be placed by it.
+  const { bounds } = tiger;
+  expect(bounds.x).toBeGreaterThanOrEqual(tiger.box.x);
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(tiger.box.x + tiger.box.size);
+  expect(bounds.width).toBeGreaterThan(bounds.height);
+  expect(bounds.x + bounds.width / 2).toBeCloseTo(tiger.box.x + tiger.box.size / 2, 0);
   // The right eye is the one with the larger x, and both sit inside the box on the lower half of the face.
   expect(tiger.right.center.x).toBeGreaterThan(tiger.left.center.x);
   for (const eye of [tiger.right, tiger.left]) {
