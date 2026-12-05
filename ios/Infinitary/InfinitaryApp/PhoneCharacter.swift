@@ -145,6 +145,10 @@ struct CharacterPose: Sendable {
     var cinch: CharacterCinch.Frame?
     var cinchGate = 0.0
     var still = false
+    /// The calm rings' slow breath while listening in a moving frame; nil in Reduce Motion's still (CharacterCalm), and
+    /// how far the listening state lets them show.
+    var calm: CharacterCalm?
+    var calmGate = 0.0
     /// The pose the tiger was in when its move last changed, and how far into the retarget from it the drawing is (1 once
     /// it has arrived).
     var moveFrom = TigerBody.rest
@@ -304,6 +308,10 @@ final class CharacterMotion: @unchecked Sendable {
         pose.cinch = cinch?.frame(time)
         pose.cinchGate += ((mode == .working ? 1 : 0) - pose.cinchGate) * min(dt * 3, 1)
         pose.milliseconds += dt * 1000
+        var calm = pose.calm ?? CharacterCalm()
+        calm.step(listening: mode == .listening, dt: dt, now: time)
+        pose.calm = calm
+        pose.calmGate += ((mode == .listening ? 1 : 0) - pose.calmGate) * min(dt * 4, 1)
         // The move: a change of move retargets from the pose the tiger is in, never restarts.
         let key = MoveKey(mode: mode, variant: mode == .fidget ? machine.variant ?? .roll : nil)
         if key != moveKey { moveKey = key; pose.moveFrom = shown; moveAt = pose.milliseconds }
@@ -327,10 +335,14 @@ final class CharacterMotion: @unchecked Sendable {
                 look = (cos(angle) * 0.9, sin(angle) * 0.7)
             } else if machine.variant == .yawn { look = (0, -0.35 * pulse(et, 0.12, 0.62)) }
             else if machine.variant == .blackhole { look = (0, 0.12) }
+            else if machine.variant == .saturn { look = (0, 0.1) }
             else if let warp { look = warp.look }
             else if let supernova { look = supernova.look }
             else if let meteorEyes { look = meteorEyes.look }
             else { look = (0, 0) }
+            if let constellation = CharacterCatalog.shared.constellations[machine.variant?.rawValue ?? ""] {
+                look = (constellation.gaze[0], constellation.gaze[1])
+            }
         default: break
         }
         (pose.eyeX, pose.eyeY) = gaze.update(dt, look: look)
@@ -341,6 +353,7 @@ final class CharacterMotion: @unchecked Sendable {
         if machine.variant == .roll { pose.lid = max(pose.lid, band(et, 0.3, 0.15, 0.6, 0.22)) }
         if machine.variant == .yawn { pose.lid = max(pose.lid, pulse(et, 0.12, 0.62) * 0.95) }
         if machine.variant == .blackhole { pose.lid = max(pose.lid, band(et, 0.05, 0.25, 0.8, 0.17) * 0.3) }
+        if machine.variant == .galaxy { pose.lid = max(pose.lid, CharacterSky.envelope(et) * CharacterCatalog.shared.galaxy["lid"]!) }
         if let warp { pose.lid = max(pose.lid, warp.lid) }
         if let supernova { pose.lid = max(pose.lid, supernova.lid) }
         if let meteorEyes { pose.lid = max(pose.lid, meteorEyes.lid) }

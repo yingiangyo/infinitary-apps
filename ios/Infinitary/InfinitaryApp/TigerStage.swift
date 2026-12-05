@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// The body the first mate's tiger is drawn with (firstmatePainter.ts): the state's move, the poses the warps, the yawn,
@@ -8,6 +9,10 @@ enum TigerStage {
     private static let canvasPerSquare = TigerPainter.faceBounds.width / (TigerPainter.faceShare * CharacterCatalog.shared.tiger.box.size)
     /// The first mate's radius, as a share of its canvas, which the warps and the wish are sized by.
     static let radiusShare = 0.27
+    /// The fireball's turn of the tiger's head to follow it, at most, in radians.
+    private static let fireballTurn = 0.2
+    /// The face is this share of its square tall, half of it: how far its middle stands above its base.
+    private static let faceHalfHeight = 0.5 * TigerPainter.faceBounds.height / CharacterCatalog.shared.tiger.box.size
 
     /// What the move and the poses laid over it ask for, before any retarget.
     static func moved(_ p: CharacterPose) -> TigerBody {
@@ -38,12 +43,14 @@ enum TigerStage {
             body.sx *= reply.sx
             body.sy *= reply.sy * (1 + 0.12 * reply.pitch)
         }
-        if variant == .supernova {
-            let fall = CharacterSupernova.scale(et)
-            body.sx *= fall
-            body.sy *= fall
-        }
+        if variant == .fireball, let follow = CharacterMeteors.body(of: p)?.follow { body.rot += follow * fireballTurn }
         return body
+    }
+
+    /// How small the tiger is through the supernova: it falls in with the collapse, is a point through the blast and grows
+    /// back as its pieces come home. 1 outside it.
+    static func fall(_ p: CharacterPose) -> Double {
+        p.mode == .fidget && p.variant == .supernova ? CharacterSupernova.scale(p.progress) : 1
     }
 
     /// The body as the stage last drew it, before the lean: the move, blended from where it started for a moment.
@@ -53,11 +60,18 @@ enum TigerStage {
     }
 
     /// The body as drawn: the gaze leans the whole tiger a little toward where it looks, and the state sizes it.
-    /// Reduce Motion's still is the tiger at rest.
-    static func drawn(_ p: CharacterPose) -> TigerBody {
+    /// `fall` shrinks it about the middle of its face, not its base, as the supernova does. Reduce Motion's still is the
+    /// tiger at rest.
+    static func drawn(_ p: CharacterPose, fall: Double = 1) -> TigerBody {
         guard !p.still else { return .rest }
         let body = shown(p), lean = TigerPose.lean(lookX: p.eyeX, lookY: p.eyeY)
         let scale = (p.mode == .listening ? TigerPose.moves.listeningScale : 1) * p.cur.scale * CharacterCinch.body(p.cinchK).scale
-        return TigerBody(x: body.x + lean.x, y: body.y + lean.y, rot: body.rot + lean.rot, sx: body.sx * scale, sy: body.sy * scale)
+        return TigerBody(x: body.x + lean.x, y: body.y + lean.y + (fall - 1) * faceHalfHeight * body.sy * scale, rot: body.rot + lean.rot,
+                         sx: body.sx * scale * fall, sy: body.sy * scale * fall)
+    }
+
+    /// The tiger's sixteen points on a canvas whose middle is `c`, a face `faceWidth` across, moved with its `body`.
+    static func landings(c: Double, faceWidth: Double, body: TigerBody) -> [CGPoint] {
+        TigerPose.moves.landings.map { TigerPainter.movePoint(cx: c, cy: c, width: faceWidth, body: body, x: c + $0[0] * faceWidth, y: c + $0[1] * faceWidth) }
     }
 }
