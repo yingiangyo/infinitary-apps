@@ -875,13 +875,6 @@ export function drawFrame(
     ctx.beginPath();
     ctx.arc(p[0], p[1], radius, 0, TAU);
     ctx.fill();
-    if (lit > 0.05) {
-      ctx.strokeStyle = fmRgbaOf(faceRgb, Math.min(1, 0.5 * lit * shown));
-      ctx.lineWidth = dotScale;
-      ctx.beginPath();
-      ctx.arc(p[0], p[1], radius * 2, 0, TAU);
-      ctx.stroke();
-    }
   }
   if (sim.calmGate > 0.01) {
     drawRingLight(ctx, sim.calm, calmRing(1), 1, sim.calmGate, sim.bgRgb, size / 280);

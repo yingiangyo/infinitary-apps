@@ -183,9 +183,6 @@ enum CharacterPainter {
                 guard visible >= 0.02 else { continue }
                 let dot = 2.8 * unit * points.scale[i] * (1 + 0.35 * lit), at = points.at[i]
                 context.fill(circle(at.x, at.y, dot), with: .color(face.color(min(1, visible))))
-                if lit > 0.05 {
-                    context.stroke(circle(at.x, at.y, dot * 2), with: .color(face.color(min(1, 0.5 * lit * visible))), lineWidth: unit)
-                }
             }
         }
         calm?.draw(ring: 1, gate: p.calmGate, color: bg.color(1), c: c, size: s, in: &context)
