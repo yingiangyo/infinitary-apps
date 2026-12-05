@@ -107,7 +107,7 @@ export const GEM_WIRES: readonly Edge[] = (() => {
 
 const WHITE_HOT: Rgb = [255, 244, 224];
 /** The cub's face is this many times the glyph's size across, and its eyes are the app background (the dark theme's when none is given). */
-const CUB = { width: 1.15, bg: [5, 7, 13] as Rgb } as const;
+const CUB = { width: 1.5, bg: [5, 7, 13] as Rgb } as const;
 
 /**
  * What a cub shows of its slot: how big it is against the glyph's size, and how many bars cross its brow mark. One step
