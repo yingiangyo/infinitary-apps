@@ -67,8 +67,10 @@ export function cubicBezier(
 }
 
 /** The strong ease-out for a pose that is entered, and the strong ease-in-out for one that moves on screen. */
-export const easeOut = cubicBezier(0.23, 1, 0.32, 1);
-export const easeInOut = cubicBezier(0.77, 0, 0.175, 1);
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+const EASE_IN_OUT = [0.77, 0, 0.175, 1] as const;
+export const strongEaseOut = cubicBezier(...EASE_OUT);
+export const strongEaseInOut = cubicBezier(...EASE_IN_OUT);
 
 /**
  * The look rig (globals.css `.tiger`): the gaze, -1 to 1 on each axis, leans the whole tiger, slides it, and slides
@@ -134,6 +136,21 @@ export function tigerLean(lookX: number, lookY: number): Pick<TigerBody, "x" | "
   };
 }
 
+/**
+ * Where the meteor storm's sixteen points land on the face, as fractions of the face's width from its middle: a
+ * spiral from the middle out, so the first to land is the nose and the last are the cheeks. Rounded, so every
+ * computer (and the phone, which reads them from the generated data) has the same places.
+ */
+export const TIGER_LANDINGS: ReadonlyArray<readonly [number, number]> = Array.from(
+  { length: 16 },
+  (_, i) => {
+    const reach = Math.sqrt((i + 0.5) / 16);
+    const angle = i * 2.399963;
+    const round = (n: number) => Math.round(n * 1e6) / 1e6;
+    return [round(Math.cos(angle) * reach * 0.4), round(Math.sin(angle) * reach * 0.27)] as const;
+  },
+);
+
 const clamp01 = (t: number): number => Math.max(0, Math.min(1, t));
 
 type Frame = { at: number } & TigerBody;
@@ -174,9 +191,13 @@ const SHUFFLES: ReadonlySet<FidgetVariant> = new Set([
   "galaxy",
   "algol",
 ]);
-/** `t-breathe` and `t-scan`, in seconds. */
+/** `t-breathe` and `t-scan`, in seconds, and how far each moves the body. */
 const BREATHE_S = 4.2;
+const BREATHE = { sx: 0.018, sy: 0.015 } as const;
 const SCAN_S = 2.4;
+const SCAN_SWAY = 0.015;
+/** The roll's turn, from and over this share of the fidget. */
+const ROLL = { from: 0.08, over: 0.75 } as const;
 /** The tilts of ponder and confusion. */
 const PONDER_ROT = -4 * DEG;
 const CONFUSED_ROT = 9 * DEG;
@@ -215,7 +236,7 @@ function through(
 
 /** 0 to 1 and back: in over the first of the emote and out over the last, each ease-out. */
 const envelope = (et: number): number =>
-  easeOut(clamp01(et / ENTER_SHARE)) * easeOut(clamp01((1 - et) / EXIT_SHARE));
+  strongEaseOut(clamp01(et / ENTER_SHARE)) * strongEaseOut(clamp01((1 - et) / EXIT_SHARE));
 
 export type TigerMove = {
   state: FirstmateState;
@@ -235,26 +256,29 @@ export type TigerMove = {
 export function tigerMove({ state, variant, et, ms, seconds }: TigerMove): TigerBody {
   if (state === "idle") {
     const breath = 0.5 - 0.5 * Math.cos((2 * Math.PI * seconds) / BREATHE_S);
-    return { ...REST_BODY, sx: 1 + 0.018 * breath, sy: 1 - 0.015 * breath };
+    return { ...REST_BODY, sx: 1 + BREATHE.sx * breath, sy: 1 - BREATHE.sy * breath };
   }
   if (state === "working") {
-    return { ...REST_BODY, x: -0.015 * Math.cos((2 * Math.PI * seconds) / SCAN_S) };
+    return { ...REST_BODY, x: -SCAN_SWAY * Math.cos((2 * Math.PI * seconds) / SCAN_S) };
   }
-  if (state === "greet") return through(HOP, ms / HOP_MS.greet, easeOut);
+  if (state === "greet") return through(HOP, ms / HOP_MS.greet, strongEaseOut);
   if (state === "celebrate") {
-    const hop = through(HOP, (ms % HOP_MS.celebrate) / HOP_MS.celebrate, easeOut);
+    const hop = through(HOP, (ms % HOP_MS.celebrate) / HOP_MS.celebrate, strongEaseOut);
     const hopped = ms < 2 * HOP_MS.celebrate ? hop : REST_BODY;
-    return { ...hopped, rot: through(WIGGLE, ms / WIGGLE_MS, easeInOut).rot };
+    return { ...hopped, rot: through(WIGGLE, ms / WIGGLE_MS, strongEaseInOut).rot };
   }
   if (state === "ponder") return { ...REST_BODY, rot: PONDER_ROT * envelope(et) };
   if (state === "confused") return { ...REST_BODY, rot: CONFUSED_ROT * envelope(et) };
   if (state === "fidget") {
     if (variant === "roll") {
       // A turn all the way round, edge on at the half way.
-      return { ...REST_BODY, sx: Math.cos(2 * Math.PI * easeInOut(clamp01((et - 0.08) / 0.75))) };
+      return {
+        ...REST_BODY,
+        sx: Math.cos(2 * Math.PI * strongEaseInOut(clamp01((et - ROLL.from) / ROLL.over))),
+      };
     }
     if (variant === null || !SHUFFLES.has(variant)) return REST_BODY;
-    const swing = through(SHUFFLE, (ms % SHUFFLE_MS) / SHUFFLE_MS, easeInOut);
+    const swing = through(SHUFFLE, (ms % SHUFFLE_MS) / SHUFFLE_MS, strongEaseInOut);
     const fade = envelope(et);
     return { ...REST_BODY, x: swing.x * fade, rot: swing.rot * fade };
   }
@@ -263,7 +287,7 @@ export function tigerMove({ state, variant, et, ms, seconds }: TigerMove): Tiger
 
 /** The tiger part of the way from one pose to another. */
 export function blendBody(from: TigerBody, to: TigerBody, progress: number): TigerBody {
-  const k = easeOut(clamp01(progress));
+  const k = strongEaseOut(clamp01(progress));
   const mix = (a: number, b: number) => a + (b - a) * k;
   return {
     x: mix(from.x, to.x),
@@ -273,3 +297,30 @@ export function blendBody(from: TigerBody, to: TigerBody, progress: number): Tig
     sy: mix(from.sy, to.sy),
   };
 }
+
+/** Every number the moves above are made of, which the phone reads (scripts/generate-phone-scene.ts) to move the same way. */
+export const TIGER_MOVES = {
+  hop: HOP,
+  hopMs: HOP_MS,
+  wiggle: WIGGLE,
+  wiggleMs: WIGGLE_MS,
+  shuffle: SHUFFLE,
+  shuffleMs: SHUFFLE_MS,
+  shuffles: [...SHUFFLES],
+  breatheS: BREATHE_S,
+  breathe: BREATHE,
+  scanS: SCAN_S,
+  scan: SCAN_SWAY,
+  ponderRad: PONDER_ROT,
+  confusedRad: CONFUSED_ROT,
+  enterShare: ENTER_SHARE,
+  exitShare: EXIT_SHARE,
+  listeningScale: LISTENING_SCALE,
+  retargetMs: RETARGET_MS,
+  roll: ROLL,
+  easeOut: EASE_OUT,
+  easeInOut: EASE_IN_OUT,
+  look: TIGER_LOOK,
+  eye: TIGER_EYE,
+  landings: TIGER_LANDINGS,
+} as const;

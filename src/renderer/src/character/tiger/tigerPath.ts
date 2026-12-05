@@ -1,0 +1,170 @@
+import { TIGER } from "./tiger";
+import { REST_BODY, type TigerBody, type TigerEyeShape, tigerEyes } from "./tigerPose";
+import type { TigerSegment } from "./tigerShape";
+
+// Paints the tiger and a cub. The outlines are made once, as Path2D where the canvas has it, and every frame only
+// sets a transform and fills them, so a frame does no path building and the motion costs only matrix work.
+
+type Shape = { path: Path2D | null; segments: readonly TigerSegment[] };
+
+const shapeOf = (segments: readonly TigerSegment[]): Shape => {
+  if (typeof Path2D === "undefined") return { path: null, segments };
+  const path = new Path2D();
+  for (const segment of segments) {
+    if (segment[0] === "M") path.moveTo(segment[1], segment[2]);
+    else if (segment[0] === "L") path.lineTo(segment[1], segment[2]);
+    else if (segment[0] === "C")
+      path.bezierCurveTo(segment[1], segment[2], segment[3], segment[4], segment[5], segment[6]);
+    else path.closePath();
+  }
+  return { path, segments };
+};
+
+let shapes: { face: Shape; right: Shape; left: Shape } | null = null;
+const tigerShapes = () => {
+  shapes ??= {
+    face: shapeOf(TIGER.face),
+    right: shapeOf(TIGER.right.segments),
+    left: shapeOf(TIGER.left.segments),
+  };
+  return shapes;
+};
+
+/** Fills a shape with the non-zero rule: the nose and the forehead's notches are holes in the face. */
+function fillShape(ctx: CanvasRenderingContext2D, shape: Shape): void {
+  if (shape.path) {
+    ctx.fill(shape.path, "nonzero");
+    return;
+  }
+  ctx.beginPath();
+  for (const segment of shape.segments) {
+    if (segment[0] === "M") ctx.moveTo(segment[1], segment[2]);
+    else if (segment[0] === "L") ctx.lineTo(segment[1], segment[2]);
+    else if (segment[0] === "C")
+      ctx.bezierCurveTo(segment[1], segment[2], segment[3], segment[4], segment[5], segment[6]);
+    else ctx.closePath();
+  }
+  ctx.fill("nonzero");
+}
+
+/** How many canvas pixels one unit of the svg is, for a face `width` pixels across. */
+export const unitFor = (width: number): number => width / TIGER.bounds.width;
+
+/** The tiger's whole square, in pixels, for a face `width` pixels across: a body move's fractions are of this. */
+export const squareFor = (width: number): number => TIGER.box.size * unitFor(width);
+
+export type TigerLook = {
+  /** Where the face's middle stands on the canvas. */
+  cx: number;
+  cy: number;
+  /** The face's width in pixels. */
+  width: number;
+  body?: TigerBody;
+  eyes: { right: TigerEyeShape; left: TigerEyeShape };
+  /** The face's fill, and the eyes' (the app background, so they read as cut out). */
+  face: string;
+  cut: string;
+};
+
+const faceMiddle = () => ({
+  x: TIGER.bounds.x + TIGER.bounds.width / 2,
+  y: TIGER.bounds.y + TIGER.bounds.height,
+});
+
+/** Where a point of the canvas goes when the body moves, about the middle of the face's base. */
+export function movePoint(
+  cx: number,
+  cy: number,
+  width: number,
+  body: TigerBody,
+  x: number,
+  y: number,
+): [number, number] {
+  const square = squareFor(width);
+  const baseY = cy + (TIGER.bounds.height * unitFor(width)) / 2;
+  const dx = (x - cx) * body.sx;
+  const dy = (y - baseY) * body.sy;
+  const cos = Math.cos(body.rot);
+  const sin = Math.sin(body.rot);
+  return [
+    cx + body.x * square + dx * cos - dy * sin,
+    baseY + body.y * square + dx * sin + dy * cos,
+  ];
+}
+
+/** Paints the tiger: the face in one color, the eyes cut out of it in another. */
+export function drawTiger(ctx: CanvasRenderingContext2D, look: TigerLook): void {
+  const body = look.body ?? REST_BODY;
+  const unit = unitFor(look.width);
+  const square = squareFor(look.width);
+  const { face, right, left } = tigerShapes();
+  const base = faceMiddle();
+  ctx.save();
+  ctx.translate(
+    look.cx + body.x * square,
+    look.cy + (TIGER.bounds.height * unit) / 2 + body.y * square,
+  );
+  ctx.rotate(body.rot);
+  ctx.scale(body.sx * unit, body.sy * unit);
+  ctx.translate(-base.x, -base.y);
+  ctx.fillStyle = look.face;
+  fillShape(ctx, face);
+  // The eyes are holes in the face, so they are the background at full strength however faded the face is.
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = look.cut;
+  for (const [shape, eye, at] of [
+    [right, look.eyes.right, TIGER.right.center],
+    [left, look.eyes.left, TIGER.left.center],
+  ] as const) {
+    ctx.save();
+    ctx.translate(at.x + eye.dx * TIGER.box.size, at.y + eye.dy * TIGER.box.size);
+    ctx.scale(eye.sx, eye.sy);
+    ctx.translate(-at.x, -at.y);
+    fillShape(ctx, shape);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** Where each eye's middle falls on the canvas for a look, for what is drawn on the eyes. */
+export function eyeSpots(look: TigerLook): Array<{ side: number; x: number; y: number }> {
+  const body = look.body ?? REST_BODY;
+  const unit = unitFor(look.width);
+  const middle = {
+    x: TIGER.bounds.x + TIGER.bounds.width / 2,
+    y: TIGER.bounds.y + TIGER.bounds.height / 2,
+  };
+  return (
+    [
+      [1, TIGER.right.center, look.eyes.right],
+      [-1, TIGER.left.center, look.eyes.left],
+    ] as const
+  ).map(([side, at, eye]) => {
+    const x = look.cx + (at.x + eye.dx * TIGER.box.size - middle.x) * unit;
+    const y = look.cy + (at.y + eye.dy * TIGER.box.size - middle.y) * unit;
+    const [px, py] = movePoint(look.cx, look.cy, look.width, body, x, y);
+    return { side, x: px, y: py };
+  });
+}
+
+/** A cub: the tiger's face, small and still, its eyes narrowed as far as it is working (0 to 1). */
+export function drawCub(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  working: number,
+  face: string,
+  cut: string,
+): void {
+  const eyes = tigerEyes({
+    lid: 0.32 * working,
+    happy: 0,
+    wink: 0,
+    wide: 1,
+    askew: 0,
+    lookX: 0,
+    lookY: 0,
+  });
+  drawTiger(ctx, { cx: x, cy: y, width, eyes, face, cut });
+}

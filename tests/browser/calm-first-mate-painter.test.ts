@@ -10,9 +10,10 @@ import type { MachineSnapshot } from "../../src/renderer/src/character/machine";
 /**
  * The first mate's calm listening (INF-8768's approved plan: "nothing turns,
  * tilts or changes size while listening", "a single keystroke or spoken word
- * changes nothing", the rings resting as on the app icon; the captain then
- * made it how the first mate always listens), drawn by the real painter on a
- * real canvas at a fixed frame clock and a fixed random source.
+ * changes nothing"; the captain then made it how the first mate always
+ * listens), drawn by the real painter on a real canvas at a fixed frame clock
+ * and a fixed random source. The tiger leans in and looks down once, and then
+ * holds that.
  */
 
 const SIZE = 300;
@@ -44,15 +45,12 @@ function seeded(seed: number): () => number {
 
 type Typing = { keysAt: readonly number[]; voice: (frame: number) => number };
 
-/** Every vertex the painter's paths went through on the last frame, in order. */
-type Drawn = { pixels: Uint8ClampedArray; points: number[][]; turn: [number, number] };
-
 /**
  * Draws `frames` listening frames from a fresh character, with keystrokes at
  * the frames `keysAt` names and the voice level `voice` gives, and returns the
- * last frame's pixels and path points, and the frame's turn behind the rings.
+ * last frame's pixels.
  */
-function drawListening(frames: number, typing: Typing): Drawn {
+function drawListening(frames: number, typing: Typing): Uint8ClampedArray {
   vi.spyOn(Math, "random").mockImplementation(seeded(8768));
   const canvas = document.createElement("canvas");
   canvas.style.setProperty("--accent", "#7fdcff");
@@ -65,29 +63,17 @@ function drawListening(frames: number, typing: Typing): Drawn {
   sim.lastReal = 0;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("No 2D canvas");
-  const points: number[][] = [];
-  const moveTo = ctx.moveTo.bind(ctx);
-  const lineTo = ctx.lineTo.bind(ctx);
-  ctx.moveTo = (x, y) => {
-    points.push([x, y]);
-    moveTo(x, y);
-  };
-  ctx.lineTo = (x, y) => {
-    points.push([x, y]);
-    lineTo(x, y);
-  };
   let kick = 0;
   const pointer = resolvePointerSetup(false);
   for (let frame = 1; frame <= frames; frame++) {
     if (typing.keysAt.includes(frame)) kick++;
-    points.length = 0;
     const t = frame * FRAME_MS;
     drawFrame(sim, canvas, t, t, listening, typing.voice(frame), kick, pointer);
   }
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
   canvas.remove();
   vi.restoreAllMocks();
-  return { pixels, points: points.map(([x = 0, y = 0]) => [x, y]), turn: [sim.a, sim.b] };
+  return pixels;
 }
 
 const QUIET: Typing = { keysAt: [], voice: () => 0 };
@@ -99,6 +85,25 @@ const TYPED: Typing = {
 
 const differs = (a: Uint8ClampedArray, b: Uint8ClampedArray) => a.some((v, i) => v !== b[i]);
 
+/** The box the painted pixels cover, in canvas pixels. */
+function inked(pixels: Uint8ClampedArray, width: number) {
+  let left = width;
+  let right = 0;
+  let top = width;
+  let bottom = 0;
+  for (let i = 3; i < pixels.length; i += 4) {
+    if ((pixels[i] ?? 0) < 32) continue;
+    const at = (i - 3) / 4;
+    const x = at % width;
+    const y = Math.floor(at / width);
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
+  return { left, right, top, bottom };
+}
+
 afterEach(() => {
   vi.restoreAllMocks();
 });
@@ -106,31 +111,21 @@ afterEach(() => {
 test("a keystroke or a spoken word changes nothing the first mate draws while listening", () => {
   const quiet = drawListening(360, QUIET);
   const typed = drawListening(360, TYPED);
-  expect(differs(quiet.pixels, typed.pixels)).toBe(false);
-  // A second later the slow breath has moved the rings' light, so the comparison sees a change.
-  expect(differs(quiet.pixels, drawListening(420, QUIET).pixels)).toBe(true);
+  expect(differs(quiet, typed)).toBe(false);
 });
 
-test("the rings hold the app icon's pose through listening", () => {
-  // Two seconds in and eight seconds in, whatever was typed between.
+test("the tiger holds still through listening, whatever was typed between", () => {
+  // Two seconds in and eight seconds in: nothing breathes, tilts or changes size.
   const early = drawListening(120, TYPED);
   const late = drawListening(480, TYPED);
-  expect(early.points.length).toBeGreaterThan(0);
-  expect(late.points).toHaveLength(early.points.length);
-  late.points.forEach(([x = 0, y = 0], i) => {
-    const [ex = 0, ey = 0] = early.points[i] ?? [];
-    expect(Math.abs(x - ex) + Math.abs(y - ey)).toBeLessThan(0.01);
-  });
-  // The outer ring stands point up: one vertex straight above the middle,
-  // at the outer ring's radius (0.4 of the size).
-  const top = late.points.find(
-    ([x = 0, y = 0]) =>
-      Math.abs(x - SIZE / 2) < 0.01 && Math.abs(y - (SIZE / 2 - 0.4 * SIZE)) < 0.01,
-  );
-  expect(top).toBeDefined();
-  // The frame behind the flat rings holds its turn too: in six seconds it
-  // moves less than a ten-thousandth of a turn, where on the earlier listening
-  // it turned 0.015 and 0.01 radians a second.
-  expect(Math.abs(late.turn[0] - early.turn[0])).toBeLessThan(1e-4);
-  expect(Math.abs(late.turn[1] - early.turn[1])).toBeLessThan(1e-4);
+  expect(differs(early, late)).toBe(false);
+});
+
+test("the tiger stands in the middle of its canvas, face wider than tall", () => {
+  const box = inked(drawListening(120, QUIET), SIZE * (window.devicePixelRatio || 1));
+  const dpr = window.devicePixelRatio || 1;
+  const middle = (box.left + box.right) / 2 / dpr;
+  expect(Math.abs(middle - SIZE / 2)).toBeLessThan(3);
+  expect((box.right - box.left) / dpr).toBeGreaterThan(SIZE * 0.5);
+  expect(box.right - box.left).toBeGreaterThan(box.bottom - box.top);
 });

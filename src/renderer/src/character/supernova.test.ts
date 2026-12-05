@@ -1,47 +1,27 @@
 // The first mate's part in the supernova fidget (the approved preview's spec:
 // "every vertex and crewmate ends where it started" and the blast's front
-// stays inside the crew's canvas it is painted on).
+// stays inside the crew's canvas it is painted on). The tiger is the piece that
+// ends where it started.
 import { describe, expect, it } from "vitest";
 import { CREW_FIT } from "./crew/CrewOrbit";
-import { placeSupernovaVertices, SN_SPARKS, type SnPt, SUPERNOVA, snFront } from "./supernova";
+import { SN_POINT, SN_SCHEDULE, SN_SPARKS, SUPERNOVA, snFront, snScale } from "./supernova";
 
-const SIZE = 280;
-const C = SIZE / 2;
-const R = SIZE * 0.27;
-const RANK = Array.from({ length: 16 }, (_, i) => i);
-
-function home(): SnPt[] {
-  return Array.from({ length: 16 }, (_, i) => {
-    const a = (i / 16) * Math.PI * 2;
-    return [C + Math.cos(a) * R * 0.8, C + Math.sin(a) * R * 0.8, 1, 0];
-  });
-}
-
-function placed(et: number): SnPt[] {
-  const pts = home();
-  const dots = { scale: new Float64Array(16).fill(1), white: new Float64Array(16) };
-  placeSupernovaVertices(et, RANK, pts, C, R, et * 6, new Float64Array(16), dots);
-  return pts;
-}
-
-describe("the supernova's vertices", () => {
-  it("sit on their own places at the start and the end", () => {
-    for (const et of [0, 1]) {
-      const at = placed(et);
-      home().forEach((p, i) => {
-        expect(at[i]?.[0], `vertex ${i} at ${et}`).toBeCloseTo(p[0], 9);
-        expect(at[i]?.[1], `vertex ${i} at ${et}`).toBeCloseTo(p[1], 9);
-      });
-    }
+describe("the tiger through the supernova", () => {
+  it("stands at its own size at the start and the end", () => {
+    expect(snScale(0)).toBe(1);
+    expect(snScale(1)).toBe(1);
   });
 
-  it("fly out of the frame in the middle of the blast", () => {
-    const at = placed(0.5);
-    const out = home().map(
-      (p, i) =>
-        Math.hypot((at[i]?.[0] ?? C) - C, (at[i]?.[1] ?? C) - C) / Math.hypot(p[0] - C, p[1] - C),
+  it("falls in to a point, stays one through the blast and grows back as its pieces come home", () => {
+    expect(snScale(SN_SCHEDULE.bounceAt - 0.001)).toBeCloseTo(SN_POINT, 2);
+    expect(snScale(SN_SCHEDULE.bounceAt + 0.05)).toBe(SN_POINT);
+    expect(snScale(SN_SCHEDULE.returnAt)).toBe(SN_POINT);
+    const back = [0.25, 0.5, 0.75].map((u) =>
+      snScale(SN_SCHEDULE.returnAt + u * SN_SCHEDULE.returnFor),
     );
-    expect(Math.min(...out)).toBeGreaterThan(1);
+    expect(back[0]).toBeGreaterThan(SN_POINT);
+    expect(back[1]).toBeGreaterThan(back[0] ?? 0);
+    expect(back[2]).toBeLessThan(1);
   });
 });
 

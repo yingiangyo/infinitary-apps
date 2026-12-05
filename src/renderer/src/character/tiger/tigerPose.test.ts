@@ -2,10 +2,10 @@ import { expect, test } from "vitest";
 import {
   blendBody,
   cubicBezier,
-  easeInOut,
-  easeOut,
   LISTENING_SCALE,
   REST_BODY,
+  strongEaseInOut,
+  strongEaseOut,
   TIGER_EYE,
   tigerEyes,
   tigerLean,
@@ -23,14 +23,14 @@ const move = (
 test("a bezier curve runs from 0 to 1, and a strong ease-out is most of the way there by half", () => {
   const linear = cubicBezier(0, 0, 1, 1);
   expect(linear(0.3)).toBeCloseTo(0.3, 4);
-  expect(easeOut(0)).toBe(0);
-  expect(easeOut(1)).toBe(1);
-  expect(easeOut(0.5)).toBeGreaterThan(0.9);
-  expect(easeInOut(0.5)).toBeGreaterThan(0.4);
-  expect(easeInOut(0.5)).toBeLessThan(0.8);
-  expect(easeInOut(0.2)).toBeLessThan(0.1);
+  expect(strongEaseOut(0)).toBe(0);
+  expect(strongEaseOut(1)).toBe(1);
+  expect(strongEaseOut(0.5)).toBeGreaterThan(0.9);
+  expect(strongEaseInOut(0.5)).toBeGreaterThan(0.4);
+  expect(strongEaseInOut(0.5)).toBeLessThan(0.8);
+  expect(strongEaseInOut(0.2)).toBeLessThan(0.1);
   for (let step = 1; step <= 20; step++) {
-    expect(easeOut(step / 20)).toBeGreaterThanOrEqual(easeOut((step - 1) / 20));
+    expect(strongEaseOut(step / 20)).toBeGreaterThanOrEqual(strongEaseOut((step - 1) / 20));
   }
 });
 

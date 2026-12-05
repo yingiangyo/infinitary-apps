@@ -9,11 +9,13 @@ import {
   meteorBody,
   meteorEyes,
   meteorLights,
-  placeStormVertices,
   SHOWER_METEORS,
   STORM_DIR,
   stormFlights,
+  stormGlints,
+  stormPresence,
 } from "./meteors";
+import { TIGER_LANDINGS } from "./tiger/tigerPose";
 
 const SIZE = 280;
 const C = SIZE / 2;
@@ -21,44 +23,32 @@ const R = SIZE * 0.27;
 const RANK = Array.from({ length: 16 }, (_, i) => i);
 const VARIANTS: MeteorVariant[] = ["shower", "storm", "fireball"];
 
-function frame(): number[][] {
-  return Array.from({ length: 16 }, (_, i) => {
-    const a = (i / 16) * Math.PI * 2;
-    return [C + Math.cos(a) * R * 0.8, C + Math.sin(a) * R * 0.8];
-  });
-}
-
-function storm(et: number) {
-  const pts = frame();
-  const progress = new Float64Array(16);
-  const dots = {
-    scale: new Float64Array(16).fill(1),
-    fade: new Float64Array(16).fill(1),
-    white: new Float64Array(16),
-  };
+/** Where the storm's points land on a tiger whose face is the first mate's width, px from the center. */
+function landings(): Float64Array {
   const home = new Float64Array(32);
-  placeStormVertices(et, RANK, pts, C, progress, dots, home);
-  return { pts, progress, dots, home };
+  TIGER_LANDINGS.forEach(([fx, fy], i) => {
+    home[2 * i] = fx * SIZE * 0.62;
+    home[2 * i + 1] = fy * SIZE * 0.62;
+  });
+  return home;
 }
 
-describe("the storm's frame", () => {
+describe("the storm's tiger", () => {
   it("fades where it stands from 4% to 16% of the storm, with no point flying off", () => {
-    expect([...storm(0.04).progress]).toEqual(new Array(16).fill(0));
-    expect([...storm(0.16).progress]).toEqual(new Array(16).fill(1));
-    expect([...storm(0.16).dots.fade]).toEqual(new Array(16).fill(0));
+    expect(stormPresence(0.04, RANK)).toBe(1);
+    expect(stormPresence(0.16, RANK)).toBe(0);
     for (let et = 0; et <= METEOR_SCHEDULE.landAt; et += 0.005) {
-      const { home } = storm(et);
-      expect(stormFlights(et, RANK, home), `at ${et}`).toEqual([]);
+      expect(stormFlights(et, RANK, landings()), `at ${et}`).toEqual([]);
     }
   });
 
-  it("rains each point home onto its own place", () => {
-    const { home } = storm(0.7);
+  it("rains each point home onto its own place on the face", () => {
+    const home = landings();
     const flying = stormFlights(0.7, RANK, home);
     expect(flying.length).toBeGreaterThan(0);
     for (const f of flying) {
-      // Each falls along the storm's heading toward where the first mate drew it,
-      // to the millionth the tables are kept to (meteors.ts, onGrid).
+      // Each falls along the storm's heading toward where it lands, to the millionth the tables are kept to
+      // (meteors.ts, onGrid).
       const dx = (home[2 * f.i] ?? 0) - f.x;
       const dy = (home[2 * f.i + 1] ?? 0) - f.y;
       const d = Math.hypot(dx, dy);
@@ -70,15 +60,17 @@ describe("the storm's frame", () => {
   });
 
   it("is whole again by 90% of the storm, its last glint gone by 92%", () => {
-    for (const et of [0.9, 0.95, 1]) {
-      const { progress } = storm(et);
-      expect([...progress], `at ${et}`).toEqual(new Array(16).fill(0));
-    }
-    for (const et of [0.92, 0.96, 1]) {
-      const { dots } = storm(et);
-      expect([...dots.fade], `at ${et}`).toEqual(new Array(16).fill(1));
-      expect([...dots.white], `at ${et}`).toEqual(new Array(16).fill(0));
-      expect([...dots.scale], `at ${et}`).toEqual(new Array(16).fill(1));
+    for (const et of [0.9, 0.95, 1]) expect(stormPresence(et, RANK), `at ${et}`).toBe(1);
+    for (const et of [0.92, 0.96, 1])
+      expect(stormGlints(et, RANK, landings(), C), `at ${et}`).toEqual([]);
+    expect(stormGlints(0.7, RANK, landings(), C).length).toBeGreaterThan(0);
+  });
+
+  it("lands its sixteen points on the face, not outside it", () => {
+    const half = (SIZE * 0.62) / 2;
+    for (const [fx, fy] of TIGER_LANDINGS) {
+      expect(Math.abs(fx * SIZE * 0.62)).toBeLessThan(half);
+      expect(Math.abs(fy * SIZE * 0.62)).toBeLessThan(half * 0.676);
     }
   });
 });

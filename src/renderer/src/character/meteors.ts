@@ -66,10 +66,10 @@ export const METEOR_SCHEDULE = {
   stormDeg: 118,
   stormFrom: 0.09,
   stormFor: 0.72,
-  /** The frame fades out whole, wires and points together; the eyes stay. */
+  /** The tiger fades out where it stands, to a ghost; its eyes stay as holes in it. */
   fadeAt: 0.04,
   fadeFor: 0.12,
-  /** The points come home down the stream, inner cell first. */
+  /** The points come home down the stream, from the middle of the face out. */
   landAt: 0.58,
   landSpread: 0.22,
   landFor: 0.06,
@@ -585,47 +585,35 @@ export function stormLanded(
 }
 
 /**
- * The storm's 16 points. `pts` arrive at their projected positions, written
- * to `home` (x, y pairs from the center `c`) for the crew canvas, which
- * draws each point while it falls home (`drawMeteorSky`). The frame fades
- * where it stands; `progress[i]` is how far point i has left it (the caller
- * fades a wire by the larger of its two ends, so it knits again only once
- * both are home), and `dots` hides a point while it is away and lights it as
- * it lands.
+ * How much of the tiger shows through the storm, 0..1: it fades where it stands (4% to 16% of the storm), is a
+ * ghost while the points rain, and knits again as each lands, whole by 90%.
  */
-export function placeStormVertices(
+export function stormPresence(et: number, rank: readonly number[]): number {
+  let shown = 0;
+  for (let i = 0; i < 16; i++) {
+    const { tl, dn } = stormLanding(rank[i] ?? 0, et);
+    if (dn <= 0) shown += 1 - easeInOut(clamp01((et - S.fadeAt) / S.fadeFor));
+    else if (dn >= 1) shown += clamp01((et - tl - S.landFor) / 0.04);
+  }
+  return shown / 16;
+}
+
+/**
+ * The storm's landing glints: each of the 16 points glints for a moment after it lands, where it lands
+ * (`home`: x, y pairs, px from the center `c`, which the crew canvas also reads to rain them home).
+ */
+export function stormGlints(
   et: number,
   rank: readonly number[],
-  pts: readonly (readonly number[])[],
+  home: ArrayLike<number>,
   c: number,
-  progress: Float64Array,
-  dots: { scale: Float64Array; fade: Float64Array; white: Float64Array },
-  home: Float64Array,
 ): StormGlint[] {
   const glints: StormGlint[] = [];
   for (let i = 0; i < 16; i++) {
-    const p = pts[i] as readonly number[];
-    const x = (p[0] as number) - c;
-    const y = (p[1] as number) - c;
-    home[2 * i] = x;
-    home[2 * i + 1] = y;
     const { tl, dn } = stormLanding(rank[i] ?? 0, et);
-    if (dn <= 0) {
-      const gone = easeInOut(clamp01((et - S.fadeAt) / S.fadeFor));
-      progress[i] = gone;
-      dots.fade[i] = (dots.fade[i] as number) * (1 - gone);
-    } else if (dn < 1) {
-      progress[i] = 1;
-      dots.fade[i] = 0;
-    } else {
-      const q = (et - tl - S.landFor) / 0.05;
-      const glow = 1 - clamp01(q);
-      progress[i] = 1 - clamp01(q / 0.8);
-      dots.scale[i] = (dots.scale[i] as number) * (1 + 0.5 * glow);
-      dots.white[i] = Math.max(dots.white[i] as number, glow);
-      dots.fade[i] = (dots.fade[i] as number) * Math.max(glow, 1 - (progress[i] as number));
-      if (q < 1) glints.push({ x: p[0] as number, y: p[1] as number, q });
-    }
+    if (dn < 1) continue;
+    const q = (et - tl - S.landFor) / 0.05;
+    if (q < 1) glints.push({ x: c + (home[2 * i] ?? 0), y: c + (home[2 * i + 1] ?? 0), q });
   }
   return glints;
 }
@@ -711,7 +699,7 @@ export function meteorGlint(
   }
 }
 
-/** The storm's landing glints on the first mate's own canvas, over its wires. */
+/** The storm's landing glints on the first mate's own canvas, over the tiger. */
 export function drawMeteorStormGlints(
   ctx: CanvasRenderingContext2D,
   glints: readonly StormGlint[],

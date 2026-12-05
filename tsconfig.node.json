@@ -87,6 +87,12 @@
     "src/renderer/src/character/targets.ts",
     "src/renderer/src/character/flicker.ts",
     "src/renderer/src/character/crew/crewmate.ts",
+    // The cub the crew are drawn as is the first mate's tiger; the phone's scene data reads it from the one svg.
+    "src/renderer/src/character/tiger/tiger.ts",
+    "src/renderer/src/character/tiger/tigerPath.ts",
+    "src/renderer/src/character/tiger/tigerPose.ts",
+    "src/renderer/src/character/tiger/tigerShape.ts",
+    "src/renderer/src/character/tiger/svgRaw.d.ts",
     "src/renderer/src/character/crew/constellation.ts",
     "src/renderer/src/character/crew/orbit.ts",
     "src/renderer/src/character/crew/orbitPaths.ts",
@@ -105,23 +111,15 @@
     "src/renderer/src/plugins/railRoom.ts",
     // The first turn's label rule is pure too; its e2e reads the label's words here.
     "src/renderer/src/app/firstTurn.ts",
-    // The sky fidgets' geometry and the fidget pool are pure too; the sky
-    // fidget e2e reads its star positions, ring points, arm points and the
-    // pool's draw order from them.
-    "src/renderer/src/character/algol.ts",
-    "src/renderer/src/character/constellations.ts",
+    // The fidget pool and the reply emotes are pure; the fidget e2e reads the pool's draw order from them.
     "src/renderer/src/character/face.ts",
-    "src/renderer/src/character/galaxy.ts",
     "src/renderer/src/character/machine.ts",
     "src/renderer/src/character/replies.ts",
-    "src/renderer/src/character/saturn.ts",
-    "src/renderer/src/character/sky.ts",
     // The black hole's rush is pure too; its e2e reads the crew's top speed
     // from it, and the rush reads the black hole's schedule.
     "src/renderer/src/character/crew/rush.ts",
     "src/renderer/src/character/blackhole.ts",
     "src/renderer/src/character/cinch.ts",
-    "src/renderer/src/character/calm.ts",
     "src/renderer/src/character/warp.ts",
     "src/renderer/src/character/crew/warp.ts",
     "src/renderer/src/character/supernova.ts",

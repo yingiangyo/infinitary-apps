@@ -12,8 +12,8 @@ import { band, clamp01, easeInOut, noise1, pulse, TAU } from "./face";
 // (Approve and build): six seconds, full flash, 80 sparks, the pulsar on,
 // a 40 px kick on the crew, and the blast reaching through the crew.
 //
-// The first mate's own part - the collapse, the 16 vertices flung out and
-// falling home, the eyes, the remnant's light - is drawn by
+// The first mate's own part - the tiger falling in to a point and growing
+// back as its pieces come home, the eyes, the remnant's light - is drawn by
 // firstmatePainter.ts from the helpers here. The blast itself (the flash,
 // the rays, the afterglow, the pulsar's beams, the shards and the sparks) is
 // painted on the crew's far canvas (./crew/CrewOrbit.tsx), so it reaches
@@ -181,111 +181,35 @@ export const SN_SHARDS: readonly SnShard[] = Array.from({ length: SUPERNOVA.shar
   alpha: 0.5 + 0.4 * hash(j, 45),
 }));
 
-/** Each vertex's flight: how far out it flies in character radii, and its small head start. */
-export const SN_FLING: readonly { far: number; delay: number }[] = Array.from(
-  { length: 16 },
-  (_, i) => ({ far: 0.9 + 0.6 * hash(i, 11), delay: 0.006 * hash(i, 1) }),
-);
-
-/** The direction a vertex flies, from its winding rank (inner cell first). */
-export const snFlingAngle = (i: number, rank: number): number =>
-  (rank / 16) * TAU + 0.5 + 0.3 * Math.sin(i * 2.4);
-
-/** Projected vertex: screen x, screen y, depth scale, 4D w. */
-export type SnPt = [number, number, number, number];
-
-/** A flying vertex's tail of light: where it is, its direction, and its strength. */
-export type SnTrail = { x: number; y: number; a: number; k: number };
-
-/** What the placer leaves for the painter's dots: a size and a white-hot core per vertex. */
-export type SnDots = { scale: Float64Array; white: Float64Array };
-
 /** The body's size through the collapse: a small swell, then a fall to under a tenth. */
-export function snBody(et: number): number {
+function snBody(et: number): number {
   if (et >= S.bounceAt) return 1;
   return 1 + 0.08 * pulse(et, 0.03, 0.12) - 0.92 * snCollapse(et);
 }
 
+/** How small the tiger is through the blast. */
+export const SN_POINT = 0.08;
+
 /**
- * Move the 16 vertices for the supernova. `pts` arrive at their normal
- * projected positions. Through the collapse they fall in toward the center,
- * trembling; after the bounce each is a piece of ejecta, out along its own
- * ray and slowing, then back home, inner cell first, with a small swing
- * round the center. `progress[i]` says how far vertex i has left the frame
- * (the caller fades its wires by it); `dots` sizes and lights the dots.
- * Returns the tails of light the flying vertices drag.
+ * The tiger's size through the fidget: it falls in with the collapse, is a
+ * point while the blast runs, and grows back as its pieces come home.
  */
-export function placeSupernovaVertices(
-  et: number,
-  rank: readonly number[],
-  pts: SnPt[],
-  c: number,
-  R: number,
-  tSec: number,
-  progress: Float64Array,
-  dots: SnDots,
-): SnTrail[] {
-  const trails: SnTrail[] = [];
-  if (et < S.bounceAt) {
-    const ck = snCollapse(et);
-    const body = snBody(et);
-    for (let i = 0; i < 16; i++) {
-      const p = pts[i] as SnPt;
-      p[0] = c + (p[0] - c) * body;
-      p[1] = c + (p[1] - c) * body;
-      if (ck > 0.01) {
-        p[0] += noise1(tSec * 19 + i * 3.1) * ck * R * 0.025;
-        p[1] += noise1(tSec * 17 + i * 5.7) * ck * R * 0.025;
-      }
-      dots.scale[i] = (dots.scale[i] as number) * (0.55 + 0.45 * body);
-      dots.white[i] = Math.max(dots.white[i] as number, 0.7 * ck);
-    }
-    return trails;
-  }
-  const gone = clamp01((et - S.bounceAt) / 0.02);
-  for (let i = 0; i < 16; i++) {
-    const fling = SN_FLING[i] as { far: number; delay: number };
-    const r = rank[i] ?? 0;
-    const o = easeOut3(clamp01((et - S.bounceAt - fling.delay) / S.outFor));
-    const b = easeInOut(clamp01((et - S.returnAt - (r / 15) * 0.05) / (S.returnFor - 0.05)));
-    const p = pts[i] as SnPt;
-    const a = snFlingAngle(i, r);
-    const far = R * (fling.far + 0.08 * clamp01((et - S.bounceAt) / 0.5));
-    const ex = c + Math.cos(a) * far * o;
-    const ey = c + Math.sin(a) * far * o;
-    // The fall home swings round the center a little, as the black hole's unwind does.
-    const sw = (1 - b) * b * 0.6;
-    const dx = ex - c;
-    const dy = ey - c;
-    const fx = c + dx * Math.cos(sw) - dy * Math.sin(sw);
-    const fy = c + dx * Math.sin(sw) + dy * Math.cos(sw);
-    p[0] = fx + (p[0] - fx) * b;
-    p[1] = fy + (p[1] - fy) * b;
-    progress[i] = gone * Math.sqrt(1 - b);
-    const blown = gone * (1 - b) * (0.4 + 0.6 * (1 - o));
-    dots.scale[i] = (dots.scale[i] as number) * (1 + 0.7 * blown);
-    dots.white[i] = Math.max(dots.white[i] as number, blown);
-    if (o < 0.98 && b <= 0) trails.push({ x: p[0], y: p[1], a, k: (1 - o) ** 1.2 });
-  }
-  return trails;
+export function snScale(et: number): number {
+  if (et < S.bounceAt) return Math.max(SN_POINT, snBody(et));
+  return SN_POINT + (1 - SN_POINT) * easeInOut(clamp01((et - S.returnAt) / S.returnFor));
 }
 
 /**
- * How the frame looks through the collapse: `squeeze` runs its wires white
- * as it falls in, `spin` is the extra turn rate of its fall (rad/s), and
- * `glow` multiplies the ambient light - rising with the collapse, nearly
- * out for the dark beat, jumping at the flash and decaying.
+ * How the light looks through the collapse: `glow` multiplies the ambient
+ * light - rising with the collapse, nearly out for the dark beat, jumping at
+ * the flash and decaying.
  */
-export function supernovaBody(et: number): { squeeze: number; spin: number; glow: number } {
+export function supernovaBody(et: number): { glow: number } {
   const ck = snCollapse(et);
   const after = et >= S.bounceAt;
   const hush = after ? 0 : clamp01((et - S.holdAt + 0.012) / 0.014);
   const curve = 0.9 * ck * (after ? 0 : 1) + (after ? 3 * Math.exp(-(et - S.bounceAt) * 10) : 0);
-  return {
-    squeeze: after ? 0 : ck,
-    spin: after ? 0 : 2.4 * ck,
-    glow: (1 + curve * SUPERNOVA.flash) * (1 - 0.9 * hush),
-  };
+  return { glow: (1 + curve * SUPERNOVA.flash) * (1 - 0.9 * hush) };
 }
 
 /**
@@ -361,30 +285,6 @@ export function drawSupernovaRemnant(
   ctx.beginPath();
   ctx.arc(c, c, R * 0.75, 0, TAU);
   ctx.fill();
-}
-
-/** Each flying vertex's tail of light, back toward the center, under the wires. */
-export function drawSupernovaTrails(
-  ctx: CanvasRenderingContext2D,
-  trails: readonly SnTrail[],
-  R: number,
-  col: SnColors,
-): void {
-  ctx.lineCap = "round";
-  ctx.lineWidth = 1.6;
-  for (const t of trails) {
-    const len = R * 0.9 * t.k;
-    const ex = t.x - Math.cos(t.a) * len;
-    const ey = t.y - Math.sin(t.a) * len;
-    const g = ctx.createLinearGradient(t.x, t.y, ex, ey);
-    g.addColorStop(0, rgba(snBlaze(col, 0.5), 0.7 * t.k * col.boost));
-    g.addColorStop(1, rgba(col.wire, 0));
-    ctx.strokeStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(t.x, t.y);
-    ctx.lineTo(ex, ey);
-    ctx.stroke();
-  }
 }
 
 /** One supernova on the crew's canvas this frame (./crew/supernova.ts). */
