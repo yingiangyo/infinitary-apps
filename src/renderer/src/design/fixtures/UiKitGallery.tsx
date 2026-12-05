@@ -2,6 +2,7 @@ import {
   Badge,
   BucketBadge,
   Button,
+  Chip,
   Disclosure,
   Empty,
   FeedLine,
@@ -203,6 +204,11 @@ export function UiKitGallery() {
         <Badge tone="accent" dot>
           On pace
         </Badge>
+      </Item>
+      <Item name="Chip">
+        <Chip tone="outline" mono>
+          GPT-6 Sol
+        </Chip>
       </Item>
       <Item name="SlotBadge">
         <SlotBadge slot="high" />
