@@ -264,9 +264,10 @@ button[data-last-turn-bubble] {
   cursor: pointer;
 }
 
-/* The first mate's mark: the app's hexagon in --accent. While the Firstmate
-   works it turns ember (--hot, the app's working color) over --dur-fast and
-   spins (LastTurn's MateMark); it fades back to cyan over --dur-med. */
+/* The first mate's mark: the tiger inside the app's hexagon, in --accent.
+   While the Firstmate works it turns ember (--hot, the app's working color)
+   over --dur-fast and the hexagon spins round the tiger (LastTurn's
+   MateMark); it fades back to the accent over --dur-med. */
 [data-last-turn] .mark {
   flex: none;
   width: 14px;
@@ -280,10 +281,6 @@ button[data-last-turn-bubble] {
 }
 [data-last-turn] .mark .o {
   stroke: currentColor;
-}
-[data-last-turn] .mark .i {
-  stroke: currentColor;
-  opacity: 0.45;
 }
 [data-last-turn] .mark .d {
   fill: currentColor;
