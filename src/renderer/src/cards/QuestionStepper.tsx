@@ -70,7 +70,7 @@ export function QuestionStepper({
           style={{
             border: "none",
             background: "transparent",
-            borderRadius: "var(--radius-sm)",
+            borderRadius: "var(--radius-s)",
             padding: "2px 4px",
             cursor: "pointer",
             fontFamily: "var(--font-mono)",

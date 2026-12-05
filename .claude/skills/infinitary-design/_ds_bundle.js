@@ -136,12 +136,12 @@ function ResponseCard({
       boxSizing: "border-box",
       display: "flex",
       flexDirection: "column",
-      background: "var(--acrylic-bg)",
-      backdropFilter: "var(--acrylic-blur)",
-      WebkitBackdropFilter: "var(--acrylic-blur)",
-      border: "1px solid var(--acrylic-border)",
+      background: "var(--card-bg)",
+      backdropFilter: "var(--card-blur)",
+      WebkitBackdropFilter: "var(--card-blur)",
+      border: "1px solid var(--card-border)",
       borderRadius: "var(--radius-l)",
-      boxShadow: "var(--acrylic-shadow)",
+      boxShadow: "var(--card-shadow)",
       overflow: "hidden",
       ...style
     }
@@ -382,10 +382,10 @@ function CardStack({
       right: 14,
       top: -14,
       height: 14,
-      background: "var(--acrylic-bg)",
-      backdropFilter: "var(--acrylic-blur)",
-      WebkitBackdropFilter: "var(--acrylic-blur)",
-      border: "1px solid var(--acrylic-border)",
+      background: "var(--card-bg)",
+      backdropFilter: "var(--card-blur)",
+      WebkitBackdropFilter: "var(--card-blur)",
+      border: "1px solid var(--card-border)",
       borderBottom: "none",
       borderRadius: "var(--radius-l) var(--radius-l) 0 0",
       ...peekStyle,
@@ -398,10 +398,10 @@ function CardStack({
       right: 7,
       top: -7,
       height: 14,
-      background: "var(--acrylic-bg)",
-      backdropFilter: "var(--acrylic-blur)",
-      WebkitBackdropFilter: "var(--acrylic-blur)",
-      border: "1px solid var(--acrylic-border)",
+      background: "var(--card-bg)",
+      backdropFilter: "var(--card-blur)",
+      WebkitBackdropFilter: "var(--card-blur)",
+      border: "1px solid var(--card-border)",
       borderBottom: "none",
       borderRadius: "var(--radius-l) var(--radius-l) 0 0",
       ...peekStyle,
@@ -1125,15 +1125,15 @@ try { (() => {
 const slotMeta = {
   high: {
     label: "High",
-    color: "var(--bucket-high)"
+    color: "var(--slot-high)"
   },
   medium: {
     label: "Med",
-    color: "var(--bucket-medium)"
+    color: "var(--slot-medium)"
   },
   low: {
     label: "Low",
-    color: "var(--bucket-low)"
+    color: "var(--slot-low)"
   }
 };
 function SlotBadge({

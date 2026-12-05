@@ -227,7 +227,7 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   While Settings shows, the same one tint rises to at least 65%, and a stronger wash is kept (`components/core/SettingsTabs.prompt.md`, "On the see-through window").
 - **Borders & cards:** 1px hairlines `--line-1`.
   Cards, stack peeks and card/thread pairs are solid `--bg-2`, with no backdrop blur, `--line-1` borders and the unchanged highlight/drop shadow.
-  Legacy `--acrylic-*` names remain as material aliases.
+  Their material is the `--card-*` tokens (`--card-bg`, `--card-blur`, `--card-border`, `--card-shadow`).
   Frames stay transparent and the picture viewer is unchanged.
   On the see-through window, Settings' boxes fill with `--bg-1` or `--bg-2` at 55% and each section's rows join into one box parted by hairlines; opaque windows keep solid `--bg-1` boxes, one per row (`components/core/SettingsTabs.prompt.md`).
   No colored left-border accents.

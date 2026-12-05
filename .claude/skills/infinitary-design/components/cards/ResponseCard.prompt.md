@@ -325,8 +325,7 @@ A change of size is a cut: no width tween, no scaled text, no blur.
 </ResponseCard>
 ```
 
-The shared surface is opaque `--bg-2`, no backdrop blur, a `--line-1` border and the unchanged card shadow, in both themes.
-Legacy `--acrylic-*` tokens alias these values.
+The shared surface is opaque `--bg-2`, no backdrop blur, a `--line-1` border and the unchanged card shadow, in both themes: `--card-bg`, `--card-blur`, `--card-border` and `--card-shadow`.
 A task record supplies its host header and lifecycle footer to the same surface and scroller, with no thread/reply row.
 
 ## Task keys in a body (FI3-594)

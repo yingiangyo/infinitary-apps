@@ -26,7 +26,7 @@ No island surfaces; hairlines at 1.5x, halo at 1.2x, no vignette, no text halo.
   Nothing else paints a window-sized surface.
 - **No new blur layers.**
   Every `backdrop-filter` the app draws re-samples the animating character every frame; the card already does and stays the only one.
-  Panels are chromeless, the voice input's shell is clear over the tint (its hairline is the shell), and cards paint opaque `--bg-2` with no backdrop blur (legacy acrylic token names remain); the picture viewer’s modal blur is unchanged.
+  Panels are chromeless, the voice input's shell is clear over the tint (its hairline is the shell), and cards paint opaque `--bg-2` with no backdrop blur (`--card-bg`, `--card-blur`, `--card-border`, `--card-shadow`); the picture viewer’s modal blur is unchanged.
 
 ## What moved with it
 

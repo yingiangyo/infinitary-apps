@@ -72,12 +72,12 @@ const SURFACE: React.CSSProperties = {
   flexDirection: "column",
   overflowX: "hidden",
   overflowY: "auto",
-  background: "var(--acrylic-bg)",
-  backdropFilter: "var(--acrylic-blur)",
-  WebkitBackdropFilter: "var(--acrylic-blur)",
-  border: "1px solid var(--acrylic-border)",
+  background: "var(--card-bg)",
+  backdropFilter: "var(--card-blur)",
+  WebkitBackdropFilter: "var(--card-blur)",
+  border: "1px solid var(--card-border)",
   borderRadius: "var(--radius-l)",
-  boxShadow: "var(--acrylic-shadow)",
+  boxShadow: "var(--card-shadow)",
 };
 
 /**

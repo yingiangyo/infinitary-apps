@@ -19,7 +19,7 @@ export interface CardStackProps {
   width?: number | string;
   /** The currently visible card (a ResponseCard). One at a time, always. */
   children?: React.ReactNode;
-  /** Optional style override for the peeking card edges (e.g. acrylic treatments). */
+  /** Optional style override for the peeking card edges (e.g. a different material). */
   peekStyle?: React.CSSProperties;
   style?: React.CSSProperties;
 }

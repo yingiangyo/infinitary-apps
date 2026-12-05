@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "design-foundation-tokens",
+      "reason": "The design tokens and fonts have one copy that the app, its frames, the docs site and the phone theme generator all read, and the semantic layer drops its unused aliases and renames the card material tokens; nothing a person sees changes."
+    }
+  ]
+}

@@ -8,8 +8,8 @@ const csDot={position:"absolute",top:6,right:6,width:6,height:6,borderRadius:"va
 export function CardStack({index=0,count=1,unreadBefore=0,unreadAfter=0,onPrev,onNext,onNew,width=560,children,peekStyle,style}){
   const unread=unreadBefore+unreadAfter;
   return <div style={{position:"relative",width,...style}}>
-    {count>2&&<div style={{position:"absolute",left:14,right:14,top:-14,height:14,background:"var(--acrylic-bg)",backdropFilter:"var(--acrylic-blur)",WebkitBackdropFilter:"var(--acrylic-blur)",border:"1px solid var(--acrylic-border)",borderBottom:"none",borderRadius:"var(--radius-l) var(--radius-l) 0 0",...peekStyle,opacity:0.35}}></div>}
-    {count>1&&<div style={{position:"absolute",left:7,right:7,top:-7,height:14,background:"var(--acrylic-bg)",backdropFilter:"var(--acrylic-blur)",WebkitBackdropFilter:"var(--acrylic-blur)",border:"1px solid var(--acrylic-border)",borderBottom:"none",borderRadius:"var(--radius-l) var(--radius-l) 0 0",...peekStyle,opacity:0.65}}></div>}
+    {count>2&&<div style={{position:"absolute",left:14,right:14,top:-14,height:14,background:"var(--card-bg)",backdropFilter:"var(--card-blur)",WebkitBackdropFilter:"var(--card-blur)",border:"1px solid var(--card-border)",borderBottom:"none",borderRadius:"var(--radius-l) var(--radius-l) 0 0",...peekStyle,opacity:0.35}}></div>}
+    {count>1&&<div style={{position:"absolute",left:7,right:7,top:-7,height:14,background:"var(--card-bg)",backdropFilter:"var(--card-blur)",WebkitBackdropFilter:"var(--card-blur)",border:"1px solid var(--card-border)",borderBottom:"none",borderRadius:"var(--radius-l) var(--radius-l) 0 0",...peekStyle,opacity:0.65}}></div>}
     <div style={{position:"relative"}}>{children}</div>
     {count>1&&<div style={{display:"flex",justifyContent:"center",marginTop:10}}>
       <div style={{position:"relative",display:"flex",alignItems:"center",gap:6}}>

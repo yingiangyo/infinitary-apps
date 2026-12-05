@@ -44,7 +44,7 @@ A reply never moves the card (INF-770): it stays shown beside its thread whateve
 The card's minus puts the card and its thread away together without answering the question or ending work (`ResponseCard.prompt.md`, "Put aside").
 
 The pair is ONE container, not two (the captain's tweak: "the card and chat should feel like just one single container with a border in between, not two disconnected containers").
-One opaque `--bg-2` (`--acrylic-bg`) with no blur (`--acrylic-blur`), one `--line-1` (`--acrylic-border`), one `--radius-l`, one `--acrylic-shadow`, and a single `--line-2` hairline dividing the two columns.
+One opaque `--bg-2` (`--card-bg`) with no blur (`--card-blur`), one `--line-1` (`--card-border`), one `--radius-l`, one `--card-shadow`, and a single `--line-2` hairline dividing the two columns.
 There is no gap between them and no second shadow.
 The pair is centred on the window as one object, and it carries the card stack's pager under it exactly as a lone card does.
 

@@ -31,15 +31,11 @@
   --idle: #5d6884; /* dormant crewmates, inactive */
   /* intelligence slots - celestial: supernova (lava) / sun / earth / moon.
      supernova sits above the sun and is the one slot the app never reaches
-     for on its own. --bucket-* aliases keep older mocks working. */
+     for on its own. */
   --slot-premium: #ff6b52;
   --slot-high: #ffa257;
   --slot-medium: #7fdcff;
   --slot-low: #8a93a8;
-  --bucket-premium: var(--slot-premium);
-  --bucket-high: var(--slot-high);
-  --bucket-medium: var(--slot-medium);
-  --bucket-low: var(--slot-low);
   /* wireframe characters (canvas) */
   --wire-accent: #7fdcff;
   --wire-hot: #ffa257;
@@ -80,10 +76,6 @@
   --slot-high: #d97a1f;
   --slot-medium: #0e8fd0;
   --slot-low: #8b96ad;
-  --bucket-premium: var(--slot-premium);
-  --bucket-high: var(--slot-high);
-  --bucket-medium: var(--slot-medium);
-  --bucket-low: var(--slot-low);
   --wire-accent: #0a72a8;
   --wire-hot: #e8760a;
   --wire-dim: #82b4cf; /* far side — same cyan family, lighter/desaturated */
@@ -96,9 +88,6 @@
 [data-theme="light"] {
   --surface-card: var(--bg-2);
   --surface-input: var(--bg-1);
-  --text-body: var(--fg-1);
-  --text-muted: var(--fg-2);
-  --text-faint: var(--fg-3);
   --focus-ring: 0 0 0 1px var(--line-2), 0 0 24px -6px var(--accent-glow);
   /* The same ring, drawn inside an edge that cuts it. */
   --focus-ring-inset: inset 0 0 0 1px var(--line-2), inset 0 0 24px -6px var(--accent-glow);

@@ -52,13 +52,13 @@ function scalar(scope: string, token: string): number {
 const scalars = { wireBoost: "wire-boost", haloBoost: "halo-boost" };
 const boosts = Object.entries(scalars).map(([name, token]) => `    static func ${name}(_ scheme: ColorScheme) -> Double { scheme == .light ? ${scalar(light!, token)} : ${scalar(dark!, token)} }`).join("\n");
 /**
- * INF-1524: a card's raised surface is the Mac's solid card material, `--acrylic-shadow` in effects.css: an inset light
+ * INF-1524: a card's raised surface is the Mac's solid card material, `--card-shadow` in effects.css: an inset light
  * top edge and soft drop shadows, each read as written for each appearance.
  */
 const [effectsDark, effectsLight] = readFileSync(join(REPO_ROOT, ".claude/skills/infinitary-design/tokens/effects.css"), "utf8").split(LIGHT_SCOPE);
 function cardShadow(scope: string) {
-  const value = /--acrylic-shadow:\s*([^;]+);/.exec(scope)?.[1]?.trim();
-  if (!value) throw new Error("Missing acrylic-shadow");
+  const value = /--card-shadow:\s*([^;]+);/.exec(scope)?.[1]?.trim();
+  if (!value) throw new Error("Missing card-shadow");
   const parts = value.split(/,(?![^(]*\))/).map((part) => part.trim());
   const read = (part: string) => {
     const match = /^(inset )?(-?[\d.]+)(?:px)? (-?[\d.]+)(?:px)? (-?[\d.]+)(?:px)?(?: (-?[\d.]+)(?:px)?)? (rgba\([^)]+\))$/.exec(part);

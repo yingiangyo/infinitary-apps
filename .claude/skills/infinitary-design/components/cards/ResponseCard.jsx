@@ -9,7 +9,7 @@ const cardKinds={decision:{label:"Decision",tone:"accent"},note:{label:"Note",to
 const minimizeIco=<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>;
 export function ResponseCard({kind="note",title,meta,actions,onMinimize,children,width=560,minHeight=340,style}){
   const k=cardKinds[kind]||cardKinds.note;
-  return <div style={{width,minHeight,boxSizing:"border-box",display:"flex",flexDirection:"column",background:"var(--acrylic-bg)",backdropFilter:"var(--acrylic-blur)",WebkitBackdropFilter:"var(--acrylic-blur)",border:"1px solid var(--acrylic-border)",borderRadius:"var(--radius-l)",boxShadow:"var(--acrylic-shadow)",overflow:"hidden",...style}}>
+  return <div style={{width,minHeight,boxSizing:"border-box",display:"flex",flexDirection:"column",background:"var(--card-bg)",backdropFilter:"var(--card-blur)",WebkitBackdropFilter:"var(--card-blur)",border:"1px solid var(--card-border)",borderRadius:"var(--radius-l)",boxShadow:"var(--card-shadow)",overflow:"hidden",...style}}>
     {/* A long meta line (crewmate ref carrying a repo name) truncates with an
         ellipsis instead of wrapping the card header. */}
     <div style={{display:"flex",alignItems:"center",gap:10,padding:"14px 12px 0 20px"}}>

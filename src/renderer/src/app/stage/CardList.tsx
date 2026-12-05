@@ -158,10 +158,10 @@ export function CardList({
     >
       <div
         style={{
-          background: "var(--acrylic-bg)",
-          border: "1px solid var(--acrylic-border)",
+          background: "var(--card-bg)",
+          border: "1px solid var(--card-border)",
           borderRadius: "var(--radius-l)",
-          boxShadow: "var(--acrylic-shadow)",
+          boxShadow: "var(--card-shadow)",
           overflow: "hidden",
         }}
       >
