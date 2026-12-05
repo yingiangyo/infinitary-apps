@@ -1,4 +1,5 @@
 import { cardWordsMark, englishOf, type Said, said, saidMark } from "./i18n/said";
+import { tigerStill } from "./tigerStill";
 
 /**
  * The note when a new person's first crewmate starts (INF-5532's approved
@@ -27,7 +28,7 @@ export const FIRST_CREWMATE_TITLE = englishOf(TITLE);
 const STAGE_PART = '<script data-inf-part="stage"></script>';
 
 /** The Now panel's crewmate: the real one at 40 px, turning, over its still. */
-const CREWMATE_GLYPH = `<div style="position:relative;width:40px;height:40px;flex:none"><svg data-inf-stage-still viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" style="display:block;margin:4px"><path d="M16 4L5 22L19 28L27 18Z M16 4L19 28" style="fill:none;stroke:var(--hot);stroke-width:1.4;stroke-linejoin:round"/><path d="M5 22L27 18" style="fill:none;stroke:var(--hot);stroke-width:1.1;stroke-dasharray:2 3;opacity:.6"/></svg><div data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;inset:0"></div></div>`;
+const CREWMATE_GLYPH = `<div style="position:relative;width:40px;height:40px;flex:none"><svg data-inf-stage-still viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" style="display:block;margin:4px">${tigerStill(16, 16, 26, "var(--hot)", "var(--bg-1)")}</svg><div data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;inset:0"></div></div>`;
 
 /**
  * The send-off, above the panels: the first mate sends the crewmate out to

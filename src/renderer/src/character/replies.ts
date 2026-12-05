@@ -14,7 +14,7 @@
 //                            squeezed into happy arcs.
 // - salute "On it."         revs up: a wind-up squash with narrowed,
 //                            determined eyes, then a snapped quarter turn
-//                            (the tesseract maps onto itself) with two
+//                            (`spin`, which the tiger does not paint) with two
 //                            motion arcs, landing tall and wide-eyed.
 // - tick   "All set."       a light leaves the inner cell and draws a
 //                            check beside the structure; the eyes watch it,
@@ -99,7 +99,7 @@ function snapEase(t: number): number {
   return 1 + (k + 1) * u * u * u + k * u * u;
 }
 
-/** The salute's snap, 0..1 of a quarter turn (the tesseract maps onto itself). */
+/** The salute's snap, 0..1 of a quarter turn. */
 export function saluteSnap(et: number): number {
   return snapEase((et - 0.2) / 0.24);
 }

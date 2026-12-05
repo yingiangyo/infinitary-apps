@@ -16,7 +16,7 @@ import { BATCH_GATE } from "@shared/batchGate";
 // fading and swelling a touch - with no onset and no new hue; reduced motion holds it whole at mid light.
 //
 // The slot a crewmate runs on (captain's board verdict, 2026-09-23) no longer changes its glyph: every cub is the
-// same face, and the slot shows in the name card on hover (../crew/modelLabels).
+// same face, and the slot shows as the task's difficulty fact (design/core/TaskFacts).
 //
 // A fixed star (INF-3634, ./fixedStars.ts), a crewmate whose task is listed under Pinned, wears a glint under its
 // face: a soft glow and four thin tapered rays in its own light lifted toward white, the long ones up and down,

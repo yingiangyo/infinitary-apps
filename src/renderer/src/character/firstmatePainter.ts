@@ -154,7 +154,7 @@ export const TIGER_FACE_SHARE = 0.62;
 const BODY_RADIUS_SHARE = 0.27;
 /** How much of the tiger is left while the meteor storm has faded it. */
 const STORM_GHOST = 0.18;
-/** The cinch's ring is sized by this share of the canvas, as the tesseract's radius once sized it. */
+/** The cinch's ring is sized by this share of the canvas. */
 const CINCH_RING_SHARE = 0.3;
 /** How fast the state's eyes and size ease in, per second: 95% of the way in 300 ms. */
 const STATE_EASE_PER_SECOND = 10;
@@ -450,7 +450,7 @@ export function drawFrame(
     : tigerMove({ state, variant: fv, et, ms: snap.phase, seconds: tSec });
   let moved: TigerBody = move;
   if (!reduced) {
-    // The poses the other modules ask for lay over the move, as they laid over the tesseract.
+    // The poses the other modules ask for lay over the move.
     let { x, y, rot, sx, sy } = move;
     if (fv === "yawn") {
       const stretch = pulse(et, 0.12, 0.62);

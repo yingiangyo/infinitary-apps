@@ -1,6 +1,7 @@
 import { type DeviceView, deviceLabel, deviceRunsWork, reachFrom } from "@shared/devices";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { TIGER_STILL } from "@shared/tigerStill";
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -405,58 +406,34 @@ function DeviceGlyph({ phone }: { phone: boolean }) {
   );
 }
 
-// An oblique projection of the two cubes and eight joins of a tesseract.
-const corners: Point[] = [
-  [-1, -1],
-  [1, -1],
-  [1, 1],
-  [-1, 1],
-];
-const vertices = [13, 7].flatMap((radius) =>
-  [0, 1].flatMap((rear) =>
-    corners.map(
-      ([x, y]) =>
-        [
-          32 + x * radius + (rear ? 7 : -7),
-          29 + y * radius + (rear ? -6 : 6) + x * radius * 0.16,
-        ] as Point,
-    ),
-  ),
-);
-const wires = vertices.flatMap((_, i) =>
-  [(i & ~3) + ((i + 1) % 4), ...(i % 8 < 4 ? [i + 4] : []), ...(i < 8 ? [i + 8] : [])].map(
-    (j) => [i, j] as const,
-  ),
-);
-
 function line(start: Point, end: Point) {
   return `M${start[0]},${start[1]}L${end[0]},${end[1]}`;
 }
+/** This Mac is the first mate's tiger, the face in the accent with its eyes cut out. */
 function HomeGlyph({ turning, onEnd }: { turning: boolean; onEnd: () => void }) {
+  const { x, y, size } = TIGER_STILL.viewBox;
   return (
     <svg
       className="fm-topology-home"
       data-turn={turning}
       onAnimationEnd={onEnd}
-      viewBox="0 0 64 58"
+      viewBox={`${x} ${y} ${size} ${size}`}
       aria-hidden="true"
     >
-      {wires.map(([i, j]) => (
-        <path
-          key={`${i}-${j}`}
-          opacity={i % 8 >= 4 ? 0.45 : 0.82}
-          d={line(vertices[i] ?? center, vertices[j] ?? center)}
-        />
-      ))}
-      {vertices.map(([x, y], i) => (
-        <circle
-          key={`${x}-${y}`}
-          cx={x}
-          cy={y}
-          r={i < 4 ? 1.45 : 1.1}
-          opacity={i % 8 >= 4 ? 0.55 : 1}
-        />
-      ))}
+      <mask
+        id="fm-topology-home-eyes"
+        maskUnits="userSpaceOnUse"
+        x={x}
+        y={y}
+        width={size}
+        height={size}
+      >
+        <rect x={x} y={y} width={size} height={size} fill="#fff" />
+        {TIGER_STILL.eyes.map((d) => (
+          <path key={d} d={d} fill="#000" />
+        ))}
+      </mask>
+      <path d={TIGER_STILL.face} mask="url(#fm-topology-home-eyes)" />
     </svg>
   );
 }

@@ -1,7 +1,7 @@
 import { band } from "./face";
 
 // The pretend black hole fidget's schedule: the tiger squints with effort while the crew rush, and these are the
-// moments both key off. The accretion disk the tesseract once wound its vertices into went with the tesseract.
+// moments both key off. The tiger draws no accretion disk.
 
 /**
  * The envelope's schedule, as fractions of the fidget: the wind-up starts at
