@@ -140,26 +140,27 @@ enum CharacterSupernova {
     }
     private static func circle(_ x: Double, _ y: Double, _ r: Double) -> Path { Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)) }
 
-    /// The remnant's soft light behind the tiger's face.
+    /// One hairline: the weight every line of the blast and the remnant is drawn with, from the first mate's radius.
+    private static func hairline(_ r: Double) -> Double { r * 0.0172 }
+
+    /// The remnant: a small light where the tiger shrank to a point, under the tiger.
     static func drawRemnant(_ et: Double, c: Double, r: Double, wire: RGB, background: RGB, boost: Double, in context: inout ScenePen) {
         let k = band(et, at("bounceAt") + 0.04, 0.08, at("returnAt"), 0.14)
         guard k > 0.01 else { return }
-        context.fill(circle(c, c, r * 0.75), with: .radialGradient(
-            PenGradient(colors: [blaze(wire, background: background, 0.5).color(min(1, 0.3 * k * boost)), wire.color(0)]),
-            center: CGPoint(x: c, y: c), startRadius: 0, endRadius: r * 0.75))
+        context.fill(circle(c, c, r * (0.03 + 0.03 * k)), with: .color(blaze(wire, background: background, 0.5).color(min(1, 0.8 * k * boost))))
     }
 
-    /// Each flying point's tail of light, back toward the center, under the tiger: `point` is where the point is drawn and
-    /// `angle` and `k` come from its `Vertex.trail`.
+    /// Each flying point's tail, back toward the center, under the tiger: a line that fades in two steps. `point` is where
+    /// the point is drawn and `angle` and `k` come from its `Vertex.trail`.
     static func drawTrails(_ trails: [(point: CGPoint, angle: Double, k: Double)], r: Double, wire: RGB, background: RGB, boost: Double,
                            in context: inout ScenePen) {
-        let head = blaze(wire, background: background, 0.5)
+        let ink = blaze(wire, background: background, 0.5), style = StrokeStyle(lineWidth: hairline(r), lineCap: .round)
         for trail in trails {
             let length = r * 0.9 * trail.k
             let end = CGPoint(x: trail.point.x - cos(trail.angle) * length, y: trail.point.y - sin(trail.angle) * length)
-            context.stroke(Path { $0.move(to: trail.point); $0.addLine(to: end) },
-                           with: .linearGradient(PenGradient(colors: [head.color(min(1, 0.7 * trail.k * boost)), wire.color(0)]), startPoint: trail.point, endPoint: end),
-                           style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
+            let middle = CGPoint(x: (trail.point.x + end.x) / 2, y: (trail.point.y + end.y) / 2)
+            context.stroke(Path { $0.move(to: trail.point); $0.addLine(to: middle) }, with: .color(ink.color(min(1, 0.7 * trail.k * boost))), style: style)
+            context.stroke(Path { $0.move(to: middle); $0.addLine(to: end) }, with: .color(ink.color(min(1, 0.3 * trail.k * boost))), style: style)
         }
     }
 
@@ -214,8 +215,8 @@ enum CharacterSupernova {
         g.flash = max(g.flash, min(1, lit))
     }
 
-    /// The blast, under every crewmate and the first mate: the flash's bloom, rays and spikes; the afterglow, a soft
-    /// light with no edge; the pulsar's beams; the broken pieces; and the shell of sparks, each streaking while it
+    /// The blast, under every crewmate and the first mate, in thin lines and no outline or ring anywhere: the flash's disk,
+    /// its rays and spikes; the pulsar's beams; the broken pieces; and the shell of sparks, each streaking while it
     /// is fast and, for the brightest, glinting once it slows. `scale` is the phone's share of the desktop's orbits.
     static func drawBlast(_ f: Frame, at center: CGPoint, scale: Double, palette: CharacterPainter.Palette, in context: inout ScenePen) {
         let et = f.et, bounce = at("bounceAt")
@@ -223,31 +224,22 @@ enum CharacterSupernova {
         let reach = data.reachPx * scale, front = reach * Self.front(et), boost = palette.boost
         let fading = fade(et) * boost * f.release
         guard fading > 0.004 else { return }
-        let cx = center.x, cy = center.y
+        let cx = center.x, cy = center.y, hair = hairline(f.coreR), line = StrokeStyle(lineWidth: hair, lineCap: .round)
         let wire = palette.acc.mix(palette.hot, f.heat), background = palette.bg
         let bright = blaze(wire, background: background, 0.6), soft = blaze(wire, background: background, 0.25)
         let fa = flash(et) * f.release
         if fa > 0.01 {
             let fu = (et - bounce) / at("flashFor"), hot = blaze(wire, background: background, 0.9)
-            let fr = reach * 0.85 * (0.6 + 0.4 * easeOut3(fu))
-            context.fill(circle(cx, cy, fr), with: .radialGradient(PenGradient(stops: [
-                .init(color: hot.color(fa), location: 0), .init(color: hot.color(fa), location: 0.13),
-                .init(color: blaze(wire, background: background, 0.45).color(0.5 * fa), location: 0.36), .init(color: wire.color(0), location: 1),
-            ]), center: center, startRadius: 0, endRadius: fr))
+            context.fill(circle(cx, cy, f.coreR * 0.12 * (1 - 0.6 * clamp01(fu))), with: .color(hot.color(min(1, fa))))
             let rayMax = reach * 1.05
             for ray in data.rays {
-                let end = CGPoint(x: cx + cos(ray[0]) * rayMax * ray[1], y: cy + sin(ray[0]) * rayMax * ray[1])
-                context.stroke(Path { $0.move(to: center); $0.addLine(to: end) },
-                               with: .linearGradient(PenGradient(colors: [hot.color(min(1, fa * ray[2] * boost)), wire.color(0)]), startPoint: center, endPoint: end),
-                               style: StrokeStyle(lineWidth: ray[3], lineCap: .round))
+                let alpha = min(1, fa * ray[2] * boost), ux = cos(ray[0]), uy = sin(ray[0]), length = rayMax * ray[1]
+                let middle = CGPoint(x: cx + ux * length * 0.5, y: cy + uy * length * 0.5)
+                context.stroke(Path { $0.move(to: center); $0.addLine(to: middle) }, with: .color(hot.color(alpha)), style: line)
+                context.stroke(Path { $0.move(to: middle); $0.addLine(to: CGPoint(x: cx + ux * length, y: cy + uy * length)) },
+                               with: .color(wire.color(alpha * 0.4)), style: line)
             }
         }
-        // The afterglow: soft light where the star was, with no edge anywhere.
-        let glowR = front * 0.9 + 1, ga = 0.2 * fading * clamp01((et - bounce) / at("flashFor") / 0.3)
-        context.fill(circle(cx, cy, glowR), with: .radialGradient(PenGradient(stops: [
-            .init(color: wire.color(ga), location: 0), .init(color: wire.color(ga * 0.5), location: 0.3),
-            .init(color: wire.color(ga * 0.14), location: 0.62), .init(color: wire.color(0), location: 1),
-        ]), center: center, startRadius: 0, endRadius: glowR))
         let seconds = (et - bounce) * data.durationMs / 1000
         drawPulsar(f, center: center, front: front, bright: bright, wire: wire, boost: boost, in: &context)
         // The shards: the frame's wires, broken off and tumbling outward.
@@ -259,7 +251,7 @@ enum CharacterSupernova {
                 let x = cx + cos(s[0]) * r, y = cy + sin(s[0]) * r
                 context.stroke(Path { p in
                     p.move(to: CGPoint(x: x - cos(turn) * half, y: y - sin(turn) * half)); p.addLine(to: CGPoint(x: x + cos(turn) * half, y: y + sin(turn) * half))
-                }, with: .color(ink.color(min(1, shardA * s[5]))), style: StrokeStyle(lineWidth: 1.3, lineCap: .round))
+                }, with: .color(ink.color(min(1, shardA * s[5]))), style: line)
             }
         }
         let before = reach * Self.front(et - data.streakMs / data.durationMs)
@@ -269,10 +261,8 @@ enum CharacterSupernova {
             let ux = cos(spark[0]), uy = sin(spark[0]), spot = CGPoint(x: cx + ux * r, y: cy + uy * r)
             let ink = spark[5] > 0 ? bright : soft
             if tail > 1.5 {
-                let end = CGPoint(x: spot.x - ux * tail, y: spot.y - uy * tail)
-                context.stroke(Path { $0.move(to: spot); $0.addLine(to: end) },
-                               with: .linearGradient(PenGradient(colors: [ink.color(alpha * 0.85), wire.color(0)]), startPoint: spot, endPoint: end),
-                               style: StrokeStyle(lineWidth: spark[3] * 1.3, lineCap: .round))
+                context.stroke(Path { $0.move(to: spot); $0.addLine(to: CGPoint(x: spot.x - ux * tail, y: spot.y - uy * tail)) },
+                               with: .color(ink.color(alpha * 0.45)), style: line)
             }
             context.fill(circle(spot.x, spot.y, spark[3]), with: .color(ink.color(alpha)))
             if spark[6] > 0 && tail < 2.5 {
@@ -280,29 +270,26 @@ enum CharacterSupernova {
                 context.stroke(Path { p in
                     p.move(to: CGPoint(x: spot.x - arm, y: spot.y)); p.addLine(to: CGPoint(x: spot.x + arm, y: spot.y))
                     p.move(to: CGPoint(x: spot.x, y: spot.y - arm)); p.addLine(to: CGPoint(x: spot.x, y: spot.y + arm))
-                }, with: .color(bright.color(alpha * 0.6)), lineWidth: 0.7)
+                }, with: .color(bright.color(alpha * 0.6)), style: line)
             }
         }
     }
 
-    /// The pulsar: two beams from what is left of the star, turning with it, the near one brighter.
+    /// The pulsar: two beams from what is left of the star, turning with it, the near one brighter, each a line that
+    /// fades in two steps.
     private static func drawPulsar(_ f: Frame, center: CGPoint, front: Double, bright: RGB, wire: RGB, boost: Double, in context: inout ScenePen) {
         let k = pulsar(f.et) * f.release
         guard k > 0.01 else { return }
         let a = (f.et - at("pulsarAt")) * data.durationMs / 1000 * 2 * .pi * at("pulsarTurns")
         let bx = cos(a), by = sin(a) * 0.36
         let length = min(front * 0.9, f.coreR * 2.5) * hypot(bx, by), angle = atan2(by, bx) - 0.38
+        let style = StrokeStyle(lineWidth: hairline(f.coreR) * 1.5, lineCap: .round)
         for side in [1.0, -1.0] {
-            let near = side * sin(a) > 0, d = angle + (side < 0 ? .pi : 0)
-            let tip = CGPoint(x: center.x + cos(d) * length, y: center.y + sin(d) * length), w = length * 0.07
-            let beam = Path { p in
-                p.move(to: center)
-                p.addLine(to: CGPoint(x: tip.x + cos(d + .pi / 2) * w, y: tip.y + sin(d + .pi / 2) * w))
-                p.addLine(to: CGPoint(x: tip.x - cos(d + .pi / 2) * w, y: tip.y - sin(d + .pi / 2) * w))
-                p.closeSubpath()
-            }
-            context.fill(beam, with: .linearGradient(PenGradient(colors: [bright.color(min(1, (near ? 0.5 : 0.28) * k * boost)), wire.color(0)]),
-                                                     startPoint: center, endPoint: tip))
+            let near = side * sin(a) > 0, d = angle + (side < 0 ? .pi : 0), alpha = (near ? 0.7 : 0.4) * k * boost
+            let middle = CGPoint(x: center.x + cos(d) * length * 0.5, y: center.y + sin(d) * length * 0.5)
+            context.stroke(Path { $0.move(to: center); $0.addLine(to: middle) }, with: .color(bright.color(min(1, alpha))), style: style)
+            context.stroke(Path { $0.move(to: middle); $0.addLine(to: CGPoint(x: center.x + cos(d) * length, y: center.y + sin(d) * length)) },
+                           with: .color(wire.color(min(1, alpha * 0.5))), style: style)
         }
     }
 }
