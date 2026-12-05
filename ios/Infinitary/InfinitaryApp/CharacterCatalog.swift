@@ -60,6 +60,8 @@ struct CharacterCatalog: Decodable, Sendable {
     let tiger: TigerGeometry
     /// The tiger's moves, eyes and landings (tigerPose.ts), which `TigerPose` plays.
     let tigerMoves: TigerMoves
+    /// What a cub shows of its crewmate's slot (CUB_TIERS in crewmate.ts).
+    let cubTiers: CubTiers
     static let shared: CharacterCatalog = {
         // A generated app resource, checked alongside the theme and contract at the phone gate.
         let url = Bundle.main.url(forResource: "PhoneSceneData.generated", withExtension: "json")!

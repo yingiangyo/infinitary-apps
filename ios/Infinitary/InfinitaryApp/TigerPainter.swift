@@ -73,9 +73,37 @@ enum TigerPainter {
         pen.fill(mask, with: color)
     }
 
-    /// A cub: the tiger's face, small and still, its eyes narrowed as far as it is working (0 to 1).
-    static func drawCub(x: Double, y: Double, width: Double, working: Double, face: PenColor, cut: PenColor, in pen: ScenePen) {
+    private static let tiers = CharacterCatalog.shared.cubTiers
+
+    /// The ring round each step's face, cut once in the svg's units: the face's outline stroked as far out as the ring
+    /// reaches, which is a fixed width in points, so a bigger step's reach is fewer units.
+    private static let cubRings: [PenMask] = tiers.steps.map { step in
+        let reach = tiers.ring * faceBounds.width / (tiers.ringPer * tiers.width * step.size)
+        let bounds = geometry.bounds.insetBy(dx: -reach - 1, dy: -reach - 1)
+        let outline = geometry.facePath.strokedPath(StrokeStyle(lineWidth: 2 * reach, lineJoin: .round))
+        return PenMask(outline, bounds: bounds, longSide: Int((192 * bounds.width / geometry.bounds.width).rounded()))
+    }
+
+    /// A cub: the tiger's face, small and still, its eyes narrowed as far as it is working (0 to 1). Its ring, at
+    /// `ring` opacity, is painted first so the face covers its inner half; it keeps the cub apart from whatever it
+    /// passes in front of. The pips under the face count its slot.
+    static func drawCub(x: Double, y: Double, width: Double, working: Double, face: PenColor, cut: PenColor, step: CubTiers.Step,
+                        ring: Double, in pen: ScenePen) {
+        let unit = unit(width), top = y + faceBounds.height * unit / 2
+        if ring > 0 {
+            var rim = pen
+            rim.opacity = ring
+            rim.translateBy(x: x, y: top)
+            rim.scaleBy(unit)
+            rim.translateBy(x: -base.x, y: -base.y)
+            rim.fill(cubRings[step.rank], with: cut)
+        }
         let eyes = TigerPose.eyes(lid: 0.32 * working, happy: 0, wink: 0, wide: 1, askew: 0, lookX: 0, lookY: 0)
         draw(Look(cx: x, cy: y, width: width, eyes: eyes, face: face, cut: cut), masks: cubMasks, in: pen)
+        let pip = tiers.pip, radius = width * pip.radius
+        for index in 0..<step.pips {
+            let at = CGPoint(x: x + (Double(index) - Double(step.pips - 1) / 2) * width * pip.gap, y: top + width * pip.below)
+            pen.fill(Path(ellipseIn: CGRect(x: at.x - radius, y: at.y - radius, width: radius * 2, height: radius * 2)), with: .color(face))
+        }
     }
 }

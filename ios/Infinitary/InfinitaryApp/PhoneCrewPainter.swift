@@ -204,7 +204,8 @@ enum PhoneCrewPainter {
         var pen = context
         pen.opacity *= min(1, strength)
         let face = light.mix(whiteHot, min(1, glyph.flash * 0.5 + glyph.flicker * 0.5 + spill * 0.4))
-        TigerPainter.drawCub(x: at.x, y: at.y, width: glyph.size * 1.15 * glyph.unfold, working: max(0, work * (1 - wait)),
-                             face: face.color(1), cut: palette.bg.color(1), in: pen)
+        let tiers = CharacterCatalog.shared.cubTiers, step = tiers.step(glyph.task.tier)
+        TigerPainter.drawCub(x: at.x, y: at.y, width: glyph.size * tiers.width * step.size * glyph.unfold, working: max(0, work * (1 - wait)),
+                             face: face.color(1), cut: palette.bg.color(1), step: step, ring: context.opacity * min(1, glyph.alpha * glyph.unfold), in: pen)
     }
 }
