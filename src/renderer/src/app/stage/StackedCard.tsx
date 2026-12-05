@@ -91,7 +91,8 @@ import { factStripOf } from "./entryView";
  */
 /** A choice drawn as a row: the card's full width, its words from the left, its key inside at the right. */
 const choiceRow: CSSProperties = {
-  width: "100%",
+  flex: "1 1 auto",
+  maxWidth: "100%",
   justifyContent: "flex-start",
   textAlign: "start",
   lineHeight: "var(--leading-snug)",
@@ -414,8 +415,9 @@ export function StackedCard({
     ) : reply !== undefined || choicesIn ? (
       <ChatButton key="chat" cardId={card.id} collect={collect} />
     ) : null;
-  // A choice is a full-width row, its words at the left and its key at the right
-  // edge; a quiet action keeps its own width (design skill ResponseCard).
+  // Choices share a row while they fit and stretch to fill it, each with its
+  // words at the left and its key at the right edge; a long one takes a row of
+  // its own. A quiet action keeps its own width (design skill ResponseCard).
   const renderAction = (action: CardAction, row: boolean) => {
     const at = choiceIndex.get(action.id);
     const choiceKey = at === undefined ? undefined : choiceKeys[at];
@@ -602,7 +604,7 @@ export function StackedCard({
         )}
         <div
           data-card-choices=""
-          style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)", minWidth: 0 }}
+          style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", minWidth: 0 }}
         >
           {choices.map((action) => renderAction(action, true))}
           {noteDone && (

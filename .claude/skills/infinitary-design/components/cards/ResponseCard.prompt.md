@@ -75,7 +75,7 @@ The footer draws the default first whatever order a card lists its actions in, s
 A decision whose author declared no way to say no carries the app's Decline, a quiet (ghost) button at the right of the quiet row under the choices; it answers no to every choice and closes the card like any other choice (INF-3108; merge cards and the app's own cards never carry it).
 Every action closes the card: the captain asks for a revision by replying, so there is no Revise or Explain more button, no automatic Later and no Keep button - closing the card is keep.
 Keep `--space-3` above the action row so the body and buttons stay distinct.
-Each choice is a full-width row with its words at the left, wrapping inside it, and its key inside at the right edge.
+Choices share a row while they fit, each stretching to fill it, and a choice too long for the row takes a row of its own; each has its words at the left, wrapping inside it, and its key inside at the right edge.
 Under the choices sits one quiet row: Chat at the left, and the quiet actions (Decline) at the right.
 A card with no choices and no quiet action keeps Chat alone at the right edge.
 Each live footer choice shows its direct key inside the button, after its label on the same line, the button six pixels wider than its label alone. ⌘1 is always the default, so a person learns one key for the recommended step; ⌘2 through ⌘4 take the other choices in the order they are drawn, then the quiet actions, and a footer with no default starts ⌘1 at the last choice listed.
