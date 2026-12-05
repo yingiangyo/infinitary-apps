@@ -428,9 +428,9 @@ function HomeGlyph({ turning, onEnd }: { turning: boolean; onEnd: () => void }) 
         width={size}
         height={size}
       >
-        <rect x={x} y={y} width={size} height={size} fill="#fff" />
+        <rect x={x} y={y} width={size} height={size} fill="white" />
         {TIGER_STILL.eyes.map((d) => (
-          <path key={d} d={d} fill="#000" />
+          <path key={d} d={d} fill="black" />
         ))}
       </mask>
       <path d={TIGER_STILL.face} mask="url(#fm-topology-home-eyes)" />
