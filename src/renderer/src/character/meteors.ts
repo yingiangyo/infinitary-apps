@@ -884,7 +884,7 @@ function drawFireball(
     head(ctx, col, cx + rx, cy + ry, f.w * 0.85, a, f.w > 2.2 && k > 0.5);
   }
   if (u >= 1) return;
-  // The head: a white core, a ring, and a glint that grows with each flare.
+  // The head: a white core and a glint that grows with each flare.
   const rx = FB.x0 + FB.ux * run;
   const ry = FB.y0 + FB.uy * run;
   const x = x0 + FB.ux * run;
@@ -893,11 +893,6 @@ function drawFireball(
   const a = Math.min(1, fireballLum(u) * meteorEdge(rx, ry) * col.boost);
   const tail = Math.min(run, REACH * 1.05 * trail);
   streak(ctx, col, x, y, FB.ux, FB.uy, tail, 5, a, 0.85);
-  ctx.strokeStyle = rgba(blaze(col, 0.5), a * 0.5);
-  ctx.lineWidth = 1.3;
-  ctx.beginPath();
-  ctx.arc(x, y, 14 + 18 * fl, 0, TAU);
-  ctx.stroke();
   ctx.fillStyle = rgba(blaze(col, 0.95), a);
   ctx.beginPath();
   ctx.arc(x, y, 3 + 2 * fl, 0, TAU);

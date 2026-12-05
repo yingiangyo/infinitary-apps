@@ -356,7 +356,7 @@ export const snBlaze = (col: SnColors, k: number): Rgb =>
 /** One hairline: the weight every line of the blast and the remnant is drawn with, from the first mate's radius. */
 const hairline = (R: number): number => R * 0.0172;
 
-/** The remnant: two thin rings round the point the tiger shrank to, drawn under the tiger. */
+/** The remnant: a small light where the tiger shrank to a point, drawn under the tiger. */
 export function drawSupernovaRemnant(
   ctx: CanvasRenderingContext2D,
   et: number,
@@ -366,17 +366,10 @@ export function drawSupernovaRemnant(
 ): void {
   const k = band(et, S.bounceAt + 0.04, 0.08, S.returnAt, 0.14);
   if (k <= 0.01) return;
-  ctx.lineWidth = hairline(R);
-  const ink = snBlaze(col, 0.5);
-  for (const [share, alpha] of [
-    [0.3, 0.55],
-    [0.55, 0.25],
-  ] as const) {
-    ctx.strokeStyle = rgba(ink, alpha * k * col.boost);
-    ctx.beginPath();
-    ctx.arc(c, c, R * share, 0, TAU);
-    ctx.stroke();
-  }
+  ctx.fillStyle = rgba(snBlaze(col, 0.5), 0.8 * k * col.boost);
+  ctx.beginPath();
+  ctx.arc(c, c, R * (0.03 + 0.03 * k), 0, TAU);
+  ctx.fill();
 }
 
 /** Each flying vertex's tail, back toward the center, under the wires: a line that fades in two steps. */
@@ -431,8 +424,8 @@ export function snSparkAt(spark: SnSpark, et: number, reach: number): { r: numbe
 
 /**
  * The blast, painted on the crew's far canvas behind every crewmate and the
- * first mate, in thin lines: the flash's disk and expanding ring, its rays and
- * spikes; the shock's ring; the pulsar's two beams; the frame's shards; and the
+ * first mate, in thin lines and no outline or ring anywhere: the flash's disk,
+ * its rays and spikes; the pulsar's two beams; the frame's shards; and the
  * shell of sparks, each on its own straight line with a streak while it is
  * fast and, for the brightest, a glint once it slows.
  */
@@ -458,16 +451,10 @@ export function drawSupernovaBlast(
   if (fa > 0.01) {
     const fu = (et - S.bounceAt) / S.flashFor;
     const hot = snBlaze(col, 0.9);
-    const fr = reach * 0.85 * (0.6 + 0.4 * easeOut3(fu));
     ctx.fillStyle = rgba(hot, fa);
     ctx.beginPath();
     ctx.arc(cx, cy, R * 0.12 * (1 - 0.6 * clamp01(fu)), 0, TAU);
     ctx.fill();
-    ctx.strokeStyle = rgba(hot, 0.7 * fa);
-    ctx.lineWidth = hair;
-    ctx.beginPath();
-    ctx.arc(cx, cy, fr, 0, TAU);
-    ctx.stroke();
     const rayMax = reach * 1.05;
     for (const ray of SN_RAYS) {
       const cos = Math.cos(ray.a);
@@ -486,13 +473,6 @@ export function drawSupernovaBlast(
       ctx.stroke();
     }
   }
-  // The shock: one thin ring riding the front of the blast.
-  const ga = 0.5 * fade * clamp01((et - S.bounceAt) / S.flashFor / 0.3);
-  ctx.strokeStyle = rgba(wire, ga);
-  ctx.lineWidth = hair;
-  ctx.beginPath();
-  ctx.arc(cx, cy, front * 0.9 + 1, 0, TAU);
-  ctx.stroke();
   const secs = (et - S.bounceAt) * (SUPERNOVA.durationMs / 1000);
   if (SUPERNOVA.pulsar) drawPulsar(ctx, f, cx, cy, front, bright, wire, col.boost);
   // The shards: the frame's 32 wires, broken off and tumbling outward.
