@@ -30,12 +30,7 @@ const tigerShapes = () => {
   return shapes;
 };
 
-/** Fills a shape with the non-zero rule: the nose and the forehead's notches are holes in the face. */
-function fillShape(ctx: CanvasRenderingContext2D, shape: Shape): void {
-  if (shape.path) {
-    ctx.fill(shape.path, "nonzero");
-    return;
-  }
+function traceShape(ctx: CanvasRenderingContext2D, shape: Shape): void {
   ctx.beginPath();
   for (const segment of shape.segments) {
     if (segment[0] === "M") ctx.moveTo(segment[1], segment[2]);
@@ -44,7 +39,25 @@ function fillShape(ctx: CanvasRenderingContext2D, shape: Shape): void {
       ctx.bezierCurveTo(segment[1], segment[2], segment[3], segment[4], segment[5], segment[6]);
     else ctx.closePath();
   }
+}
+
+/** Fills a shape with the non-zero rule: the nose and the forehead's notches are holes in the face. */
+function fillShape(ctx: CanvasRenderingContext2D, shape: Shape): void {
+  if (shape.path) {
+    ctx.fill(shape.path, "nonzero");
+    return;
+  }
+  traceShape(ctx, shape);
   ctx.fill("nonzero");
+}
+
+function strokeShape(ctx: CanvasRenderingContext2D, shape: Shape): void {
+  if (shape.path) {
+    ctx.stroke(shape.path);
+    return;
+  }
+  traceShape(ctx, shape);
+  ctx.stroke();
 }
 
 /** How many canvas pixels one unit of the svg is, for a face `width` pixels across. */
@@ -64,6 +77,11 @@ export type TigerLook = {
   /** The face's fill, and the eyes' (the app background, so they read as cut out). */
   face: string;
   cut: string;
+  /**
+   * A ring of `color`, `width` px wide, drawn round the face before it, so a tiger standing in front of another
+   * reads as its own shape: the ring is the app background, and it is drawn at `alpha`, not the face's.
+   */
+  ring?: { color: string; width: number; alpha: number };
 };
 
 const faceMiddle = () => ({
@@ -107,6 +125,16 @@ export function drawTiger(ctx: CanvasRenderingContext2D, look: TigerLook): void 
   ctx.rotate(body.rot);
   ctx.scale(body.sx * unit, body.sy * unit);
   ctx.translate(-base.x, -base.y);
+  if (look.ring) {
+    const keep = ctx.globalAlpha;
+    ctx.globalAlpha = look.ring.alpha;
+    ctx.strokeStyle = look.ring.color;
+    ctx.lineJoin = "round";
+    // The line straddles the outline, and the face covers its inner half.
+    ctx.lineWidth = (2 * look.ring.width) / (unit * Math.max(body.sx, body.sy));
+    strokeShape(ctx, face);
+    ctx.globalAlpha = keep;
+  }
   ctx.fillStyle = look.face;
   fillShape(ctx, face);
   // The eyes are holes in the face, so they are the background at full strength however faded the face is.
@@ -147,7 +175,13 @@ export function eyeSpots(look: TigerLook): Array<{ side: number; x: number; y: n
   });
 }
 
-/** A cub: the tiger's face, small and still, its eyes narrowed as far as it is working (0 to 1). */
+/** The pips under a cub: how many, and their size and spacing, as shares of the cub's face width. */
+export type CubMark = { pips: number; radius: number; gap: number; below: number };
+
+/**
+ * A cub: the tiger's face, small and still, its eyes narrowed as far as it is working (0 to 1). The ring round it,
+ * when asked for, keeps it apart from whatever it passes in front of, and its pips under it count its slot.
+ */
 export function drawCub(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -156,6 +190,8 @@ export function drawCub(
   working: number,
   face: string,
   cut: string,
+  ring?: { alpha: number; width: number },
+  mark?: CubMark,
 ): void {
   const eyes = tigerEyes({
     lid: 0.32 * working,
@@ -166,5 +202,23 @@ export function drawCub(
     lookX: 0,
     lookY: 0,
   });
-  drawTiger(ctx, { cx: x, cy: y, width, eyes, face, cut });
+  drawTiger(ctx, {
+    cx: x,
+    cy: y,
+    width,
+    eyes,
+    face,
+    cut,
+    ...(ring ? { ring: { color: cut, width: ring.width, alpha: ring.alpha } } : {}),
+  });
+  if (!mark || mark.pips < 1) return;
+  const radius = width * mark.radius;
+  const step = width * mark.gap;
+  const top = y + (TIGER.bounds.height * unitFor(width)) / 2 + width * mark.below;
+  ctx.fillStyle = face;
+  for (let i = 0; i < mark.pips; i++) {
+    ctx.beginPath();
+    ctx.arc(x + (i - (mark.pips - 1) / 2) * step, top, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }

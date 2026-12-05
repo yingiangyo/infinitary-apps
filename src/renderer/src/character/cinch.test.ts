@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CINCH, CinchClock, cinchBody, cinchFrame, cinchStill } from "./cinch";
+import { CINCH, CinchClock, cinchBody, cinchFrame, cinchMotes, cinchStill } from "./cinch";
 
 // INF-3011: while the first mate shortens its conversation it plays the
 // captain's pick, the cinch, for the whole time the shortening runs; a
@@ -48,6 +48,31 @@ describe("the cinch's envelope", () => {
   });
 });
 
+describe("the cinch's motes", () => {
+  it("stream in while it runs and stop being born once it ends", () => {
+    expect(cinchMotes(cinchFrame(CINCH.inMs / 2, null) ?? fail()).motes.length).toBeGreaterThan(0);
+    const endedAt = 4000;
+    const late = cinchMotes(cinchFrame(endedAt + CINCH.outMs - 1, endedAt) ?? fail());
+    expect(late.motes).toEqual([]);
+    // No slot born after the end shows up during it.
+    for (let t = endedAt; t < endedAt + CINCH.outMs; t += 50) {
+      const { motes } = cinchMotes(cinchFrame(t, endedAt) ?? fail());
+      for (const mote of motes) {
+        const born =
+          mote.slot >= 1000
+            ? CINCH.inMs + (mote.slot - 1000) * CINCH.moteHoldMs
+            : mote.slot * CINCH.moteInMs;
+        expect(born).toBeLessThanOrEqual(endedAt);
+      }
+    }
+  });
+
+  it("are the same at the same moment", () => {
+    const frame = cinchFrame(CINCH.inMs + 3333, null) ?? fail();
+    expect(cinchMotes(frame)).toEqual(cinchMotes(frame));
+  });
+});
+
 describe("the cinch's clock", () => {
   it("plays the whole span from the start it hears to the end it hears", () => {
     const clock = new CinchClock(0);
@@ -75,3 +100,7 @@ describe("the cinch's clock", () => {
     expect(clock.frame(100)).toBeNull();
   });
 });
+
+function fail(): never {
+  throw new Error("expected a frame");
+}

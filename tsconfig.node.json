@@ -111,15 +111,23 @@
     "src/renderer/src/plugins/railRoom.ts",
     // The first turn's label rule is pure too; its e2e reads the label's words here.
     "src/renderer/src/app/firstTurn.ts",
-    // The fidget pool and the reply emotes are pure; the fidget e2e reads the pool's draw order from them.
+    // The sky fidgets' geometry and the fidget pool are pure too; the sky
+    // fidget e2e reads its star positions, ring points, arm points and the
+    // pool's draw order from them.
+    "src/renderer/src/character/algol.ts",
+    "src/renderer/src/character/constellations.ts",
     "src/renderer/src/character/face.ts",
+    "src/renderer/src/character/galaxy.ts",
     "src/renderer/src/character/machine.ts",
     "src/renderer/src/character/replies.ts",
+    "src/renderer/src/character/saturn.ts",
+    "src/renderer/src/character/sky.ts",
     // The black hole's rush is pure too; its e2e reads the crew's top speed
     // from it, and the rush reads the black hole's schedule.
     "src/renderer/src/character/crew/rush.ts",
     "src/renderer/src/character/blackhole.ts",
     "src/renderer/src/character/cinch.ts",
+    "src/renderer/src/character/calm.ts",
     "src/renderer/src/character/warp.ts",
     "src/renderer/src/character/crew/warp.ts",
     "src/renderer/src/character/supernova.ts",

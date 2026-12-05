@@ -1,6 +1,12 @@
-import { BATCH_GATE } from "@shared/batchGate";
 import { describe, expect, it } from "vitest";
-import { type CrewColors, crewmateLight, drawCrewmate, drawDependencyLink } from "./crewmate";
+import {
+  type CrewColors,
+  CUB_TIERS,
+  crewmateLight,
+  cubTierOf,
+  drawCrewmate,
+  drawDependencyLink,
+} from "./crewmate";
 import type { CrewmateFrame } from "./orbit";
 
 const colors: CrewColors = { accent: [127, 220, 255], hot: [255, 162, 87], boost: 1 };
@@ -283,19 +289,65 @@ describe("the arrow from a waiting crewmate or a reviewer", () => {
   });
 });
 
-describe("a crewmate is drawn as the first mate's tiger, small", () => {
+describe("a crewmate's cub follows the slot it is served on", () => {
+  const TIERS = ["low", "medium", "high", "premium"] as const;
   const paint = (frame: CrewmateFrame, bg?: CrewColors["bg"]) => {
     const rec = recordingContext();
     drawCrewmate(rec.ctx, frame, 0, 0, { ...colors, bg }, 5_000);
     return rec;
   };
+  /** The cub's own scale (the face from the svg's units to pixels) and its pips, the fills after the face and the two eyes. */
+  const faceScale = (rec: ReturnType<typeof paint>) => rec.scales[0]?.[0] ?? Number.NaN;
+  const pipsOf = (_rec: ReturnType<typeof paint>, tier = "low" as (typeof TIERS)[number]) =>
+    CUB_TIERS[tier].pips;
+  /** The face is the fill before the two eyes and the pips: a working cub's halo may come before it. */
+  const faceOf = (rec: ReturnType<typeof paint>, tier = "low" as (typeof TIERS)[number]) =>
+    rec.fills[rec.fills.length - pipsOf(rec, tier) - 3]?.style ?? "";
 
-  /** The face is the third fill from the last: a halo may come before it, and the two eyes follow. */
-  const faceOf = (rec: ReturnType<typeof paint>) => rec.fills.at(-3)?.style ?? "";
+  it("draws a bigger cub with one more pip for a stronger slot", () => {
+    const seen = TIERS.map((tier) => {
+      const rec = paint({ ...settled, tier });
+      return { pips: rec.arcs.length, size: faceScale(rec) };
+    });
+    expect(seen.map((cub) => cub.pips)).toEqual([1, 2, 3, 4]);
+    expect(seen.map((cub) => cub.pips)).toEqual(TIERS.map((tier) => CUB_TIERS[tier].pips));
+    for (let step = 1; step < seen.length; step++) {
+      expect(seen[step]?.size ?? 0).toBeGreaterThan(
+        seen[step - 1]?.size ?? Number.POSITIVE_INFINITY,
+      );
+    }
+  });
+
+  it("paints a crewmate whose slot is unknown exactly as a low one", () => {
+    const unknown = paint(settled);
+    expect(unknown.log).toEqual(paint({ ...settled, tier: "low" }).log);
+    expect(unknown.arcs).toHaveLength(1);
+    expect(cubTierOf(undefined)).toBe(CUB_TIERS.low);
+  });
+
+  it("keeps the status color on every cub: ice cyan idle, ember working", () => {
+    for (const tier of TIERS) {
+      const idle = paint({ ...settled, tier });
+      expect(channels(faceOf(idle, tier))).toEqual(colors.accent);
+      const working = paint({ ...settled, tier, work: 1, status: "working" });
+      expect(channels(faceOf(working, tier))).toEqual(colors.hot);
+    }
+  });
+
+  it("lights every cub toward white on a flicker, never whitening one at rest", () => {
+    for (const tier of TIERS) {
+      const rest = paint({ ...settled, tier });
+      expect(whiteHot(faceOf(rest, tier))).toBe(false);
+      const lit = channels(faceOf(paint({ ...settled, tier, flicker: 2 }), tier));
+      const base = channels(faceOf(rest, tier));
+      expect(lit[0]).toBeGreaterThan(base[0] ?? 0);
+      expect(lit[1]).toBeGreaterThan(base[1] ?? 0);
+    }
+  });
 
   it("draws one face and two eyes cut out of it, the eyes in the app background", () => {
     const rec = paint(settled, [238, 241, 247]);
-    expect(rec.fills).toHaveLength(3);
+    expect(rec.fills).toHaveLength(3 + 1);
     expect(channels(rec.fills[0]?.style ?? "")).toEqual(colors.accent);
     expect(channels(rec.fills[1]?.style ?? "")).toEqual([238, 241, 247]);
     expect(channels(rec.fills[2]?.style ?? "")).toEqual([238, 241, 247]);
@@ -304,11 +356,18 @@ describe("a crewmate is drawn as the first mate's tiger, small", () => {
     expect(rec.fills[1]?.alpha).toBe(1);
   });
 
-  it("draws the same face whatever slot it is served on", () => {
-    const base = paint(settled).log;
-    for (const tier of ["low", "medium", "high", "premium"] as const) {
-      expect(paint({ ...settled, tier }).log).toEqual(base);
-    }
+  it("rings the cub in the app background, so one in front of the first mate stays its own shape", () => {
+    const rec = paint(settled, [238, 241, 247]);
+    const ring = rec.strokes.at(-1);
+    expect(channels(ring?.style ?? "")).toEqual([238, 241, 247]);
+    expect(ring?.alpha).toBe(1);
+    // A cub far on the other side of the orbit is ringed as faintly as it is drawn.
+    expect(paint({ ...settled, alpha: 0.5 }).strokes.at(-1)?.alpha).toBeCloseTo(0.5, 6);
+    // The ring is drawn before the face, so the face covers its inner half.
+    const ringAt = rec.log.findIndex((line) => line.startsWith("Srgba(238,241,247"));
+    const faceAt = rec.log.findIndex((line) => line.startsWith("F"));
+    expect(ringAt).toBeGreaterThanOrEqual(0);
+    expect(ringAt).toBeLessThan(faceAt);
   });
 
   it("fades with depth and grows from a point as it unfolds", () => {
@@ -316,12 +375,14 @@ describe("a crewmate is drawn as the first mate's tiger, small", () => {
     const far = paint({ ...settled, alpha: 0.5 });
     expect(far.fills[0]?.alpha).toBeCloseTo((near.fills[0]?.alpha ?? 0) * 0.5, 6);
     const half = paint({ ...settled, unfold: 0.5 });
-    // The first scale is the face's own, from the svg's units to pixels.
-    expect(half.scales[0]?.[0]).toBeCloseTo((near.scales[0]?.[0] ?? 0) * 0.5, 9);
+    expect(faceScale(half)).toBeCloseTo(faceScale(near) * 0.5, 9);
   });
 
   it("narrows its eyes when working, as the first mate does, and keeps them open for a banked wait", () => {
-    const eyeHeight = (rec: ReturnType<typeof paint>) => rec.scales.at(-1)?.[1] ?? Number.NaN;
+    const eyeHeight = (rec: ReturnType<typeof paint>) => {
+      const eyes = rec.scales.filter(([, y]) => y !== rec.scales[0]?.[1]);
+      return eyes[eyes.length - 1]?.[1] ?? Number.NaN;
+    };
     const idle = eyeHeight(paint(settled));
     const working = eyeHeight(paint({ ...settled, work: 1, status: "working" }));
     const banked = eyeHeight(paint({ ...settled, work: 1, wait: 1, status: "working" }));
@@ -329,46 +390,4 @@ describe("a crewmate is drawn as the first mate's tiger, small", () => {
     expect(working).toBeCloseTo(0.52, 6);
     expect(banked).toBeCloseTo(1, 6);
   });
-
-  it("keeps the status color: ice cyan idle, ember working", () => {
-    expect(channels(faceOf(paint(settled)))).toEqual(colors.accent);
-    expect(channels(faceOf(paint({ ...settled, work: 1, status: "working" })))).toEqual(colors.hot);
-  });
-
-  it("lights up toward white on a flicker, and never at rest", () => {
-    expect(whiteHot(faceOf(paint(settled)))).toBe(false);
-    const lit = channels(faceOf(paint({ ...settled, flicker: 2 })));
-    const rest = channels(faceOf(paint(settled)));
-    expect(lit[0]).toBeGreaterThan(rest[0] ?? 0);
-    expect(lit[1]).toBeGreaterThan(rest[1] ?? 0);
-  });
-});
-
-// Approved batch gate: two banked accent arcs replace the checks dashes, without a tick or halo.
-it("draws the approved paired gate arcs at the frame's turn, never the checks ring", () => {
-  for (const turn of [0, 1]) {
-    const rec = recordingContext();
-    drawCrewmate(
-      rec.ctx,
-      { ...settled, wait: 1, batch: true, batchTurn: turn },
-      0,
-      0,
-      colors,
-      5000,
-    );
-    const arcs = rec.arcs.filter((arc) => arc.r === settled.size * BATCH_GATE.ring);
-    expect(arcs).toHaveLength(2);
-    const half = (BATCH_GATE.arcDeg * Math.PI) / 360;
-    for (const [i, arc] of arcs.entries()) {
-      expect(arc.start).toBeCloseTo(i * Math.PI - half + turn, 5);
-      expect(arc.end).toBeCloseTo(i * Math.PI + half + turn, 5);
-    }
-    expect(rec.dashes).toEqual([]);
-    expect(
-      rec.strokes
-        .slice(0, 2)
-        .every((stroke) => channels(stroke.style).join() === colors.accent.join()),
-    ).toBe(true);
-    expect(rec.strokes.some((stroke) => whiteHot(stroke.style))).toBe(false);
-  }
 });

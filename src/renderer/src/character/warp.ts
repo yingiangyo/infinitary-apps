@@ -192,6 +192,41 @@ export function sphereRadius(et: number, R: number): number {
   return R * 1.12 * easeInOut(clamp01(k * 1.4)) * (1 + 0.22 * pulse(et, 0.45, 0.13));
 }
 
+/**
+ * The sphere: the 16 vertices take their places on its rim, inner cell first,
+ * swirling in as the black hole's do. `rank` is the black hole's winding
+ * rank; `progress[i]` reports how far vertex i has gone (the caller fades
+ * its wires by it).
+ */
+export function placeSphereVertices(
+  et: number,
+  rank: readonly number[],
+  pts: Array<[number, number, number, number]>,
+  c: number,
+  R: number,
+  tSec: number,
+  progress: Float64Array,
+): void {
+  const k = warpEnvelope(et);
+  if (k <= 0.001) return;
+  const rs = sphereRadius(et, R);
+  for (let i = 0; i < 16; i++) {
+    const u = (rank[i] ?? 0) / 15;
+    const bi = easeInOut(clamp01(k * 1.6 - u * 0.6));
+    progress[i] = Math.max(progress[i] ?? 0, bi);
+    if (bi <= 0) continue;
+    const p = pts[i] as [number, number, number, number];
+    const sw = bi * 1.6;
+    const dx = p[0] - c;
+    const dy = p[1] - c;
+    const sx = c + dx * Math.cos(sw) - dy * Math.sin(sw);
+    const sy = c + dx * Math.sin(sw) + dy * Math.cos(sw);
+    const ang = ((rank[i] ?? 0) / 16) * TAU + tSec * 0.5;
+    p[0] = sx + (c + Math.cos(ang) * rs * 1.02 - sx) * bi;
+    p[1] = sy + (c + Math.sin(ang) * rs * 1.02 - sy) * bi;
+  }
+}
+
 export type Rgb = [number, number, number];
 
 const WHITE: Rgb = [255, 246, 230];
@@ -549,7 +584,7 @@ export function drawWarpSphere(
   ctx.restore();
 }
 
-/** The tunnel's tremble on the tiger or a crewmate: smooth noise, px for a jitter of 1. */
+/** The tunnel's tremble on a vertex or a crewmate: smooth noise, px for a jitter of 1. */
 export const warpJitter = (t: number, seed: number): [number, number] => [
   noise1(t * 14 + seed * 3.1),
   noise1(t * 13 + seed * 5.7),

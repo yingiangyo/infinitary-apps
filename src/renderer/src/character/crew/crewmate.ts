@@ -1,4 +1,5 @@
 import { BATCH_GATE } from "@shared/batchGate";
+import type { Slot } from "@shared/modelSlots";
 // The crewmate glyph in orbit: a cub, the first mate's tiger (../tiger) drawn small and still, the same face with
 // its eyes cut out. What orbit life adds is unchanged: it unfolds from a point when it arrives and folds back when it
 // leaves, a working crewmate carries a little light of its own, an idle one goes dim and slow, and depth dims the far
@@ -15,8 +16,10 @@ import { BATCH_GATE } from "@shared/batchGate";
 // Waiting on you ring: a thin accent circle round its face, under a soft halo, that breathes slowly - brightening,
 // fading and swelling a touch - with no onset and no new hue; reduced motion holds it whole at mid light.
 //
-// The slot a crewmate runs on (captain's board verdict, 2026-09-23) no longer changes its glyph: every cub is the
-// same face, and the slot shows as the task's difficulty fact (design/core/TaskFacts).
+// The slot a crewmate runs on (captain's board verdict, 2026-09-23) reads at a glance: every cub is the same face, and
+// each stronger slot is one step bigger with one more pip under it (CUB_TIERS), so low is a small cub and one pip, and
+// premium the largest and four. The pips are the count a person reads; the size backs it up across the room. A cub is
+// ringed in the app background, so one passing in front of the first mate, or of another cub, stays its own shape.
 //
 // A fixed star (INF-3634, ./fixedStars.ts), a crewmate whose task is listed under Pinned, wears a glint under its
 // face: a soft glow and four thin tapered rays in its own light lifted toward white, the long ones up and down,
@@ -24,7 +27,7 @@ import { BATCH_GATE } from "@shared/batchGate";
 
 import { noise1, TAU } from "../face";
 import { FLICKER_TUNING } from "../flicker";
-import { drawCub } from "../tiger/tigerPath";
+import { type CubMark, drawCub } from "../tiger/tigerPath";
 import { CONSTELLATION } from "./constellation";
 import { FIXED_STARS } from "./fixedStars";
 import type { CrewmateFrame, DependencyLink, PacketFrame, ProgramFrame } from "./orbit";
@@ -104,6 +107,30 @@ export const GEM_WIRES: readonly Edge[] = (() => {
 const WHITE_HOT: Rgb = [255, 244, 224];
 /** The cub's face is this many times the glyph's size across, and its eyes are the app background (the dark theme's when none is given). */
 const CUB = { width: 1.15, bg: [5, 7, 13] as Rgb } as const;
+
+/**
+ * What a cub shows of its slot: how big it is against the glyph's size, and how many pips stand under it. One step
+ * each way per slot; the phone reads the same table (scripts/generate-phone-scene.ts).
+ */
+export const CUB_TIERS: Readonly<
+  Record<Slot, { size: number; pips: number }> & {
+    pip: { radius: number; gap: number; below: number };
+    ring: number;
+  }
+> = {
+  low: { size: 0.86, pips: 1 },
+  medium: { size: 1, pips: 2 },
+  high: { size: 1.14, pips: 3 },
+  premium: { size: 1.3, pips: 4 },
+  /** A pip's radius and the gap between pips, as shares of the cub's face width, and how far under the face they stand. */
+  pip: { radius: 0.06, gap: 0.2, below: 0.16 },
+  /** The ring round the cub, in px, per 30 px of glyph. */
+  ring: 1.4,
+};
+
+/** A crewmate whose slot is unknown draws as a low one. */
+export const cubTierOf = (tier: Slot | undefined): { size: number; pips: number } =>
+  tier ? CUB_TIERS[tier] : CUB_TIERS.low;
 function mix(a: Rgb, b: Rgb, t: number): Rgb {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 }
@@ -449,14 +476,19 @@ export function drawCrewmate(
   // working narrows its eyes the way the first mate does (a banked wait is idle, so its eyes stay open).
   ctx.globalAlpha = Math.min(1, light.strength * f.alpha * colors.boost);
   const narrowed = Math.max(0, work * (1 - (f.wait ?? 0)));
+  const tier = cubTierOf(f.tier);
+  const width = s * CUB.width * tier.size * f.unfold;
+  const mark: CubMark = { pips: tier.pips, ...CUB_TIERS.pip };
   drawCub(
     ctx,
     px,
     py,
-    s * CUB.width * f.unfold,
+    width,
     narrowed,
     rgba(col, 1),
     rgba(colors.bg ?? CUB.bg, 1),
+    { alpha: Math.min(1, f.alpha * f.unfold), width: (CUB_TIERS.ring * s) / 30 },
+    mark,
   );
   ctx.globalAlpha = 1;
 }
