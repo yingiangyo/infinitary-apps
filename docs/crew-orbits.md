@@ -261,8 +261,10 @@ The phone's `PhoneSceneRosterTests` compares each running part's place on the ri
 Each crewmate is a small tiger cub: the first mate's own tiger (`tiger/tigerPath.ts`, `drawCub`) drawn small and still, with its eyes cut out in the stage's background.
 The face takes the crewmate's color, the working and idle colors the stage already uses, fades while the crewmate is idle and dims toward the far side of the orbit; its eyes narrow to half as it works (a lid of `0.32` of the working share, on the same blend as its color), and a banked wait keeps them open.
 It unfolds from a point when it arrives and folds back when it leaves, so every orbit number is unchanged: the glyph size, the ring, the planes and every motion.
-The captain's board verdict of 2026-09-23 gave each crewmate the solid of its intelligence slot, from a tetrahedron to a geodesic sphere; the cub replaces every solid with one face, so the slot no longer changes the glyph, and shows as the task's difficulty fact (`design/core/TaskFacts`).
-The slot is still `TaskView.tier`, the newest routing decision's `served` slot, and rides `task_changed`.
+The captain's board verdict of 2026-09-23 gave each crewmate the solid of its intelligence slot, from a tetrahedron to a geodesic sphere; the cub keeps that verdict's reading at a glance with one face and two cues, both from `CUB_TIERS` in `crew/crewmate.ts`: each stronger slot is one step bigger (low 0.86, medium 1, high 1.14, premium 1.3 of the glyph) and carries one more pip under the face (one to four), so the count is what a person reads and the size backs it up across the room.
+The slot is still `TaskView.tier`, the newest routing decision's `served` slot, and rides `task_changed`; a crewmate whose slot is unknown draws as a low one, and the slot also shows as the task's difficulty fact (`design/core/TaskFacts`).
+A cub is ringed in the stage's background color (`CUB_TIERS.ring`, 1.4 px per 30 px of glyph), and its pips are ringed with it: a cub in the near layer passes in front of the first mate, which is the same color as the cub, and without the ring its cut-out eyes read as stray dots on the tiger and a cub over the tiger's ear as a mark on it, worst with about thirty crew in the light theme.
+The phone reads the same sizes, pips and ring from the generated scene data (`cubTiers`).
 The flicker and reduced motion apply to the cub's light; `crewmate.ts` owns the drawing.
 
 ## Waiting on another crewmate
@@ -347,7 +349,7 @@ Interrupted turns retain the danger dot unless continuing work is known.
 
 Waiting on the captain has a look of its own too, the beacon (captain's INF-1543 direction A, with the settings chosen in its preview).
 The one fact is the Tasks panel's: a crewmate whose task sits under Waiting on you (`nowGroupOf`), a ready decision, a required action or a put-aside card, wears it, whatever its posture says; on iPhone and iPad it is the phone's own Waiting on you group.
-The stage keeps it working or idle as its posture says and adds the row's ring: a thin accent circle at 0.9 of the glyph, 1.2 px, under a soft accent halo at 0.12 reaching 1.3 times the glyph, breathing once every 3.2 seconds between 0.25 and 0.85 of the accent with a 6% swell, its face held at idle strength (0.55).
+The stage keeps it working or idle as its posture says and adds the row's ring: a thin accent circle at 0.9 of the glyph, 1.2 px, breathing once every 3.2 seconds between 0.25 and 0.85 of the accent with a 6% swell, its face held at idle strength (0.55).
 The breath starts at its faintest when the wait begins, so nothing flashes on; the blend eases in and out on the working blend's ease, and reduced motion draws the ring whole and still at mid light.
 `CAPTAIN_LIGHT` in `crewmate.ts` and `CAPTAIN_BREATH_MS` in `orbit.ts` own the numbers, and `scripts/generate-phone-scene.ts` carries them to the phone's painter (`PhoneCrewPainter.swift`) as `captain`.
 `crewSignal.test.ts` and `crewmate.test.ts` check the stage look, `tests/e2e/task-wait-reason.spec.ts` reads the ring's spread off the painted stage, and `PhoneSceneRosterTests` checks the phone's waiting crewmate and photographs its beacon in both themes.
@@ -622,7 +624,7 @@ A corner whose room runs out hands on to the lower right, then the upper right, 
 A hairline in the stars' own light joins neighbours in pin order within one corner, never across two.
 A star keeps its membership of its orbit, so the orbit's radius does not change, but it takes no seat: the seated crew re-space as if it had left, and make room again when it is unpinned.
 An arriving crewmate unfolds on its slot first and then rises to its star; a pinned crewmate eases there and back over about half a second, and a leaving one fades where it hangs.
-The glint is a soft glow one glyph out and four thin tapered rays behind the cub, the long pair 1.4 glyphs, in the crewmate's own light lifted a quarter toward white.
+The glint is four thin rays behind the cub, the long pair 1.4 glyphs, in the crewmate's own light lifted a quarter toward white.
 It twinkles slowly from its own seed, and status keeps the cub's color.
 A star sits a little in front of the orbit's middle, does not race in the rush, rides no warp and trails no streak.
 It neither circles nor is circled: a wait or review satellite of a star is drawn as an arrow, as on a constellation.

@@ -22,7 +22,7 @@ import type { Slot } from "@shared/modelSlots";
 // ringed in the app background, so one passing in front of the first mate, or of another cub, stays its own shape.
 //
 // A fixed star (INF-3634, ./fixedStars.ts), a crewmate whose task is listed under Pinned, wears a glint under its
-// face: a soft glow and four thin tapered rays in its own light lifted toward white, the long ones up and down,
+// face: four thin rays in its own light lifted toward white, the long ones up and down,
 // twinkling slowly on its own beat; reduced motion holds it steady.
 
 import { noise1, TAU } from "../face";
