@@ -5,7 +5,12 @@ import { launchApp } from "../e2e/launch";
 // Exercise panel sizing in the real Chromium cascade, not copied CSS math.
 const styles = ["tokens/spacing.css", "styles.css"]
   .map((file) =>
-    readFileSync(`src/renderer/src/design/${file}`, "utf8").replace(/^@import .*;$/gm, ""),
+    readFileSync(
+      file.startsWith("tokens/")
+        ? `.claude/skills/infinitary-design/${file}`
+        : `src/renderer/src/design/${file}`,
+      "utf8",
+    ).replace(/^@import .*;$/gm, ""),
   )
   .join("\n");
 

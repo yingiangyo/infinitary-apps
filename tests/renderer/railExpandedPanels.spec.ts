@@ -9,7 +9,12 @@ import { launchApp } from "../e2e/launch";
 // readings: a 40-task Tasks board (1494px frame) beside Automation (61px).
 const styles = ["tokens/spacing.css", "styles.css"]
   .map((file) =>
-    readFileSync(`src/renderer/src/design/${file}`, "utf8").replace(/^@import .*;$/gm, ""),
+    readFileSync(
+      file.startsWith("tokens/")
+        ? `.claude/skills/infinitary-design/${file}`
+        : `src/renderer/src/design/${file}`,
+      "utf8",
+    ).replace(/^@import .*;$/gm, ""),
   )
   .join("\n");
 

@@ -11,7 +11,12 @@ import { launchApp } from "../e2e/launch";
 // before any frame can draw.
 const styles = ["tokens/effects.css", "tokens/spacing.css", "reveals.css"]
   .map((file) =>
-    readFileSync(`src/renderer/src/design/${file}`, "utf8").replace(/^@import .*;$/gm, ""),
+    readFileSync(
+      file.startsWith("tokens/")
+        ? `.claude/skills/infinitary-design/${file}`
+        : `src/renderer/src/design/${file}`,
+      "utf8",
+    ).replace(/^@import .*;$/gm, ""),
   )
   .join("\n");
 

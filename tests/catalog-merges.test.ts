@@ -99,6 +99,9 @@ const PHONE_CARD_FILES = [
   "src",
   "ios/Infinitary/CardRuntime",
   "ios/Infinitary/InfinitaryApp/CardAssets",
+  // The design skill's tokens and fonts, the one copy the bundled code and the fonts come from.
+  ".claude/skills/infinitary-design/tokens",
+  ".claude/skills/infinitary-design/assets/fonts",
 ];
 /** The two hosts the card generator writes, which bundle the whole compiled catalog. */
 const PHONE_HOSTS = ["CardHost.generated.js", "PanelHost.generated.js"].map(

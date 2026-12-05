@@ -6,7 +6,12 @@ import { launchApp } from "../e2e/launch";
 // content and host ordering. Pixel composition belongs here, not in a journey.
 const styles = ["tokens/spacing.css", "styles.css"]
   .map((file) =>
-    readFileSync(`src/renderer/src/design/${file}`, "utf8").replace(/^@import .*;$/gm, ""),
+    readFileSync(
+      file.startsWith("tokens/")
+        ? `.claude/skills/infinitary-design/${file}`
+        : `src/renderer/src/design/${file}`,
+      "utf8",
+    ).replace(/^@import .*;$/gm, ""),
   )
   .join("\n");
 
