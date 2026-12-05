@@ -16,10 +16,11 @@ import XCTest
         for theme in [ColorScheme.dark, .light] {
             var drawings = Set<Data>()
             for (mode, variant) in forms {
-                var pose = CharacterPose(mode: mode, progress: 0.7, variant: variant, cur: .of(mode), heat: mode == .working ? 1 : 0, milliseconds: 2200)
+                var pose = CharacterPose(mode: mode, progress: 0.4, variant: variant, cur: .of(mode), heat: mode == .working ? 1 : 0, milliseconds: 2200)
                 pose.lid = pose.cur.lidBase
                 let reply = CharacterReply.frame(mode, pose.progress)
                 pose.happy = reply.happy; pose.lid = max(pose.lid, reply.lid)
+                if mode == .listening { pose.calm = CharacterCalm(ring: CharacterCalm.breathMax); pose.calmGate = 1 }
                 let frame = pose
                 let renderer = ImageRenderer(content: Canvas { context, size in CharacterPainter.draw(frame, in: &context, size: size) }
                     .frame(width: 280, height: 280).padding(16).background(PhoneTheme.background).environment(\.colorScheme, theme))

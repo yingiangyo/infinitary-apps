@@ -242,9 +242,9 @@ import XCTest
     }
 
     /// INF-8768: people feel unwell watching the first mate spin while it listens, and the captain asked for the spin
-    /// to become a calm hold. The tiger listens at rest, a little larger, so the drawing four seconds in and nine
-    /// seconds in differ only by the light's breath and the eyes.
-    func testTheFirstMateListensAsTheTigerHeldStill() throws {
+    /// to become the calm slow breath. The rings hold the app icon's pose, so the drawing four seconds in and nine
+    /// seconds in differ only by the slow breath's light.
+    func testTheFirstMateListensInTheIconsPose() throws {
         CharacterCues.greetingPending = false
         let motion = CharacterMotion()
         var early: CharacterPose?, late = CharacterPose()
@@ -253,20 +253,25 @@ import XCTest
             if frame == 240 { early = pose }
             late = pose
         }
-        var first = try XCTUnwrap(early)
+        let breathing = try XCTUnwrap(early)
+        // The breath's light differs between the two, so the comparison sees a change.
+        XCTAssertGreaterThan(differing(try pixels(breathing), try pixels(late)), 100)
+        // The tiger itself holds still: it does not turn or slide, and the rings do not move.
         XCTAssertEqual(late.mode, .listening)
         let body = TigerStage.moved(late)
         XCTAssertEqual(body.rot, 0, "The tiger does not turn while it listens")
         XCTAssertEqual(body.x, 0)
         XCTAssertEqual(body.sx, 1)
         XCTAssertGreaterThan(TigerStage.drawn(.still(.listening, at: 0)).sx, 0)
-        // Hold everything but the clock equal: the eyes and the gaze.
+        // Hold everything but the rings' place equal: the breath's light, the eyes and the clock.
+        var first = breathing
+        first.calm?.ring = 0; late.calm?.ring = 0
         (first.eyeX, first.eyeY, first.lid) = (0, 0, 0); (late.eyeX, late.eyeY, late.lid) = (0, 0, 0)
         first.milliseconds = late.milliseconds
         first.flicker = 0; late.flicker = 0
         let held = try pixels(first)
         XCTAssertFalse(held.isEmpty)
-        XCTAssertEqual(differing(held, try pixels(late)), 0, "The tiger stands where it stood")
+        XCTAssertEqual(differing(held, try pixels(late)), 0, "The rings stand where they stood")
     }
 
     private func pixels(_ pose: CharacterPose) throws -> [UInt8] {
