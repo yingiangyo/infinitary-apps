@@ -37,7 +37,7 @@ import XCTest
             + CharacterMachine.Fidget.allCases.map { (.fidget, $0) }
         for (scheme, colorTheme) in Self.themes {
             let theme = colorTheme?.rawValue ?? "\(scheme)"
-            let palette = CharacterPainter.Palette(scheme, theme: colorTheme), cache = CharacterPainter.Cache()
+            let palette = CharacterPainter.Palette(scheme, theme: colorTheme)
             for (mode, variant) in colorTheme == nil ? forms : [(.idle, nil), (.working, nil)] {
                 var pose = CharacterPose(mode: mode, progress: 0.4, variant: variant, cur: .of(mode), heat: mode == .working ? 1 : 0, milliseconds: 2200)
                 pose.lid = pose.cur.lidBase
@@ -46,7 +46,7 @@ import XCTest
                 let frame = pose
                 try agree("\(variant?.rawValue ?? mode.rawValue)-\(theme)", size: CGSize(width: 312, height: 312)) { pen in
                     pen.translateBy(x: 16, y: 16)
-                    CharacterPainter.draw(frame, in: &pen, size: CGSize(width: 280, height: 280), cache: cache, palette: palette, source: "")
+                    CharacterPainter.draw(frame, in: &pen, size: CGSize(width: 280, height: 280), palette: palette, source: "")
                 }
             }
         }
@@ -132,6 +132,17 @@ import XCTest
             ("small", 36, 120, cub, black, 1, 0), ("smallest", 12, 120, cub, black, 1, 0),
             ("small-rotated-tinted", 36, 120, cub, amber, 0.7, -1.1),
         ]
+        // The tiger's body squashes and stretches its mask unevenly, turned: the one place a mask meets an uneven scale.
+        let squashes: [(name: String, sx: CGFloat, sy: CGFloat, angle: Double)] = [("squashed", 1.08, 0.9, 0), ("stretched-turned", 0.95, 1.06, 0.2)]
+        for item in squashes {
+            try agree("mask-\(item.name)", size: CGSize(width: 312, height: 312)) { pen in
+                pen.translateBy(x: 156, y: 156)
+                pen.rotate(by: item.angle)
+                pen.scaleBy(x: 2.8 * item.sx, y: 2.8 * item.sy)
+                pen.translateBy(x: -50, y: -50)
+                pen.fill(first, with: black)
+            }
+        }
         for item in cases {
             try agree("mask-\(item.name)", size: CGSize(width: item.frame, height: item.frame)) { pen in
                 pen.translateBy(x: item.frame / 2, y: item.frame / 2)
@@ -168,7 +179,7 @@ import XCTest
         PhoneCrewPainter.draw(frame, roster: roster, now: now, still: false, in: &pen, palette: palette)
         var firstmate = pen
         firstmate.translateBy(x: roster.homeX - 140, y: roster.height / 2 - 140)
-        CharacterPainter.draw(pose, in: &firstmate, size: CGSize(width: 280, height: 280), cache: CharacterPainter.Cache(), palette: palette, source: "")
+        CharacterPainter.draw(pose, in: &firstmate, size: CGSize(width: 280, height: 280), palette: palette, source: "")
         if let meteors = motion.meteors {
             CharacterMeteors.drawSky(meteors, at: CGPoint(x: roster.homeX, y: roster.height / 2), scale: PhoneSceneRoster.ringScale, palette: palette, near: true, in: &pen)
         }

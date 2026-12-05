@@ -181,12 +181,12 @@ enum CharacterMeteors {
         eyes.lid = pulse(et, at("blinkAt"), 0.05)
         return eyes
     }
-    /// The eyes as the pose plays them, from the storm's points where they were last drawn (`home`, at 280 points).
-    static func eyes(of pose: CharacterPose, home: [Double]) -> Eyes? {
+    /// The eyes as the pose plays them, from the storm's points where they land on the tiger (`home`, at 280 points).
+    static func eyes(of pose: CharacterPose, home: [Double] = stormHome) -> Eyes? {
         guard pose.mode == .fidget, let v = pose.variant, isMeteor(v) else { return nil }
-        let et = pose.progress, rank = CharacterSky.windingRank
-        let sky = lights(v, et, flights: v == .storm ? flights(et, rank: rank, home: home) : [])
-        return eyes(v, et, watch: sky.watch, landed: v == .storm ? landed(et, rank: rank, home: home) : nil, r: homeR)
+        let et = pose.progress
+        let sky = lights(v, et, flights: v == .storm ? flights(et, rank: stormRank, home: home) : [])
+        return eyes(v, et, watch: sky.watch, landed: v == .storm ? landed(et, rank: stormRank, home: home) : nil, r: homeR)
     }
 
     /// The last storm point to land, within a moment of its landing, px from the center, or nil.
@@ -199,25 +199,39 @@ enum CharacterMeteors {
         return landed
     }
 
-    /// One storm point this frame: how far it has left the frame (a wire fades by the farther of its two ends, so it
-    /// knits again only once both are home), its dot's size, white and fade, and its landing glint's age, 0..1.
-    struct Vertex { var progress = 0.0, scale = 1.0, white = 0.0, fade = 1.0; var glint: Double? }
-    static func stormVertex(rank: Int, et: Double) -> Vertex {
-        let (tl, dn) = landing(rank, et)
-        var v = Vertex()
-        if dn <= 0 {
-            let gone = easeInOut(clamp01((et - at("fadeAt")) / at("fadeFor")))
-            v.progress = gone; v.fade = 1 - gone
-        } else if dn < 1 {
-            v.progress = 1; v.fade = 0
-        } else {
-            let q = (et - tl - at("landFor")) / 0.05, glow = 1 - clamp01(q)
-            v.progress = 1 - clamp01(q / 0.8)
-            v.scale = 1 + 0.5 * glow; v.white = glow; v.fade = max(glow, 1 - v.progress)
-            if q < 1 { v.glint = q }
+    /// How much of the tiger is shown while the storm rains: a ghost while the points rain, knitting again as each lands.
+    static func presence(_ et: Double, rank: [Int]) -> Double {
+        var shown = 0.0
+        for i in 0..<16 {
+            let (tl, dn) = landing(rank[i], et)
+            if dn <= 0 { shown += 1 - easeInOut(clamp01((et - at("fadeAt")) / at("fadeFor"))) }
+            else if dn >= 1 { shown += clamp01((et - tl - at("landFor")) / 0.04) }
         }
-        return v
+        return shown / 16
     }
+
+    /// Each storm point glints for a moment after it lands, where it lands: `home` px from the center `c`, drawn at `k`
+    /// times its size, and the glint's age `q`, 0..1.
+    static func forEachGlint(_ et: Double, rank: [Int], home: [Double], c: Double, k: Double = 1, _ body: (CGPoint, Double) -> Void) {
+        for i in 0..<16 {
+            let (tl, dn) = landing(rank[i], et)
+            guard dn >= 1 else { continue }
+            let q = (et - tl - at("landFor")) / 0.05
+            if q < 1 { body(CGPoint(x: c + home[2 * i] * k, y: c + home[2 * i + 1] * k), q) }
+        }
+    }
+    static func glints(_ et: Double, rank: [Int], home: [Double], c: Double) -> [(point: CGPoint, q: Double)] {
+        var out: [(point: CGPoint, q: Double)] = []
+        forEachGlint(et, rank: rank, home: home, c: c) { out.append(($0, $1)) }
+        return out
+    }
+
+    /// The storm points' order home, from the middle of the face out, and where they land on a tiger drawn at 280 points.
+    static let stormRank = Array(0..<16)
+    static let stormHome: [Double] = {
+        let width = 280 * TigerPainter.faceShare
+        return CharacterCatalog.shared.tigerMoves.landings.flatMap { [$0[0] * width, $0[1] * width] }
+    }()
 
     // MARK: drawing
 
@@ -292,7 +306,7 @@ enum CharacterMeteors {
         let hush = Self.hush(et)
         guard hush >= 0.01 else { return }
         for (i, s) in data.skyStars.enumerated() {
-            let al = hush * (0.42 + 0.58 * s[2]) * (0.72 + 0.28 * CharacterSky.twinkle(t * 2.2 + Double(i) * 1.9)) * edge(s[0], s[1]) * ink.boost
+            let al = hush * (0.42 + 0.58 * s[2]) * (0.72 + 0.28 * twinkle(t * 2.2 + Double(i) * 1.9)) * edge(s[0], s[1]) * ink.boost
             let star = CGPoint(x: c.x + s[0] * k, y: c.y + s[1] * k)
             pen.fill(circle(star, (0.8 + 0.9 * s[2]) * k), with: .color(ink.blaze(0.3 + 0.5 * s[2]).color(min(1, al))))
             if s[2] > 0.6 { glint(ink, star, (3 + 4 * s[2]) * k, al * 0.6, in: &pen) }
@@ -319,7 +333,7 @@ enum CharacterMeteors {
             let knot = data.flares.reduce(0.0) { max($0, $1[1] * clamp01(1 - abs(us - $1[0]) / 0.06)) }
             let off = grain[0] * (1.2 + (7 + 9 * knot) * (1 - exp(-age * 1.1)))
             let rx = p.x0 + p.ux * s - p.uy * off, ry = p.y0 + p.uy * s + p.ux * off + age * age * 1.4
-            let a = min(1, fade * (0.55 + 0.45 * CharacterSky.twinkle(t * 8 + Double(i) * 2.1)) * (0.45 + 0.75 * grain[2]) * (1.2 + 1.2 * knot)
+            let a = min(1, fade * (0.55 + 0.45 * twinkle(t * 8 + Double(i) * 2.1)) * (0.45 + 0.75 * grain[2]) * (1.2 + 1.2 * knot)
                 * edge(rx, ry) * ink.boost * clamp01(us / 0.04))
             guard a >= 0.02 else { continue }
             pen.fill(circle(spot(rx, ry), (0.6 + 0.95 * grain[3]) * (1 + 0.5 * knot) * k), with: .color(ink.blaze(0.5 * grain[1]).color(a)))
@@ -333,7 +347,7 @@ enum CharacterMeteors {
             let along = v0 * (1 - exp(-tau * f.drag)) / f.drag, vel = v0 * exp(-tau * f.drag)
             let side = f.side * (1 - exp(-tau * 1.4))
             let rx = p.x0 + p.ux * s0 + ux * along - uy * side, ry = p.y0 + p.uy * s0 + uy * along + ux * side + 7 * tau * tau
-            let a = f.a * pow(life, 1.2) * (0.75 + 0.25 * CharacterSky.twinkle(t * 9 + f.w * 30)) * edge(rx, ry) * ink.boost
+            let a = f.a * pow(life, 1.2) * (0.75 + 0.25 * twinkle(t * 9 + f.w * 30)) * edge(rx, ry) * ink.boost
             streak(ink, spot(rx, ry), ux, uy, max(5.3, vel * 0.16) * trail * k, f.w * k, a, 0.5, in: &pen)
             head(ink, spot(rx, ry), f.w * 0.85 * k, a, glinting: f.w > 2.2 && life > 0.5, in: &pen)
         }
@@ -355,16 +369,18 @@ enum CharacterMeteors {
         glint(ink, here, (13 + 26 * fl) * k, a * 0.6, angle: .pi / 4, in: &pen)
     }
 
-    /// The storm's landing glints on the first mate's own drawing, over its wires; `k` is its size over 280.
-    static func drawGlints(_ glints: [(point: CGPoint, q: Double)], wire: RGB, background: RGB, boost: Double, k: Double, in pen: inout ScenePen) {
+    /// The storm's landing glints on the first mate's own drawing, over the tiger; `k` is its size over 280.
+    static func drawGlints(_ et: Double, c: Double, wire: RGB, background: RGB, boost: Double, k: Double, in pen: inout ScenePen) {
         let ink = Ink(wire: wire, bg: background, boost: boost)
-        for g in glints { glint(ink, g.point, (9 + 9 * (1 - g.q)) * k, pow(1 - g.q, 1.5) * boost, in: &pen) }
+        forEachGlint(et, rank: stormRank, home: stormHome, c: c, k: k) { point, q in
+            glint(ink, point, (9 + 9 * (1 - q)) * k, pow(1 - q, 1.5) * boost, in: &pen)
+        }
     }
 
     // MARK: the sky and the crew
 
     /// One meteor fidget on the crew's stage this frame, as the Mac's MeteorFrame. `home` holds the storm's 16 points
-    /// where the first mate last drew them, x, y pairs from its center at 280 points.
+    /// where they land on the tiger, x, y pairs from its center at 280 points.
     struct Frame {
         var variant: Variant
         var et, t, release, coreR, heat: Double
@@ -394,7 +410,7 @@ enum CharacterMeteors {
     /// The lights a frame casts on the crew, desktop px from the first mate's center, its points drawn at `scale`.
     static func crewLights(_ f: Frame, scale: Double) -> [Light] {
         let home = f.home.map { $0 / scale }
-        return lights(f.variant, f.et, flights: f.variant == .storm ? flights(f.et, rank: CharacterSky.windingRank, home: home) : []).lights
+        return lights(f.variant, f.et, flights: f.variant == .storm ? flights(f.et, rank: stormRank, home: home) : []).lights
     }
     /// Light one home crewmate by the meteors passing it; nothing moves it. The desktop's pixels are drawn at `scale`.
     static func light(_ g: inout PhoneSceneMotion.Glyph, around center: CGPoint, f: Frame, lights: [Light], scale: Double) {
@@ -420,7 +436,7 @@ enum CharacterMeteors {
             guard !near else { return }
             // The first mate's own points, raining home down the stream. They land where it drew them, unscaled.
             let dir = data.stormDir
-            for p in flights(et, rank: CharacterSky.windingRank, home: f.home.map { $0 / k }) {
+            for p in flights(et, rank: stormRank, home: f.home.map { $0 / k }) {
                 let e = edge(p.x, p.y), here = CGPoint(x: center.x + p.x * k, y: center.y + p.y * k)
                 let len = f.coreR * (0.5 + 2.6 * (1 - p.dn)) * data.storm.trail * k
                 streak(ink, here, dir[0], dir[1], len, 2.6 * k, e * ink.boost, 0.7, in: &pen)

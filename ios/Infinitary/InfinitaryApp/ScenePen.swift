@@ -49,6 +49,8 @@ struct ScenePen {
     mutating func translateBy(x: CGFloat, y: CGFloat) { transform = transform.translatedBy(x: x, y: y) }
     /// Only an even scale, as the graphics chip draws no other.
     mutating func scaleBy(_ factor: CGFloat) { transform = transform.scaledBy(x: factor, y: factor) }
+    /// An uneven scale, for a mask fill alone: a mask's rectangle takes any affine transform, and a path or a line does not.
+    mutating func scaleBy(x: CGFloat, y: CGFloat) { transform = transform.scaledBy(x: x, y: y) }
     mutating func rotate(by angle: CGFloat) { transform = transform.rotated(by: angle) }
 
     func fill(_ path: Path, with shading: Shading) {

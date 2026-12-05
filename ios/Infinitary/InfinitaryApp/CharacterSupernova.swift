@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The supernova fidget of character/supernova.ts and crew/supernova.ts on the Mac: the first mate collapses, goes
+/// The supernova fidget of character/supernova.ts and crew/supernova.ts on the Mac: the tiger falls in to a point, goes
 /// dark for a beat, bursts into a flash of straight rays, a shell of sparks and the broken pieces of its frame, and
-/// falls back together, while the blast's front kicks each home crewmate out and lets it swing back to its seat.
+/// grows back, while the blast's front kicks each home crewmate out and lets it swing back to its seat.
 /// The blast has no outline, ring or filled edge anywhere. The settings, the schedule and every spark, ray, shard and
 /// flight come generated from the desktop owner; the shapes are ported here.
 enum CharacterSupernova {
@@ -10,14 +10,14 @@ enum CharacterSupernova {
         let durationMs, flash, crewKickPx, reachPx, streakMs, kickMs, releaseMs: Double
         let pulsar: Bool
         let schedule: [String: Double]
+        /// How small the tiger is through the blast, as a share of its size.
+        let point: Double
         /// Each spark: direction, share of the front, nearness, radius, alpha, bright (1), glints (1).
         let sparks: [[Double]]
         /// Each ray, the four spikes first: direction, length share, alpha, width.
         let rays: [[Double]]
         /// Each shard: direction, share of the front, tumble rate, first angle, half length in radii, alpha.
         let shards: [[Double]]
-        /// Each vertex's flight: how far out in radii, and its head start.
-        let fling: [[Double]]
     }
     static var data: Data { CharacterCatalog.shared.supernova }
     typealias RGB = CharacterPainter.RGB
@@ -48,16 +48,24 @@ enum CharacterSupernova {
     /// The body's size through the collapse: a small swell, then a fall to under a tenth.
     static func size(_ et: Double) -> Double { et >= at("bounceAt") ? 1 : 1 + 0.08 * pulse(et, 0.03, 0.12) - 0.92 * collapse(et) }
 
-    /// `squeeze` runs the wires white as the frame falls in, `spin` is its extra turn (rad/s), `glow` the ambient light.
-    struct Body { var squeeze = 0.0, spin = 0.0, glow = 1.0 }
+    /// How the light looks: `glow` multiplies the ambient light, rising with the collapse, nearly out for the dark beat,
+    /// jumping at the flash and decaying.
+    struct Body { var glow = 1.0 }
     static func body(_ et: Double) -> Body {
         let ck = collapse(et), after = et >= at("bounceAt")
         let hush = after ? 0 : clamp01((et - at("holdAt") + 0.012) / 0.014)
         let curve = after ? 3 * exp(-(et - at("bounceAt")) * 10) : 0.9 * ck
-        return Body(squeeze: after ? 0 : ck, spin: after ? 0 : 2.4 * ck, glow: (1 + curve * data.flash) * (1 - 0.9 * hush))
+        return Body(glow: (1 + curve * data.flash) * (1 - 0.9 * hush))
     }
     static func body(of pose: CharacterPose) -> Body? {
         pose.mode == .fidget && pose.variant == .supernova ? body(pose.progress) : nil
+    }
+    /// The tiger's size through the fidget: it falls in with the collapse, is a point while the blast runs, and grows
+    /// back as its pieces come home.
+    static func scale(_ et: Double) -> Double {
+        let point = data.point
+        if et < at("bounceAt") { return max(point, size(et)) }
+        return point + (1 - point) * easeInOut(clamp01((et - at("returnAt")) / at("returnFor")))
     }
 
     /// The eyes: braced shut and drawn in for the collapse, then wide open, looking left, right and down, and a blink.
@@ -79,47 +87,6 @@ enum CharacterSupernova {
         return eyes
     }
 
-    // MARK: the vertices
-
-    /// One vertex this frame: where it is, how far it has left the frame (its wires fade by it), its dot's size and
-    /// white-hot core, and, while it flies out, the direction and strength of its tail of light.
-    struct Vertex {
-        var point: CGPoint
-        var progress = 0.0, scale = 1.0, white = 0.0
-        var trail: (angle: Double, k: Double)?
-    }
-    /// Vertex `index` of winding rank `rank` (inner cell first): through the collapse it falls toward the center,
-    /// trembling; after the bounce it flies out along its own ray, slows, and comes home with a small swing.
-    static func vertex(_ index: Int, rank: Double, base: CGPoint, et: Double, c: Double, r: Double, time: Double) -> Vertex {
-        let bounce = at("bounceAt")
-        var v = Vertex(point: base)
-        if et < bounce {
-            let ck = collapse(et), body = size(et)
-            v.point = CGPoint(x: c + (base.x - c) * body, y: c + (base.y - c) * body)
-            if ck > 0.01 {
-                v.point.x += CharacterSky.twinkle(time * 19 + Double(index) * 3.1) * ck * r * 0.025
-                v.point.y += CharacterSky.twinkle(time * 17 + Double(index) * 5.7) * ck * r * 0.025
-            }
-            v.scale = 0.55 + 0.45 * body
-            v.white = 0.7 * ck
-            return v
-        }
-        let gone = clamp01((et - bounce) / 0.02), fling = data.fling[index]
-        let o = easeOut3(clamp01((et - bounce - fling[1]) / at("outFor")))
-        let b = easeInOut(clamp01((et - at("returnAt") - rank / 15 * 0.05) / (at("returnFor") - 0.05)))
-        let angle = rank / 16 * 2 * .pi + 0.5 + 0.3 * sin(Double(index) * 2.4)
-        let far = r * (fling[0] + 0.08 * clamp01((et - bounce) / 0.5))
-        let dx = cos(angle) * far * o, dy = sin(angle) * far * o, swing = (1 - b) * b * 0.6
-        let fx = c + dx * cos(swing) - dy * sin(swing), fy = c + dx * sin(swing) + dy * cos(swing)
-        v.point = CGPoint(x: fx + (base.x - fx) * b, y: fy + (base.y - fy) * b)
-        v.progress = gone * (1 - b).squareRoot()
-        let blown = gone * (1 - b) * (0.4 + 0.6 * (1 - o))
-        v.scale = 1 + 0.7 * blown
-        v.white = blown
-        if o < 0.98 && b <= 0 { v.trail = (angle, pow(1 - o, 1.2)) }
-        return v
-    }
-
     // MARK: the first mate's own light
 
     /// A light run toward white-hot; on a light background white would vanish, so it keeps its own ink.
@@ -128,23 +95,13 @@ enum CharacterSupernova {
     }
     private static func circle(_ x: Double, _ y: Double, _ r: Double) -> Path { Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)) }
 
-    /// The remnant's soft light behind the eyes, and each flying vertex's tail back toward the center, under the wires.
-    static func drawUnder(_ et: Double, trails: [(point: CGPoint, angle: Double, k: Double)], c: Double, r: Double,
-                          wire: RGB, background: RGB, boost: Double, in context: inout ScenePen) {
+    /// The remnant's soft light behind the tiger's face.
+    static func drawRemnant(_ et: Double, c: Double, r: Double, wire: RGB, background: RGB, boost: Double, in context: inout ScenePen) {
         let k = band(et, at("bounceAt") + 0.04, 0.08, at("returnAt"), 0.14)
-        if k > 0.01 {
-            context.fill(circle(c, c, r * 0.75), with: .radialGradient(
-                PenGradient(colors: [blaze(wire, background: background, 0.5).color(min(1, 0.3 * k * boost)), wire.color(0)]),
-                center: CGPoint(x: c, y: c), startRadius: 0, endRadius: r * 0.75))
-        }
-        let head = blaze(wire, background: background, 0.5)
-        for trail in trails {
-            let length = r * 0.9 * trail.k
-            let end = CGPoint(x: trail.point.x - cos(trail.angle) * length, y: trail.point.y - sin(trail.angle) * length)
-            context.stroke(Path { $0.move(to: trail.point); $0.addLine(to: end) },
-                           with: .linearGradient(PenGradient(colors: [head.color(min(1, 0.7 * trail.k * boost)), wire.color(0)]), startPoint: trail.point, endPoint: end),
-                           style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
-        }
+        guard k > 0.01 else { return }
+        context.fill(circle(c, c, r * 0.75), with: .radialGradient(
+            PenGradient(colors: [blaze(wire, background: background, 0.5).color(min(1, 0.3 * k * boost)), wire.color(0)]),
+            center: CGPoint(x: c, y: c), startRadius: 0, endRadius: r * 0.75))
     }
 
     // MARK: the blast and the crew
@@ -199,7 +156,7 @@ enum CharacterSupernova {
     }
 
     /// The blast, under every crewmate and the first mate: the flash's bloom, rays and spikes; the afterglow, a soft
-    /// light with no edge; the pulsar's beams; the frame's shards; and the shell of sparks, each streaking while it
+    /// light with no edge; the pulsar's beams; the broken pieces; and the shell of sparks, each streaking while it
     /// is fast and, for the brightest, glinting once it slows. `scale` is the phone's share of the desktop's orbits.
     static func drawBlast(_ f: Frame, at center: CGPoint, scale: Double, palette: CharacterPainter.Palette, in context: inout ScenePen) {
         let et = f.et, bounce = at("bounceAt")
@@ -249,7 +206,7 @@ enum CharacterSupernova {
         let before = reach * Self.front(et - data.streakMs / data.durationMs)
         for (k, spark) in data.sparks.enumerated() {
             let r = front * spark[1], tail = (front - before) * spark[1]
-            let alpha = min(1, fading * (0.7 + 0.3 * CharacterSky.twinkle(f.t * 6 + Double(k) * 1.7)) * spark[4])
+            let alpha = min(1, fading * (0.7 + 0.3 * twinkle(f.t * 6 + Double(k) * 1.7)) * spark[4])
             let ux = cos(spark[0]), uy = sin(spark[0]), spot = CGPoint(x: cx + ux * r, y: cy + uy * r)
             let ink = spark[5] > 0 ? bright : soft
             if tail > 1.5 {
@@ -260,7 +217,7 @@ enum CharacterSupernova {
             }
             context.fill(circle(spot.x, spot.y, spark[3]), with: .color(ink.color(alpha)))
             if spark[6] > 0 && tail < 2.5 {
-                let arm = spark[3] * (2.4 + 1.6 * CharacterSky.twinkle(f.t * 4 + Double(k)))
+                let arm = spark[3] * (2.4 + 1.6 * twinkle(f.t * 4 + Double(k)))
                 context.stroke(Path { p in
                     p.move(to: CGPoint(x: spot.x - arm, y: spot.y)); p.addLine(to: CGPoint(x: spot.x + arm, y: spot.y))
                     p.move(to: CGPoint(x: spot.x, y: spot.y - arm)); p.addLine(to: CGPoint(x: spot.x, y: spot.y + arm))

@@ -158,8 +158,7 @@ import XCTest
     func testNativeCinchMatchesDesktopReadings() throws {
         struct Reading: Decodable {
             struct Frame: Decodable { let phase: String; let k, vis, lift, holdS, u: Double }
-            struct Mote: Decodable { let slot: Int; let u: Double }
-            let endedAt: Double?; let t: Double; let frame: Frame?; let motes: [Mote]; let arrival: Double
+            let endedAt: Double?; let t: Double; let frame: Frame?
         }
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "PhoneCinchTraces.generated", withExtension: "json"))
         let readings = try JSONDecoder().decode([Reading].self, from: Data(contentsOf: url))
@@ -173,11 +172,6 @@ import XCTest
             let pairs: [(Double, Double)] = [(native.k, expected.k), (native.vis, expected.vis), (native.lift, expected.lift),
                                              (native.holdS, expected.holdS), (native.u, expected.u)]
             for (mine, theirs) in pairs { XCTAssertEqual(mine, theirs, accuracy: 0.000001, label) }
-            let flight = CharacterCinch.motes(native)
-            let nativeSlots: [Int] = flight.motes.map { $0.slot }, desktopSlots: [Int] = reading.motes.map { $0.slot }
-            XCTAssertEqual(nativeSlots, desktopSlots, label)
-            for (mine, theirs) in zip(flight.motes, reading.motes) { XCTAssertEqual(mine.u, theirs.u, accuracy: 0.000001, label) }
-            XCTAssertEqual(flight.arrival, reading.arrival, accuracy: 0.000001, label)
         }
     }
 
@@ -242,9 +236,9 @@ import XCTest
     }
 
     /// INF-8768: people feel unwell watching the first mate spin while it listens, and the captain asked for the spin
-    /// to become the calm slow breath. The rings hold the app icon's pose, so the drawing four seconds in and nine
-    /// seconds in differ only by the slow breath's light.
-    func testTheFirstMateListensInTheIconsPose() throws {
+    /// to become a calm hold. The tiger listens at rest, a little larger, so the drawing four seconds in and nine
+    /// seconds in differ only by the light's breath and the eyes.
+    func testTheFirstMateListensAsTheTigerHeldStill() throws {
         CharacterCues.greetingPending = false
         let motion = CharacterMotion()
         var early: CharacterPose?, late = CharacterPose()
@@ -253,17 +247,20 @@ import XCTest
             if frame == 240 { early = pose }
             late = pose
         }
-        let breathing = try XCTUnwrap(early)
-        // The breath's light differs between the two, so the comparison sees a change.
-        XCTAssertGreaterThan(differing(try pixels(breathing), try pixels(late)), 100)
-        // Hold everything but the rings' place equal: the breath's light, the eyes and the clock.
-        var first = breathing
-        first.calm?.ring = 0; late.calm?.ring = 0
+        var first = try XCTUnwrap(early)
+        XCTAssertEqual(late.mode, .listening)
+        let body = TigerStage.moved(late)
+        XCTAssertEqual(body.rot, 0, "The tiger does not turn while it listens")
+        XCTAssertEqual(body.x, 0)
+        XCTAssertEqual(body.sx, 1)
+        XCTAssertGreaterThan(TigerStage.drawn(.still(.listening, at: 0)).sx, 0)
+        // Hold everything but the clock equal: the eyes and the gaze.
         (first.eyeX, first.eyeY, first.lid) = (0, 0, 0); (late.eyeX, late.eyeY, late.lid) = (0, 0, 0)
         first.milliseconds = late.milliseconds
+        first.flicker = 0; late.flicker = 0
         let held = try pixels(first)
         XCTAssertFalse(held.isEmpty)
-        XCTAssertEqual(differing(held, try pixels(late)), 0, "The rings stand where they stood")
+        XCTAssertEqual(differing(held, try pixels(late)), 0, "The tiger stands where it stood")
     }
 
     private func pixels(_ pose: CharacterPose) throws -> [UInt8] {

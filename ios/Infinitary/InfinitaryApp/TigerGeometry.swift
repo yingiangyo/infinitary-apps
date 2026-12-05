@@ -24,17 +24,25 @@ struct TigerGeometry: Decodable, Sendable {
                               x2: try container.decode(Double.self), y2: try container.decode(Double.self),
                               x: try container.decode(Double.self), y: try container.decode(Double.self))
             case "Z": self = .close
-            default: throw DecodingError.dataCorruptedError(in: container, debugDescription: "Unknown tiger segment \(command)")
+            default: throw DecodingError.dataCorruptedError(in: container, debugDescription: "Unknown tiger segment \(command)") // i18n-exempt: a fault in the bundled drawing, not shown
             }
         }
     }
 
     struct Eye: Decodable, Sendable { let segments: [Segment]; let center: Point }
 
+    struct Frame: Decodable, Sendable { let x, y, width, height: Double }
+
     let box: Box
     let face: [Segment]
     let right: Eye
     let left: Eye
+    private let outline: Frame
+
+    private enum CodingKeys: String, CodingKey { case box, face, right, left, outline = "bounds" }
+
+    /// The face's own extent inside the box: the face's width and the body's pivot are measured by it.
+    var faceBounds: CGRect { CGRect(x: outline.x, y: outline.y, width: outline.width, height: outline.height) }
 
     /// The square every path sits in, which a mask takes as its bounds.
     var bounds: CGRect { CGRect(x: box.x, y: box.y, width: box.size, height: box.size) }

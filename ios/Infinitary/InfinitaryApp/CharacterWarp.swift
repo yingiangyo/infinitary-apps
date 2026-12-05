@@ -77,20 +77,19 @@ enum CharacterWarp {
     // MARK: the first mate's own pose
 
     struct Pose {
-        var sa = 0.0, sb = 0.0, scale = 1.0, jitter = 0.0, lid = 0.0
+        var scale = 1.0, jitter = 0.0, lid = 0.0
         var look = (x: 0.0, y: 0.0)
-        var glow = 1.0, sx = 1.0, sy = 1.0, rot = 0.0
+        var sx = 1.0, sy = 1.0, rot = 0.0
     }
     static func pose(_ variant: CharacterMachine.Fidget, _ et: Double) -> Pose {
         let k = envelope(et), sp = speed(et)
         switch variant {
         case .tunnel:
-            return Pose(sa: 0.55 * k, sb: 0.3 * k, scale: 1 - 0.07 * pulse(et, 0.03, 0.14) + 0.05 * pulse(et, 0.13, 0.12),
-                        jitter: 0.025 * sp, lid: 0.3 * k, look: (0, 0.05), glow: 1 + 1.3 * k)
+            return Pose(scale: 1 - 0.07 * pulse(et, 0.03, 0.14) + 0.05 * pulse(et, 0.13, 0.12), jitter: 0.025 * sp, lid: 0.3 * k, look: (0, 0.05))
         case .sphere:
-            return Pose(sa: 0.12 * k, glow: 1 + 0.86 * k)
+            return Pose()
         default:
-            return Pose(sa: 0.35 * k, lid: 0.18 * k, look: (0.9, 0), glow: 1 + 1.14 * k, sx: 1 + 0.12 * sp, sy: 1 - 0.06 * sp, rot: 0.12 * k)
+            return Pose(lid: 0.18 * k, look: (0.9, 0), sx: 1 + 0.12 * sp, sy: 1 - 0.06 * sp, rot: 0.12 * k)
         }
     }
     static func pose(of pose: CharacterPose) -> Pose? {
@@ -102,18 +101,6 @@ enum CharacterWarp {
     static func sphereRadius(_ et: Double, _ r: Double) -> Double {
         r * 1.12 * easeInOut(clamp01(envelope(et) * 1.4)) * (1 + 0.22 * pulse(et, 0.45, 0.13))
     }
-    /// The sphere: vertex `index` takes its place on the rim, inner cell first, swirling in as the black hole's do.
-    static func sphereVertex(_ index: Int, base: CGPoint, et: Double, c: Double, r: Double, time: Double) -> (point: CGPoint, progress: Double)? {
-        let k = envelope(et)
-        guard k > 0.001 else { return nil }
-        let rank = Double(CharacterSky.winding.firstIndex(of: index) ?? 0), blend = easeInOut(clamp01(k * 1.6 - rank / 15 * 0.6))
-        guard blend > 0 else { return nil }
-        let turn = blend * 1.6, dx = base.x - c, dy = base.y - c
-        let sx = c + dx * cos(turn) - dy * sin(turn), sy = c + dx * sin(turn) + dy * cos(turn)
-        let angle = rank / 16 * 2 * .pi + time * 0.5, rs = sphereRadius(et, r)
-        return (CGPoint(x: sx + (c + cos(angle) * rs * 1.02 - sx) * blend, y: sy + (c + sin(angle) * rs * 1.02 - sy) * blend), blend)
-    }
-
     // MARK: drawing
 
     private static func shade(_ color: RGB, _ alpha: Double) -> ScenePen.Shading { .color(color.color(max(0, min(1, alpha)))) }
@@ -230,7 +217,7 @@ enum CharacterWarp {
         for j in 0..<rings {
             let x = ((Double(j) * gap - sc).truncatingRemainder(dividingBy: span) + span).truncatingRemainder(dividingBy: span) - span / 2
             let r = tubeRadius(x, r0), a = k * endFade(x) * 0.5 * b.boost, width = 0.7 + 0.6 * endFade(x)
-            func half(_ from: Double) -> Path { CharacterSky.path(16) { v in let t = from + v * .pi; return CGPoint(x: b.cx + x + q * r * cos(t), y: b.cy + r * sin(t)) } }
+            func half(_ from: Double) -> Path { polyline(16) { v in let t = from + v * .pi; return CGPoint(x: b.cx + x + q * r * cos(t), y: b.cy + r * sin(t)) } }
             context.stroke(half(.pi / 2), with: shade(b.col, a * 0.5), lineWidth: width)
             context.stroke(half(-.pi / 2), with: shade(b.col.mix(white, 0.2), a), lineWidth: width)
         }
@@ -272,7 +259,7 @@ enum CharacterWarp {
         }
     }
 
-    /// The sphere itself, under the first mate's wires: the background swallowing what is inside, the far side's
+    /// The sphere itself, under the tiger: the background swallowing what is inside, the far side's
     /// stars bent into arcs toward the rim, and a bright rim that flares as the crew pass through.
     static func drawSphere(_ et: Double, c: Double, r: Double, time: Double, bright: RGB, background: RGB, boost: Double, in context: inout ScenePen) {
         let k = envelope(et), rs = sphereRadius(et, r)
@@ -283,7 +270,7 @@ enum CharacterWarp {
         let swirl = time * 0.22 + 5 * easeInOut(clamp01((et - 0.44) / 0.14)), far = bright.mix(white, 0.55)
         for star in data.inner {
             let u = star[0], rho = rs * (0.1 + 0.86 * pow(u, 0.55)), length = 0.03 + 0.55 * pow(u, 5), angle = star[1] + swirl * (1.25 - u * 0.5)
-            let arc = CharacterSky.path(8) { v in CGPoint(x: c + cos(angle + v * length) * rho, y: c + sin(angle + v * length) * rho) }
+            let arc = polyline(8) { v in CGPoint(x: c + cos(angle + v * length) * rho, y: c + sin(angle + v * length) * rho) }
             context.stroke(arc, with: shade(far, k * star[2] * 0.8 * (0.35 + 0.65 * u) * boost), style: StrokeStyle(lineWidth: 0.6 + 0.9 * star[2], lineCap: .round))
         }
         let through = pulse(et, 0.45, 0.13)
@@ -313,8 +300,8 @@ enum CharacterWarp {
         switch w.variant {
         case .tunnel:
             let seed = Double(index) * 1.37
-            x += CharacterSky.twinkle(w.t * 0.5 * 14 + seed * 3.1) * 2.9 * sp * scale
-            y += CharacterSky.twinkle(w.t * 0.5 * 13 + seed * 5.7) * 2.9 * sp * scale
+            x += twinkle(w.t * 0.5 * 14 + seed * 3.1) * 2.9 * sp * scale
+            y += twinkle(w.t * 0.5 * 13 + seed * 5.7) * 2.9 * sp * scale
             if k > 0.5 { g.depth = 0.5 + abs(g.depth - 0.5) }
             let d = max(hypot(x, y), 1)
             trail(x / d, y / d, 21 * sp * scale)

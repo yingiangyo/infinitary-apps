@@ -13,10 +13,13 @@ import XCTest
         let modes = CharacterMachine.Mode.allCases.filter { $0 != .fidget }
         let forms: [(CharacterMachine.Mode, CharacterMachine.Fidget?)] = modes.map { ($0, nil) }
             + CharacterMachine.Fidget.allCases.map { (.fidget, $0) }
+        // The desktop's shuffles of one length are one move of the tiger, so they draw one picture between them.
+        let shuffles = CharacterMachine.Fidget.allCases.filter { TigerPose.moves.shuffles.contains($0.rawValue) }
+        let sharedMoves = shuffles.count - Set(shuffles.map { CharacterMachine.length(.fidget, variant: $0) }).count
         for theme in [ColorScheme.dark, .light] {
             var drawings = Set<Data>()
             for (mode, variant) in forms {
-                var pose = CharacterPose(mode: mode, progress: 0.4, variant: variant, cur: .of(mode), heat: mode == .working ? 1 : 0, milliseconds: 2200)
+                var pose = CharacterPose(mode: mode, progress: 0.7, variant: variant, cur: .of(mode), heat: mode == .working ? 1 : 0, milliseconds: 2200)
                 pose.lid = pose.cur.lidBase
                 let reply = CharacterReply.frame(mode, pose.progress)
                 pose.happy = reply.happy; pose.lid = max(pose.lid, reply.lid)
@@ -30,7 +33,7 @@ import XCTest
                 picture.name = "native-scene-\(variant?.rawValue ?? mode.rawValue)-\(theme == .dark ? "dark" : "light")"
                 picture.lifetime = .keepAlways; add(picture)
             }
-            XCTAssertEqual(drawings.count, forms.count, "Every approved form has its own rendered geometry")
+            XCTAssertEqual(drawings.count, forms.count - sharedMoves, "Every approved form has its own rendered geometry")
         }
     }
 
@@ -40,7 +43,7 @@ import XCTest
         let pose = CharacterPose.still(.idle, at: 0)
         func record(_ drawing: CharacterFrameMetrics.Drawing, source: String = "visible-scene") {
             metrics.record(start: ProcessInfo.processInfo.systemUptime, source: source,
-                           mode: pose.mode.rawValue, heat: pose.heat, rotation: pose.a, drawing: drawing)
+                           mode: pose.mode.rawValue, heat: pose.heat, clock: pose.milliseconds, drawing: drawing)
         }
         metrics.start(source: "visible-scene", drawing: .scene)
         record(.character); record(.scene); record(.scene, source: "another-window")
@@ -131,7 +134,7 @@ import XCTest
         metrics.start(source: "idle")
         for pose in [before, after] {
             metrics.record(start: ProcessInfo.processInfo.systemUptime, source: "idle",
-                           mode: pose.mode.rawValue, heat: pose.heat, rotation: pose.a)
+                           mode: pose.mode.rawValue, heat: pose.heat, clock: pose.milliseconds)
         }
         let frames = metrics.finish()
         let diagnostic = nativeSceneFrameDiagnostic(frames, expectedModes: [PhoneCharacter.State.idle.rawValue])
@@ -222,7 +225,7 @@ import XCTest
             XCTAssertTrue(frames.contains { $0.mode == emote.rawValue }, "The native drawing must actually play the requested emote; \(sampleDiagnostic)")
         }
         if state == .working { XCTAssertTrue(frames.allSatisfy { $0.heat > 0.8 }, "Working proof includes its warmed ember, not another window's idle drawing; \(sampleDiagnostic)") }
-        XCTAssertNotEqual(frames.first?.rotation, frames.last?.rotation, "The sampled target actually advances its pose; \(sampleDiagnostic)")
+        XCTAssertNotEqual(frames.first?.clock, frames.last?.clock, "The sampled target actually advances its pose; \(sampleDiagnostic)")
         let intervals = zip(frames.dropFirst(), frames).map { $0.timestamp - $1.timestamp }.sorted()
         let displayIntervals = zip(sample.timestamps.dropFirst(), sample.timestamps).map { $0 - $1 }.sorted()
         let work = frames.map(\.work).sorted()
@@ -245,7 +248,7 @@ import XCTest
         let displayProof = XCTAttachment(string: sampleDiagnostic + "\ntimestamp\n" + sample.timestamps.map { String($0) }.joined(separator: "\n"))
         displayProof.name = "native-scene-\(source)-display"; displayProof.lifetime = .keepAlways; add(displayProof)
         print("NATIVE_SCENE_TIMING \(summary)")
-        let csv = summary + "\ntimestamp,draw_seconds,mode,heat,rotation\n" + frames.map { "\($0.timestamp),\($0.work),\($0.mode),\($0.heat),\($0.rotation)" }.joined(separator: "\n")
+        let csv = summary + "\ntimestamp,draw_seconds,mode,heat,clock\n" + frames.map { "\($0.timestamp),\($0.work),\($0.mode),\($0.heat),\($0.clock)" }.joined(separator: "\n")
         let attachment = XCTAttachment(string: csv)
         attachment.name = "native-scene-\(source)-timing"; attachment.lifetime = .keepAlways; add(attachment)
         let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
@@ -333,6 +336,6 @@ private func nativeSceneFrameDiagnostic(_ frames: [CharacterFrameMetrics.Frame],
     let unexpected = frames.filter { !expectedModes.contains($0.mode) }
     let firstUnexpected = unexpected.first.map { "\($0.mode) at_offset_s=\($0.timestamp - (frames.first?.timestamp ?? $0.timestamp))" } ?? "none"
     let heat = frames.map(\.heat).min().map { String($0) } ?? "unknown"
-    let rotation = "\(frames.first.map { String($0.rotation) } ?? "unknown")..\(frames.last.map { String($0.rotation) } ?? "unknown")"
-    return "frames=\(frames.count) expected=\(expectedModes.sorted().joined(separator: ",")) modes=\(counts(frames)) unexpected=\(unexpected.isEmpty ? "none" : counts(unexpected)) first_unexpected=\(firstUnexpected) minimum_heat=\(heat) rotation=\(rotation)"
+    let clock = "\(frames.first.map { String($0.clock) } ?? "unknown")..\(frames.last.map { String($0.clock) } ?? "unknown")"
+    return "frames=\(frames.count) expected=\(expectedModes.sorted().joined(separator: ",")) modes=\(counts(frames)) unexpected=\(unexpected.isEmpty ? "none" : counts(unexpected)) first_unexpected=\(firstUnexpected) minimum_heat=\(heat) clock=\(clock)"
 }

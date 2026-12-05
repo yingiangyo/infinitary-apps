@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// Replies and fidgets use the same light and line-art primitives as the desktop, with no image runtime.
+/// Replies and fidgets use the same light and line-art primitives as the desktop, with no image runtime. `c` is the
+/// canvas's middle and `r` the garnish's radius; `eyes` are where the tiger's eyes stand, `eyeRadius` one eye's size, and
+/// `pose` carries a point of the canvas along with the tiger's body.
 enum CharacterGarnish {
     static func draw(_ p: CharacterPose, in context: inout ScenePen, c: Double, r: Double, size: Double,
-                     color: PenColor, eyes: [CGPoint], pose: (Double, Double) -> CGPoint) {
+                     color: PenColor, eyes: (right: CGPoint, left: CGPoint), eyeRadius: Double, pose: (Double, Double) -> CGPoint) {
         let t = p.progress, px = size / 280
         func dot(_ x: Double, _ y: Double, _ radius: Double, _ alpha: Double) {
             context.fill(Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2)), with: .color(color.opacity(alpha)))
@@ -36,7 +38,7 @@ enum CharacterGarnish {
             for base in [-2.2, 0.94] {
                 for j in 0..<3 {
                     let a = base + sweep * 0.9, length = 0.9 * k
-                    let arc = CharacterSky.path(12) { u in
+                    let arc = polyline(12) { u in
                         let angle = a - length * Double(j + 1) / 3 + u * length / 3
                         return CGPoint(x: center.x + cos(angle) * r * 1.22, y: center.y + sin(angle) * r * 1.22)
                     }
@@ -76,14 +78,15 @@ enum CharacterGarnish {
                 context.stroke(Path(ellipseIn: CGRect(x: at.x - radius, y: at.y - radius, width: radius * 2, height: radius * 2)), with: .color(color.opacity(0.55 * sin(u * .pi))), lineWidth: 1.4 * px)
             }
         } else if p.mode == .aww {
-            let k = band(t, 0.12, 0.1, 0.78, 0.14), radius = r * 0.085 * p.cur.eyeScale * 1.2
-            for eye in eyes {
-                let side = eye.x < c ? -1.0 : 1.0, y = eye.y + radius * 2.1
+            let k = band(t, 0.12, 0.1, 0.78, 0.14), radius = eyeRadius * 1.2
+            func blush(_ eye: CGPoint, _ side: Double) {
+                let y = eye.y + radius * 2.1
                 for i in -1...1 {
                     let x = eye.x + side * radius * 0.9 + Double(i) * radius * 0.85
                     line([CGPoint(x: x - radius * 0.28, y: y + radius * 0.42), CGPoint(x: x + radius * 0.28, y: y - radius * 0.42)], 1.3 * px, 0.75 * k)
                 }
             }
+            blush(eyes.left, -1); blush(eyes.right, 1)
         }
     }
 }
