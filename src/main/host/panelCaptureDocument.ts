@@ -9,7 +9,7 @@ import { frameThemeRule } from "@shared/colorThemes";
 
 export type CaptureTheme = "dark" | "light";
 
-/** Window backing color, matching `--bg-0` in `design/tokens/colors.css`. */
+/** Window backing color, matching `--bg-0` in `tokens/colors.css` in the design skill. */
 export const CAPTURE_WINDOW_BACKGROUND: Record<CaptureTheme, string> = {
   dark: "#05070d",
   light: "#eef1f7",

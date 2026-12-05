@@ -8,7 +8,9 @@ import {
   hasAppRelativeFontUrl,
 } from "./frameStylesheet";
 
-const fontsDir = fileURLToPath(new URL("../../design/assets/fonts/", import.meta.url));
+const fontsDir = fileURLToPath(
+  new URL("../../../../../.claude/skills/infinitary-design/assets/fonts/", import.meta.url),
+);
 
 describe("the frame stylesheet", () => {
   it("points every typeface at the host's frame scheme and names only files the app ships", () => {

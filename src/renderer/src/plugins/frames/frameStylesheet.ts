@@ -1,11 +1,11 @@
 import { AS_BUILT_WORDS, DEFAULT_WORDS } from "@shared/plugins/bridge";
 import { frameFontUrl, PANEL_ROOT_ID } from "@shared/plugins/frameDocument";
+import colorsCss from "../../../../../.claude/skills/infinitary-design/tokens/colors.css?raw";
+import effectsCss from "../../../../../.claude/skills/infinitary-design/tokens/effects.css?raw";
+import fontsCss from "../../../../../.claude/skills/infinitary-design/tokens/fonts.css?raw";
+import spacingCss from "../../../../../.claude/skills/infinitary-design/tokens/spacing.css?raw";
+import typographyCss from "../../../../../.claude/skills/infinitary-design/tokens/typography.css?raw";
 import revealsCss from "../../design/reveals.css?raw";
-import colorsCss from "../../design/tokens/colors.css?raw";
-import effectsCss from "../../design/tokens/effects.css?raw";
-import fontsCss from "../../design/tokens/fonts.css?raw";
-import spacingCss from "../../design/tokens/spacing.css?raw";
-import typographyCss from "../../design/tokens/typography.css?raw";
 
 /**
  * The stylesheet every plugin frame carries: the design system's tokens,

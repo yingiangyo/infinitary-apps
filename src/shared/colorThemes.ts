@@ -1,7 +1,7 @@
 // Color themes (docs/themes.md): a theme is at most six colors, and the app
 // works out every color token from them, holding each readability floor by
 // moving lightness only. Dark and Light are not themes here: they keep their
-// hand-tuned values in src/renderer/src/design/tokens/colors.css, and every
+// hand-tuned values in .claude/skills/infinitary-design/tokens/colors.css, and every
 // theme sits on one of them, its base.
 
 import { z } from "zod";

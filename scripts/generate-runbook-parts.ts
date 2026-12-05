@@ -59,7 +59,7 @@ for (const part of parts) {
   appParts[part.source] = { style: css, script: js };
   const tokens = await minified(
     TOKENS.map((name) =>
-      readFileSync(new URL(`../src/renderer/src/design/tokens/${name}.css`, import.meta.url), "utf8"),
+      readFileSync(new URL(`../.claude/skills/infinitary-design/tokens/${name}.css`, import.meta.url), "utf8"),
     ).join("\n"),
     "tokens.css",
     "css",

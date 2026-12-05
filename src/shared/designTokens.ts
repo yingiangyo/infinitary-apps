@@ -1,8 +1,8 @@
 /**
  * The design system's token scale, as data.
  *
- * The tokens themselves have one home: `src/renderer/src/design/tokens/*.css`
- * (the design skill owns the rules; the CSS is the implementation). Code that
+ * The tokens themselves have one home: `.claude/skills/infinitary-design/tokens/*.css`
+ * (the design skill owns the rules and the CSS). Code that
  * has to REASON about a token - the personal-panel lint naming the nearest
  * token for a raw value - cannot read a stylesheet, so this table mirrors the
  * scale and `designTokens.test.ts` parses the CSS and fails the moment the two

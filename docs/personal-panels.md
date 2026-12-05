@@ -127,7 +127,7 @@ It **rewrites nothing**: it returns findings the author reads and fixes, which i
 | `undeclared-integration` | refuse | A literal `integrations.call`, `.on` or `.show` names a connection, action or event the manifest does not name under `integrations`, in the words the app refuses the call with (`undeclaredIntegrationMessage`) |
 | `list-without-empty` | note | A list that renders nothing when empty reads as broken (`.tsx` only: a `.ts` helper renders nothing) |
 
-Naming the nearest token needs the scale as data, which a stylesheet cannot give Node: `src/shared/designTokens.ts` mirrors it, and its test parses `src/renderer/src/design/tokens/*.css` and fails the moment the two drift.
+Naming the nearest token needs the scale as data, which a stylesheet cannot give Node: `src/shared/designTokens.ts` mirrors it, and its test parses the design skill's `tokens/*.css` and fails the moment the two drift.
 There is one fixture directory per rule (`tests/fixtures/personal-lint/`) plus `clean/`, which must produce nothing, and a test that the fixtures cover every rule the lint can raise.
 
 ## The evidence

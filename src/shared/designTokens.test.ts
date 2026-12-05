@@ -18,7 +18,7 @@ import {
  * without the table following.
  */
 
-const TOKENS_DIR = join(__dirname, "../renderer/src/design/tokens");
+const TOKENS_DIR = join(__dirname, "../../.claude/skills/infinitary-design/tokens");
 
 function declarations(file: string, selector: string): Map<string, string> {
   const css = readFileSync(join(TOKENS_DIR, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");

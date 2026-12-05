@@ -171613,48 +171613,6 @@ ${FRAME_KEYBOARD_SCRIPT}
       return void 0;
     }
   }
-  const revealsCss = `/* Shared by the shell and frame documents; no geometry or close choreography. */
-[data-in-place-reveal="drift"] {
-  animation: in-place-reveal var(--dur-fast) var(--ease-out);
-}
-[data-in-place-reveal="fade"] {
-  animation: in-place-fade var(--dur-fast) var(--ease-out);
-}
-@keyframes in-place-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(calc(-1 * var(--space-1)));
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes in-place-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-/* Native details owns the hidden body, including bare text. No wrappers or
-   author-script changes. Initial open markup has no previous style and is
-   static; only a closed-to-open change transitions. Close removes transition.
-   Content visibility never transitions: an opening one starts from hidden
-   until the animation's first frame, and its controls cannot take focus. */
-details::details-content {
-  opacity: 0;
-  transform: translateY(calc(-1 * var(--space-1)));
-}
-details[open]::details-content {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-`;
   const colorsCss = `/* Infinitary — color system. Dark ("deep space") is the default theme; light opts in via [data-theme="light"]. */
 :root {
   --bg-0: #05070d; /* void — the opaque fallback behind --material-tint */
@@ -171849,6 +171807,48 @@ a:hover {
 }
 :root:lang(ar) body * {
   letter-spacing: 0;
+}
+`;
+  const revealsCss = `/* Shared by the shell and frame documents; no geometry or close choreography. */
+[data-in-place-reveal="drift"] {
+  animation: in-place-reveal var(--dur-fast) var(--ease-out);
+}
+[data-in-place-reveal="fade"] {
+  animation: in-place-fade var(--dur-fast) var(--ease-out);
+}
+@keyframes in-place-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-1)));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes in-place-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Native details owns the hidden body, including bare text. No wrappers or
+   author-script changes. Initial open markup has no previous style and is
+   static; only a closed-to-open change transitions. Close removes transition.
+   Content visibility never transitions: an opening one starts from hidden
+   until the animation's first frame, and its controls cannot take focus. */
+details::details-content {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--space-1)));
+}
+details[open]::details-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 `;
   const FONT_URL = /url\(\s*['"]?\.\.\/assets\/fonts\/([A-Za-z0-9._-]+)['"]?\s*\)/g;

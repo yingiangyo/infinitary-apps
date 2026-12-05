@@ -4,17 +4,20 @@
  * INF-3107), and a picture loads nothing, so each face goes inside it as the
  * file itself. They are the very files the app's stylesheet loads.
  */
-const FACE_URLS = import.meta.glob<string>("../assets/fonts/*.woff2", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
+const FACE_URLS = import.meta.glob<string>(
+  "../../../../../.claude/skills/infinitary-design/assets/fonts/*.woff2",
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+);
 
 const read = new Map<string, Promise<string | undefined>>();
 
 /** One face's file as a `data:` URL, read once; `undefined` for a file the app does not ship. */
 export function cardFace(file: string): Promise<string | undefined> {
-  const url = FACE_URLS[`../assets/fonts/${file}`];
+  const url = FACE_URLS[`../../../../../.claude/skills/infinitary-design/assets/fonts/${file}`];
   if (!url) return Promise.resolve(undefined);
   let face = read.get(file);
   if (!face) {

@@ -4,10 +4,11 @@ import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import { staleGeneratedFile } from "./github-errors.ts";
 
 /** SwiftUI reads the design skill's colors, spacing and radii, not a parallel theme. */
+const LIGHT_SCOPE = /\[data-theme="light"\]\s*\{/;
 const css = readFileSync(join(REPO_ROOT, ".claude/skills/infinitary-design/tokens/colors.css"), "utf8");
-const [dark, light] = css.split('[data-theme="light"]{');
+const [dark, light] = css.split(LIGHT_SCOPE);
 function rgba(scope: string, token: string): string {
-  const value = new RegExp(`--${token}:([^;]+);`).exec(scope)?.[1]?.trim();
+  const value = new RegExp(`--${token}:\\s*([^;]+);`).exec(scope)?.[1]?.trim();
   if (!value) throw new Error(`Missing ${token}`);
   const hex = /^#([\da-f]{6})$/i.exec(value);
   const rgb = /^rgba\((\d+), ?(\d+), ?(\d+), ?([\d.]+)\)$/.exec(value);
@@ -23,17 +24,17 @@ const tokens = { background: "bg-0", surface: "bg-2", line: "line-1", text: "fg-
 const geometry = ["spacing.css", "effects.css"].map((file) => readFileSync(join(REPO_ROOT, ".claude/skills/infinitary-design/tokens", file), "utf8")).join("\n");
 const lengths = { space2: "space-2", space3: "space-3", space4: "space-4", space5: "space-5", controlRadius: "radius-m", cardRadius: "radius-l" };
 const metrics = Object.entries(lengths).map(([name, token]) => {
-  const value = new RegExp(`--${token}:([\\d.]+)px;`).exec(geometry)?.[1];
+  const value = new RegExp(`--${token}:\\s*([\\d.]+)(?:px)?;`).exec(geometry)?.[1];
   if (!value) throw new Error(`Missing native length ${token}`);
   return `    static let ${name}: CGFloat = ${Number(value)}`;
 }).join("\n");
 /** A surface's move (--dur-med on --ease-out), such as a card turning over to its thread (INF-1919). */
-const surfaceMs = /--dur-med:([\d.]+)ms;/.exec(geometry)?.[1];
-const glide = /--ease-out:cubic-bezier\(([^)]+)\);/.exec(geometry)?.[1]?.split(",").map(Number);
+const surfaceMs = /--dur-med:\s*([\d.]+)ms;/.exec(geometry)?.[1];
+const glide = /--ease-out:\s*cubic-bezier\(([^)]+)\);/.exec(geometry)?.[1]?.split(",").map(Number);
 if (!surfaceMs || glide?.length !== 4) throw new Error("Missing --dur-med or --ease-out");
 /** INF-3110: a card paging in (--dur-page) and the one fade reduced motion keeps (--dur-fade), as seconds. */
-const pageMs = /--dur-page:([\d.]+)ms;/.exec(geometry)?.[1];
-const fadeMs = /--dur-fade:([\d.]+)ms;/.exec(geometry)?.[1];
+const pageMs = /--dur-page:\s*([\d.]+)ms;/.exec(geometry)?.[1];
+const fadeMs = /--dur-fade:\s*([\d.]+)ms;/.exec(geometry)?.[1];
 if (!pageMs || !fadeMs) throw new Error("Missing --dur-page or --dur-fade");
 const motion = [
   `    static let surfaceMove = Animation.timingCurve(${glide.join(", ")}, duration: ${Number(surfaceMs) / 1000})`,
@@ -44,7 +45,7 @@ const motion = [
 ].join("\n");
 /** The character's wire and halo multipliers, which the light theme raises where thin lines wash out. */
 function scalar(scope: string, token: string): number {
-  const value = new RegExp(`--${token}:([\\d.]+);`).exec(scope)?.[1];
+  const value = new RegExp(`--${token}:\\s*([\\d.]+);`).exec(scope)?.[1];
   if (!value) throw new Error(`Missing ${token}`);
   return Number(value);
 }
@@ -54,9 +55,9 @@ const boosts = Object.entries(scalars).map(([name, token]) => `    static func $
  * INF-1524: a card's raised surface is the Mac's solid card material, `--acrylic-shadow` in effects.css: an inset light
  * top edge and soft drop shadows, each read as written for each appearance.
  */
-const [effectsDark, effectsLight] = readFileSync(join(REPO_ROOT, ".claude/skills/infinitary-design/tokens/effects.css"), "utf8").split('[data-theme="light"]{');
+const [effectsDark, effectsLight] = readFileSync(join(REPO_ROOT, ".claude/skills/infinitary-design/tokens/effects.css"), "utf8").split(LIGHT_SCOPE);
 function cardShadow(scope: string) {
-  const value = /--acrylic-shadow:([^;]+);/.exec(scope)?.[1]?.trim();
+  const value = /--acrylic-shadow:\s*([^;]+);/.exec(scope)?.[1]?.trim();
   if (!value) throw new Error("Missing acrylic-shadow");
   const parts = value.split(/,(?![^(]*\))/).map((part) => part.trim());
   const read = (part: string) => {
@@ -165,7 +166,7 @@ const glance = [
 ].join("\n");
 // The launch screen is drawn by the system before any Swift runs, so it reads the void from an asset.
 function launchColor(scope: string, darkVariant: boolean) {
-  const value = /--bg-0:#([\da-f]{6});/i.exec(scope)?.[1];
+  const value = /--bg-0:\s*#([\da-f]{6});/i.exec(scope)?.[1];
   if (!value) throw new Error("Missing bg-0");
   const [red, green, blue] = [0, 2, 4].map((at) => `0x${value.slice(at, at + 2).toUpperCase()}`);
   return { ...(darkVariant ? { appearances: [{ appearance: "luminosity", value: "dark" }] } : {}),

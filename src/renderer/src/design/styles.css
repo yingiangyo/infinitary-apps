@@ -1,9 +1,9 @@
-@import "./tokens/fonts.css";
-@import "./tokens/colors.css";
-@import "./tokens/typography.css";
-@import "./tokens/spacing.css";
+@import "../../../../.claude/skills/infinitary-design/tokens/fonts.css";
+@import "../../../../.claude/skills/infinitary-design/tokens/colors.css";
+@import "../../../../.claude/skills/infinitary-design/tokens/typography.css";
+@import "../../../../.claude/skills/infinitary-design/tokens/spacing.css";
 @import "../../../../.claude/skills/infinitary-design/tokens/rails.css";
-@import "./tokens/effects.css";
+@import "../../../../.claude/skills/infinitary-design/tokens/effects.css";
 @import "./reveals.css";
 
 /* The stage lifts with the composer's growth (docs/composer.md): the

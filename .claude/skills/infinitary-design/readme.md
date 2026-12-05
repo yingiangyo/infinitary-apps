@@ -332,7 +332,8 @@ The artwork source is `packaging/build/dmg-background.svg`, with literal colors 
   Wordmark = "Infinitary" in Space Grotesk 500.
 
 ## Index
-- `styles.css` → `tokens/` (colors, typography, spacing, effects, fonts)
+- `styles.css` → `tokens/` (colors, typography, spacing, rails, effects, fonts).
+  These files are the one copy of the tokens: the app's `design/styles.css`, the plugin frames, the docs site and `scripts/generate-phone-theme.ts` all read them, and the fonts they name live in `assets/fonts/`.
 - `components/core/` — Button, IconButton, Input, Switch, GroupedPills, Badge, KeyCap, StatusDot, RowMenu, and CommandSearch, ConsentDialog (the one dialog that asks before something is shared or charged), KeyboardSettings, NextKeysHint (the next keys after a two-key shortcut's first), KeyReminder (an action's key after a mouse click on it), PanelsSettings, SettingsTabs, ProjectFocus (the top bar's project pill) and TaskKey, the rule for every task key the app shows (prompt pages only)
 - `components/mate/` — Firstmate (4D character), Crewmate (3D mini), CrewStrip
 - `components/voice/` — VoiceInput (idle ↔ recording states)

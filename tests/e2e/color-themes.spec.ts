@@ -22,7 +22,7 @@ import { focusOn, pressKey } from "./windowKeys";
 // The approved plan for color themes (INF-6888, part 1): Settings → Appearance → Theme is one
 // group of tiles, a pick applies at once to the window and to every open card and panel, and
 // a card drawn later is drawn in it. The accents are the plan's: Dracula's purple, Night Owl's
-// blue, and Dark's and Light's own (src/renderer/src/design/tokens/colors.css).
+// blue, and Dark's and Light's own (.claude/skills/infinitary-design/tokens/colors.css).
 const DRACULA_ACCENT = "#bd93f9";
 const NIGHT_OWL_ACCENT = "#82aaff";
 const DARK_ACCENT = "#7fdcff";

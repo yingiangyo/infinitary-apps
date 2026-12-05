@@ -1,12 +1,12 @@
 import { builtInTheme, frameThemeRule, themeOf, themeRule } from "@shared/colorThemes";
 import type { SavedOwnTheme } from "@shared/ownColorThemes";
 import { expect, test } from "vitest";
+import colors from "../../.claude/skills/infinitary-design/tokens/colors.css?raw";
 import {
   buildCaptureHtml,
   type CaptureColorSheet,
   type CaptureTheme,
 } from "../../src/main/host/panelCaptureDocument";
-import colors from "../../src/renderer/src/design/tokens/colors.css?raw";
 
 /**
  * The color themes plan (INF-6888, part 1): Dark and Light stay as they are,

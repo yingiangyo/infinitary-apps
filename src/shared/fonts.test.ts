@@ -81,7 +81,7 @@ describe("the computer's languages argument", () => {
 
 it("names the same script faces as the type tokens' language rules", () => {
   const css = readFileSync(
-    join(import.meta.dirname, "../renderer/src/design/tokens/typography.css"),
+    join(import.meta.dirname, "../../.claude/skills/infinitary-design/tokens/typography.css"),
     "utf8",
   );
   const faces = (list: string) => [...list.matchAll(/"([^"]+)"/g)].map((match) => match[1]);

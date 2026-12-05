@@ -7,10 +7,10 @@ import {
 } from "@core/storage/savedDataCompatibility";
 import type { ResetAnswer } from "@shared/reset";
 import { app, BrowserWindow } from "electron";
-import colors from "../renderer/src/design/tokens/colors.css?raw";
-import effects from "../renderer/src/design/tokens/effects.css?raw";
-import spacing from "../renderer/src/design/tokens/spacing.css?raw";
-import typography from "../renderer/src/design/tokens/typography.css?raw";
+import colors from "../../.claude/skills/infinitary-design/tokens/colors.css?raw";
+import effects from "../../.claude/skills/infinitary-design/tokens/effects.css?raw";
+import spacing from "../../.claude/skills/infinitary-design/tokens/spacing.css?raw";
+import typography from "../../.claude/skills/infinitary-design/tokens/typography.css?raw";
 import { frameFontFiles } from "./frames/fontFiles";
 import { followResetScreen } from "./reset/screen";
 import { REQUIRED_WEB_PREFERENCES } from "./security/baseline";

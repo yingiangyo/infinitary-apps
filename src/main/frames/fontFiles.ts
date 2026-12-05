@@ -7,7 +7,7 @@ import type { FrameFontFiles } from "./frameProtocol";
  * The design system's typefaces, by file name, as absolute paths the frame
  * scheme serves (frameProtocol.ts). electron-vite's `?asset` import copies
  * each file into the main bundle and resolves to its on-disk path, so the
- * one vendored copy under the renderer's design assets serves both the app
+ * one vendored copy under the design skill's assets serves both the app
  * document (through its stylesheet) and every frame (through the scheme) -
  * no second copy of the binaries. The frame stylesheet references these by
  * the same basenames (src/renderer/src/plugins/frames/frameStylesheet.ts);
@@ -16,7 +16,7 @@ import type { FrameFontFiles } from "./frameProtocol";
  * Build-time only, and a leaf: `?asset` needs electron-vite's plugin, so
  * nothing unit-tested imports this module.
  */
-const assets = import.meta.glob("../../renderer/src/design/assets/fonts/*.woff2", {
+const assets = import.meta.glob("../../../.claude/skills/infinitary-design/assets/fonts/*.woff2", {
   query: "?asset",
   import: "default",
   eager: true,

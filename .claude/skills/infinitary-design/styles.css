@@ -2,6 +2,7 @@
 @import "./tokens/colors.css";
 @import "./tokens/typography.css";
 @import "./tokens/spacing.css";
+@import "./tokens/rails.css";
 @import "./tokens/effects.css";
 
 /* Activity feed: thin left-edge thumb on the rail + top dissolve. */

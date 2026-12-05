@@ -35,5 +35,5 @@ await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js");
 const runner = await openModuleRunner();
 try {
   const { frameFontFileNames } = await runner.import<{ frameFontFileNames(): string[] }>(join(REPO_ROOT, "src/renderer/src/plugins/frames/frameStylesheet.ts"));
-  for (const name of frameFontFileNames()) keep(name, readFileSync(join(REPO_ROOT, "src/renderer/src/design/assets/fonts", name)));
+  for (const name of frameFontFileNames()) keep(name, readFileSync(join(REPO_ROOT, ".claude/skills/infinitary-design/assets/fonts", name)));
 } finally { await runner.close(); }

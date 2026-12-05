@@ -1,4 +1,4 @@
-import typographyCss from "../../../src/renderer/src/design/tokens/typography.css?raw";
+import typographyCss from "../../../.claude/skills/infinitary-design/tokens/typography.css?raw";
 
 /**
  * The phone's Text Size on its cards and panels (docs/ios.md, "Text size"): every type size the Mac's stylesheet draws

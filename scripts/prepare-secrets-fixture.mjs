@@ -27,7 +27,7 @@ const config = {
   extraMetadata: { main: "out/main/secrets-fixture.mjs" },
   files: [...original.files, ...original.mac.files,
     { from: generated, to: "out/main", filter: ["secrets-fixture.mjs", "secrets-unlock.mjs"] },
-    { from: join(root, "src/renderer/src/design/assets/fonts"), to: "out/main/secrets-fixture-assets/fonts" },
+    { from: join(root, ".claude/skills/infinitary-design/assets/fonts"), to: "out/main/secrets-fixture-assets/fonts" },
     { from: join(root, "src/main/assets"), to: "out/main/secrets-fixture-assets/native" },
   ],
   mac: { ...original.mac, files: [], target: [{ target: "dir", arch: ["arm64"] }], identity: null, notarize: false,
@@ -41,7 +41,7 @@ const pins = Object.fromEntries(readdirSync(frameDir, { recursive: true, withFil
   const path = join(e.parentPath, e.name);
   return [path.slice(frameDir.length + 1), "sha256-" + createHash("sha256").update(readFileSync(path)).digest("base64")];
 }));
-const fonts = readdirSync(join(root, "src/renderer/src/design/assets/fonts")).filter(n => n.endsWith(".woff2"));
+const fonts = readdirSync(join(root, ".claude/skills/infinitary-design/assets/fonts")).filter(n => n.endsWith(".woff2"));
 const { build } = createRequire(req.resolve("vite"))("esbuild");
 await build({ entryPoints: [join(root, "tests/fixtures/native-secrets/entry.ts")], bundle: true, packages: "external", platform: "node", format: "esm", target: "node24", tsconfig: join(root, "tsconfig.node.json"), outfile: join(generated, "secrets-fixture.mjs"), alias: { sharp: join(root, "src/main/voice/noSharp.ts") }, plugins: [{ name: "isolated-secrets-fixture", setup(build) {
   build.onLoad({ filter: /\/host\/electronKeychain\.ts$/, namespace: "file" }, () => ({ contents: "import {absentKeychain} from '@core/host'; export const createDesktopKeychain = () => absentKeychain; export const readElectronKeychainStatus = async () => 'unknown';", loader: "ts", resolveDir: root }));

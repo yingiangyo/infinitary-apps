@@ -48,7 +48,7 @@ const REPO = resolve(import.meta.dirname, "..");
 const DOCS = readdirSync(join(REPO, "docs"))
   .filter((name) => name.endsWith(".md"))
   .map((name) => join(REPO, "docs", name));
-const FONTS = join(REPO, "src/renderer/src/design/assets/fonts");
+const FONTS = join(REPO, ".claude/skills/infinitary-design/assets/fonts");
 const SOURCE_BINARIES = [
   join(REPO, "src/main/assets/trayIcon.png"),
   ...readdirSync(FONTS).map((name) => join(FONTS, name)),
