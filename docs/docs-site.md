@@ -153,7 +153,7 @@ The site follows the design skill (`.claude/skills/infinitary-design/`).
 Geist and Geist Mono are served by the site itself from the skill's font files.
 Dark is the default; light follows the visitor's system or their choice in the theme menu, through the same `data-theme="light"` the tokens answer to.
 
-The header draws the wordmark as `getinfinitary.com` and the design skill draw it (`docs-site/src/components/SiteTitle.astro`): the name in Geist 500 in the text color (`--fg-1`), never the accent, beside the app icon reduced to its two hexagons, without the icon's dark tile.
+The header draws the wordmark as `getinfinitary.com` and the design skill draw it (`docs-site/src/components/SiteTitle.astro`): the name in Geist 500 in the text color (`--fg-1`), never the accent, beside the app icon's tiger in the same color, without the icon's dark tile.
 The wordmark leads to `getinfinitary.com`'s landing page, never to the site's own home, in the page's language: the landing page serves each language under the same segment the site does, so a French page's wordmark leads to `https://getinfinitary.com/fr/` and an English page's to `https://getinfinitary.com/`.
 The built site's `favicon.svg` is the skill's `assets/app-icon.svg`, copied at build time.
 
