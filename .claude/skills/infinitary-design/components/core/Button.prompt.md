@@ -1,4 +1,4 @@
-The standard action button; primary is an ice-cyan fill with dark text, everything else is quiet.
+The standard action button; primary is an ink fill (`--fg-1`) with `--bg-0` text, everything else is quiet; the accent stays for what waits on the captain.
 ```jsx
 <Button variant="primary" onClick={go}>Submit</Button>
 <Button variant="ghost">Not now</Button>

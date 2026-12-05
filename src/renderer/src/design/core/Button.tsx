@@ -66,7 +66,7 @@ const base: React.CSSProperties = {
 };
 
 const variants: Record<ButtonVariant, React.CSSProperties> = {
-  primary: { background: "var(--accent)", color: "var(--on-accent)", borderColor: "transparent" },
+  primary: { background: "var(--fg-1)", color: "var(--bg-0)", borderColor: "transparent" },
   secondary: { background: "transparent", color: "var(--fg-1)", borderColor: "var(--line-2)" },
   ghost: { background: "transparent", color: "var(--fg-2)", borderColor: "transparent" },
   danger: { background: "transparent", color: "var(--danger)", borderColor: "var(--danger)" },
@@ -163,7 +163,7 @@ export function Button({
   const hoverStyle: React.CSSProperties =
     hover && !unavailable && !off
       ? variant === "primary"
-        ? { background: "var(--accent-strong)" }
+        ? { background: "color-mix(in srgb, var(--fg-1) 85%, var(--bg-0))" }
         : variant === "danger"
           ? { background: "var(--danger-dim)" }
           : { background: "var(--bg-3)", color: "var(--fg-1)" }
