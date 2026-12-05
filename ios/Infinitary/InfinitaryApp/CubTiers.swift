@@ -31,14 +31,20 @@ struct CubTiers: Decodable, Sendable {
 }
 
 /// The cub's own drawing (`cub` in the generated scene data, from tiger/cub.ts): the tiger's outline with its brow
-/// closed and no nose, eyes `eye` times the tiger's own, and the brow mark drawn again in whole pixels.
+/// closed and no nose, eyes `eye` times the tiger's own, and the brow mark drawn again from the tiger's own brushwork.
 struct CubShape: Decodable, Sendable {
-    /// The brow mark in the svg's units: a stroke `stem` wide about `x` from `top`, at least a pixel under the outline's
-    /// `brow`, down to `end` and `tail` more to its point, crossed `pitch` apart from `first` by bars `height` tall, as long as their place in `lengths` and coming
-    /// to a point over the outer `taper` of their reach.
+    /// The brow mark in the svg's units: the stroke about `x` from `top`, under the outline's `brow`, running `tail`
+    /// past the slot's last bar to its point, and the four bars, of which a slot shows the first of each of its steps.
+    /// Two bars keep at least `room` points of the face between them.
     struct Mark: Decodable, Sendable {
-        let x, brow, top, stem, end, tail, first, pitch, height, taper: Double
-        let lengths: [Double]
+        /// Each point is how far it stands off the axis and how far down the stroke's length it is.
+        struct Stroke: Decodable, Sendable { let width: Double; let points: [[Double]] }
+        /// A bar sits at `y` and is `thick` where it crosses the stroke.
+        struct Bar: Decodable, Sendable { let y, thick: Double; let points: [[Double]] }
+
+        let x, brow, top, tail, room: Double
+        let stroke: Stroke
+        let bars: [Bar]
     }
 
     let face: [TigerGeometry.Segment]
@@ -46,31 +52,36 @@ struct CubShape: Decodable, Sendable {
     let mark: Mark
 
     /// The brow mark for a face `unit` points to the svg's unit whose middle is `middle`, where the svg's `origin` is
-    /// the middle of the face's box: the stroke, then one outline for each of `count` bars. The stroke's width, a bar's
-    /// height and reach and the room between two bars are each a whole number of the screen's pixels, `pixel` points
-    /// each and never less than one. A face too small to hold a bar and its gap carries none.
+    /// the middle of the face's box: the stroke, then one outline for each of `count` bars. Each bar sits on a whole
+    /// pixel of the screen, `pixel` points each, is never less than a pixel thick where it crosses the stroke and keeps
+    /// `room` of the face above it; the stroke is never less than a pixel wide. A face too small to hold a bar carries none.
     func outlines(_ count: Int, middle: CGPoint, origin: CGPoint, unit: Double, pixel: Double) -> [Path] {
-        let bars = min(count, mark.lengths.count)
-        guard bars >= 1, mark.lengths[0] * unit >= 3 * pixel else { return [] }
-        func whole(_ value: Double, _ least: Double) -> Double { max(least, (value / pixel).rounded()) * pixel }
+        let shown = mark.bars.prefix(max(0, count))
+        guard !shown.isEmpty, mark.stroke.width * unit * 5 >= 3 * pixel else { return [] }
         func snap(_ value: Double) -> Double { (value / pixel).rounded() * pixel }
+        func across(_ at: Double) -> Double { middle.x + (at - origin.x) * unit }
         func down(_ at: Double) -> Double { middle.y + (at - origin.y) * unit }
-        func closed(_ points: [(Double, Double)]) -> Path {
+        func closed(_ points: [CGPoint]) -> Path {
             var path = Path()
-            path.addLines(points.map { CGPoint(x: $0.0, y: $0.1) })
+            path.addLines(points)
             path.closeSubpath()
             return path
         }
-        let width = whole(mark.stem * unit, 1), left = snap(middle.x + (mark.x - origin.x) * unit - width / 2)
-        let height = whole(mark.height * unit, 1), pitch = max(height + pixel, whole(mark.pitch * unit, 1))
         let top = max(snap(down(mark.top)), ((down(mark.brow) / pixel).rounded(.up) + 1) * pixel)
-        let first = max(snap(down(mark.first) - height / 2), top + pixel)
-        let end = max(snap(down(mark.end)), first + Double(bars - 1) * pitch + height)
-        let stem = closed([(left, top), (left + width, top), (left + width, end), (left + width / 2, end + whole(mark.tail * unit, 1)), (left, end)])
-        return [stem] + (0..<bars).map { index in
-            let y = first + Double(index) * pitch, reach = whole(mark.lengths[index] / 2 * unit - width / 2, 1), flat = reach * (1 - mark.taper)
-            return closed([(left - reach, y + height / 2), (left - flat, y), (left + width + flat, y), (left + width + reach, y + height / 2),
-                           (left + width + flat, y + height), (left - flat, y + height)])
+        var rows: [Double] = []
+        for bar in shown {
+            let at = snap(top + (bar.y - mark.top) * unit), tall = max(pixel, bar.thick * unit)
+            if let above = rows.last {
+                rows.append(max(at, above + ((tall + mark.room) / pixel).rounded(.up) * pixel))
+            } else {
+                rows.append(max(at, top + pixel))
+            }
+        }
+        let foot = (rows.last ?? top) + max(2 * pixel, mark.tail * unit), wide = max(1, pixel / (mark.stroke.width * unit))
+        let stem = closed(mark.stroke.points.map { CGPoint(x: across(mark.x) + $0[0] * unit * wide, y: top + $0[1] * (foot - top)) })
+        return [stem] + zip(shown, rows).map { bar, row in
+            let thick = max(1, pixel / (bar.thick * unit))
+            return closed(bar.points.map { CGPoint(x: across($0[0]), y: row + ($0[1] - bar.y) * unit * thick) })
         }
     }
 }

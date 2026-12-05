@@ -63,17 +63,27 @@ import XCTest
         return found
     }
 
-    /// The bars across a cub's brow mark, which stands between its eyes: the most gaps a column there has with the face
-    /// above and below them. The stroke's own column has one, and a column beside it crosses every bar.
+    /// The bars across a cub's brow mark, which stands between its eyes. Row by row, the mark's cut through the face's
+    /// middle is as narrow as the stroke or as wide as a bar: the bars are the runs of rows, under the brow, where it is
+    /// wider than a tenth of the face.
     private func bars(in mask: [Bool], side: Int) -> Int {
         let painted = (0..<side).filter { x in (0..<side).contains { mask[$0 * side + x] } }
         guard let left = painted.first, let right = painted.last else { return 0 }
-        let middle = (left + right) / 2, near = max(2, (right - left) / 10)
-        return (middle - near...middle + near).map { x in
-            let column = (0..<side).map { mask[$0 * side + x] }
-            guard let top = column.firstIndex(of: true), let bottom = column.lastIndex(of: true), top < bottom else { return 0 }
-            return (top + 1...bottom).filter { !column[$0] && column[$0 - 1] }.count
-        }.max() ?? 0
+        let middle = (left + right) / 2, near = max(1, (right - left) / 20), wide = max(2, (right - left) / 10)
+        guard let brow = (0..<side).first(where: { mask[$0 * side + middle] }) else { return 0 }
+        let crossed = (0..<side).map { y -> Bool in
+            guard y > brow else { return false }
+            let row = (0..<side).map { mask[y * side + $0] }
+            guard let first = row.firstIndex(of: true), let last = row.lastIndex(of: true) else { return false }
+            var longest = 0, start: Int?
+            for x in first...last {
+                if !row[x] { start = start ?? x; continue }
+                if let from = start, from <= middle + near, x > middle - near { longest = max(longest, x - from) }
+                start = nil
+            }
+            return longest > wide
+        }
+        return (1..<side).filter { crossed[$0] && !crossed[$0 - 1] }.count
     }
 
     /// The widest the painted pixels reach across, on the rows from the top to `row`.
