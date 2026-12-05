@@ -252,11 +252,7 @@
   color: var(--fg-1);
 }
 .fm-task-facts .label {
-  font-size: var(--text-xs);
   line-height: 1;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--fg-3);
 }
 .fm-task-facts .cell .label {
   white-space: nowrap;

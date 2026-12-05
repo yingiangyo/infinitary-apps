@@ -30,21 +30,21 @@ import { modelNames } from "@shared/modelDisplayName";
 import type { ModelSlotsView } from "@shared/modelSlots";
 import { offeringKey } from "@shared/modelSlots";
 import { useEffect, useState } from "react";
-import { Button, Input, RowMenu, type RowMenuItem, StatusDot, type StatusDotTone } from "../design";
+import {
+  Button,
+  Input,
+  MicroLabel,
+  RowMenu,
+  type RowMenuItem,
+  StatusDot,
+  type StatusDotTone,
+} from "../design";
 import { ConsentDialog } from "../design/core/ConsentDialog";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { Switch } from "../design/core/Switch";
 import { DECISION_USES_WORDS, MODELS_WORDS } from "./modelsWords";
 
 const CARD_MAX_ROWS_HEIGHT = 232;
-
-const LABEL_STYLE = {
-  fontSize: "var(--text-xs)",
-  fontWeight: 500,
-  letterSpacing: "var(--tracking-label)",
-  textTransform: "uppercase",
-  color: "var(--fg-3)",
-} as const;
 
 /** What the consent dialog is open for, if anything. */
 type Consent =
@@ -395,7 +395,7 @@ export function DecisionsGroup({
       }}
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0 }}>
-        <span style={{ ...LABEL_STYLE }}>{m.settingsDecisionsHeading()}</span>
+        <MicroLabel>{m.settingsDecisionsHeading()}</MicroLabel>
         <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)", minWidth: 0, flex: 1 }}>
           {m.settingsDecisionsSubtitle()}
         </span>
@@ -455,9 +455,12 @@ export function DecisionsGroup({
                   gap: 2,
                 }}
               >
-                <span aria-hidden="true" style={{ ...LABEL_STYLE, padding: "6px 8px 2px" }}>
+                <MicroLabel
+                  aria-hidden="true"
+                  style={{ padding: "var(--space-2) var(--space-2) var(--space-1)" }}
+                >
                   {group.vendor}
-                </span>
+                </MicroLabel>
                 {group.models.map((model) => (
                   <Button
                     key={model.id}
@@ -526,7 +529,7 @@ export function DecisionsGroup({
                 textAlign: "start",
               }}
             >
-              <span style={{ ...LABEL_STYLE, textTransform: "none", letterSpacing: 0, width: 64 }}>
+              <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)", width: 64 }}>
                 {model.providerLabel}
               </span>
               <span
@@ -555,9 +558,7 @@ export function DecisionsGroup({
             minWidth: 0,
           }}
         >
-          <span aria-hidden="true" style={LABEL_STYLE}>
-            {DECISION_USES_WORDS.group}
-          </span>
+          <MicroLabel aria-hidden="true">{DECISION_USES_WORDS.group}</MicroLabel>
           {decisions.uses.map((use) => (
             <DecisionUseRow
               key={use.id}

@@ -33,7 +33,7 @@ import {
 } from "@shared/vocabulary";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
-import { Button, GroupedPills, Input, Switch } from "../design";
+import { Button, GroupedPills, Input, MicroLabel, Switch } from "../design";
 import { useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
 import { AddProject } from "./AddProject";
 import { BatchHoldPanel, BatchWaitPanel } from "./BatchHoldPanel";
@@ -275,19 +275,13 @@ function Box({ children, data, name }: { children: ReactNode; data?: string; nam
 /** A group's label: small, spaced capitals, as the tab's own label. */
 function GroupLabel({ children }: { children: ReactNode }) {
   return (
-    <div
+    <MicroLabel
+      as="div"
       data-project-group-label=""
-      style={{
-        padding: "var(--space-3) 0 var(--space-2)",
-        fontSize: "var(--text-xs)",
-        fontWeight: 500,
-        letterSpacing: "var(--tracking-label)",
-        textTransform: "uppercase",
-        color: "var(--fg-3)",
-      }}
+      style={{ padding: "var(--space-3) 0 var(--space-2)" }}
     >
       {children}
-    </div>
+    </MicroLabel>
   );
 }
 

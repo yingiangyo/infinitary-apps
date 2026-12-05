@@ -1427,7 +1427,7 @@ export function DevicesTabView(
             <AddingRow key={mac.address} mac={mac} />
           ))}
         <div className="fm-devices-foot">
-          <span className="fm-devices-foot-label">{m.settingsDevicesAdd()}</span>
+          <span className="fm-devices-foot-label" data-micro-label="">{m.settingsDevicesAdd()}</span>
           <button
             type="button"
             className="fm-connect-chip"

@@ -1,0 +1,33 @@
+/* The look of the design library's components that need a rule of their
+   own (hover, focus, a selected state): one file, read by the window
+   (styles.css) and by every panel frame (plugins/frames/frameStylesheet.ts),
+   so a component in `@infinitary/ui` paints the same in either realm. */
+
+/* The micro label (design/panel/MicroLabel.tsx): the one definition of the
+   uppercase tracked label. A stylesheet's own element wears it by carrying
+   data-micro-label, never by copying these declarations. The three label
+   classes of the task facts and the record head are listed here because
+   the crew summary (character/) draws the first one without the attribute. */
+[data-micro-label],
+.fm-task-facts .label,
+.fm-record-head .label,
+.fm-record-fold .label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--settings-quiet-fg, var(--fg-3));
+}
+[data-micro-label][data-tone="plain"] {
+  color: var(--fg-2);
+}
+[data-micro-label][data-tone="accent"] {
+  color: var(--accent);
+}
+[data-micro-count] {
+  margin-inline-start: var(--space-2);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}

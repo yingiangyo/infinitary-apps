@@ -26,7 +26,7 @@ import { CustomApiDialog, CustomApiForm, deviceCustomClient } from "../accounts/
 import "../accounts/customApi.css";
 import { useShellStore } from "../app/store";
 import type { RowMenuItem } from "../design";
-import { Button, Input } from "../design";
+import { Button, Input, MicroLabel } from "../design";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { awayNote, DEVICE_SIGN_INS_WORDS, offersKeepGoing } from "./accountRows";
 import { DeviceSignInWait, deviceSignInWaitLine } from "./DeviceSignInWait";
@@ -45,14 +45,6 @@ import { useDeviceSignIns } from "./useDeviceSignIns";
  * A computer that controls the first mate draws it the same way, for that
  * first mate's computers (docs/view.md, "Settings on a view").
  */
-
-const LABEL_STYLE = {
-  fontSize: "var(--text-xs)",
-  fontWeight: 500,
-  letterSpacing: "var(--tracking-label)",
-  textTransform: "uppercase",
-  color: "var(--fg-3)",
-} as const;
 
 const LINE_STYLE = { fontSize: "var(--text-sm)", color: "var(--fg-2)" } as const;
 const MONO_NOTE_STYLE = {
@@ -271,7 +263,7 @@ export function DeviceSignInGroups({
             data-device-sign-ins={device.deviceId}
             style={{ marginTop: SECTION_GAP }}
           >
-            <div style={LABEL_STYLE}>{place.label}</div>
+            <MicroLabel as="div">{place.label}</MicroLabel>
             <div style={{ ...LINE_STYLE, margin: `${LABEL_GAP} 0 ${ROW_GAP}` }}>
               {DEVICE_SIGN_INS_WORDS.own(place.where)}
             </div>
@@ -434,7 +426,7 @@ export function DeviceSignInGroups({
               )}
               {device.signIns && (
                 <div className="fm-subs-add">
-                  <span style={LABEL_STYLE}>{m.settingsDevicesSignInsAddAccount()}</span>
+                  <MicroLabel>{m.settingsDevicesSignInsAddAccount()}</MicroLabel>
                   <ProviderChips
                     providers={device.reach === "in-reach" ? providers : []}
                     accounts={accounts}

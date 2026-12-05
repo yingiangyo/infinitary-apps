@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { SidePanelSize } from "@shared/plugins/manifest";
 import type React from "react";
-import { IconButton, PanelExpandChevron, StatusDot } from "../design";
+import { IconButton, MicroLabel, PanelExpandChevron, StatusDot } from "../design";
 
 export type SidePanelChromeProps = {
   id: string;
@@ -130,13 +130,9 @@ export function SidePanelChrome({
         }}
       >
         {showTitle && (
-          <span
+          <MicroLabel
+            tone="plain"
             style={{
-              fontSize: "var(--text-xs)",
-              fontWeight: 500,
-              letterSpacing: "var(--tracking-label)",
-              textTransform: "uppercase",
-              color: "var(--fg-2)",
               whiteSpace: "nowrap",
               // Each text run in the header is trimmed to its letters - this
               // uppercase title to its cap height, the rest to their
@@ -147,7 +143,7 @@ export function SidePanelChrome({
             }}
           >
             {title}
-          </span>
+          </MicroLabel>
         )}
         {status != null && (
           <span

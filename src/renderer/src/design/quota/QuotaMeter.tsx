@@ -1,6 +1,7 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
+import { MicroLabel } from "../panel/MicroLabel";
 
 export type QuotaPace = "ahead" | "on_pace" | "behind" | "unknown";
 
@@ -66,18 +67,7 @@ export function QuotaMeter({
           gap: 12,
         }}
       >
-        <span
-          style={{
-            fontSize: "var(--text-xs)",
-            fontWeight: 500,
-            letterSpacing: "var(--tracking-label)",
-            textTransform: "uppercase",
-            color: "var(--fg-3)",
-            flexShrink: 0,
-          }}
-        >
-          {label}
-        </span>
+        <MicroLabel style={{ flexShrink: 0 }}>{label}</MicroLabel>
         <span
           style={{
             fontFamily: "var(--font-mono)",

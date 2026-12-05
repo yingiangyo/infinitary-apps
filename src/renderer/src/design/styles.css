@@ -5,6 +5,7 @@
 @import "../../../../.claude/skills/infinitary-design/tokens/rails.css";
 @import "../../../../.claude/skills/infinitary-design/tokens/effects.css";
 @import "./reveals.css";
+@import "./components.css";
 
 /* The stage lifts with the composer's growth (docs/composer.md): the
    Firstmate and the card ease to their place, and land at once when the

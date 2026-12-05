@@ -2,6 +2,7 @@ import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useRestLabel } from "../core/restLabel";
+import { MicroLabel } from "../panel/MicroLabel";
 import type { QuotaPace } from "./QuotaMeter";
 import { quotaMicroMeterLook } from "./quotaMeterLook";
 
@@ -83,17 +84,7 @@ export function QuotaMicroMeter({
       }}
     >
       {/* The label never truncates: it is what tells two bars apart. */}
-      <span
-        style={{
-          fontSize: "var(--text-xs)",
-          letterSpacing: "var(--tracking-label)",
-          textTransform: "uppercase",
-          color: "var(--fg-3)",
-          whiteSpace: "nowrap",
-        }}
-      >
-        {label}
-      </span>
+      <MicroLabel style={{ whiteSpace: "nowrap" }}>{label}</MicroLabel>
       <span
         style={{
           position: "relative",

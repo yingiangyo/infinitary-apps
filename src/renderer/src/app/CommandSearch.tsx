@@ -12,7 +12,7 @@ import {
 import { cardTaskOf } from "../cards/cardTask";
 import { taskKeyIndex } from "../cards/taskLinks";
 import { crewOrbit } from "../character/crew/crewSignal";
-import { Input, KeyCap } from "../design";
+import { Input, KeyCap, MicroLabel } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { usePopoverPresence } from "../design/motion";
@@ -288,21 +288,15 @@ function SearchPanel({
           return (
             <Fragment key={rowIdentity(row)}>
               {heading !== undefined && (
-                <div
+                <MicroLabel
+                  as="div"
                   role="presentation"
                   data-command-panel={command?.panel}
                   data-command-cards={card ? "" : undefined}
-                  style={{
-                    padding: "var(--space-2) var(--space-3) 0",
-                    fontSize: "var(--text-xs)",
-                    fontWeight: 500,
-                    letterSpacing: "var(--tracking-label)",
-                    textTransform: "uppercase",
-                    color: "var(--fg-3)",
-                  }}
+                  style={{ padding: "var(--space-2) var(--space-3) 0" }}
                 >
                   {heading}
-                </div>
+                </MicroLabel>
               )}
               {/* The field keeps focus and names the chosen row (aria-activedescendant). */}
               {/* biome-ignore lint/a11y/useKeyWithClickEvents: the field's own keys choose and run rows */}

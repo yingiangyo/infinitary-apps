@@ -44,11 +44,6 @@
 .fm-record-head .label,
 .fm-record-fold .label {
   margin: 0;
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--fg-3);
 }
 .fm-record-head .goal {
   color: var(--fg-1);

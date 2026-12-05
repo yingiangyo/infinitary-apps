@@ -104,7 +104,7 @@ export function NearbyList({
   const [notAllowed, allowIt] = nearbyMacsWords.notAllowed;
   return (
     <div className="fm-devices-nearby" data-device-nearby={nearby.state}>
-      <div className="fm-devices-nearby-label" id="device-nearby-label">
+      <div className="fm-devices-nearby-label" data-micro-label="" id="device-nearby-label">
         {nearbyMacsWords.label}
       </div>
       {nearby.state === "not-allowed" && (

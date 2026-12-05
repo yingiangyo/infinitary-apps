@@ -5,6 +5,7 @@ import effectsCss from "../../../../../.claude/skills/infinitary-design/tokens/e
 import fontsCss from "../../../../../.claude/skills/infinitary-design/tokens/fonts.css?raw";
 import spacingCss from "../../../../../.claude/skills/infinitary-design/tokens/spacing.css?raw";
 import typographyCss from "../../../../../.claude/skills/infinitary-design/tokens/typography.css?raw";
+import componentsCss from "../../design/components.css?raw";
 import revealsCss from "../../design/reveals.css?raw";
 
 /**
@@ -627,6 +628,7 @@ export function frameStylesheet(): string {
     spacingCss,
     effectsCss,
     revealsCss,
+    componentsCss,
     frameFontFaces(),
     FRAME_BASE_STYLE,
   ].join("\n");

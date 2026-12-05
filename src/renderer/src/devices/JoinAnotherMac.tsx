@@ -865,7 +865,7 @@ export function AddressForm(props: AddressFormProps) {
       {props.warning}
       {nearby.macs.length > 0 && (
         <div className="fm-join-account">
-          <label className="fm-devices-nearby-label" htmlFor={`${id}-account`}>
+          <label className="fm-devices-nearby-label" data-micro-label="" htmlFor={`${id}-account`}>
             {m.devicesJoinYourAccount()}
           </label>
           <Input

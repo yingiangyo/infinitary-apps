@@ -380,7 +380,7 @@ function StyleList({
         {groups.map(([group, styles]) => (
           // biome-ignore lint/a11y/useSemanticElements: a menu's group, not a form's
           <div key={group} className="ambient-style-group" role="group" aria-label={group}>
-            <span className="ambient-style-kind" aria-hidden="true">
+            <span className="ambient-style-kind" data-micro-label="" aria-hidden="true">
               {group}
             </span>
             <div className="ambient-style-rows">

@@ -338,7 +338,7 @@ export function ModelLevels({
           </span>
         )}
         {model.place && <span className="fm-models-place">{model.place}</span>}
-        {model.isNew && <span className="fm-models-new">{m.settingsLevelsNew()}</span>}
+        {model.isNew && <span className="fm-models-new" data-micro-label="" data-tone="accent">{m.settingsLevelsNew()}</span>}
       </>
     );
   };
@@ -537,7 +537,7 @@ export function ModelLevels({
             {moreMatches.length > 0 && (
               <>
                 <span
-                  className="fm-models-label"
+                  className="fm-models-label" data-micro-label=""
                   style={{ padding: "var(--space-2) var(--space-2) var(--space-1)" }}
                 >
                   {m.settingsLevelsPickerMore()}
@@ -591,7 +591,7 @@ export function ModelLevels({
           className="fm-models-checks"
           style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}
         >
-          <span className="fm-models-label">{m.settingsLevelsPanelLevels()}</span>
+          <span className="fm-models-label" data-micro-label="">{m.settingsLevelsPanelLevels()}</span>
           {SLOTS.map((slot) => {
             const used = model.slots.includes(slot);
             return (
@@ -695,7 +695,7 @@ export function ModelLevels({
             data-drop={offPlan?.kind}
           >
             <div className="fm-models-lane-head">
-              <span className="fm-models-label">{m.settingsLevelsNotInUse()}</span>
+              <span className="fm-models-label" data-micro-label="">{m.settingsLevelsNotInUse()}</span>
               <span className="fm-models-hint">{m.settingsLevelsNotInUseHint()}</span>
             </div>
             <div className="fm-models-chips">

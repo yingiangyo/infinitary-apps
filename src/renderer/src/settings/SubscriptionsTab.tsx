@@ -36,7 +36,7 @@ import {
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import type { RowMenuItem } from "../design";
-import { Button, Input, QuotaMicroMeter, RowMenu, StatusDot, Switch } from "../design";
+import { Button, Input, MicroLabel, QuotaMicroMeter, RowMenu, StatusDot, Switch } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useRestLabel } from "../design/core/restLabel";
 import { clockOf, offersKeepGoing, rowView } from "./accountRows";
@@ -83,14 +83,6 @@ export { rowView };
  * Claude row that is not signed in is first-run copy ("Sign in with Claude
  * on this Mac"), not an error and not a blank meter (CD-1=B).
  */
-
-export const LABEL_STYLE = {
-  fontSize: "var(--text-xs)",
-  fontWeight: 500,
-  letterSpacing: "var(--tracking-label)",
-  textTransform: "uppercase",
-  color: "var(--fg-3)",
-} as const;
 
 /**
  * Intelligence tab board below the account list: Firstmate's own model (and
@@ -1275,7 +1267,7 @@ export function SubscriptionsTab() {
           marginBottom: ROW_GAP,
         }}
       >
-        <div style={LABEL_STYLE}>{m.settingsSubscriptionsHeading()}</div>
+        <MicroLabel as="div">{m.settingsSubscriptionsHeading()}</MicroLabel>
         {snapshot && snapshot.providers.length > 0 && (
           <div
             style={{
@@ -1304,9 +1296,9 @@ export function SubscriptionsTab() {
         )}
       </div>
       {grouped && (
-        <div style={{ ...LABEL_STYLE, marginBottom: ROW_GAP }} data-sign-ins-group="this-mac">
+        <MicroLabel as="div" style={{ marginBottom: ROW_GAP }} data-sign-ins-group="this-mac">
           {place.This}
-        </div>
+        </MicroLabel>
       )}
       <div
         data-subscriptions-list
@@ -1374,7 +1366,7 @@ export function SubscriptionsTab() {
             );
           })}
         <div className="fm-subs-add">
-          <span style={LABEL_STYLE}>{m.settingsSubscriptionsAddAccount()}</span>
+          <MicroLabel>{m.settingsSubscriptionsAddAccount()}</MicroLabel>
           <ProviderChips
             providers={providers}
             accounts={accounts}

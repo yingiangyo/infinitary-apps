@@ -4,7 +4,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { RepoSetupSpec, RepoView } from "@shared/repos";
 import { useEffect, useId, useState } from "react";
 import { useShellStore } from "../app/store";
-import { Button, Input } from "../design";
+import { Button, Input, MicroLabel } from "../design";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { isView } from "../devices/viewWords";
 import {
@@ -190,16 +190,9 @@ export function AddProject({
       <div
         style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "var(--space-2)" }}
       >
-        <span
-          style={{
-            color: "var(--fg-3)",
-            fontSize: "var(--text-xs)",
-            letterSpacing: "var(--tracking-label)",
-            textTransform: "uppercase",
-          }}
-        >
+        <MicroLabel>
           {into ? m.settingsAddRepositoryTitle() : m.settingsAddProjectLabel()}
-        </span>
+        </MicroLabel>
         <Button
           variant="secondary"
           size="sm"

@@ -328,7 +328,7 @@ export function ProviderChips({
         // ends a line with its group on the next.
         <span className="fm-connect-group" data-connect-group="crew">
           {groups.firstmate.length > 0 && <span className="fm-connect-sep" aria-hidden="true" />}
-          <span className="fm-connect-label">{m.accountsConnectCrewOnly()}</span>
+          <span className="fm-connect-label" data-micro-label="">{m.accountsConnectCrewOnly()}</span>
           {groups.crew.map(chip)}
         </span>
       )}

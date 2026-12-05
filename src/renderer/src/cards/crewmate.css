@@ -196,10 +196,6 @@
   color: var(--fg-1);
 }
 .fm-crew-who {
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--fg-3);
   margin-inline-end: var(--space-2);
 }
 .fm-crew-queued {
@@ -226,11 +222,6 @@
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--fg-3);
 }
 .fm-crew-block .ti {
   color: var(--fg-1);

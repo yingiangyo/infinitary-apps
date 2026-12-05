@@ -144,13 +144,6 @@
   border-top: 1px solid var(--line-1);
 }
 
-.fm-devices-foot-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--fg-3);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
 
 /* + A Mac's question, under the chip foot: how to add it. */
 .fm-devices-aside {
@@ -212,12 +205,7 @@
 }
 
 .fm-devices-nearby-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--fg-3);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
 }
 
 .fm-devices-nearby-list {

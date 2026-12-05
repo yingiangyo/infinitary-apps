@@ -150,17 +150,13 @@ export function PastCardColumn({
               minWidth: 0,
             }}
           >
-            <span
+            <MicroLabel
+              tone="accent"
               data-past-mark=""
-              style={{
-                ...microText,
-                color: "var(--accent)",
-                textTransform: "uppercase",
-                flexShrink: 0,
-              }}
+              style={{ whiteSpace: "nowrap", flexShrink: 0 }}
             >
               {m.cardPastMark()}
-            </span>
+            </MicroLabel>
             {findField ?? (
               <span data-past-ending="" {...endingCut} style={{ ...microText, flex: 1 }}>
                 {strip}

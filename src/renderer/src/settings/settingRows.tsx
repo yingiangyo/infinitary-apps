@@ -1,5 +1,6 @@
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { MicroLabel } from "../design";
 
 /** The Settings row primitives every section shares: a section's micro label and a labeled row with one control. */
 
@@ -28,18 +29,9 @@ export const SETTINGS_QUIET_TEXT = "var(--settings-quiet-fg, var(--fg-3))";
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      style={{
-        fontSize: "var(--text-xs)",
-        fontWeight: 500,
-        letterSpacing: "var(--tracking-label)",
-        textTransform: "uppercase",
-        color: SETTINGS_QUIET_TEXT,
-        marginBottom: ROW_GAP,
-      }}
-    >
+    <MicroLabel as="div" style={{ marginBottom: ROW_GAP }}>
       {children}
-    </div>
+    </MicroLabel>
   );
 }
 

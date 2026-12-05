@@ -251,7 +251,7 @@ function SentLine({
     >
       <span className="fm-crew-sent" data-crew-from={line.from}>
         {!captain && (
-          <span className="fm-crew-who">
+          <span className="fm-crew-who" data-micro-label="">
             {line.from === "firstmate" ? WORDS.firstmate : WORDS.app}
           </span>
         )}
@@ -358,7 +358,7 @@ export function CrewmateLines({
             return (
               <Line key={line.id} line={line} mark={<Dot />}>
                 <div className="fm-crew-block" data-crew-block="plan">
-                  <div className="k">
+                  <div className="k" data-micro-label="">
                     {total > 0 ? `${WORDS.plan} · ${done} of ${total}` : WORDS.progress}
                   </div>
                   {line.text && <div className="ti">{line.text}</div>}
@@ -380,7 +380,7 @@ export function CrewmateLines({
             return (
               <Line key={line.id} line={line} mark={<Dot />}>
                 <div className="fm-crew-block" data-crew-block="report">
-                  <div className="k">
+                  <div className="k" data-micro-label="">
                     {WORDS.report}
                     {line.text !== line.summary && (
                       <>
@@ -401,7 +401,7 @@ export function CrewmateLines({
             return (
               <Line key={line.id} line={line} mark={<Dot />}>
                 <div className="fm-crew-block" data-crew-block="card">
-                  <div className="k">
+                  <div className="k" data-micro-label="">
                     {WORDS.card}
                     {card?.ending && ` · ${card.ending}`}
                   </div>
@@ -429,7 +429,9 @@ export function CrewmateLines({
             return (
               <Line key={line.id} line={line} mark={<Dot />}>
                 <div className="fm-crew-block" data-crew-block="change">
-                  <div className="k">{change?.noun ?? WORDS.change}</div>
+                  <div className="k" data-micro-label="">
+                    {change?.noun ?? WORDS.change}
+                  </div>
                   <div className="ti">
                     {change?.url ? (
                       <a
