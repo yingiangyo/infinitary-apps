@@ -159,6 +159,13 @@ enum CharacterMeteors {
         guard pose.mode == .fidget, let v = pose.variant, isMeteor(v) else { return nil }
         return body(v, pose.progress)
     }
+    /// The most the fireball's crossing turns the tiger's head to follow it, in radians (FIREBALL_TURN in firstmatePainter.ts).
+    static let fireballTurn = 0.2
+    /// How far the pose's fireball has turned the tiger's head, in radians, to add to its body's turn: 0 for any other fidget.
+    static func turn(of pose: CharacterPose) -> Double {
+        guard pose.variant == .fireball, let body = body(of: pose) else { return 0 }
+        return body.follow * fireballTurn
+    }
 
     /// The eyes: up at the sky, then on the brightest meteor, on each storm point as it lands, after the fireball as
     /// it goes, shut in happy arcs for the wish, and home with a blink before the end. `landed` is px from the center.
@@ -199,31 +206,31 @@ enum CharacterMeteors {
         return landed
     }
 
-    /// How much of the tiger is shown while the storm rains: a ghost while the points rain, knitting again as each lands.
-    static func presence(_ et: Double, rank: [Int]) -> Double {
-        var shown = 0.0
-        for i in 0..<16 {
-            let (tl, dn) = landing(rank[i], et)
-            if dn <= 0 { shown += 1 - easeInOut(clamp01((et - at("fadeAt")) / at("fadeFor"))) }
-            else if dn >= 1 { shown += clamp01((et - tl - at("landFor")) / 0.04) }
+    /// One storm point this frame: how far it has left the tiger (the tiger fades toward a ghost by the mean, and a point
+    /// that is away is drawn as a dot), its dot's size, white and fade, and its landing glint's age, 0..1.
+    struct Vertex { var progress = 0.0, scale = 1.0, white = 0.0, fade = 1.0; var glint: Double? }
+    static func stormVertex(rank: Int, et: Double) -> Vertex {
+        let (tl, dn) = landing(rank, et)
+        var v = Vertex()
+        if dn <= 0 {
+            let gone = easeInOut(clamp01((et - at("fadeAt")) / at("fadeFor")))
+            v.progress = gone; v.fade = 1 - gone
+        } else if dn < 1 {
+            v.progress = 1; v.fade = 0
+        } else {
+            let q = (et - tl - at("landFor")) / 0.05, glow = 1 - clamp01(q)
+            v.progress = 1 - clamp01(q / 0.8)
+            v.scale = 1 + 0.5 * glow; v.white = glow; v.fade = max(glow, 1 - v.progress)
+            if q < 1 { v.glint = q }
         }
-        return shown / 16
+        return v
     }
 
-    /// Each storm point glints for a moment after it lands, where it lands: `home` px from the center `c`, drawn at `k`
-    /// times its size, and the glint's age `q`, 0..1.
-    static func forEachGlint(_ et: Double, rank: [Int], home: [Double], c: Double, k: Double = 1, _ body: (CGPoint, Double) -> Void) {
-        for i in 0..<16 {
-            let (tl, dn) = landing(rank[i], et)
-            guard dn >= 1 else { continue }
-            let q = (et - tl - at("landFor")) / 0.05
-            if q < 1 { body(CGPoint(x: c + home[2 * i] * k, y: c + home[2 * i + 1] * k), q) }
-        }
-    }
-    static func glints(_ et: Double, rank: [Int], home: [Double], c: Double) -> [(point: CGPoint, q: Double)] {
-        var out: [(point: CGPoint, q: Double)] = []
-        forEachGlint(et, rank: rank, home: home, c: c) { out.append(($0, $1)) }
-        return out
+    /// How much of the tiger is shown while the storm rains: a ghost while the points rain, knitting again as each lands.
+    static func presence(_ et: Double, rank: [Int]) -> Double {
+        var gone = 0.0
+        for i in 0..<16 { gone += stormVertex(rank: rank[i], et: et).progress }
+        return 1 - gone / 16
     }
 
     /// The storm points' order home, from the middle of the face out, and where they land on a tiger drawn at 280 points.
@@ -369,12 +376,19 @@ enum CharacterMeteors {
         glint(ink, here, (13 + 26 * fl) * k, a * 0.6, angle: .pi / 4, in: &pen)
     }
 
-    /// The storm's landing glints on the first mate's own drawing, over the tiger; `k` is its size over 280.
-    static func drawGlints(_ et: Double, c: Double, wire: RGB, background: RGB, boost: Double, k: Double, in pen: inout ScenePen) {
+    /// The storm's landing glints on the tiger, over its face: where each point lands now and the glint's age; `k` is the
+    /// tiger's size over 280.
+    static func drawGlints(_ glints: [(point: CGPoint, q: Double)], wire: RGB, background: RGB, boost: Double, k: Double, in pen: inout ScenePen) {
         let ink = Ink(wire: wire, bg: background, boost: boost)
-        forEachGlint(et, rank: stormRank, home: stormHome, c: c, k: k) { point, q in
-            glint(ink, point, (9 + 9 * (1 - q)) * k, pow(1 - q, 1.5) * boost, in: &pen)
+        for g in glints { glint(ink, g.point, (9 + 9 * (1 - g.q)) * k, pow(1 - g.q, 1.5) * boost, in: &pen) }
+    }
+    /// The same glints for the points standing where the tiger rests, `c` the canvas's middle.
+    static func drawGlints(_ et: Double, c: Double, wire: RGB, background: RGB, boost: Double, k: Double, in pen: inout ScenePen) {
+        var glints: [(point: CGPoint, q: Double)] = []
+        for i in 0..<16 {
+            if let q = stormVertex(rank: stormRank[i], et: et).glint { glints.append((CGPoint(x: c + stormHome[2 * i] * k, y: c + stormHome[2 * i + 1] * k), q)) }
         }
+        drawGlints(glints, wire: wire, background: background, boost: boost, k: k, in: &pen)
     }
 
     // MARK: the sky and the crew
