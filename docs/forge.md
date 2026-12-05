@@ -59,6 +59,8 @@ Contributing fetches the original project's default branch and pushes task branc
 It never updates the fork's own default branch, so a stale fork does not determine a task's base.
 Target writes serialize, and a new task waits for an in-flight target choice before reading its route.
 A task with a prepared branch keeps its selected route, publication origin and credential-free preferred push transport on its delivery record.
+A project's route first read after its tasks already hold working copies, such as when the read at add failed, is recorded on those tasks as the route itself: the contribution and the fork's push address, never the original's alone.
+A task saved earlier with the original's address and no contribution takes the project's saved upstream route when it next prepares, unless it already opened its pull request.
 Each app-owned task branch uses its own named remote for default fetch and push, without enabling worktree-specific configuration or pinning person-owned linked copies.
 Copies of private Git route values keep native configuration owner-only, never putting credentials in process arguments or task delivery metadata.
 Task retirement removes that remote and its tracking refs; a newly acquired pooled copy receives its new task's route.
@@ -505,7 +507,7 @@ A computer that runs work (`docs/helper.md`) signs in to GitHub, GitHub Enterpri
   Settings -> Projects holds no sign-in, this computer's or another's.
   A computer older than `FORGE_SIGN_INS_SINCE` says no hosts, so it gets no row.
 - **The card, and the typed refusal** (the captain's picks on FI3-1350).
-  A project that lives on GitHub, GitHub Enterprise, GitLab or Bitbucket set to run on a computer that offers that host's sign-in from here and holds none raises the host's own card for that computer (`computerForgeHost`, named by `computerForgeName`), "Sign in to GitHub on Mac mini" (`CardService.addDeviceForgeSignInCard`, its words `src/shared/deviceSetup.ts`): "website runs on Mac mini now.
+  A project that lives on GitHub, GitHub Enterprise, GitLab or Bitbucket set to run on a computer that offers that host's sign-in from here and holds none raises the host's own card for that computer (`computerForgeHost`, named by `computerForgeName`), "Sign in to GitHub on Mac mini" (`HostCardStack.addForgeSignInCard` with its `there` option, the same builder as this computer's own card, `forgeSignInCard`; its title `forgeSignInTitle` in `src/shared/forges.ts`, its body `deviceForgeSignInBody` in `src/shared/deviceSetup.ts`): "website runs on Mac mini now.
   Mac mini needs its own GitHub sign-in to clone it and push." and "Its next task waits for it.
   This computer's GitHub sign-in is not sent there.", with one button that opens Settings -> Integrations with that computer's sign-in started under its row (`forgeSignInOn` on an effect naming `projects`, which `openedSection` routes to Integrations); the feed says "website's next task waits for Mac mini's own GitHub sign-in." once per project and computer.
   It is raised when Runs on names such a computer (`DeviceSetup.runsOnChanged`), when a task is about to start there (`TaskPlacement.placedWaitFor`, before anything is tried), and when that computer's clone is refused: the computer answers `inf:working-copy:prepare` with `{ refused: "forge-sign-in", host, name }` rather than a failure's words (`workingCopyOrder`, `src/core/helper/workingCopyOrders.ts`, from `forgeAuthRequired`), the home reads it as `ForgeAuthRequiredError` (`PlacedCopies.prepare`), and the task waits behind `forge-sign-in:<host>@<device>`, never this Mac's own card for that host.
@@ -686,7 +688,7 @@ On a GitLab project the same two tools reach GitLab's API (below); they keep the
   `git merge-tree --write-tree --merge-base=<base> <head> <other>` then replays a conflict between two of them with no API call, and a squash merge on the default branch carries its pull request's checked title as its subject.
 - **Verification workflow requests reuse the gateway.**
   A crewmate calls `github_write` with `POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches` and GitHub's normal JSON body, such as `{"ref":"<workflow-branch>","inputs":{"suite":"full","ref":"<exact-source-commit>","task":"<task-key>","reason":"<why the Linux sweep is needed>"}}` for `source-journeys.yml`.
-  This Linux-only route retains all nine full-suite groups without Mac tests, signing or packaging; `suite: alone` remains the separate fresh-state pass.
+  This Linux-only route retains all twelve full-suite groups without Mac tests, signing or packaging; `suite: alone` remains the separate fresh-state pass.
   Before requesting work, read existing same-source checks, including running checks, and reuse applicable evidence rather than duplicate it.
   A manual `verify.yml` full-system request uses `{"ref":"<workflow-branch>","inputs":{"full_system":true,"ref":"<exact-source-commit>","task":"<task-key>","reason":"<named exception; why narrower proof cannot suffice>"}}`.
   A Mac-only request, such as a Mac runner's trial, passes `"mac_only":true` in place of `"full_system":true` with the same source, task and reason: the three Mac jobs run and no Linux job does, and the two selections cannot be combined.
@@ -1261,7 +1263,7 @@ The answer to any approval that puts a change in line names its true place: in l
 A version rebuilt on a batch version that carries the newest approved version of the task it was built on counts as built on that task, both in the combine and when its merge card is checked (`versionsCarrying`, docs/task-graph.md, "Following the part under it"), and one rebuilt on a batch that did not carry it is held to that task's version as any other.
 When that task leaves the open batch or is left out of a combine, it goes back in line with it (`withdraw`, `Combined.waiting`).
 When that task closes without merging, a change whose branch still carries the version it was built on, or the newest version that task's approval covered, is left out in words telling its crewmate to rebuild without that work, and one rebuilt without it goes as a change of its own (`LEFT_OUT_WORDS.baseClosed`).
-A change whose branch does not hold the version carried ahead of it or merged is left out in words, since it was built on an earlier approved version (`LEFT_OUT_WORDS.behindBase`).
+Apart from a verified replay of an unmerged parent as described below, a change whose branch does not hold the version carried ahead of it or merged is left out in words (`LEFT_OUT_WORDS.behindBase`).
 Its merge card at such a version is refused in the same words before it reaches the captain, and its crewmate is told once when the task under it is approved at a newer version (docs/task-graph.md, "Following the part under it").
 Its commit carries only its own difference, since the batch combines it on top of the version that already holds its base's work.
 A change is left out with its reason, and the rest go on, when its branch is no longer at the approved version, it no longer combines, it changes nothing, or it builds on a branch whose work is not in (`LEFT_OUT_WORDS`); its crewmate is told and shows a new version.
@@ -1281,10 +1283,21 @@ A task pinned to an unchanged publication address reads that address’s default
 Plain Git writes also refuse a separate push address that differs from the approved read route.
 A declared repair is reset with the former batch: its declaration, the versions that held and its verified base are dropped, so its whole branch goes as an ordinary change once approved again at the new address.
 A move noticed after a combine's reads or during its push leaves its result unsaved, and nothing is pushed to the former address once the move is seen.
+An in-project child already approved on another task's exact head can follow a newer head of that same standing approval without rewriting its branch.
+The original boundary comes from the child's approval and the parent's admission, not an earlier push, a similar path list or a shared ancestor alone.
+Git must reproduce each newer parent tree by replaying its own change between verified bases; missing provenance, a moved branch or an unreadable object cannot establish a carry.
+The combine then applies only the child's difference from its original parent to the accumulated tip and uses that boundary for credit and conflict attribution.
+Practice uses the same operation, including members already in the open batch; a real conflict with an intervening change names a version that carries it.
+All checks still apply; outside pull requests, held fixes and changes rebuilt on a batch keep their own rules.
+If the parent merges separately, its merge receipt, not a replay of an unmerged parent, determines what the child holds.
+When the fetched default branch contains the landed commit but the child still holds its earlier parent, the combine names the original boundary and tells the child once to rebuild just its own commits on that default branch (`stackMerged`, `tellStackMain`).
+The durable rebuild record prevents a second instruction after a restart, and the open-batch clash probe (`tryLine`) leaves this case to the receipt-based combine.
 A change that no longer combines is told whether it clashes with the default branch as it is now, which bringing it up to date answers, or only with an approved change ahead of it in the batch, which the combine names (`ahead` on its left-out entry).
 Either way, while the batch stays open its crewmate is told to rebuild the change on that batch's version now ("A change rebuilt on an open batch").
 With no batch left open, the second case says nothing can be done yet, since the default branch does not hold that change: its task hears so (`BATCH_WORDS.leftOutAhead`), its kept approval waits quietly on `queue`, and no one is woken to bring it up to date.
-The clash ends once (`clashesEnded`): when the change ahead merges with its batch, the entry turns into a clash with the default branch and the change's merge runs again, so its crewmate is steered to bring it up to date at once, unless the rebuild it was told on that batch stands; when the change ahead leaves the batch and the line, the entry goes and the change's merge runs again, which puts the same approved version back in line.
+When the change ahead merges with its batch, `clashesEnded` records a clash with the default branch and runs the kept merge again.
+Its crewmate hears to bring it up to date unless its rebuild on that batch still stands.
+When the change ahead leaves the batch and the line without merging, the exclusion is cleared and the kept merge runs again, except while a changed open batch must recheck the rebuild or the exclusion names a recovery.
 Each fetch and the push wait at most `REMOTE_TIMEOUT_MS` on the place the project lives, because every writer of the project's batch waits behind them.
 A call that limit ends fails the pass, so the next one reads again, and a change is never left out for a branch that could not be read in time.
 The combined version is pushed with a lease to a branch the app owns, `infinitary-batch/<id>` (`BATCH_BRANCH_PREFIX`), and opened as one pull request with the captain's sign-in.
@@ -1421,10 +1434,22 @@ Two moments find the clash: the combine leaves a change out for a clash (`clash`
 A fix, a later part built on another part's version that has not merged, a stacked change and a change already rebuilt keep their own place and are not tried; a later part whose part under it merged is tried on its own difference from the version that merged.
 A later part built on another part's version that its crewmate rebuilt on the open batch is still marked as built on that batch below, so it stays in line right behind it.
 The app keeps what it told on the project's batch record (`BatchRebuild`, `toldRebuild`, `src/core/batches/line.ts`): the change's version, the batch's branch and version, and the changes that version carries, in order.
-Its crewmate hears it once for each version of its change and set of changes in the batch: a batch combined again with the same changes tells nothing new, and one that lost or gained a change tells once more, with its new version.
+Its crewmate hears it once for each approved version, batch branch and ordered set of member versions.
+For an excluded candidate with an exact approval, a rewrite that keeps those members preserves a target still fetchable through the batch branch and replaces a target that branch no longer contains once.
 The `batch-rebuild` wake names the batch's pull request, branch and version, the changes it carries with their tasks, and asks the crewmate to bring only its own commits onto that version, run its validation again and declare the push with `conflictRepair`, giving the batch's version as `newBase` (`deliveryWakes.ts`).
 It is sent only while the captain's merge approval is kept; otherwise the task's line and its merge card say what follows.
-A left-out change that was told reads `rebuild` in its place while that batch is open, so its merge waits quietly on `queue` and names the version to build on.
+A left-out change that was told reads `rebuild` in its place while its instruction stands, so its merge waits quietly on `queue` and names the version to build on.
+When the members of that open batch change and it is neither held nor stale, the app tries the exact approved change against the new tip, applying the same base and carrier rules as a combine.
+The exclusion keeps the candidate and its original approval in optional saved fields; an older exclusion without that information cannot be admitted by guessing it from the branch or the exclusion time.
+After Git returns, the app checks the published refs, the approval, the current batch and the parent replay evidence before acting.
+If the parent merged separately, its landing receipt and the fetched default branch determine the child's rebuild target, replacing the obsolete batch instruction once.
+An unavailable read is tried again; a moved branch or older record with no safe boundary gets a recovery reason instead of an obsolete target.
+When a change fits, the app retires its rebuild, tells the crewmate not to push or declare it, and clears the exclusion.
+The ordinary kept merge applies its holds and last-look checks, reads the current story, and puts the published candidate back in line at its original approval time.
+A late declaration on a retired base cannot move that approval to a rebuilt version.
+An actual clash or invalidated carrier gets one new target through the same rebuild instruction.
+The app keeps previous bases for repairs already in flight without keeping their instructions active.
+The recheck never adds a member to the open batch or changes what a held batch carries.
 
 A version in line, other than a fix or a stacked change, whose branch builds on the version its crewmate was told to rebuild on, or on the open batch's version, is marked as built on it on the next pass (`onBatch`, `builtOnBatch`, `BatchRebuilds.markRebuilt`), read from git's history whatever repair was declared, so one whose repair came back to the captain on a new merge card goes the same way (`batchVersionIn`).
 A held batch's version is not offered: a version built on it is that batch's fix, carried from the held version, and declaring a fix drops any such mark (`markFix`).
@@ -1445,8 +1470,10 @@ Evidence: `src/core/batches/combine.test.ts` ("a change rebuilt on an open batch
 
 While approved changes wait in line, each pass practices the next batch's combine at home, so a clash is answered before the batch forms rather than by leaving the change out (INF-7484; `BatchPractice`, `src/core/batches/practice.ts`).
 The practice combine is the batch's own combine, onto the open batch's version or the freshly fetched default branch, with the whole line in the order the next batch takes it (`carried`), no declared fix and the project's merge setting (`mergeCommits`); it pushes and checks nothing, and keeps what it wrote under its own ref (`CombineInput.onto`, `keep`).
-It runs again only when the default branch, the open batch's version or a change in line moves, and not while the open batch is held or unread; it needs `rebuild`, as `tryLine` does, and the app turns it on (`BatchesOptions.practice`).
-Each change it leaves out for a clash, other than a stacked change or a part built on another's version whose base has not merged, has its crewmate told with the `batch-rebuild` wake:
+It repeats when the default branch, open batch, waiting line or its stack evidence changes, including approvals, receipts and the advertised carrier refs.
+Its own rebuild instructions do not trigger another combine.
+It does not run while the open batch is held or unread; it needs `rebuild`, as `tryLine` does, and the app turns it on (`BatchesOptions.practice`).
+Practice tells each clashing change's crewmate with the `batch-rebuild` wake, except a stacked pull request or a child on an unmerged parent without a verified parent replay:
 
 - a clash with the default branch, with no batch open and the change built on none: bring it up to date with the default branch at the version the practice read (`waiting` `main`), whatever combined ahead of it, read by trying the change against the default branch alone (`versionsClash`);
 - a clash with the open batch's version alone: rebuild on it, as "A change rebuilt on an open batch" says;

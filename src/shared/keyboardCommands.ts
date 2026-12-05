@@ -423,6 +423,16 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCancelWords());
     },
   },
+  "crew.browse": {
+    get label() {
+      return m.commandCrewBrowse();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [{ key: "c", meta: true, shift: true }],
+  },
   "computers.previous": {
     get label() {
       return m.commandComputersPrevious();
@@ -1346,6 +1356,22 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
     get searchWords() {
       return searchWords(m.commandAllowanceRecheckWords());
+    },
+  },
+  // The allowance reader sheet on the first Claude Code access row of this
+  // Mac's, with focus on its command (docs/quota.md, "An allowance reader").
+  // No default key.
+  "allowance.reader": {
+    get label() {
+      return m.commandAllowanceReader();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandAllowanceReaderWords());
     },
   },
   // Check for new models on every account of this Mac's that has a free read,

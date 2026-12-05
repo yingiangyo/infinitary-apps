@@ -1,5 +1,31 @@
 ---
-source: 5fa4be1c984f6ef1
+source:
+  start:
+    "ffd055e0083c7e6c"
+  "#add-a-project":
+    "ca32eb548c326b3b"
+  "#your-github-gitlab-or-bitbucket-sign-in":
+    "b100558eb59d9466"
+  "#several-repositories-in-one-project":
+    "32a59e372a5d527f"
+  "#move-a-repository-to-another-project":
+    "c8f36ce7b626de8d"
+  "#tags":
+    "6943174dfe3fb49d"
+  "#working-copies":
+    "d41ec02a271c0d74"
+  "#focus-on-one-project":
+    "905424f3ec9139a0"
+  "#how-changes-reach-your-project":
+    "2c5f70a9243bb01d"
+  "#settings-from-a-projects-files":
+    "411b92cca3d5d56c"
+  "#the-accounts-a-project-uses":
+    "a5e960276b4c3c6e"
+  "#remove-a-project":
+    "075fb61057ceb150"
+  "#next":
+    "064e29330dd32907"
 title: المشاريع
 description: كيف تضيف مشروعًا إلى Infinitary، وتضع فيه عدة مستودعات، وتنشئ له وسومًا، وتركّز النافذة على مشروع واحد، وتختار طريقة دمج تغييراته، وتزيله.
 ---
@@ -208,6 +234,12 @@ description: كيف تضيف مشروعًا إلى Infinitary، وتضع فيه 
 - يسري التغيير الذي دمجته بنفسك فورًا.
   وينتظر أي تغيير آخر في صفحة المستودع مع **قبل** و**بعد** و**تطبيق**.
 - تبقى الوسوم و**إلى أين تذهب التغييرات** و**السؤال قبل الدمج** وحد التكلفة في الإعدادات.
+
+## الحسابات التي يستخدمها المشروع {#the-accounts-a-project-uses}
+
+حين يُقيَّد حساب بـ **الاستخدام في**، تُظهر صفحة المشروع في **الإعدادات ← المشاريع** سطر **الحسابات**: الحسابات التي يمكن أن يعمل عليها عمله، على هذا الحاسوب وعلى حواسيبك الأخرى.
+لتغييره، افتح قائمة الحساب في **الإعدادات ← الذكاء** واختر **الاستخدام في**؛ راجع [اختيار ما يفعله كل حساب](/ar/subscriptions-and-quota/#choose-which-account-does-what).
+إن لم يُسمح لأي حساب بتشغيل المشروع، ينتظر عمله حتى يُسمح لحساب بذلك.
 
 ## إزالة مشروع {#remove-a-project}
 

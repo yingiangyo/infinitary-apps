@@ -3,8 +3,7 @@ import { isCustomApiProvider } from "@shared/customApi";
 import type { FmEvent } from "@shared/events";
 import { catalogEntry } from "@shared/providers";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
-import { claudeRunOutTarget } from "../accounts/claudeAccountCardsHost";
-import { claudeRunOutTargetThere } from "../accounts/claudeAccountCardsThere";
+import { type ClaudeComputers, claudeRunOutTarget } from "../accounts/claudeAccountCardsHost";
 import type { CredentialHealthService } from "../accounts/credentialHealthService";
 import type { openTaskChannel, startTaskBrowsers } from "../browser/homeTaskBrowsers";
 import { selectorsAttachment } from "../computers/accountChoice";
@@ -27,8 +26,8 @@ import type { HomePersonal } from "../personal/homePersonal";
 import type { cardNotifiers } from "../phonePush";
 import type { AccountVault } from "../pi/accountVault";
 import type { PiAuthService } from "../pi/piAuth";
+import { accountLimits } from "../placed/accountLimits";
 import type { AutomaticPlacement } from "../placed/automaticPlacement";
-import { parseAccountKey } from "../placed/placedAccounts";
 import type { PlacedSessions } from "../placed/placedSessions";
 import type { ProgramQuestions } from "../program/programQuestions";
 import type { HomeQuota } from "../quota/homeQuota";
@@ -37,7 +36,6 @@ import type { RecordReader } from "../recordReads/recordReader";
 import type { DecisionKindClassifier } from "../routing/decisionKindClassifier";
 import type { HomeRouting } from "../routing/homeRouting";
 import type { ModelSlots } from "../routing/modelSlots";
-import { waitingApart } from "../routing/projectSide";
 import { quotaGateRefValid } from "../routing/quotaGate";
 import type { Runbooks } from "../runbooks/runbooks";
 import type { SecretBrings } from "../secrets/bring";
@@ -107,7 +105,6 @@ export function startHomeCrew({
   inbox,
   router,
   auth,
-  accounts,
   selectors,
   recordReader,
   noteCutOff,
@@ -174,7 +171,6 @@ export function startHomeCrew({
   inbox: InboxStore;
   router: HomeRouting["router"];
   auth: Pick<PiAuthService, "accountless">;
-  accounts: HomeRouting["accounts"];
   /** Every computer's account selector (`HomeRouting.selectors`). */
   selectors: HomeRouting["selectors"];
   recordReader: Pick<RecordReader, "tasks">;
@@ -195,7 +191,7 @@ export function startHomeCrew({
   githubGateway: GithubGatewayService;
   panelAsks: HomeIntegrations["panelAsks"];
   workflowEvidence: WorkflowEvidenceService;
-  batches: Parameters<typeof runBatchFacts>[0]["batches"];
+  batches: Pick<import("../batches/batches").Batches, "record" | "stackDisposition">;
   forgeFor: HomeForges["forgeFor"];
   leftoverPrograms: LeftoverPrograms;
   step: <T>(name: string, run: () => T) => T;
@@ -222,6 +218,8 @@ export function startHomeCrew({
     secrets: () => SecretsSettings;
     secretBrings: () => SecretBrings;
     fileRules: NonNullable<CrewSupervisorOptions["fileRules"]>;
+    /** The computer port (`computerPortOf`). */
+    port: () => ClaudeComputers;
   };
 }): CrewSupervisor {
   // An unsafe data reader's public web pages (docs/agents-reach.md, "Web
@@ -234,15 +232,16 @@ export function startHomeCrew({
     network: webReadNetwork(host.app.packaged),
     now: ticker.now,
   });
-  // The one run-out rule the Claude moves read too, here and on each
-  // computer that runs work (claudeAccountCardsHost.ts, claudeAccountCardsThere.ts).
-  const servedModel = (taskId: string) => router.servedChoice(taskId)?.model;
-  const runOutTarget = claudeRunOutTarget({ vault, accounts, servedModel });
-  const runOutTargetThere = claudeRunOutTargetThere({
-    saidSignIns: (deviceId) => homeDevices.signIns.lastSaid(deviceId),
+  // The one run-out rule the Claude moves read too, on every computer
+  // (claudeAccountCardsHost.ts).
+  const runOutTarget = claudeRunOutTarget({
+    computers: () => later.port(),
     selectors: () => selectors,
-    servedModel,
-    now: ticker.now,
+    servedModel: (taskId) => router.servedChoice(taskId)?.model,
+  });
+  const limits = accountLimits({
+    home: () => vault.list(),
+    there: (deviceId) => homeDevices.signIns.lastSaid(deviceId)?.accounts,
   });
   const supervisor: CrewSupervisor = new CrewSupervisor({
     captainPlaces,
@@ -295,14 +294,8 @@ export function startHomeCrew({
       ...selectorsAttachment(selectors),
       // An account a computer that runs work holds is named by its key there.
       accessOf: (accountId) => placed.accessOf(accountId) ?? vault.accessSync(accountId),
-      waitingApart: (from) =>
-        waitingApart(
-          tasks.listOpen(),
-          (taskId, account) =>
-            selectors.waitsApartOn(taskId, tasks.get(taskId)?.deviceId ?? null, account),
-          from,
-        ).map((record) => record.id),
-      cross: (taskId, accountId) => selectors.cross(taskId, accountId),
+      allowsTask: (accountId, taskId) =>
+        limits.allows(accountId, selectors.at(null).projectOf(taskId)),
     },
     taskSelection: host.recordProcess ? (input) => recordReader.tasks(input) : undefined,
     // Whoever observes a typed cut-off records it on the account.
@@ -317,10 +310,7 @@ export function startHomeCrew({
         return (providerId && catalogEntry(providerId)?.name) || providerId || "the provider";
       },
       // An account a computer that runs work holds is named by its key there.
-      movesByItself: (taskId, accountId) =>
-        (parseAccountKey(accountId)
-          ? runOutTargetThere(taskId, accountId)
-          : runOutTarget(taskId, accountId)) !== undefined,
+      movesByItself: (taskId, accountId) => runOutTarget(taskId, accountId) !== undefined,
     },
     costLimits: {
       store: costLimitStore,
@@ -408,6 +398,7 @@ export function startHomeCrew({
     readComments: (taskId) => changeDelivery.comments.readTask(taskId),
     readMainChecks: (repoId) => changeDelivery.checks.readDefaultBranchChecks(repoId),
     readRunWatch: (taskId, runId) => workflowEvidence.readWatched(taskId, runId),
+    stackDisposition: batches.stackDisposition.bind(batches),
     readRunBatch: (taskId, run) => runBatchFacts({ tasks, repos, batches, forgeFor }, taskId, run),
     killJobs: (taskId) => jobs.killForOwner(taskId),
     leftovers: leftoverPrograms,

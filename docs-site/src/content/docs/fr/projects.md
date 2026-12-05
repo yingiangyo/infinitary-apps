@@ -1,5 +1,31 @@
 ---
-source: 5fa4be1c984f6ef1
+source:
+  start:
+    "ffd055e0083c7e6c"
+  "#add-a-project":
+    "ca32eb548c326b3b"
+  "#your-github-gitlab-or-bitbucket-sign-in":
+    "b100558eb59d9466"
+  "#several-repositories-in-one-project":
+    "32a59e372a5d527f"
+  "#move-a-repository-to-another-project":
+    "c8f36ce7b626de8d"
+  "#tags":
+    "6943174dfe3fb49d"
+  "#working-copies":
+    "d41ec02a271c0d74"
+  "#focus-on-one-project":
+    "905424f3ec9139a0"
+  "#how-changes-reach-your-project":
+    "2c5f70a9243bb01d"
+  "#settings-from-a-projects-files":
+    "411b92cca3d5d56c"
+  "#the-accounts-a-project-uses":
+    "a5e960276b4c3c6e"
+  "#remove-a-project":
+    "075fb61057ceb150"
+  "#next":
+    "064e29330dd32907"
 title: Projets
 description: Comment ajouter un projet à Infinitary, y réunir plusieurs dépôts, lui donner des étiquettes, concentrer la fenêtre sur un seul projet, choisir comment ses changements sont fusionnés et le retirer.
 ---
@@ -208,6 +234,12 @@ Un dépôt peut définir son propre **Périmètre**, son **Soin** et **Exiger le
 - Une modification que tu as fusionnée toi-même s’applique tout de suite.
   Toute autre modification attend sur la page du dépôt avec **Avant**, **Après** et **Appliquer**.
 - Les étiquettes, **Où vont les modifications**, **Demander avant de fusionner** et la limite de coût restent dans les Réglages.
+
+## Les comptes d’un projet {#the-accounts-a-project-uses}
+
+Dès qu’un compte est limité avec **Utiliser pour**, la page d’un projet dans **Réglages → Projets** affiche une ligne **Comptes** : les comptes sur lesquels son travail peut tourner, sur cet ordinateur et sur vos autres ordinateurs.
+Pour la modifier, ouvrez le menu du compte dans **Réglages → Intelligence** et choisissez **Utiliser pour** ; voir [Choisir ce que fait chaque compte](/fr/subscriptions-and-quota/#choose-which-account-does-what).
+Si aucun compte ne peut faire tourner le projet, son travail attend qu’un compte le puisse.
 
 ## Retirer un projet {#remove-a-project}
 

@@ -26,6 +26,7 @@ import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
 import { boardOnScreen } from "../plugins/reads/appExecutor";
+import { offersReader, openReaderSheet } from "../settings/AllowanceReaderSheet";
 import { HOME_UPDATE_ROW } from "../settings/HomeUpdateRow";
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
@@ -416,6 +417,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     if (moveToRegionToward("right") && via === "key") noteNativeFocusPress();
   },
   "computers.previous": () => crewOrbit().setPage(crewOrbit().page - 1),
+  "crew.browse": () => window.dispatchEvent(new Event("inf:browse-crew")),
   "computers.next": () => crewOrbit().setPage(crewOrbit().page + 1),
   "project-focus.open": () => projectFocus.askOpen(),
   "project-focus.clear": () => projectFocus.pick(null),
@@ -546,6 +548,22 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // The first mate's recheck: a card paused on a spent allowance says it checks.
   "allowance.recheck": () => {
     void window.infinitary.quota.refresh().catch(() => {});
+  },
+  // The sheet opens on the first Claude Code access row, with focus on its
+  // command; with no such row, Subscriptions opens on its rows.
+  "allowance.reader": () => {
+    void window.infinitary.accounts.list().then(
+      (accounts) => {
+        const access = accounts.find(offersReader);
+        if (!access) {
+          openSettingsAt("subscriptions", "[data-account-row]");
+          return;
+        }
+        openReaderSheet(access.id);
+        openSettingsAt("subscriptions", `[data-reader-command="${CSS.escape(access.id)}"]`);
+      },
+      () => openSettingsAt("subscriptions", "[data-account-row]"),
+    );
   },
   // Every row that offers Check for new models checks, and Subscriptions
   // opens on the first so each row's line is in view.

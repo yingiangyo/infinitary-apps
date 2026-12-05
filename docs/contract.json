@@ -3526,6 +3526,9 @@
                       "head": {
                         "type": "string"
                       },
+                      "approval": {
+                        "type": "string"
+                      },
                       "title": {
                         "type": "string"
                       },
@@ -3548,6 +3551,52 @@
                       },
                       "after": {
                         "type": "string"
+                      },
+                      "admission": {
+                        "type": "object",
+                        "properties": {
+                          "approval": {
+                            "type": "string"
+                          },
+                          "base": {
+                            "type": "string"
+                          },
+                          "parent": {
+                            "type": "object",
+                            "properties": {
+                              "child": {
+                                "type": "string"
+                              },
+                              "task": {
+                                "type": "string"
+                              },
+                              "branch": {
+                                "type": "string"
+                              },
+                              "permission": {
+                                "type": "string"
+                              },
+                              "head": {
+                                "type": "string"
+                              },
+                              "base": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "child",
+                              "task",
+                              "branch",
+                              "permission",
+                              "head",
+                              "base"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "approval",
+                          "base"
+                        ]
                       },
                       "fix": {
                         "type": "boolean",
@@ -3648,6 +3697,9 @@
                           "head": {
                             "type": "string"
                           },
+                          "approval": {
+                            "type": "string"
+                          },
                           "title": {
                             "type": "string"
                           },
@@ -3670,6 +3722,52 @@
                           },
                           "after": {
                             "type": "string"
+                          },
+                          "admission": {
+                            "type": "object",
+                            "properties": {
+                              "approval": {
+                                "type": "string"
+                              },
+                              "base": {
+                                "type": "string"
+                              },
+                              "parent": {
+                                "type": "object",
+                                "properties": {
+                                  "child": {
+                                    "type": "string"
+                                  },
+                                  "task": {
+                                    "type": "string"
+                                  },
+                                  "branch": {
+                                    "type": "string"
+                                  },
+                                  "permission": {
+                                    "type": "string"
+                                  },
+                                  "head": {
+                                    "type": "string"
+                                  },
+                                  "base": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "child",
+                                  "task",
+                                  "branch",
+                                  "permission",
+                                  "head",
+                                  "base"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "approval",
+                              "base"
+                            ]
                           },
                           "fix": {
                             "type": "boolean",
@@ -3707,6 +3805,9 @@
                               "head",
                               "members"
                             ]
+                          },
+                          "appliedParent": {
+                            "type": "string"
                           },
                           "commit": {
                             "type": "string"
@@ -3893,6 +3994,9 @@
                               "head": {
                                 "type": "string"
                               },
+                              "approval": {
+                                "type": "string"
+                              },
                               "title": {
                                 "type": "string"
                               },
@@ -3915,6 +4019,52 @@
                               },
                               "after": {
                                 "type": "string"
+                              },
+                              "admission": {
+                                "type": "object",
+                                "properties": {
+                                  "approval": {
+                                    "type": "string"
+                                  },
+                                  "base": {
+                                    "type": "string"
+                                  },
+                                  "parent": {
+                                    "type": "object",
+                                    "properties": {
+                                      "child": {
+                                        "type": "string"
+                                      },
+                                      "task": {
+                                        "type": "string"
+                                      },
+                                      "branch": {
+                                        "type": "string"
+                                      },
+                                      "permission": {
+                                        "type": "string"
+                                      },
+                                      "head": {
+                                        "type": "string"
+                                      },
+                                      "base": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "child",
+                                      "task",
+                                      "branch",
+                                      "permission",
+                                      "head",
+                                      "base"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "approval",
+                                  "base"
+                                ]
                               },
                               "fix": {
                                 "type": "boolean",
@@ -3952,6 +4102,9 @@
                                   "head",
                                   "members"
                                 ]
+                              },
+                              "appliedParent": {
+                                "type": "string"
                               },
                               "commit": {
                                 "type": "string"
@@ -4134,6 +4287,141 @@
                           "head",
                           "branch"
                         ]
+                      },
+                      "candidate": {
+                        "type": "object",
+                        "properties": {
+                          "taskId": {
+                            "type": "string"
+                          },
+                          "branch": {
+                            "type": "string"
+                          },
+                          "head": {
+                            "type": "string"
+                          },
+                          "approval": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "body": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          },
+                          "number": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "fork": {
+                            "type": "string"
+                          },
+                          "base": {
+                            "type": "string"
+                          },
+                          "after": {
+                            "type": "string"
+                          },
+                          "admission": {
+                            "type": "object",
+                            "properties": {
+                              "approval": {
+                                "type": "string"
+                              },
+                              "base": {
+                                "type": "string"
+                              },
+                              "parent": {
+                                "type": "object",
+                                "properties": {
+                                  "child": {
+                                    "type": "string"
+                                  },
+                                  "task": {
+                                    "type": "string"
+                                  },
+                                  "branch": {
+                                    "type": "string"
+                                  },
+                                  "permission": {
+                                    "type": "string"
+                                  },
+                                  "head": {
+                                    "type": "string"
+                                  },
+                                  "base": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "child",
+                                  "task",
+                                  "branch",
+                                  "permission",
+                                  "head",
+                                  "base"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "approval",
+                              "base"
+                            ]
+                          },
+                          "fix": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "heldBase": {
+                            "type": "string"
+                          },
+                          "onBatch": {
+                            "type": "object",
+                            "properties": {
+                              "head": {
+                                "type": "string"
+                              },
+                              "members": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "taskId": {
+                                      "type": "string"
+                                    },
+                                    "head": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "taskId",
+                                    "head"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "head",
+                              "members"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "taskId",
+                          "branch",
+                          "head",
+                          "title",
+                          "body",
+                          "at"
+                        ]
+                      },
+                      "recovery": {
+                        "type": "boolean",
+                        "const": true
                       },
                       "alone": {
                         "type": "boolean",
@@ -4386,12 +4674,22 @@
                         "type": "boolean",
                         "const": true
                       },
+                      "retired": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "restoredApproval": {
+                        "type": "string"
+                      },
                       "earlier": {
                         "type": "array",
                         "items": {
                           "type": "object",
                           "properties": {
                             "on": {
+                              "type": "string"
+                            },
+                            "restoredApproval": {
                               "type": "string"
                             },
                             "members": {
@@ -5038,6 +5336,9 @@
                         "head": {
                           "type": "string"
                         },
+                        "approval": {
+                          "type": "string"
+                        },
                         "title": {
                           "type": "string"
                         },
@@ -5060,6 +5361,52 @@
                         },
                         "after": {
                           "type": "string"
+                        },
+                        "admission": {
+                          "type": "object",
+                          "properties": {
+                            "approval": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            },
+                            "parent": {
+                              "type": "object",
+                              "properties": {
+                                "child": {
+                                  "type": "string"
+                                },
+                                "task": {
+                                  "type": "string"
+                                },
+                                "branch": {
+                                  "type": "string"
+                                },
+                                "permission": {
+                                  "type": "string"
+                                },
+                                "head": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "child",
+                                "task",
+                                "branch",
+                                "permission",
+                                "head",
+                                "base"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "approval",
+                            "base"
+                          ]
                         },
                         "fix": {
                           "type": "boolean",
@@ -5160,6 +5507,9 @@
                             "head": {
                               "type": "string"
                             },
+                            "approval": {
+                              "type": "string"
+                            },
                             "title": {
                               "type": "string"
                             },
@@ -5182,6 +5532,52 @@
                             },
                             "after": {
                               "type": "string"
+                            },
+                            "admission": {
+                              "type": "object",
+                              "properties": {
+                                "approval": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                },
+                                "parent": {
+                                  "type": "object",
+                                  "properties": {
+                                    "child": {
+                                      "type": "string"
+                                    },
+                                    "task": {
+                                      "type": "string"
+                                    },
+                                    "branch": {
+                                      "type": "string"
+                                    },
+                                    "permission": {
+                                      "type": "string"
+                                    },
+                                    "head": {
+                                      "type": "string"
+                                    },
+                                    "base": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "child",
+                                    "task",
+                                    "branch",
+                                    "permission",
+                                    "head",
+                                    "base"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "approval",
+                                "base"
+                              ]
                             },
                             "fix": {
                               "type": "boolean",
@@ -5219,6 +5615,9 @@
                                 "head",
                                 "members"
                               ]
+                            },
+                            "appliedParent": {
+                              "type": "string"
                             },
                             "commit": {
                               "type": "string"
@@ -5405,6 +5804,9 @@
                                 "head": {
                                   "type": "string"
                                 },
+                                "approval": {
+                                  "type": "string"
+                                },
                                 "title": {
                                   "type": "string"
                                 },
@@ -5427,6 +5829,52 @@
                                 },
                                 "after": {
                                   "type": "string"
+                                },
+                                "admission": {
+                                  "type": "object",
+                                  "properties": {
+                                    "approval": {
+                                      "type": "string"
+                                    },
+                                    "base": {
+                                      "type": "string"
+                                    },
+                                    "parent": {
+                                      "type": "object",
+                                      "properties": {
+                                        "child": {
+                                          "type": "string"
+                                        },
+                                        "task": {
+                                          "type": "string"
+                                        },
+                                        "branch": {
+                                          "type": "string"
+                                        },
+                                        "permission": {
+                                          "type": "string"
+                                        },
+                                        "head": {
+                                          "type": "string"
+                                        },
+                                        "base": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "child",
+                                        "task",
+                                        "branch",
+                                        "permission",
+                                        "head",
+                                        "base"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "approval",
+                                    "base"
+                                  ]
                                 },
                                 "fix": {
                                   "type": "boolean",
@@ -5464,6 +5912,9 @@
                                     "head",
                                     "members"
                                   ]
+                                },
+                                "appliedParent": {
+                                  "type": "string"
                                 },
                                 "commit": {
                                   "type": "string"
@@ -5646,6 +6097,141 @@
                             "head",
                             "branch"
                           ]
+                        },
+                        "candidate": {
+                          "type": "object",
+                          "properties": {
+                            "taskId": {
+                              "type": "string"
+                            },
+                            "branch": {
+                              "type": "string"
+                            },
+                            "head": {
+                              "type": "string"
+                            },
+                            "approval": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "body": {
+                              "type": "string"
+                            },
+                            "at": {
+                              "type": "number"
+                            },
+                            "number": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "fork": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            },
+                            "after": {
+                              "type": "string"
+                            },
+                            "admission": {
+                              "type": "object",
+                              "properties": {
+                                "approval": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                },
+                                "parent": {
+                                  "type": "object",
+                                  "properties": {
+                                    "child": {
+                                      "type": "string"
+                                    },
+                                    "task": {
+                                      "type": "string"
+                                    },
+                                    "branch": {
+                                      "type": "string"
+                                    },
+                                    "permission": {
+                                      "type": "string"
+                                    },
+                                    "head": {
+                                      "type": "string"
+                                    },
+                                    "base": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "child",
+                                    "task",
+                                    "branch",
+                                    "permission",
+                                    "head",
+                                    "base"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "approval",
+                                "base"
+                              ]
+                            },
+                            "fix": {
+                              "type": "boolean",
+                              "const": true
+                            },
+                            "heldBase": {
+                              "type": "string"
+                            },
+                            "onBatch": {
+                              "type": "object",
+                              "properties": {
+                                "head": {
+                                  "type": "string"
+                                },
+                                "members": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "taskId": {
+                                        "type": "string"
+                                      },
+                                      "head": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "taskId",
+                                      "head"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "head",
+                                "members"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "taskId",
+                            "branch",
+                            "head",
+                            "title",
+                            "body",
+                            "at"
+                          ]
+                        },
+                        "recovery": {
+                          "type": "boolean",
+                          "const": true
                         },
                         "alone": {
                           "type": "boolean",
@@ -5898,12 +6484,22 @@
                           "type": "boolean",
                           "const": true
                         },
+                        "retired": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "restoredApproval": {
+                          "type": "string"
+                        },
                         "earlier": {
                           "type": "array",
                           "items": {
                             "type": "object",
                             "properties": {
                               "on": {
+                                "type": "string"
+                              },
+                              "restoredApproval": {
                                 "type": "string"
                               },
                               "members": {
@@ -6901,6 +7497,9 @@
                     "head": {
                       "type": "string"
                     },
+                    "approval": {
+                      "type": "string"
+                    },
                     "title": {
                       "type": "string"
                     },
@@ -6923,6 +7522,52 @@
                     },
                     "after": {
                       "type": "string"
+                    },
+                    "admission": {
+                      "type": "object",
+                      "properties": {
+                        "approval": {
+                          "type": "string"
+                        },
+                        "base": {
+                          "type": "string"
+                        },
+                        "parent": {
+                          "type": "object",
+                          "properties": {
+                            "child": {
+                              "type": "string"
+                            },
+                            "task": {
+                              "type": "string"
+                            },
+                            "branch": {
+                              "type": "string"
+                            },
+                            "permission": {
+                              "type": "string"
+                            },
+                            "head": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "child",
+                            "task",
+                            "branch",
+                            "permission",
+                            "head",
+                            "base"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "approval",
+                        "base"
+                      ]
                     },
                     "fix": {
                       "type": "boolean",
@@ -7023,6 +7668,9 @@
                         "head": {
                           "type": "string"
                         },
+                        "approval": {
+                          "type": "string"
+                        },
                         "title": {
                           "type": "string"
                         },
@@ -7045,6 +7693,52 @@
                         },
                         "after": {
                           "type": "string"
+                        },
+                        "admission": {
+                          "type": "object",
+                          "properties": {
+                            "approval": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            },
+                            "parent": {
+                              "type": "object",
+                              "properties": {
+                                "child": {
+                                  "type": "string"
+                                },
+                                "task": {
+                                  "type": "string"
+                                },
+                                "branch": {
+                                  "type": "string"
+                                },
+                                "permission": {
+                                  "type": "string"
+                                },
+                                "head": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "child",
+                                "task",
+                                "branch",
+                                "permission",
+                                "head",
+                                "base"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "approval",
+                            "base"
+                          ]
                         },
                         "fix": {
                           "type": "boolean",
@@ -7082,6 +7776,9 @@
                             "head",
                             "members"
                           ]
+                        },
+                        "appliedParent": {
+                          "type": "string"
                         },
                         "commit": {
                           "type": "string"
@@ -7268,6 +7965,9 @@
                             "head": {
                               "type": "string"
                             },
+                            "approval": {
+                              "type": "string"
+                            },
                             "title": {
                               "type": "string"
                             },
@@ -7290,6 +7990,52 @@
                             },
                             "after": {
                               "type": "string"
+                            },
+                            "admission": {
+                              "type": "object",
+                              "properties": {
+                                "approval": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                },
+                                "parent": {
+                                  "type": "object",
+                                  "properties": {
+                                    "child": {
+                                      "type": "string"
+                                    },
+                                    "task": {
+                                      "type": "string"
+                                    },
+                                    "branch": {
+                                      "type": "string"
+                                    },
+                                    "permission": {
+                                      "type": "string"
+                                    },
+                                    "head": {
+                                      "type": "string"
+                                    },
+                                    "base": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "child",
+                                    "task",
+                                    "branch",
+                                    "permission",
+                                    "head",
+                                    "base"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "approval",
+                                "base"
+                              ]
                             },
                             "fix": {
                               "type": "boolean",
@@ -7327,6 +8073,9 @@
                                 "head",
                                 "members"
                               ]
+                            },
+                            "appliedParent": {
+                              "type": "string"
                             },
                             "commit": {
                               "type": "string"
@@ -7509,6 +8258,141 @@
                         "head",
                         "branch"
                       ]
+                    },
+                    "candidate": {
+                      "type": "object",
+                      "properties": {
+                        "taskId": {
+                          "type": "string"
+                        },
+                        "branch": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "string"
+                        },
+                        "approval": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "string"
+                        },
+                        "at": {
+                          "type": "number"
+                        },
+                        "number": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "fork": {
+                          "type": "string"
+                        },
+                        "base": {
+                          "type": "string"
+                        },
+                        "after": {
+                          "type": "string"
+                        },
+                        "admission": {
+                          "type": "object",
+                          "properties": {
+                            "approval": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            },
+                            "parent": {
+                              "type": "object",
+                              "properties": {
+                                "child": {
+                                  "type": "string"
+                                },
+                                "task": {
+                                  "type": "string"
+                                },
+                                "branch": {
+                                  "type": "string"
+                                },
+                                "permission": {
+                                  "type": "string"
+                                },
+                                "head": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "child",
+                                "task",
+                                "branch",
+                                "permission",
+                                "head",
+                                "base"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "approval",
+                            "base"
+                          ]
+                        },
+                        "fix": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "heldBase": {
+                          "type": "string"
+                        },
+                        "onBatch": {
+                          "type": "object",
+                          "properties": {
+                            "head": {
+                              "type": "string"
+                            },
+                            "members": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string"
+                                  },
+                                  "head": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "taskId",
+                                  "head"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "head",
+                            "members"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "taskId",
+                        "branch",
+                        "head",
+                        "title",
+                        "body",
+                        "at"
+                      ]
+                    },
+                    "recovery": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "alone": {
                       "type": "boolean",
@@ -7761,12 +8645,22 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "retired": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "restoredApproval": {
+                      "type": "string"
+                    },
                     "earlier": {
                       "type": "array",
                       "items": {
                         "type": "object",
                         "properties": {
                           "on": {
+                            "type": "string"
+                          },
+                          "restoredApproval": {
                             "type": "string"
                           },
                           "members": {
@@ -8323,6 +9217,9 @@
                     "head": {
                       "type": "string"
                     },
+                    "approval": {
+                      "type": "string"
+                    },
                     "title": {
                       "type": "string"
                     },
@@ -8345,6 +9242,52 @@
                     },
                     "after": {
                       "type": "string"
+                    },
+                    "admission": {
+                      "type": "object",
+                      "properties": {
+                        "approval": {
+                          "type": "string"
+                        },
+                        "base": {
+                          "type": "string"
+                        },
+                        "parent": {
+                          "type": "object",
+                          "properties": {
+                            "child": {
+                              "type": "string"
+                            },
+                            "task": {
+                              "type": "string"
+                            },
+                            "branch": {
+                              "type": "string"
+                            },
+                            "permission": {
+                              "type": "string"
+                            },
+                            "head": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "child",
+                            "task",
+                            "branch",
+                            "permission",
+                            "head",
+                            "base"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "approval",
+                        "base"
+                      ]
                     },
                     "fix": {
                       "type": "boolean",
@@ -8445,6 +9388,9 @@
                         "head": {
                           "type": "string"
                         },
+                        "approval": {
+                          "type": "string"
+                        },
                         "title": {
                           "type": "string"
                         },
@@ -8467,6 +9413,52 @@
                         },
                         "after": {
                           "type": "string"
+                        },
+                        "admission": {
+                          "type": "object",
+                          "properties": {
+                            "approval": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            },
+                            "parent": {
+                              "type": "object",
+                              "properties": {
+                                "child": {
+                                  "type": "string"
+                                },
+                                "task": {
+                                  "type": "string"
+                                },
+                                "branch": {
+                                  "type": "string"
+                                },
+                                "permission": {
+                                  "type": "string"
+                                },
+                                "head": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "child",
+                                "task",
+                                "branch",
+                                "permission",
+                                "head",
+                                "base"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "approval",
+                            "base"
+                          ]
                         },
                         "fix": {
                           "type": "boolean",
@@ -8504,6 +9496,9 @@
                             "head",
                             "members"
                           ]
+                        },
+                        "appliedParent": {
+                          "type": "string"
                         },
                         "commit": {
                           "type": "string"
@@ -8690,6 +9685,9 @@
                             "head": {
                               "type": "string"
                             },
+                            "approval": {
+                              "type": "string"
+                            },
                             "title": {
                               "type": "string"
                             },
@@ -8712,6 +9710,52 @@
                             },
                             "after": {
                               "type": "string"
+                            },
+                            "admission": {
+                              "type": "object",
+                              "properties": {
+                                "approval": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                },
+                                "parent": {
+                                  "type": "object",
+                                  "properties": {
+                                    "child": {
+                                      "type": "string"
+                                    },
+                                    "task": {
+                                      "type": "string"
+                                    },
+                                    "branch": {
+                                      "type": "string"
+                                    },
+                                    "permission": {
+                                      "type": "string"
+                                    },
+                                    "head": {
+                                      "type": "string"
+                                    },
+                                    "base": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "child",
+                                    "task",
+                                    "branch",
+                                    "permission",
+                                    "head",
+                                    "base"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "approval",
+                                "base"
+                              ]
                             },
                             "fix": {
                               "type": "boolean",
@@ -8749,6 +9793,9 @@
                                 "head",
                                 "members"
                               ]
+                            },
+                            "appliedParent": {
+                              "type": "string"
                             },
                             "commit": {
                               "type": "string"
@@ -8931,6 +9978,141 @@
                         "head",
                         "branch"
                       ]
+                    },
+                    "candidate": {
+                      "type": "object",
+                      "properties": {
+                        "taskId": {
+                          "type": "string"
+                        },
+                        "branch": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "string"
+                        },
+                        "approval": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "string"
+                        },
+                        "at": {
+                          "type": "number"
+                        },
+                        "number": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "fork": {
+                          "type": "string"
+                        },
+                        "base": {
+                          "type": "string"
+                        },
+                        "after": {
+                          "type": "string"
+                        },
+                        "admission": {
+                          "type": "object",
+                          "properties": {
+                            "approval": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            },
+                            "parent": {
+                              "type": "object",
+                              "properties": {
+                                "child": {
+                                  "type": "string"
+                                },
+                                "task": {
+                                  "type": "string"
+                                },
+                                "branch": {
+                                  "type": "string"
+                                },
+                                "permission": {
+                                  "type": "string"
+                                },
+                                "head": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "child",
+                                "task",
+                                "branch",
+                                "permission",
+                                "head",
+                                "base"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "approval",
+                            "base"
+                          ]
+                        },
+                        "fix": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "heldBase": {
+                          "type": "string"
+                        },
+                        "onBatch": {
+                          "type": "object",
+                          "properties": {
+                            "head": {
+                              "type": "string"
+                            },
+                            "members": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string"
+                                  },
+                                  "head": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "taskId",
+                                  "head"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "head",
+                            "members"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "taskId",
+                        "branch",
+                        "head",
+                        "title",
+                        "body",
+                        "at"
+                      ]
+                    },
+                    "recovery": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "alone": {
                       "type": "boolean",
@@ -9183,12 +10365,22 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "retired": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "restoredApproval": {
+                      "type": "string"
+                    },
                     "earlier": {
                       "type": "array",
                       "items": {
                         "type": "object",
                         "properties": {
                           "on": {
+                            "type": "string"
+                          },
+                          "restoredApproval": {
                             "type": "string"
                           },
                           "members": {
@@ -17107,6 +18299,9 @@
                     "head": {
                       "type": "string"
                     },
+                    "approval": {
+                      "type": "string"
+                    },
                     "title": {
                       "type": "string"
                     },
@@ -17129,6 +18324,52 @@
                     },
                     "after": {
                       "type": "string"
+                    },
+                    "admission": {
+                      "type": "object",
+                      "properties": {
+                        "approval": {
+                          "type": "string"
+                        },
+                        "base": {
+                          "type": "string"
+                        },
+                        "parent": {
+                          "type": "object",
+                          "properties": {
+                            "child": {
+                              "type": "string"
+                            },
+                            "task": {
+                              "type": "string"
+                            },
+                            "branch": {
+                              "type": "string"
+                            },
+                            "permission": {
+                              "type": "string"
+                            },
+                            "head": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "child",
+                            "task",
+                            "branch",
+                            "permission",
+                            "head",
+                            "base"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "approval",
+                        "base"
+                      ]
                     },
                     "fix": {
                       "type": "boolean",
@@ -17229,6 +18470,9 @@
                         "head": {
                           "type": "string"
                         },
+                        "approval": {
+                          "type": "string"
+                        },
                         "title": {
                           "type": "string"
                         },
@@ -17251,6 +18495,52 @@
                         },
                         "after": {
                           "type": "string"
+                        },
+                        "admission": {
+                          "type": "object",
+                          "properties": {
+                            "approval": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            },
+                            "parent": {
+                              "type": "object",
+                              "properties": {
+                                "child": {
+                                  "type": "string"
+                                },
+                                "task": {
+                                  "type": "string"
+                                },
+                                "branch": {
+                                  "type": "string"
+                                },
+                                "permission": {
+                                  "type": "string"
+                                },
+                                "head": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "child",
+                                "task",
+                                "branch",
+                                "permission",
+                                "head",
+                                "base"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "approval",
+                            "base"
+                          ]
                         },
                         "fix": {
                           "type": "boolean",
@@ -17288,6 +18578,9 @@
                             "head",
                             "members"
                           ]
+                        },
+                        "appliedParent": {
+                          "type": "string"
                         },
                         "commit": {
                           "type": "string"
@@ -17474,6 +18767,9 @@
                             "head": {
                               "type": "string"
                             },
+                            "approval": {
+                              "type": "string"
+                            },
                             "title": {
                               "type": "string"
                             },
@@ -17496,6 +18792,52 @@
                             },
                             "after": {
                               "type": "string"
+                            },
+                            "admission": {
+                              "type": "object",
+                              "properties": {
+                                "approval": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                },
+                                "parent": {
+                                  "type": "object",
+                                  "properties": {
+                                    "child": {
+                                      "type": "string"
+                                    },
+                                    "task": {
+                                      "type": "string"
+                                    },
+                                    "branch": {
+                                      "type": "string"
+                                    },
+                                    "permission": {
+                                      "type": "string"
+                                    },
+                                    "head": {
+                                      "type": "string"
+                                    },
+                                    "base": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "child",
+                                    "task",
+                                    "branch",
+                                    "permission",
+                                    "head",
+                                    "base"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "approval",
+                                "base"
+                              ]
                             },
                             "fix": {
                               "type": "boolean",
@@ -17533,6 +18875,9 @@
                                 "head",
                                 "members"
                               ]
+                            },
+                            "appliedParent": {
+                              "type": "string"
                             },
                             "commit": {
                               "type": "string"
@@ -17715,6 +19060,141 @@
                         "head",
                         "branch"
                       ]
+                    },
+                    "candidate": {
+                      "type": "object",
+                      "properties": {
+                        "taskId": {
+                          "type": "string"
+                        },
+                        "branch": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "string"
+                        },
+                        "approval": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "string"
+                        },
+                        "at": {
+                          "type": "number"
+                        },
+                        "number": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "fork": {
+                          "type": "string"
+                        },
+                        "base": {
+                          "type": "string"
+                        },
+                        "after": {
+                          "type": "string"
+                        },
+                        "admission": {
+                          "type": "object",
+                          "properties": {
+                            "approval": {
+                              "type": "string"
+                            },
+                            "base": {
+                              "type": "string"
+                            },
+                            "parent": {
+                              "type": "object",
+                              "properties": {
+                                "child": {
+                                  "type": "string"
+                                },
+                                "task": {
+                                  "type": "string"
+                                },
+                                "branch": {
+                                  "type": "string"
+                                },
+                                "permission": {
+                                  "type": "string"
+                                },
+                                "head": {
+                                  "type": "string"
+                                },
+                                "base": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "child",
+                                "task",
+                                "branch",
+                                "permission",
+                                "head",
+                                "base"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "approval",
+                            "base"
+                          ]
+                        },
+                        "fix": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "heldBase": {
+                          "type": "string"
+                        },
+                        "onBatch": {
+                          "type": "object",
+                          "properties": {
+                            "head": {
+                              "type": "string"
+                            },
+                            "members": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string"
+                                  },
+                                  "head": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "taskId",
+                                  "head"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "head",
+                            "members"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "taskId",
+                        "branch",
+                        "head",
+                        "title",
+                        "body",
+                        "at"
+                      ]
+                    },
+                    "recovery": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "alone": {
                       "type": "boolean",
@@ -17967,12 +19447,22 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "retired": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "restoredApproval": {
+                      "type": "string"
+                    },
                     "earlier": {
                       "type": "array",
                       "items": {
                         "type": "object",
                         "properties": {
                           "on": {
+                            "type": "string"
+                          },
+                          "restoredApproval": {
                             "type": "string"
                           },
                           "members": {
@@ -18398,8 +19888,21 @@
                           "keepGoingOnCredits": {
                             "type": "boolean"
                           },
+                          "allowanceReader": {
+                            "type": "string"
+                          },
                           "useSavedResets": {
                             "type": "boolean"
+                          },
+                          "useOn": {
+                            "minItems": 1,
+                            "maxItems": 200,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            }
                           },
                           "createdAt": {
                             "type": "number"
@@ -18411,6 +19914,9 @@
                             "type": "string"
                           },
                           "plan": {
+                            "type": "string"
+                          },
+                          "organization": {
                             "type": "string"
                           },
                           "claudeLogin": {
@@ -18904,6 +20410,9 @@
                           "tokenCommandFailed": {
                             "type": "boolean"
                           },
+                          "allowanceReader": {
+                            "type": "string"
+                          },
                           "noKey": {
                             "type": "boolean"
                           },
@@ -19175,6 +20684,10 @@
                                           "max"
                                         ]
                                       }
+                                    },
+                                    "unseen": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   }
                                 },
@@ -19411,6 +20924,9 @@
             "keepGoing": {
               "type": "boolean"
             },
+            "allowanceReader": {
+              "type": "boolean"
+            },
             "accountSettings": {
               "type": "boolean"
             },
@@ -19418,6 +20934,9 @@
               "type": "boolean"
             },
             "autoSavedResets": {
+              "type": "boolean"
+            },
+            "useOn": {
               "type": "boolean"
             },
             "flows": {
@@ -20448,6 +21967,11 @@
                   "refreshSeconds"
                 ]
               },
+              "allowanceReader": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
               "headers": {
                 "default": [],
                 "maxItems": 20,
@@ -20660,6 +22184,10 @@
                               "max"
                             ]
                           }
+                        },
+                        "unseen": {
+                          "type": "boolean",
+                          "const": true
                         }
                       }
                     },
@@ -20877,6 +22405,10 @@
                               "max"
                             ]
                           }
+                        },
+                        "unseen": {
+                          "type": "boolean",
+                          "const": true
                         }
                       }
                     },
@@ -20986,6 +22518,9 @@
               },
               "tokenCommandFailed": {
                 "type": "boolean"
+              },
+              "allowanceReader": {
+                "type": "string"
               },
               "noKey": {
                 "type": "boolean"
@@ -21258,6 +22793,10 @@
                               "max"
                             ]
                           }
+                        },
+                        "unseen": {
+                          "type": "boolean",
+                          "const": true
                         }
                       }
                     },
@@ -21543,6 +23082,9 @@
           "tokenCommandFailed": {
             "type": "boolean"
           },
+          "allowanceReader": {
+            "type": "string"
+          },
           "noKey": {
             "type": "boolean"
           },
@@ -21814,6 +23356,10 @@
                           "max"
                         ]
                       }
+                    },
+                    "unseen": {
+                      "type": "boolean",
+                      "const": true
                     }
                   }
                 },
@@ -22105,6 +23651,9 @@
           "tokenCommandFailed": {
             "type": "boolean"
           },
+          "allowanceReader": {
+            "type": "string"
+          },
           "noKey": {
             "type": "boolean"
           },
@@ -22376,6 +23925,10 @@
                           "max"
                         ]
                       }
+                    },
+                    "unseen": {
+                      "type": "boolean",
+                      "const": true
                     }
                   }
                 },
@@ -22562,6 +24115,9 @@
           "tokenCommandFailed": {
             "type": "boolean"
           },
+          "allowanceReader": {
+            "type": "string"
+          },
           "noKey": {
             "type": "boolean"
           },
@@ -22833,6 +24389,10 @@
                           "max"
                         ]
                       }
+                    },
+                    "unseen": {
+                      "type": "boolean",
+                      "const": true
                     }
                   }
                 },
@@ -34075,6 +35635,11 @@
                   "refreshSeconds"
                 ]
               },
+              "allowanceReader": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
               "headers": {
                 "default": [],
                 "maxItems": 20,
@@ -34287,6 +35852,10 @@
                               "max"
                             ]
                           }
+                        },
+                        "unseen": {
+                          "type": "boolean",
+                          "const": true
                         }
                       }
                     },
@@ -34504,6 +36073,10 @@
                               "max"
                             ]
                           }
+                        },
+                        "unseen": {
+                          "type": "boolean",
+                          "const": true
                         }
                       }
                     },
@@ -34613,6 +36186,9 @@
               },
               "tokenCommandFailed": {
                 "type": "boolean"
+              },
+              "allowanceReader": {
+                "type": "string"
               },
               "noKey": {
                 "type": "boolean"
@@ -34885,6 +36461,10 @@
                               "max"
                             ]
                           }
+                        },
+                        "unseen": {
+                          "type": "boolean",
+                          "const": true
                         }
                       }
                     },
@@ -35149,6 +36729,11 @@
                   "refreshSeconds"
                 ]
               },
+              "allowanceReader": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
               "headers": {
                 "default": [],
                 "maxItems": 20,
@@ -35361,6 +36946,10 @@
                               "max"
                             ]
                           }
+                        },
+                        "unseen": {
+                          "type": "boolean",
+                          "const": true
                         }
                       }
                     },
@@ -35498,6 +37087,9 @@
           },
           "tokenCommandFailed": {
             "type": "boolean"
+          },
+          "allowanceReader": {
+            "type": "string"
           },
           "noKey": {
             "type": "boolean"
@@ -35770,6 +37362,10 @@
                           "max"
                         ]
                       }
+                    },
+                    "unseen": {
+                      "type": "boolean",
+                      "const": true
                     }
                   }
                 },
@@ -35952,6 +37548,9 @@
           "tokenCommandFailed": {
             "type": "boolean"
           },
+          "allowanceReader": {
+            "type": "string"
+          },
           "noKey": {
             "type": "boolean"
           },
@@ -36223,6 +37822,10 @@
                           "max"
                         ]
                       }
+                    },
+                    "unseen": {
+                      "type": "boolean",
+                      "const": true
                     }
                   }
                 },
@@ -36493,6 +38096,9 @@
           "tokenCommandFailed": {
             "type": "boolean"
           },
+          "allowanceReader": {
+            "type": "string"
+          },
           "noKey": {
             "type": "boolean"
           },
@@ -36764,6 +38370,10 @@
                           "max"
                         ]
                       }
+                    },
+                    "unseen": {
+                      "type": "boolean",
+                      "const": true
                     }
                   }
                 },
@@ -36943,6 +38553,9 @@
           "tokenCommandFailed": {
             "type": "boolean"
           },
+          "allowanceReader": {
+            "type": "string"
+          },
           "noKey": {
             "type": "boolean"
           },
@@ -37214,6 +38827,10 @@
                           "max"
                         ]
                       }
+                    },
+                    "unseen": {
+                      "type": "boolean",
+                      "const": true
                     }
                   }
                 },
@@ -37613,6 +39230,10 @@
                                     "max"
                                   ]
                                 }
+                              },
+                              "unseen": {
+                                "type": "boolean",
+                                "const": true
                               }
                             }
                           },
@@ -37965,6 +39586,10 @@
                                     "max"
                                   ]
                                 }
+                              },
+                              "unseen": {
+                                "type": "boolean",
+                                "const": true
                               }
                             }
                           },
@@ -38077,6 +39702,9 @@
             },
             "tokenCommandFailed": {
               "type": "boolean"
+            },
+            "allowanceReader": {
+              "type": "string"
             },
             "noKey": {
               "type": "boolean"
@@ -38349,6 +39977,10 @@
                             "max"
                           ]
                         }
+                      },
+                      "unseen": {
+                        "type": "boolean",
+                        "const": true
                       }
                     }
                   },
@@ -38505,8 +40137,21 @@
             "keepGoingOnCredits": {
               "type": "boolean"
             },
+            "allowanceReader": {
+              "type": "string"
+            },
             "useSavedResets": {
               "type": "boolean"
+            },
+            "useOn": {
+              "minItems": 1,
+              "maxItems": 200,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
             },
             "createdAt": {
               "type": "number"
@@ -38518,6 +40163,9 @@
               "type": "string"
             },
             "plan": {
+              "type": "string"
+            },
+            "organization": {
               "type": "string"
             },
             "claudeLogin": {
@@ -38686,8 +40334,21 @@
           "keepGoingOnCredits": {
             "type": "boolean"
           },
+          "allowanceReader": {
+            "type": "string"
+          },
           "useSavedResets": {
             "type": "boolean"
+          },
+          "useOn": {
+            "minItems": 1,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
           },
           "createdAt": {
             "type": "number"
@@ -38699,6 +40360,9 @@
             "type": "string"
           },
           "plan": {
+            "type": "string"
+          },
+          "organization": {
             "type": "string"
           },
           "claudeLogin": {
@@ -38858,8 +40522,21 @@
           "keepGoingOnCredits": {
             "type": "boolean"
           },
+          "allowanceReader": {
+            "type": "string"
+          },
           "useSavedResets": {
             "type": "boolean"
+          },
+          "useOn": {
+            "minItems": 1,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
           },
           "createdAt": {
             "type": "number"
@@ -38871,6 +40548,9 @@
             "type": "string"
           },
           "plan": {
+            "type": "string"
+          },
+          "organization": {
             "type": "string"
           },
           "claudeLogin": {
@@ -39084,6 +40764,204 @@
           },
           {
             "type": "boolean"
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 3
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:accounts:allowance-reader": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 3
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:accounts:allowance-reader-check": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 2
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              },
+              "windows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "percentRemaining": {
+                      "type": "number"
+                    },
+                    "pace": {
+                      "type": "string",
+                      "enum": [
+                        "ahead",
+                        "on_pace",
+                        "behind",
+                        "unknown"
+                      ]
+                    },
+                    "resetText": {
+                      "type": "string"
+                    },
+                    "resetsAtMs": {
+                      "type": "number"
+                    },
+                    "startsAtMs": {
+                      "type": "number"
+                    },
+                    "windowSeconds": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label"
+                  ]
+                }
+              },
+              "plan": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ok",
+              "windows"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "reader_failed",
+                  "reader_timeout",
+                  "reader_unreadable"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "reason"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:accounts:use-on": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "anyOf": [
+              {
+                "minItems": 1,
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           {
             "type": "string",
@@ -40663,6 +42541,25 @@
                           "ask",
                           "never"
                         ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
+                        ]
                       }
                     },
                     "required": [
@@ -41326,6 +43223,25 @@
                           "ask",
                           "never"
                         ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
+                        ]
                       }
                     },
                     "required": [
@@ -41946,6 +43862,25 @@
                           "allow",
                           "ask",
                           "never"
+                        ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
                         ]
                       }
                     },
@@ -42903,6 +44838,25 @@
                           "ask",
                           "never"
                         ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
+                        ]
                       }
                     },
                     "required": [
@@ -43511,6 +45465,25 @@
                           "allow",
                           "ask",
                           "never"
+                        ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
                         ]
                       }
                     },
@@ -44137,6 +46110,25 @@
                           "ask",
                           "never"
                         ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
+                        ]
                       }
                     },
                     "required": [
@@ -44759,6 +46751,25 @@
                           "allow",
                           "ask",
                           "never"
+                        ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
                         ]
                       }
                     },
@@ -45410,6 +47421,25 @@
                               "ask",
                               "never"
                             ]
+                          },
+                          "placeKept": {
+                            "type": "object",
+                            "properties": {
+                              "asker": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "at": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "asker",
+                              "label",
+                              "at"
+                            ]
                           }
                         },
                         "required": [
@@ -46024,6 +48054,25 @@
                           "allow",
                           "ask",
                           "never"
+                        ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
                         ]
                       }
                     },
@@ -46642,6 +48691,25 @@
                           "allow",
                           "ask",
                           "never"
+                        ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
                         ]
                       }
                     },
@@ -47280,6 +49348,25 @@
                               "allow",
                               "ask",
                               "never"
+                            ]
+                          },
+                          "placeKept": {
+                            "type": "object",
+                            "properties": {
+                              "asker": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "at": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "asker",
+                              "label",
+                              "at"
                             ]
                           }
                         },
@@ -47955,6 +50042,25 @@
                           "ask",
                           "never"
                         ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
+                        ]
                       }
                     },
                     "required": [
@@ -48556,6 +50662,25 @@
                           "allow",
                           "ask",
                           "never"
+                        ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
                         ]
                       }
                     },
@@ -99693,6 +101818,10 @@
                   "minLength": 1,
                   "maxLength": 40
                 },
+                "sharedData": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "placement": {
                   "type": "object",
                   "properties": {
@@ -99773,6 +101902,7 @@
                       "account-rename",
                       "account-pause",
                       "account-prefer",
+                      "account-use-on",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -100374,6 +102504,10 @@
                   "minLength": 1,
                   "maxLength": 40
                 },
+                "sharedData": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "placement": {
                   "type": "object",
                   "properties": {
@@ -100454,6 +102588,7 @@
                       "account-rename",
                       "account-pause",
                       "account-prefer",
+                      "account-use-on",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -102067,6 +104202,64 @@
         "type": "boolean"
       }
     },
+    "inf:plugins:off-panels": {
+      "effect": "read",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 48,
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "identity": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "title": {
+              "type": "string"
+            },
+            "by": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "yours",
+                "installed"
+              ]
+            },
+            "sharedData": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "id",
+            "identity",
+            "title",
+            "by",
+            "source"
+          ]
+        }
+      }
+    },
     "inf:plugins:remove": {
       "effect": "change",
       "reach": "views",
@@ -102078,11 +104271,57 @@
             "minLength": 2,
             "maxLength": 48,
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 48,
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "identity": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "title": {
+                "type": "string"
+              },
+              "by": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "yours",
+                  "installed"
+                ]
+              },
+              "sharedData": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "id",
+              "identity",
+              "title",
+              "by",
+              "source"
+            ]
           }
         ],
         "items": false,
         "minItems": 1,
-        "maxItems": 1
+        "maxItems": 2
       },
       "response": {
         "oneOf": [
@@ -102098,6 +104337,10 @@
               },
               "committed": {
                 "type": "boolean"
+              },
+              "keptSharedState": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
@@ -106290,6 +108533,9 @@
                   },
                   "tag": {
                     "type": "string"
+                  },
+                  "side_effect": {
+                    "type": "boolean"
                   }
                 }
               }
@@ -115837,6 +118083,10 @@
                                   "type": "boolean",
                                   "const": true
                                 },
+                                "leftOut": {
+                                  "type": "boolean",
+                                  "const": true
+                                },
                                 "undelivered": {
                                   "type": "array",
                                   "items": {
@@ -115934,7 +118184,8 @@
                                       "type": "string",
                                       "enum": [
                                         "pi",
-                                        "claude"
+                                        "claude",
+                                        "antigravity"
                                       ]
                                     },
                                     "controlProfile": {
@@ -117386,8 +119637,21 @@
                     "keepGoingOnCredits": {
                       "type": "boolean"
                     },
+                    "allowanceReader": {
+                      "type": "string"
+                    },
                     "useSavedResets": {
                       "type": "boolean"
+                    },
+                    "useOn": {
+                      "minItems": 1,
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
                     },
                     "createdAt": {
                       "type": "number"
@@ -117399,6 +119663,9 @@
                       "type": "string"
                     },
                     "plan": {
+                      "type": "string"
+                    },
+                    "organization": {
                       "type": "string"
                     },
                     "claudeLogin": {
@@ -117895,6 +120162,9 @@
                     "tokenCommandFailed": {
                       "type": "boolean"
                     },
+                    "allowanceReader": {
+                      "type": "string"
+                    },
                     "noKey": {
                       "type": "boolean"
                     },
@@ -118166,6 +120436,10 @@
                                     "max"
                                   ]
                                 }
+                              },
+                              "unseen": {
+                                "type": "boolean",
+                                "const": true
                               }
                             }
                           },
@@ -128134,6 +130408,10 @@
                   "minLength": 1,
                   "maxLength": 40
                 },
+                "sharedData": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "placement": {
                   "type": "object",
                   "properties": {
@@ -128214,6 +130492,7 @@
                       "account-rename",
                       "account-pause",
                       "account-prefer",
+                      "account-use-on",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -128815,6 +131094,10 @@
                   "minLength": 1,
                   "maxLength": 40
                 },
+                "sharedData": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "placement": {
                   "type": "object",
                   "properties": {
@@ -128895,6 +131178,7 @@
                       "account-rename",
                       "account-pause",
                       "account-prefer",
+                      "account-use-on",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -132569,6 +134853,25 @@
                           "ask",
                           "never"
                         ]
+                      },
+                      "placeKept": {
+                        "type": "object",
+                        "properties": {
+                          "asker": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "asker",
+                          "label",
+                          "at"
+                        ]
                       }
                     },
                     "required": [
@@ -134848,8 +137151,21 @@
                           "keepGoingOnCredits": {
                             "type": "boolean"
                           },
+                          "allowanceReader": {
+                            "type": "string"
+                          },
                           "useSavedResets": {
                             "type": "boolean"
+                          },
+                          "useOn": {
+                            "minItems": 1,
+                            "maxItems": 200,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            }
                           },
                           "createdAt": {
                             "type": "number"
@@ -134861,6 +137177,9 @@
                             "type": "string"
                           },
                           "plan": {
+                            "type": "string"
+                          },
+                          "organization": {
                             "type": "string"
                           },
                           "claudeLogin": {
@@ -135354,6 +137673,9 @@
                           "tokenCommandFailed": {
                             "type": "boolean"
                           },
+                          "allowanceReader": {
+                            "type": "string"
+                          },
                           "noKey": {
                             "type": "boolean"
                           },
@@ -135625,6 +137947,10 @@
                                           "max"
                                         ]
                                       }
+                                    },
+                                    "unseen": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   }
                                 },
@@ -135861,6 +138187,9 @@
             "keepGoing": {
               "type": "boolean"
             },
+            "allowanceReader": {
+              "type": "boolean"
+            },
             "accountSettings": {
               "type": "boolean"
             },
@@ -135868,6 +138197,9 @@
               "type": "boolean"
             },
             "autoSavedResets": {
+              "type": "boolean"
+            },
+            "useOn": {
               "type": "boolean"
             },
             "flows": {
@@ -136761,8 +139093,21 @@
                           "keepGoingOnCredits": {
                             "type": "boolean"
                           },
+                          "allowanceReader": {
+                            "type": "string"
+                          },
                           "useSavedResets": {
                             "type": "boolean"
+                          },
+                          "useOn": {
+                            "minItems": 1,
+                            "maxItems": 200,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            }
                           },
                           "createdAt": {
                             "type": "number"
@@ -136774,6 +139119,9 @@
                             "type": "string"
                           },
                           "plan": {
+                            "type": "string"
+                          },
+                          "organization": {
                             "type": "string"
                           },
                           "claudeLogin": {
@@ -137270,6 +139618,9 @@
                           "tokenCommandFailed": {
                             "type": "boolean"
                           },
+                          "allowanceReader": {
+                            "type": "string"
+                          },
                           "noKey": {
                             "type": "boolean"
                           },
@@ -137541,6 +139892,10 @@
                                           "max"
                                         ]
                                       }
+                                    },
+                                    "unseen": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   }
                                 },
@@ -138031,7 +140386,8 @@
                         "type": "string",
                         "enum": [
                           "pi",
-                          "claude"
+                          "claude",
+                          "antigravity"
                         ]
                       },
                       "controlProfile": {
@@ -138445,7 +140801,8 @@
                           "type": "string",
                           "enum": [
                             "pi",
-                            "claude"
+                            "claude",
+                            "antigravity"
                           ]
                         },
                         "accountId": {
@@ -138457,6 +140814,18 @@
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 256
+                        },
+                        "project": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -138638,7 +141007,8 @@
                   "type": "string",
                   "enum": [
                     "pi",
-                    "claude"
+                    "claude",
+                    "antigravity"
                   ]
                 },
                 "controlProfile": {
@@ -138806,6 +141176,10 @@
             },
             "notOpened": {
               "type": "string"
+            },
+            "leftOut": {
+              "type": "boolean",
+              "const": true
             }
           }
         }
@@ -139706,7 +142080,8 @@
                   "type": "string",
                   "enum": [
                     "pi",
-                    "claude"
+                    "claude",
+                    "antigravity"
                   ]
                 },
                 "controlProfile": {
@@ -140415,6 +142790,9 @@
                     "type": "string",
                     "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
                   }
+                },
+                "freshReading": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -141424,8 +143802,21 @@
                   "keepGoingOnCredits": {
                     "type": "boolean"
                   },
+                  "allowanceReader": {
+                    "type": "string"
+                  },
                   "useSavedResets": {
                     "type": "boolean"
+                  },
+                  "useOn": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
                   },
                   "createdAt": {
                     "type": "number"
@@ -141437,6 +143828,9 @@
                     "type": "string"
                   },
                   "plan": {
+                    "type": "string"
+                  },
+                  "organization": {
                     "type": "string"
                   },
                   "claudeLogin": {
@@ -141933,6 +144327,9 @@
                   "tokenCommandFailed": {
                     "type": "boolean"
                   },
+                  "allowanceReader": {
+                    "type": "string"
+                  },
                   "noKey": {
                     "type": "boolean"
                   },
@@ -142204,6 +144601,10 @@
                                   "max"
                                 ]
                               }
+                            },
+                            "unseen": {
+                              "type": "boolean",
+                              "const": true
                             }
                           }
                         },
@@ -143176,6 +145577,11 @@
                     "refreshSeconds"
                   ]
                 },
+                "allowanceReader": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
                 "headers": {
                   "default": [],
                   "maxItems": 20,
@@ -143388,6 +145794,10 @@
                                 "max"
                               ]
                             }
+                          },
+                          "unseen": {
+                            "type": "boolean",
+                            "const": true
                           }
                         }
                       },
@@ -143605,6 +146015,10 @@
                                 "max"
                               ]
                             }
+                          },
+                          "unseen": {
+                            "type": "boolean",
+                            "const": true
                           }
                         }
                       },
@@ -143715,6 +146129,9 @@
                 },
                 "tokenCommandFailed": {
                   "type": "boolean"
+                },
+                "allowanceReader": {
+                  "type": "string"
                 },
                 "noKey": {
                   "type": "boolean"
@@ -143987,6 +146404,10 @@
                                 "max"
                               ]
                             }
+                          },
+                          "unseen": {
+                            "type": "boolean",
+                            "const": true
                           }
                         }
                       },
@@ -144265,6 +146686,9 @@
             "tokenCommandFailed": {
               "type": "boolean"
             },
+            "allowanceReader": {
+              "type": "string"
+            },
             "noKey": {
               "type": "boolean"
             },
@@ -144536,6 +146960,10 @@
                             "max"
                           ]
                         }
+                      },
+                      "unseen": {
+                        "type": "boolean",
+                        "const": true
                       }
                     }
                   },
@@ -144808,6 +147236,9 @@
             "tokenCommandFailed": {
               "type": "boolean"
             },
+            "allowanceReader": {
+              "type": "string"
+            },
             "noKey": {
               "type": "boolean"
             },
@@ -145079,6 +147510,10 @@
                             "max"
                           ]
                         }
+                      },
+                      "unseen": {
+                        "type": "boolean",
+                        "const": true
                       }
                     }
                   },
@@ -145258,6 +147693,9 @@
             "tokenCommandFailed": {
               "type": "boolean"
             },
+            "allowanceReader": {
+              "type": "string"
+            },
             "noKey": {
               "type": "boolean"
             },
@@ -145529,6 +147967,10 @@
                             "max"
                           ]
                         }
+                      },
+                      "unseen": {
+                        "type": "boolean",
+                        "const": true
                       }
                     }
                   },
@@ -145864,6 +148306,10 @@
                                       "max"
                                     ]
                                   }
+                                },
+                                "unseen": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               }
                             },
@@ -145980,6 +148426,216 @@
           },
           "required": [
             "ok"
+          ]
+        }
+      },
+      "inf:sign-ins:allowance-reader": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "command": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "accountId",
+                "command"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        }
+      },
+      "inf:sign-ins:use-on": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "projects": {
+                  "anyOf": [
+                    {
+                      "minItems": 1,
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "accountId",
+                "projects"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        }
+      },
+      "inf:sign-ins:allowance-reader-check": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "command": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "command"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "windows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "percentRemaining": {
+                        "type": "number"
+                      },
+                      "pace": {
+                        "type": "string",
+                        "enum": [
+                          "ahead",
+                          "on_pace",
+                          "behind",
+                          "unknown"
+                        ]
+                      },
+                      "resetText": {
+                        "type": "string"
+                      },
+                      "resetsAtMs": {
+                        "type": "number"
+                      },
+                      "startsAtMs": {
+                        "type": "number"
+                      },
+                      "windowSeconds": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label"
+                    ]
+                  }
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ok",
+                "windows"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "reader_failed",
+                    "reader_timeout",
+                    "reader_unreadable"
+                  ]
+                }
+              },
+              "required": [
+                "ok",
+                "reason"
+              ]
+            }
           ]
         }
       },

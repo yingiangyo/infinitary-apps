@@ -1012,8 +1012,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     // Opening Subscriptions reads the allowances only a press reads.
-    "inf:quota:opened": async () =>
-      (await services.allowanceOpened?.()) ?? services.quota.latest() ?? null,
+    "inf:quota:opened": async () => {
+      void services.deviceSignIns.readAllowance("opened");
+      return (await services.allowanceOpened?.()) ?? services.quota.latest() ?? null;
+    },
 
     "inf:models:check": async (accountId) => ({
       outcome: (await services.checkModels?.(accountId)) ?? "none",
@@ -1511,7 +1513,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:plugins:retry": (extensionId, options) => services.personal.retry(extensionId, options),
     "inf:plugins:update": (extensionId) => services.personal.askUpdate(extensionId),
     "inf:plugins:ask-firstmate": (extensionId) => services.personal.askFirstmate(extensionId),
-    "inf:plugins:remove": (extensionId) => services.removePanel(extensionId),
+    "inf:plugins:off-panels": () => services.personal.offPanels(),
+    "inf:plugins:remove": (extensionId, source) => services.removePanel(extensionId, source),
     "inf:plugins:integrations": (extensionId, request, options) =>
       services.personal.integrationsRequest(extensionId, request, options),
     "inf:plugins:ask-again": (extensionId, integration, action) =>

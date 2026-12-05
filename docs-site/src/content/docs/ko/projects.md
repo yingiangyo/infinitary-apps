@@ -1,5 +1,31 @@
 ---
-source: 5fa4be1c984f6ef1
+source:
+  start:
+    "ffd055e0083c7e6c"
+  "#add-a-project":
+    "ca32eb548c326b3b"
+  "#your-github-gitlab-or-bitbucket-sign-in":
+    "b100558eb59d9466"
+  "#several-repositories-in-one-project":
+    "32a59e372a5d527f"
+  "#move-a-repository-to-another-project":
+    "c8f36ce7b626de8d"
+  "#tags":
+    "6943174dfe3fb49d"
+  "#working-copies":
+    "d41ec02a271c0d74"
+  "#focus-on-one-project":
+    "905424f3ec9139a0"
+  "#how-changes-reach-your-project":
+    "2c5f70a9243bb01d"
+  "#settings-from-a-projects-files":
+    "411b92cca3d5d56c"
+  "#the-accounts-a-project-uses":
+    "a5e960276b4c3c6e"
+  "#remove-a-project":
+    "075fb61057ceb150"
+  "#next":
+    "064e29330dd32907"
 title: 프로젝트
 description: Infinitary에 프로젝트를 추가하고, 한 프로젝트에 저장소를 여러 개 두고, 태그를 만들고, 창을 한 프로젝트에 집중시키고, 변경을 병합하는 방식을 고르고, 프로젝트를 제거하는 방법이에요.
 ---
@@ -208,6 +234,12 @@ GitHub에서 **신중하게** 변경은 프로젝트의 검사가 검토 기록�
 - 직접 병합한 변경은 바로 적용됩니다.
   다른 변경은 저장소 페이지에서 **변경 전**, **변경 후**, **적용**과 함께 기다립니다.
 - 태그, **변경이 가는 곳**, **병합 전에 묻기**, 비용 한도는 설정에 남습니다.
+
+## 프로젝트가 쓰는 계정 {#the-accounts-a-project-uses}
+
+**사용 범위**로 범위를 좁힌 계정이 생기면, **설정 → 프로젝트**의 프로젝트 페이지에 **계정** 줄이 표시돼요. 이 컴퓨터와 다른 컴퓨터에서 그 작업이 실행될 수 있는 계정이 나와요.
+바꾸려면 **설정 → 지능**에서 계정의 메뉴를 열고 **사용 범위**를 고르세요. [어떤 계정이 무엇을 할지 고르기](/ko/subscriptions-and-quota/#choose-which-account-does-what)를 참고하세요.
+어떤 계정도 프로젝트를 실행할 수 없으면, 실행할 수 있는 계정이 생길 때까지 작업이 기다려요.
 
 ## 프로젝트 제거하기 {#remove-a-project}
 

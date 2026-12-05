@@ -4,6 +4,7 @@ import { speaksSince } from "@shared/contractFeatures";
 import { chipWords, HERE, SYSTEM_WORDS } from "@shared/deviceNames";
 import { type ComputerReach, type DeviceView, deviceLabel, deviceRunsWork } from "@shared/devices";
 import { forgeOf, forgePlace, type KnownForgeHost } from "@shared/forge";
+import { namesOffering, offeringKey } from "@shared/modelSlots";
 import {
   PLACEMENT_FACT_MAX_AGE_MS,
   PLACEMENT_FACTS_ORDER,
@@ -256,8 +257,20 @@ export class AutomaticPlacement {
           taskId: record.id,
         });
         // The computer it chose no longer serves the model the captain named:
-        // it waits there for it, as a new start waits, and never swaps.
-        if (preview?.named && !preview.named.served)
+        // it waits there for it, as a new start waits, and never swaps. That
+        // includes a computer that lost the named whole key and now serves
+        // only another model whose own id is that text. Only such an own-id
+        // match can be a swap: the name's exact whole key is the model named,
+        // whatever was committed, and a committed model the name no longer
+        // reaches was renamed (`update_task`); either starts there. The
+        // snapshot keeps the model, not the name it was committed under.
+        const committed = existing.snapshot.model;
+        const swapped =
+          preview?.result.choice !== undefined &&
+          !preview.named?.exact &&
+          offeringKey(preview.result.choice) !== offeringKey(committed) &&
+          namesOffering(preview.named?.model ?? "", committed);
+        if (preview?.named && (!preview.named.served || swapped))
           return {
             wait: { kind: "model", words: placementNamedModelWait(preview.named.model) },
             namedUnserved: preview.named.model,
@@ -816,12 +829,17 @@ export class AutomaticPlacement {
     // At the limit this computer's read answers with what it has, a check
     // still waiting reading unknown on its own (`readPlacementFacts`); a
     // reader that does not answer then, and another computer's ask, read
-    // nothing.
-    const timer = setTimeout(() => {
+    // nothing. The limit comes from `AbortSignal.timeout`, so a unit test
+    // that reads a stand-in project host counts it on its load clock
+    // (`requestDeadlinesOnLoadClock`). Node keeps a timeout signal only
+    // while a listener holds it, so the listener stays until the read ends;
+    // its timer never holds the process open.
+    const limit = AbortSignal.timeout(RESOURCE_READ_TIMEOUT_MS);
+    const atLimit = () => {
       ending.abort();
       setTimeout(() => done(null), 0).unref();
-    }, RESOURCE_READ_TIMEOUT_MS);
-    timer.unref();
+    };
+    limit.addEventListener("abort", atLimit, { once: true });
     const held = { result, started: Infinity };
     this.reads.set(key, held);
     void reading
@@ -830,7 +848,7 @@ export class AutomaticPlacement {
         () => done(null),
       )
       .finally(() => {
-        clearTimeout(timer);
+        limit.removeEventListener("abort", atLimit);
         if (this.reads.get(key) === held) held.started = started;
       });
     return result;

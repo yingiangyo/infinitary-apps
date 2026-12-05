@@ -1,4 +1,6 @@
 {
+  "commandAllowanceReader": "Kontingent-Leser festlegen",
+  "commandAllowanceReaderWords": "Kontingent, Hub, Gateway, Nutzung, Limit, Befehl, messen",
   "commandAllowanceRecheck": "Kontingent erneut prüfen",
   "commandAllowanceRecheckWords": "Kontingent, aktualisieren, Nutzung, Limit, Konto, wechseln",
   "commandAmbientStyle": "Ambient-Musik auswählen",
@@ -78,6 +80,7 @@
   "commandCommandsSearch": "Befehle suchen",
   "commandComputersNext": "Nächste Arbeitscomputer",
   "commandComputersPrevious": "Vorherige Arbeitscomputer",
+  "commandCrewBrowse": "Crew durchblättern",
   "commandCrewGroupingToggle": "Crew-Animation nach Projekt oder nach Computer gruppieren",
   "commandCrewGroupingToggleWords": "Crew, Animation, Umlaufbahn, Projekt, Computer, Gruppe",
   "commandDevicesTryAgain": "Erneut versuchen, deine Computer zu erreichen",

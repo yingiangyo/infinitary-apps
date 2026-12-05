@@ -819,6 +819,24 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
             ? invoke("inf:accounts:keep-going", accountId, on, deviceId)
             : invoke("inf:accounts:keep-going", accountId, on),
         ),
+      setAllowanceReader: (accountId, command, deviceId) =>
+        readableRequest("inf:accounts:allowance-reader", () =>
+          deviceId
+            ? invoke("inf:accounts:allowance-reader", accountId, command, deviceId)
+            : invoke("inf:accounts:allowance-reader", accountId, command),
+        ),
+      checkAllowanceReader: (command, deviceId) =>
+        readableRequest("inf:accounts:allowance-reader-check", () =>
+          deviceId
+            ? invoke("inf:accounts:allowance-reader-check", command, deviceId)
+            : invoke("inf:accounts:allowance-reader-check", command),
+        ),
+      setUseOn: (accountId, projects, deviceId) =>
+        readableRequest("inf:accounts:use-on", () =>
+          deviceId
+            ? invoke("inf:accounts:use-on", accountId, projects, deviceId)
+            : invoke("inf:accounts:use-on", accountId, projects),
+        ),
       setUseSavedResets: (accountId, on, options) =>
         readableRequest("inf:accounts:use-saved-resets", () =>
           options
@@ -922,7 +940,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         retry: (extensionId, options) => invoke("inf:plugins:retry", extensionId, options),
         update: (extensionId) => invoke("inf:plugins:update", extensionId),
         askFirstmate: (extensionId) => invoke("inf:plugins:ask-firstmate", extensionId),
-        remove: (extensionId) => invoke("inf:plugins:remove", extensionId),
+        offPanels: () => invoke("inf:plugins:off-panels"),
+        remove: (extensionId, source) =>
+          source
+            ? invoke("inf:plugins:remove", extensionId, source)
+            : invoke("inf:plugins:remove", extensionId),
         askAgain: (extensionId, integration, action) =>
           invoke("inf:plugins:ask-again", extensionId, integration, action),
       },

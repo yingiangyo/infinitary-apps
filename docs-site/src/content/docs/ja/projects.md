@@ -1,5 +1,31 @@
 ---
-source: 5fa4be1c984f6ef1
+source:
+  start:
+    "ffd055e0083c7e6c"
+  "#add-a-project":
+    "ca32eb548c326b3b"
+  "#your-github-gitlab-or-bitbucket-sign-in":
+    "b100558eb59d9466"
+  "#several-repositories-in-one-project":
+    "32a59e372a5d527f"
+  "#move-a-repository-to-another-project":
+    "c8f36ce7b626de8d"
+  "#tags":
+    "6943174dfe3fb49d"
+  "#working-copies":
+    "d41ec02a271c0d74"
+  "#focus-on-one-project":
+    "905424f3ec9139a0"
+  "#how-changes-reach-your-project":
+    "2c5f70a9243bb01d"
+  "#settings-from-a-projects-files":
+    "411b92cca3d5d56c"
+  "#the-accounts-a-project-uses":
+    "a5e960276b4c3c6e"
+  "#remove-a-project":
+    "075fb61057ceb150"
+  "#next":
+    "064e29330dd32907"
 title: プロジェクト
 description: Infinitary にプロジェクトを追加する方法、1 つのプロジェクトに複数のリポジトリを入れる方法、プロジェクトにタグを設定する方法、ウインドウを 1 つのプロジェクトに絞り込む方法、変更のマージ方法を選ぶ方法、プロジェクトを削除する方法を説明します。
 ---
@@ -208,6 +234,12 @@ GitHub では、**慎重** の変更は、プロジェクトのチェックが�
 - 自分でマージした変更はすぐに反映されます。
   それ以外の変更は、リポジトリのページで**変更前**、**変更後**、**適用**とともに待機します。
 - タグ、**変更の届け方**、**マージ前に確認**、コスト上限は設定に残ります。
+
+## プロジェクトが使うアカウント {#the-accounts-a-project-uses}
+
+**使用先** で対象を絞ったアカウントがあると、**設定 → プロジェクト** のプロジェクトのページに **アカウント** の行が表示されます。その作業に使えるアカウントが、このコンピューターとほかのコンピューターの分まで並びます。
+変更するには、**設定 → インテリジェンス** でアカウントのメニューを開き、**使用先** を選びます。[どのアカウントに何をさせるか選ぶ](/ja/subscriptions-and-quota/#choose-which-account-does-what) を参照してください。
+プロジェクトを実行できるアカウントがなければ、実行できるアカウントができるまで作業は待機します。
 
 ## プロジェクトを削除する {#remove-a-project}
 

@@ -21,8 +21,6 @@ const DEVICES = "Settings, Devices acts on one named computer: its setup, update
 
 export const LEDGER: Ledger = {
   branches: {
-    "src/core/accounts/claudeAccountCardsHost.ts": [merges("account-cards", 1)],
-    "src/core/accounts/claudeAccountCardsThere.ts": [merges("account-cards", 1)],
     "src/core/antigravity/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/claude/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/pi/session.ts": [stands("owns", OWN_SESSION, 1)],
@@ -99,7 +97,7 @@ export const LEDGER: Ledger = {
     ],
     "src/core/orchestrator/taskMoves.ts": [merges("computer-port", 1), stands("link", MOVES, 21)],
     "src/core/orchestrator/taskPlacement.ts": [
-      stands("owns", "a task routes among the sign-ins of the computer it runs on, which live there; this Mac's own need no pool", 2),
+      stands("owns", "a task routes among the sign-ins of the computer it runs on, which live there; this Mac's own need no pool", 1),
       stands("link", "a computer that has said nothing of its sign-ins cannot be routed for, so the start or review waits", 2),
       merges("computer-port", 2),
       stands("link", "placement chooses the computer a task runs on and waits for one out of reach", 9),
@@ -141,48 +139,6 @@ export const LEDGER: Ledger = {
 
   pairs: {
     // Sign-ins, accounts and routing.
-    "claude-account-cards": {
-      merges: "account-cards",
-      sides: [
-        { path: "src/core/accounts/claudeAccountCards.ts", name: "ClaudeAccountCards" },
-        { path: "src/core/accounts/claudeAccountCardsThere.ts", name: "ClaudeAccountCardsThere" },
-      ],
-    },
-    "claude-run-out-target": {
-      merges: "account-cards",
-      sides: [
-        { path: "src/core/accounts/claudeAccountCardsHost.ts", name: "claudeRunOutTarget" },
-        { path: "src/core/accounts/claudeAccountCardsThere.ts", name: "claudeRunOutTargetThere" },
-      ],
-    },
-    "start-claude-account-cards": {
-      merges: "account-cards",
-      sides: [
-        { path: "src/core/accounts/claudeAccountCardsHost.ts", name: "startClaudeAccountCards" },
-        { path: "src/core/accounts/claudeAccountCardsThere.ts", name: "startClaudeAccountCardsThere" },
-      ],
-    },
-    "forge-sign-in-card": {
-      merges: "account-cards",
-      sides: [
-        { path: "src/core/orchestrator/hostCards.ts", name: "forgeSignInCard" },
-        { path: "src/core/orchestrator/hostCards.ts", name: "deviceForgeSignInCard" },
-      ],
-    },
-    "forge-sign-in-card-id": {
-      merges: "account-cards",
-      sides: [
-        { path: "src/shared/forges.ts", name: "forgeSignInCardId" },
-        { path: "src/shared/deviceSetup.ts", name: "deviceForgeSignInCardId" },
-      ],
-    },
-    "forge-sign-in-title": {
-      merges: "account-cards",
-      sides: [
-        { path: "src/shared/forges.ts", name: "forgeSignInTitle" },
-        { path: "src/shared/deviceSetup.ts", name: "deviceForgeSignInTitle" },
-      ],
-    },
     "secret-brings": {
       stands: "owns",
       why: "the secrets a bring reads live on the computer that holds them, which reads them there and delivers them home once",

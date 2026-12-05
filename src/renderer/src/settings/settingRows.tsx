@@ -63,6 +63,7 @@ export function SettingRow({
   title,
   description,
   detail,
+  below,
   control,
   controlOnTitle = false,
   error,
@@ -73,6 +74,7 @@ export function SettingRow({
   description: React.ReactNode;
   /** What the setting holds, when the words alone do not show it (a folder's path). */
   detail?: React.ReactNode;
+  below?: React.ReactNode;
   control: React.ReactNode;
   /**
    * Put the control at the top right, on the title's line, and give the text
@@ -97,7 +99,8 @@ export function SettingRow({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: "var(--space-4)",
+        columnGap: "var(--space-4)",
+        flexWrap: below ? "wrap" : undefined,
         padding: "var(--row-pad-block) var(--row-pad-inline)",
       }}
     >
@@ -125,6 +128,7 @@ export function SettingRow({
         {error && <SettingError error={error} />}
       </div>
       {!controlOnTitle && control}
+      {below}
     </div>
   );
 }
