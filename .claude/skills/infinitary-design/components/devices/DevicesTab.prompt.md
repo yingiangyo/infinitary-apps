@@ -23,7 +23,7 @@ Its tasks and conversation stay here.
 From any computer you add you can control it, and any computer you add can run a project's work.
 Running as another user on this computer runs work, and your first mate can move there.
 Like every user here, it can read files in your home folder."
-The default Map is 380 px high and centers a cyan tesseract with quiet wireframe devices at fixed seats around it.
+The default Map is 380 px high and centers the cyan tiger with quiet wireframe devices at fixed seats around it.
 Use up to eight seats, then six, four or two as the tab narrows, with a fleet-wide count and a shape-coded edge legend: solid for contact, dots for an attempt, and a capped gap for out of reach.
 Map and List select by device ID, use ordinary buttons and show the same inspector below.
 Start with home selected; show Preferred address before Local address when available, and keep other users of this computer there.
